@@ -184,10 +184,11 @@
 
   /* ---------- accueil ---------- */
   var label = '<p class="lab rv">' + e(metierLigne) + ' ' + e(ouLigne) + '</p>';
-  var nomH = '<h1 class="t mots rv nom">' + mots(e(nom)) + '</h1>';
-  var ACC_DEF = specCils ? 'Des cils et des sourcils dessinés au millimètre, pour un regard qui vous ressemble.'
-    : domicile ? 'Les soins de l’institut, chez vous : le linge, les produits et la table de soin arrivent avec moi.'
-    : 'Des soins du visage et du corps, des gestes précis, et le temps qu’il faut.';
+  var nomH = '<h1 class="t mots rv nom peau-l" data-peau="' + src('h2') + '">' + mots(e(nom)) + '</h1>';
+  var nomsFam = fams.map(function (f) { return minus(FAM[f].long); });
+  var ACC_DEF = specCils ? 'Rehaussement, teinture, extensions et sourcils, sur rendez-vous à ' + e(ville) + '.'
+    : domicile ? maj(liste(nomsFam.slice(0, 4))) + ', chez vous. J’apporte la table de soin et tout le matériel.'
+    : maj(liste(nomsFam.slice(0, 4))) + ', sur rendez-vous à ' + e(ville) + '.';
   var acc = F.accroche ? '<p class="acc rv" style="--d:.3s">' + e(F.accroche) + '</p>'
     : F.description ? '<p class="acc cite rv" style="--d:.3s">« ' + e(F.description) + ' »' + (prenom ? '<small>' + e(prenom) + '</small>' : '') + '</p>'
     : '<p class="acc rv" style="--d:.3s">' + ACC_DEF + '</p>';
@@ -196,29 +197,30 @@
   var disp = H.classList.contains('disp-b') ? 'b' : H.classList.contains('disp-c') ? 'c' : 'a';
   /* une photo du prospect en hauteur ne tient pas dans la bande large : on passe alors au flacon */
   if (disp === 'b' && AUX_VOS.h1 && AUX_VOS.h1.h > AUX_VOS.h1.l * 0.9) { disp = 'a'; H.classList.remove('disp-b'); H.classList.add('disp-a'); }
+  /* 10/12 soir : le nom en très grand, rempli de peau ; une grande photo en forme de goutte (ou en bande, disposition b) ;
+     une seule goutte de verre flotte devant le nom. */
+  var flotte = '<span class="flotte" aria-hidden="true"><span class="fl-reflet"></span></span>';
   var heros;
   if (disp === 'b') {
-    heros = '<section class="heros h-b large"><div class="h-bande">' + cadre('h1', 'h-ph1', 'Texture de soin, en gros plan', { vite: true, sizes: '100vw' }) + cadre('h2', 'h-ph2 rond', 'Texture de crème', { petit: true }) + '</div>' +
-      '<div class="h-bas"><div class="h-g">' + label + nomH + '</div><div class="h-d">' + acc + btsH + etatH + '</div></div></section>';
-  } else if (disp === 'c') {
-    heros = '<section class="heros h-c large"><div class="h-c-g">' + label + nomH + '</div><div class="h-c-m">' + cadre('h1', 'h-ph1 rond', 'Peau et texture de soin, en gros plan', { vite: true, sizes: '(max-width: 700px) 82vw, 34vw' }) + '</div>' +
-      '<div class="h-c-d">' + acc + btsH + etatH + cadre('h2', 'h-ph2', 'Texture de crème', { petit: true }) + '</div></section>';
+    heros = '<section class="heros h-x hx-b large">' + cadre('h1', 'h-ph1', 'Peau dans la lumière, en gros plan', { vite: true, sizes: '100vw' }) + label + '<div class="h-nom">' + nomH + flotte + '</div>' +
+      '<div class="h-bas"><div class="h-txt">' + acc + '</div><div class="h-act">' + btsH + etatH + '</div></div></section>';
   } else {
-    heros = '<section class="heros h-a large"><div class="h-txt">' + label + nomH + acc + btsH + etatH + '</div>' +
-      '<div class="h-vis">' + cadre('h1', 'h-ph1', 'Peau et texture de soin, en gros plan', { vite: true, sizes: '(max-width: 980px) 92vw, 42vw' }) + cadre('h2', 'h-ph2 rond', 'Texture de crème', { petit: true }) + '</div></section>';
+    heros = '<section class="heros h-x hx-' + disp + ' large">' + label + '<div class="h-nom">' + nomH + flotte + '</div>' +
+      '<div class="h-bas"><div class="h-txt">' + acc + btsH + etatH + '</div>' + cadre('h1', 'h-ph1 goutte-f', 'Peau dans la lumière, en gros plan', { vite: true, sizes: '(max-width: 980px) 80vw, 34vw' }) + '</div></section>';
   }
-  var PHRASE = specCils ? 'Un regard se dessine <em>au millimètre,</em> avec patience, et sans rien forcer.'
-    : domicile ? 'Le soin vient à vous : pas de route, pas d’attente, <em>et le temps</em> de se poser chez soi.'
-    : 'Une belle peau ne se force pas. Elle se nettoie, se nourrit, se repose, <em>et on lui laisse le temps.</em>';
-  var SOUS = domicile ? 'Une esthéticienne qui se déplace, c’est un soin complet dans votre salon ou votre chambre : rien à préparer, sinon un peu de calme.'
-    : 'Des produits choisis, des gestes appris et répétés, une cabine au calme : un soin réussi, c’est d’abord une heure où l’on ne pense plus à rien.';
-  var esprit = '<section class="esprit large sec"><div><p class="lab rv">L’esprit</p>' + titre('p', PHRASE, 'phrase', 0.1) + '<p class="sous rv" style="--d:.3s">' + SOUS + '</p></div>' +
-    '<div class="es-ph">' + cadre('esprit1', '', 'Linge plié, prêt pour le soin') + cadre('esprit2', 'arche', 'Flacon de soin dans la lumière', { petit: true }) + '</div></section>';
+  var PHRASE = specCils ? 'La forme d’abord, <em>la couleur ensuite.</em>'
+    : domicile ? 'L’institut <em>vient chez vous.</em>'
+    : 'Votre peau d’abord, <em>les produits ensuite.</em>';
+  var SOUS = specCils ? 'On choisit ensemble la ligne qui va à votre visage avant de toucher à un seul poil. Puis on épile, on teinte, on recourbe.'
+    : domicile ? 'Table de soin, produits, cire et lampe : j’apporte tout. Il vous faut une pièce calme et une prise électrique.'
+    : 'Chaque soin commence par un diagnostic : on regarde votre peau, on en parle, puis on choisit le soin et les produits qui lui conviennent.';
+  var esprit = '<div class="bande"><section class="esprit large sec"><div><p class="lab rv">' + (domicile ? 'Comment ça marche' : 'Notre façon de faire') + '</p>' + titre('p', PHRASE, 'phrase', 0.1) + '<p class="sous rv" style="--d:.3s">' + SOUS + '</p></div>' +
+    '<div class="es-ph">' + cadre('esprit1', '', 'Un soin en cabine') + cadre('esprit2', '', 'Peau dans la lumière', { petit: true }) + '</div></section></div>';
   var nbSoins = function (f) { return FAM[f].l.length + ' soins'; };
   var index = '<section class="index large sec"><div class="ix-tete"><div><p class="lab rv">La carte en un regard</p>' + titre('h2', NOMBRES[fams.length] + (fams.length > 1 ? ' familles' : ' famille') + ' <em>de soins</em>', '', 0.1) + '</div>' +
     '<p class="rv" style="--d:.2s">' + bt('Toute la carte' + fl, 'carte', 'doux') + '</p></div>' +
     '<div class="ix"><ol class="ix-l">' + fams.map(function (f, i) {
-      return '<li class="rv" style="--d:' + (i * 0.08) + 's"><a class="ix-a' + (i === 0 ? ' on' : '') + '" href="#carte" data-page-lien="carte" data-fam="' + f + '"><span class="ix-n t">' + FAM[f].long + '</span><span class="ix-c">' + nbSoins(f) + ', ' + FAM[f].court + '</span>' + cadre('f-' + f, 'ix-mini rond', '', { petit: true }) + '</a></li>';
+      return '<li class="rv" style="--d:' + (i * 0.08) + 's"><a class="ix-a' + (i === 0 ? ' on' : '') + '" href="#carte" data-page-lien="carte" data-fam="' + f + '"><span class="ix-n t" style="--peau:url(' + src('f-' + f, true) + ')">' + FAM[f].long + '</span><span class="ix-c">' + nbSoins(f) + ', ' + FAM[f].court + '</span></a></li>';
     }).join('') + '</ol><div class="ix-vis rv" aria-hidden="true">' + fams.map(function (f, i) { return cadre('f-' + f, 'ix-f' + (i === 0 ? ' on' : ''), FAM[f].long, { sizes: '(max-width: 980px) 1px, 44vw' }).replace('class="ph ', 'data-fam="' + f + '" class="ph '); }).join('') +
     '<span class="ix-leg" id="ix-leg">' + FAM[fams[0]].long + '</span></div></div></section>';
   var TYPES = regard ? [['droits', 'Droits', 'des cils qui tombent'], ['clairs', 'Clairs', 'des cils peu visibles'], ['courts', 'Courts', 'ou clairsemés'], ['sourcils', 'Sourcils', 'sans forme nette']]
@@ -227,17 +229,18 @@
   var dteaser = '<section class="large sec"><div class="dteaser plaque"><div><p class="lab rv">' + (regard ? 'Votre regard' : 'Votre peau') + '</p>' +
     titre('h2', regard ? 'Cils droits, clairs <em>ou courts ?</em>' : 'Sèche, mixte, grasse <em>ou sensible ?</em>', '', 0.1) +
     '<p class="sous rv" style="--d:.2s">Deux questions, et le soin de la carte qui vous irait.</p></div>' +
-    '<ul class="dt-l">' + TYPES.map(function (t, i) { return '<li class="rv" style="--d:' + (0.1 + i * 0.1) + 's"><a href="#diagnostic" data-page-lien="diagnostic" data-type="' + t[0] + '">' + cadre(slotType(t[0]), 'rond', '', { petit: true }) + '<b>' + t[1] + '</b><small>' + t[2] + '</small></a></li>'; }).join('') + '</ul></div></section>';
+    '<ul class="dt-l">' + TYPES.map(function (t, i) { return '<li class="rv" style="--d:' + (0.1 + i * 0.1) + 's"><a href="#diagnostic" data-page-lien="diagnostic" data-type="' + t[0] + '">' + cadre(slotType(t[0]), '', '', { petit: true }) + '<b>' + t[1] + '</b><small>' + t[2] + '</small></a></li>'; }).join('') + '</ul></div></section>';
   var infos = domicile
     ? '<dl><dt>Où</dt><dd>' + e(ville) + (communes.length ? ' et ' + e(liste(communes.slice(0, 4))) + (communes.length > 4 ? ', entre autres' : '') : ' et alentour') + '</dd>' +
       '<dt>Quand</dt><dd>' + (HR ? 'selon les horaires de la page ' + PAGES[3][1] : 'sur rendez-vous') + '</dd>' + (tel ? '<dt>Téléphone</dt><dd><a class="lien" href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a></dd>' : '') + '</dl>'
     : '<dl><dt>Adresse</dt><dd>' + (adresse ? e(adresse) + ', ' + e((F.cp ? F.cp + ' ' : '') + ville) : ici('Ici, votre adresse') + ' ' + e(ville)) + '</dd>' +
       '<dt>Horaires</dt><dd>' + (HR ? '<span data-etat-court></span>' : ici('Ici, vos horaires')) + '</dd>' + (tel ? '<dt>Téléphone</dt><dd><a class="lien" href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a></dd>' : '') + '</dl>';
   var duo = '<section class="large sec duo">' +
-    '<div class="plaque du-cad rv"><div><p class="lab">Bons cadeaux</p><h3 class="t">Offrir <em>une heure pour soi</em></h3><p>Un soin de la carte ou un montant libre, avec un mot de votre main. Le bon se compose ici en un instant.</p><div class="bts">' + bt('Composer un bon' + fl, 'cadeau', 'plein petit') + '</div></div>' + cadre('cadeau', '', 'Paquet cadeau noué d’un ruban', { petit: true }) + '</div>' +
-    '<div class="plaque du-info rv" style="--d:.15s"><p class="lab">' + (domicile ? 'À domicile' : 'Venir ' + aLieu) + '</p><h3 class="t">' + (domicile ? 'Je viens <em>chez vous</em>' : 'Au calme, <em>à ' + e(ville) + '</em>') + '</h3>' + infos + '<div class="bts">' + bt(PAGES[3][1] + fl, 'lieu', 'doux petit') + '</div></div>' +
+    '<div class="plaque du-cad rv"><div><p class="lab">Bons cadeaux</p><h3 class="t">Offrir <em>un soin</em></h3><p>Un soin de la carte ou un montant, avec un mot. Le bon est imprimé ou envoyé par e-mail.</p><div class="bts">' + bt('Composer un bon' + fl, 'cadeau', 'plein petit') + '</div></div>' +
+    '<div class="mini-bon" aria-hidden="true" style="--peau:url(' + src('bon', true) + ')"><span class="mb-l">Bon cadeau</span><span class="mb-n t peau-txt">' + e(nom) + '</span><span class="mb-p">Pour <i>Camille</i></span></div></div>' +
+    '<div class="plaque du-info rv" style="--d:.15s"><p class="lab">' + (domicile ? 'À domicile' : 'Venir ' + aLieu) + '</p><h3 class="t">' + (domicile ? 'Je viens <em>chez vous</em>' : 'Nous <em>trouver</em>') + '</h3>' + infos + '<div class="bts">' + bt(PAGES[3][1] + fl, 'lieu', 'doux petit') + '</div></div>' +
     '</section>' +
-    (instaUrl ? '<section class="large"><a class="insta-l rv" href="' + instaUrl + '" target="_blank" rel="noopener">' + cadre('insta', 'rond', '', { petit: true }) + '<span>Suivre ' + (domicile ? 'mon travail' : leLieu) + ' sur Instagram<small>@' + e(insta) + '</small></span></a></section>' : '');
+    (instaUrl ? '<section class="large"><a class="insta-l rv" href="' + instaUrl + '" target="_blank" rel="noopener"><span>Suivre ' + (domicile ? 'mon travail' : leLieu) + ' sur Instagram<small>@' + e(insta) + '</small></span></a></section>' : '');
   var galerie = VOS.length >= 4 ? '<section class="large sec"><div class="gal-tete"><div><p class="lab rv">En images</p>' + titre('h2', domicile ? 'Mes soins, <em>en photos</em>' : (estInstitut ? 'L’institut' : 'Le salon') + ' <em>en photos</em>', '', 0.1) + '</div></div>' +
     '<div class="galerie" style="--col:' + Math.min(4, Math.ceil(VOS.length / 2)) + '">' + VOS.map(function (v, i) { return '<figure class="ph vos" style="flex-grow:' + Math.round(v.l / v.h * 100) + ';--fb:' + Math.round(v.l / v.h * 240) + 'px;--d:' + (i % 4 * 0.12).toFixed(2) + 's;aspect-ratio:' + v.l + ' / ' + v.h + '"><img src="' + v.f + '" alt="" loading="lazy" decoding="async"><span class="lum" aria-hidden="true"></span></figure>'; }).join('') + '</div></section>' : '';
   CONTENUS.accueil = heros + esprit + index + dteaser + galerie + duo;
@@ -257,13 +260,13 @@
 
   /* ---------- le diagnostic ---------- */
   var ENVIES = regard ? [['naturel', 'Naturel', 'juste mieux'], ['intense', 'Intense', 'un vrai regard'], ['libre', 'Sans mascara', 'le matin, plus rien à faire']]
-    : [['eclat', 'De l’éclat', 'un teint reposé'], ['apaisement', 'De l’apaisement', 'une peau calme'], ['detente', 'De la détente', 'une heure pour soi']];
+    : [['eclat', 'De l’éclat', 'un teint reposé'], ['apaisement', 'De l’apaisement', 'une peau calme'], ['detente', 'De la détente', 'souffler un peu']];
   var LEG = regard ? { droits: 'Des cils qui tombent', clairs: 'Des cils clairs', courts: 'Des cils courts', sourcils: 'Des sourcils à redessiner' }
     : { seche: 'Une crème riche', mixte: 'Un gel léger', grasse: 'Un masque à l’argile', sensible: 'Une huile douce' };
   var TXT_T = regard ? { droits: 'Des cils droits ne demandent qu’à être recourbés : ils existent, il faut seulement les montrer.', clairs: 'Des cils clairs gagnent tout de suite à être teintés : le regard se dessine sans maquillage.', courts: 'Des cils courts ou clairsemés peuvent être allongés, cil à cil, de façon naturelle ou plus marquée.', sourcils: 'Des sourcils sans forme nette se redessinent : une ligne qui suit votre visage change tout le regard.' }
-    : { seche: 'Une peau sèche manque de confort : elle a besoin de textures riches, et de temps.', mixte: 'Une peau mixte demande de l’équilibre : nettoyer le milieu du visage, hydrater le reste.', grasse: 'Une peau grasse aime être nettoyée en profondeur, sans jamais être agressée.', sensible: 'Une peau sensible veut peu de produits et beaucoup de douceur.' };
+    : { seche: 'Une peau sèche tiraille : elle a besoin de textures riches.', mixte: 'Une peau mixte demande de l’équilibre : nettoyer le milieu du visage, hydrater le reste.', grasse: 'Une peau grasse aime être nettoyée en profondeur, sans jamais être agressée.', sensible: 'Une peau sensible veut peu de produits et beaucoup de douceur.' };
   var TXT_E = regard ? { naturel: 'Pour un effet naturel, on reste au plus près de vos cils.', intense: 'Pour un regard intense, on densifie et on allonge.', libre: 'Pour ne plus rien faire le matin, on choisit ce qui tient des semaines.' }
-    : { eclat: 'Pour l’éclat : gommer en douceur, puis nourrir.', apaisement: 'Pour apaiser : des gestes lents et des textures fraîches.', detente: 'Pour la détente : on prend le temps, les mains travaillent.' };
+    : { eclat: 'Pour l’éclat : gommer en douceur, puis nourrir.', apaisement: 'Pour apaiser : des gestes lents et des textures fraîches.', detente: 'Pour la détente : un modelage, des gestes lents.' };
   /* Le soin conseillé : une liste par ordre de préférence, on garde le premier qui est à la carte. */
   function conseil(t, v) {
     var c;
@@ -279,7 +282,7 @@
   }
   CONTENUS.diagnostic = '<section class="tete-p large"><p class="lab rv">' + 'Le soin qui vous va' + '</p>' + titre('h1', 'Deux questions, <em>un soin</em>') +
     '<p class="chapo rv" style="--d:.2s">' + (regard ? 'Dites ce qui vous gêne, puis l’effet que vous aimeriez.' : 'Choisissez ce qui ressemble à votre peau, puis ce dont vous avez envie.') + ' Le soin de la carte qui vous irait s’affiche.</p></section>' +
-    '<section class="diag large"><div class="dg-vis rv"><div class="dg-rond">' + cadre('h2', 'dg-f on', 'Texture de soin', { petit: true }).replace('class="ph ', 'data-type="" class="ph ') +
+    '<section class="diag large"><div class="dg-vis rv"><div class="dg-rond goutte-f">' + cadre('h2', 'dg-f on', 'Texture de soin', { petit: true }).replace('class="ph ', 'data-type="" class="ph ') +
     TYPES.map(function (t) { return cadre(slotType(t[0]), 'dg-f', LEG[t[0]], { sizes: '(max-width: 980px) 78vw, 36vw' }).replace('class="ph ', 'data-type="' + t[0] + '" class="ph '); }).join('') + '</div><p class="dg-leg" id="dg-leg">' + (regard ? 'Votre regard, aujourd’hui' : 'Votre peau, aujourd’hui') + '</p></div>' +
     '<div class="dg-q"><fieldset class="q rv"><legend>' + (regard ? 'Ce qui vous gêne' : 'Votre peau, le plus souvent') + '</legend><div class="dg-ty">' + TYPES.map(function (t) {
       return '<button type="button" class="ch-b dg-t" data-t="' + t[0] + '" aria-pressed="false"><b>' + t[1] + '</b><small>' + t[2] + '</small></button>';
@@ -292,11 +295,11 @@
 
   /* ---------- le lieu, ou à domicile ---------- */
   var TEMPS = [
-    ['temps1', 'On commence <em>par parler</em>', 'De votre peau, de ce qui la gêne, de ce que vous aimeriez. Un soin se choisit à deux, jamais au hasard.', 'Mains et crème'],
+    ['temps1', 'On commence <em>par parler</em>', 'De votre peau, de ce qui la gêne, de ce que vous aimeriez. On choisit le soin ensemble.', 'Mains et crème'],
     ['temps2', 'La peau <em>se prépare</em>', 'Démaquillage, nettoyage, gommage doux : la peau est prête à recevoir le soin.', 'Un sérum déposé du bout des doigts'],
-    ['temps3', 'Les mains <em>travaillent</em>', 'Masque, modelage, textures choisies pour vous. Vous n’avez rien à faire, sinon respirer.', 'Un modelage lent'],
-    ['temps4', 'Vous repartez <em>sans vous presser</em>', 'Un verre d’eau, deux ou trois conseils pour la maison, et une peau qui garde la douceur du soin.', 'Une peau reposée']];
-  var temps = '<section class="temps large sec"><div class="tp-tete"><p class="lab rv">Le temps d’un soin</p>' + titre('h2', 'Une heure, <em>rien que pour vous</em>', '', 0.1) + '</div><div class="tp-l">' +
+    ['temps3', 'Le soin <em>lui-même</em>', 'Masque, modelage, produits choisis pour votre peau.', 'Un modelage du visage'],
+    ['temps4', 'Des conseils <em>pour la maison</em>', 'Deux ou trois gestes simples à garder, et le prochain rendez-vous si vous le souhaitez.', 'Une peau reposée']];
+  var temps = '<section class="temps large sec"><div class="tp-tete"><p class="lab rv">Étape par étape</p>' + titre('h2', 'Comment se passe <em>un soin</em>', '', 0.1) + '</div><div class="tp-l">' +
     TEMPS.map(function (t) { return '<article class="tp">' + cadre(t[0], '', t[3]) + '<div>' + titre('h3', t[1]) + '<p class="rv" style="--d:.2s">' + t[2] + '</p></div></article>'; }).join('') + '</div></section>';
   var horHtml = horaires.length ? '<dl class="hor">' + horaires.map(function (l) {
     var k = l.indexOf(':'), j = k > 0 ? l.slice(0, k) : l, h = k > 0 ? l.slice(k + 1) : '';
@@ -307,18 +310,18 @@
   if (domicile) {
     var cm = communes.length ? [ville].concat(communes.filter(function (c) { return c !== ville; })) : [];
     CONTENUS.lieu = '<section class="tete-p large"><p class="lab rv">' + e(metierLigne) + ' ' + e(ouLigne) + '</p>' + titre('h1', 'Je viens <em>chez vous</em>') +
-      '<p class="chapo rv" style="--d:.2s">Autour de ' + e(ville) + ', avec la table de soin, le linge et les produits. Vous n’avez qu’à ouvrir la porte.</p></section>' +
+      '<p class="chapo rv" style="--d:.2s">Autour de ' + e(ville) + '. J’apporte la table de soin et tout le matériel.</p></section>' +
       '<section class="communes large"><p class="lab rv">Les communes</p>' + (cm.length ? '<p class="cm-l rv">' + cm.map(function (c, i) { return '<span class="' + (i === 0 ? 'c1' : '') + '">' + e(c) + '</span>'; }).join(', ') + '.</p>'
         : '<p class="cm-l rv"><span class="c1">' + e(ville) + '</span> <span>et ses environs.</span></p><p class="rv" style="margin-top:18px">' + ici('Ici, la liste des communes où vous vous déplacez') + '</p>') +
       '<div class="rv" style="margin-top:26px">' + etatHtml('') + '</div>' + (HR ? '<div class="rv" style="margin-top:22px;max-width:520px">' + horHtml + '</div>' : '') + '</section>' +
-      '<section class="valise large sec"><div class="va-b plaque rv">' + cadre('dom1', '', 'Linge propre plié') + '<h2 class="t">Ce que <em>j’apporte</em></h2><ul>' +
-      '<li><b>La table de soin</b>pliante, avec son drap propre</li><li><b>Le linge</b>serviettes et draps, lavés à chaque rendez-vous</li><li><b>Les produits et la cire</b>les mêmes qu’en institut</li><li><b>La lampe</b>pour les sourcils et les cils</li></ul></div>' +
-      '<div class="va-b plaque rv" style="--d:.15s">' + cadre('dom2', '', 'Crème et flacon de soin') + '<h2 class="t">Ce que <em>vous préparez</em></h2><ul>' +
-      '<li><b>Un coin calme</b>un salon, une chambre : deux mètres autour de la table suffisent</li><li><b>Une prise électrique</b>pour chauffer la cire</li><li><b>C’est tout</b>le reste, je m’en occupe, et je repars en laissant tout propre</li></ul></div></section>' + temps;
+      '<section class="valise large sec"><div class="va-b plaque rv">' + cadre('dom1', '', 'Des mains et une crème') + '<h2 class="t">Ce que <em>j’apporte</em></h2><ul>' +
+      '<li><b>La table de soin</b>pliante, posée en deux minutes</li><li><b>Les produits et la cire</b>les mêmes qu’en institut</li><li><b>La lampe</b>pour les sourcils et les cils</li></ul></div>' +
+      '<div class="va-b plaque rv" style="--d:.15s">' + cadre('dom2', '', 'Une crème sur la main') + '<h2 class="t">Ce que <em>vous préparez</em></h2><ul>' +
+      '<li><b>Une pièce calme</b>deux mètres autour de la table suffisent</li><li><b>Une prise électrique</b>pour chauffer la cire</li><li><b>Rien d’autre</b>je range tout en partant</li></ul></div></section>' + temps;
   } else {
     CONTENUS.lieu = '<section class="tete-p large"><p class="lab rv">Nous trouver</p>' + titre('h1', adresse ? e(adresse) + ', <em>' + e(ville) + '</em>' : 'Au calme, <em>à ' + e(ville) + '</em>') +
-      '<p class="chapo rv" style="--d:.2s">Une cabine au calme, des serviettes chaudes, une lumière douce : le soin commence dès la porte passée.</p></section>' +
-      '<section class="lieu large"><div class="li-ph">' + cadre('lieu1', '', 'Cabine de soin à la lumière du jour') + cadre('lieu2', '', 'Table de soin et linge plié', { petit: true }) + cadre('lieu3', '', 'Flacons et pierres', { petit: true }) + '</div>' +
+      '<p class="chapo rv" style="--d:.2s">L’adresse, les horaires et le chemin. Pensez à prendre rendez-vous avant de venir.</p></section>' +
+      '<section class="lieu large"><div class="li-ph">' + cadre('lieu1', '', 'Cabine de soin à la lumière du jour') + cadre('lieu2', '', 'Une cabine de soin', { petit: true }) + cadre('lieu3', '', 'Un soin en gros plan', { petit: true }) + '</div>' +
       '<div class="li-info plaque rv">' + (etatHtml('') || '') + '<h2 class="t">Les horaires</h2>' + horHtml +
       '<h2 class="t">L’adresse</h2>' + (adresse ? '<p class="adr">' + e(adresse) + '<br>' + e((F.cp ? F.cp + ' ' : '') + ville) + '</p><p><a class="lien" href="' + cartes + '" target="_blank" rel="noopener">Ouvrir l’itinéraire</a></p>' : '<p>' + ici('Ici, votre adresse') + ' ' + e(ville) + '</p>') +
       (tel ? '<h2 class="t">Le téléphone</h2><p class="adr"><a class="lien" href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a></p>' : '') + '</div></section>' + temps;
@@ -327,16 +330,17 @@
   /* ---------- bons cadeaux ---------- */
   var optSoins = '<option value="">Le soin de son choix</option>' + fams.map(function (f) { return '<optgroup label="' + FAM[f].long + '">' + FAM[f].l.map(function (s) { return '<option value="' + s.k + '">' + s.t + '</option>'; }).join('') + '</optgroup>'; }).join('');
   var REMISE = domicile ? [['main', 'Remis en main propre'], ['mail', 'Envoyé par e-mail']] : [['passe', 'Je passe le chercher'], ['mail', 'Envoyé par e-mail']];
-  CONTENUS.cadeau = '<section class="tete-p large"><p class="lab rv">' + e(nom) + '</p>' + titre('h1', 'Offrir <em>un moment</em>') +
+  CONTENUS.cadeau = '<section class="tete-p large"><p class="lab rv">' + e(nom) + '</p>' + titre('h1', 'Offrir <em>un soin</em>') +
     '<p class="chapo rv" style="--d:.2s">Un soin ou un montant, un mot de votre main : ' + (domicile ? 'je prépare' : 'on prépare') + ' le bon pour vous.</p></section>' +
-    '<section class="bc large"><div class="bc-vis rv"><div class="bc-carte" id="bc-carte"><span class="lum" aria-hidden="true"></span><span class="bc-pied" aria-hidden="true"></span>' +
-    '<p class="bc-lab">Bon cadeau</p><p class="bc-nom t">' + e(nom) + '</p><p class="bc-pour">Pour <b id="bc-pour">la personne de votre choix</b></p><p class="bc-quoi t" id="bc-quoi">Le soin de son choix</p>' +
-    '<p class="bc-mot" id="bc-mot"></p><p class="bc-de">De la part de <b id="bc-de">vous</b></p>' + cadre('pied', 'bc-tex', '', { petit: true }) + '</div><p class="leg">Le bon est imprimé ou envoyé par e-mail, au nom de ' + e(nom) + '.</p></div>' +
+    '<section class="bc large"><div class="bc-vis rv"><div class="bc-carte" id="bc-carte" style="--peau:url(' + src('bon', true) + ')">' +
+    '<p class="bc-haut"><span>Bon cadeau</span><span>' + e(metierLigne) + ' ' + e(ouLigne) + '</span></p><p class="bc-nom t peau-txt">' + e(nom) + '</p>' +
+    '<p class="bc-pour">Pour <b id="bc-pour" class="t">la personne de votre choix</b></p><p class="bc-quoi" id="bc-quoi">Le soin de son choix</p>' +
+    '<p class="bc-mot" id="bc-mot"></p><p class="bc-de">De la part de <b id="bc-de">vous</b></p></div><p class="leg">Le bon est imprimé ou envoyé par e-mail, au nom de ' + e(nom) + '.</p></div>' +
     '<form class="bc-f" id="bc-f" novalidate><div class="ligne"><div class="q"><label for="bc-i-pour">Pour qui ?</label><input id="bc-i-pour" type="text" maxlength="40" autocomplete="off" placeholder="Son prénom"></div>' +
     '<div class="q"><label for="bc-i-de">De la part de</label><input id="bc-i-de" type="text" maxlength="40" autocomplete="given-name" placeholder="Votre prénom"></div></div>' +
     '<div class="q"><label for="bc-i-soin">Ce que vous offrez</label><select id="bc-i-soin">' + optSoins + '</select></div>' +
     '<div class="q"><label for="bc-i-mt">Ou un montant <small>facultatif, à la place du soin</small></label><div class="montant"><input id="bc-i-mt" type="number" min="10" max="1000" step="5" inputmode="numeric" placeholder="50"><span>euros</span></div></div>' +
-    '<div class="q"><label for="bc-i-mot">Un mot sur la carte <small>facultatif</small></label><textarea id="bc-i-mot" maxlength="140" rows="2" placeholder="Pour souffler un peu, avec toute mon affection"></textarea></div>' +
+    '<div class="q"><label for="bc-i-mot">Un mot sur la carte <small>facultatif</small></label><textarea id="bc-i-mot" maxlength="140" rows="2" placeholder="Joyeux anniversaire !"></textarea></div>' +
     '<fieldset class="q"><legend>Le bon</legend><div class="q-l">' + REMISE.map(function (r, i) { return '<button type="button" class="ch-b bc-r" data-r="' + r[0] + '" aria-pressed="' + (i === 0) + '">' + r[1] + '</button>'; }).join('') + '</div></fieldset>' +
     '<div class="env plaque"><p class="lab">Votre demande</p><p class="env-msg" id="bc-msg"></p><div class="bts" id="bc-bts"></div><p class="env-pt">Le message s’ouvre sur votre téléphone, prêt à être envoyé. Le règlement se voit ensuite avec ' + (domicile ? 'moi' : leLieu) + '.</p></div></form></section>';
 
@@ -370,7 +374,7 @@
     '<div class="ligne rv">' + (domicile ? '<div class="q"><label for="rv-com">Votre commune</label><input id="rv-com" type="text" maxlength="50" autocomplete="address-level2"></div>' : '') +
     '<div class="q"><label for="rv-pn">Votre prénom</label><input id="rv-pn" type="text" maxlength="40" autocomplete="given-name"></div></div>' +
     '<div class="q rv"><label for="rv-mot">Un mot <small>facultatif : une première visite, une question, une peau qui réagit vite</small></label><textarea id="rv-mot" rows="2" maxlength="300"></textarea></div>' + envoi + '</form>' +
-    '<aside class="rv-a rv">' + cadre('rdv', '', 'Flacon de soin sur une pierre', { petit: true }) + '<div class="contact plaque"><p class="lab">' + e(nom) + '</p>' +
+    '<aside class="rv-a rv">' + cadre('rdv', '', 'Peau dans la lumière', { petit: true }) + '<div class="contact plaque"><p class="lab">' + e(nom) + '</p>' +
     (tel ? '<a class="tel" href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a>' : '<p>' + ici('Ici, votre numéro') + '</p>') +
     (mail ? '<p><a class="lien" href="mailto:' + e(mail) + '">' + e(mail) + '</a></p>' : '') +
     (domicile ? '<p>À domicile, ' + e(ouLigne) + '</p>' : '<p>' + (adresse ? e(adresse) + ', ' : '') + e((F.cp ? F.cp + ' ' : '') + ville) + '</p>') +
@@ -383,14 +387,14 @@
   var credits = (F.credits || []).join(', ');
   document.body.insertAdjacentHTML('afterbegin',
     '<div class="apercu"><a href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '</a><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>' +
-    '<header class="tete" id="tete"><a class="marque" href="#accueil" data-page-lien="accueil"><b>' + e(nom) + '</b><small>' + e(metierLigne) + ' ' + e(ouLigne) + '</small></a>' +
+    '<header class="tete" id="tete"><a class="marque' + (F.logo ? ' a-logo' : '') + '" href="#accueil" data-page-lien="accueil">' + (F.logo ? '<img src="' + e(F.logo) + '" alt="' + e(nom) + '">' : '<b>' + e(nom) + '</b>') + '<small>' + e(metierLigne) + ' ' + e(ouLigne) + '</small></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav>' +
     '<div class="tete-d"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a>' + bt('Rendez-vous', 'rdv', 'plein petit') +
     '<button class="bt-menu" id="bt-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></header>' +
     '<nav class="menu" id="menu" aria-label="Menu" hidden><div class="menu-l">' + PAGES.map(function (p, i) { return '<a href="#' + p[0] + '" data-page-lien="' + p[0] + '" style="--i:' + i + '">' + p[1] + '</a>'; }).join('') + '</div>' +
     '<div class="menu-b">' + (tel ? '<a class="bt plein" href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a>' : '') + '<button class="bt doux" type="button" id="menu-f">Fermer</button></div></nav>' +
     '<main id="contenu" tabindex="-1">' + ids.map(function (id) { return '<div class="page" data-page="' + id + '">' + CONTENUS[id] + '</div>'; }).join('') + '</main>' +
-    '<footer class="pied large"><div class="pied-haut"><p class="pied-nom t mots rv">' + mots(e(nom)) + '</p>' + cadre('pied', '', 'Texture de soin', { petit: true }) + '</div>' +
+    '<footer class="pied large"><div class="pied-haut"><p class="pied-nom t mots rv peau-l" data-peau="' + src('pied') + '">' + mots(e(nom)) + '</p></div>' +
     '<div class="pied-g"><div class="pied-n"><p>' + e(metierLigne) + ' ' + e(ouLigne) + '</p>' + (adresse && !domicile ? '<p>' + e(adresse) + ', ' + e((F.cp ? F.cp + ' ' : '') + ville) + '</p>' : '') +
     (tel ? '<p><a href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a></p>' : '') + (mail ? '<p><a href="mailto:' + e(mail) + '">' + e(mail) + '</a></p>' : '') +
     (instaUrl ? '<p><a href="' + instaUrl + '" target="_blank" rel="noopener">Instagram @' + e(insta) + '</a></p>' : '') + '</div>' +
@@ -399,7 +403,8 @@
     '<div class="pied-bas"><p class="cred">' + (credits ? 'Photos : ' + e(credits) + ' (Pexels).' : '') + (illu ? ' Photos d’illustration, à remplacer par les vôtres.' : '') + ' Soins de beauté et de bien-être, sans visée médicale.</p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Site imaginé par Kazura</span></a>' +
     '<p class="mot-k">Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>' +
-    '<div class="voile" id="voile" aria-hidden="true"><span class="vg"></span><p class="vt t"></p></div>' );
+    '<div class="voile" id="voile" aria-hidden="true"><span class="vg"></span><p class="vt t"></p></div>' +
+    '<svg class="vh" width="0" height="0" aria-hidden="true"><defs><clipPath id="goutte" clipPathUnits="objectBoundingBox"><path d="M.5 0C.57.13 1 .37 1 .64 1 .86.78 1 .5 1S0 .86 0 .64C0 .37.43.13.5 0Z"/></clipPath></defs></svg>');
 
   /* ================= les mouvements ================= */
   var lenis = null;
@@ -449,7 +454,7 @@
 
   /* Défilement : la tête se pose sur un fond dès qu'on descend (une seule écriture, quand l'état change). */
   var colle = false;
-  function surDefile(sy) { var c = sy > 30; if (c !== colle) { colle = c; tete.classList.toggle('colle', c); } balayer(sy); }
+  function surDefile(sy) { var c = sy > 30; if (c !== colle) { colle = c; tete.classList.toggle('colle', c); } balayer(sy); if (peaux.length) glisserPeau(sy); }
   if (lenis) {
     lenis.on('scroll', function (l) { surDefile(l.scroll); });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
@@ -471,7 +476,7 @@
     lancerHeros(); observer();
     if (apres) { var f = apres; apres = null; f(); }
     else if (cible) { var el = document.getElementById(cible); if (el) setTimeout(function () { versY(el.getBoundingClientRect().top + (lenis ? lenis.scroll : window.scrollY) - 110); }, 80); }
-    setTimeout(mesurer, 60);
+    setTimeout(function () { mesurer(); if (peaux) toutePeau(); }, 60);
   }
   function aller(id, cible, x, y) {
     if (ids.indexOf(id) < 0) id = 'accueil';
@@ -489,8 +494,8 @@
       activer(id, cible);
       var p = $('.page.active'); p.classList.remove('arrive'); void p.offsetWidth; p.classList.add('arrive');
       volet.classList.add('sort'); volet.classList.remove('entre');
-      setTimeout(function () { volet.classList.remove('sort'); p.classList.remove('arrive'); enCours = false; }, 1100);
-    }, 820);
+      setTimeout(function () { volet.classList.remove('sort'); p.classList.remove('arrive'); enCours = false; }, court ? 600 : 1100);
+    }, court ? 460 : 820);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('[data-page-lien]');
@@ -626,7 +631,6 @@
       ' Comment se passe le règlement ?' + (de ? ' ' + de : '') + ' (demande préparée sur votre site)';
     $('#bc-msg').textContent = msg;
     boutons($('#bc-bts'), msg, 'Bon cadeau' + (pour ? ' pour ' + pour : ''));
-    if (champ && !calme) { var c = $('#bc-carte .lum'); clearTimeout(bcT); c.style.transition = 'transform 1.6s cubic-bezier(.3,.6,.2,1)'; c.style.transform = 'translate3d(46%,0,0)'; bcT = setTimeout(function () { c.style.transition = 'none'; c.style.transform = 'translate3d(-46%,0,0)'; }, 1700); }
   }
   $$('#bc-i-pour, #bc-i-de, #bc-i-mot, #bc-i-mt').forEach(function (x) { x.addEventListener('input', function () { majBon(true); }); });
   $('#bc-i-soin').addEventListener('change', function () { if (this.value) $('#bc-i-mt').value = ''; majBon(true); });
@@ -671,7 +675,7 @@
     return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
   }
   function ouvrir() {
-    var T_MIN = 1250, T_MAX = 2500, T_TR = 1150;
+    var T_MIN = court ? 650 : 1250, T_MAX = court ? 1500 : 2500, T_TR = court ? 720 : 1150;
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? Math.min(1, parseFloat(m[1])) : null;
     if (lenis) lenis.stop();
     var heros = $('.page.active .heros'), h1 = $('.nom', heros);
@@ -683,11 +687,16 @@
     var fond = $('.ouv-fond', ouv), nomEl = $('.ouv-nom', ouv), vol = $('.ouv-ph', ouv), volImg = $('img', vol), lait = $('.ouv-lait', vol), lustre = $('.ouv-lustre', vol);
     if (cibleImg) { volImg.src = cibleImg.currentSrc || cibleImg.getAttribute('src'); volImg.style.objectPosition = getComputedStyle(cibleImg).objectPosition; }
     else vol.style.display = 'none';
+    // pendant le chargement, la photo a toujours la forme d'une goutte (jamais un rond) ; si l'accueil la pose dans un cadre droit, elle le rejoint au moment du vol
+    var versGoutte = !!(cible && cible.classList.contains('goutte-f'));
+    vol.classList.add('en-goutte'); lustre.style.display = 'none';
     var mots = [], boites = [], A = [], B = [], D = null, C = null, CI = null, CR = 0, posee = true;
     var pret = false, aff = 0, construit = false, nomH = 80, t0 = performance.now(), dessus = false, cote = '';
     function construire() {
       if (construit) return; construit = true;
+      ajusterNom();
       var cs = getComputedStyle(h1);
+      nomEl.style.fontWeight = cs.fontWeight;
       nomEl.style.fontSize = cs.fontSize; nomEl.style.lineHeight = cs.lineHeight; nomEl.style.letterSpacing = cs.letterSpacing;
       var lignes = [], haut = null;
       $$('.m', h1).forEach(function (c) { var r = c.getBoundingClientRect(); if (haut === null || Math.abs(r.top - haut) > 4) { lignes.push([]); haut = r.top; } lignes[lignes.length - 1].push(c); });
@@ -767,6 +776,7 @@
       });
       if (cible) {
         var u = e4(borne(k / .9, 0, 1));
+        if (!versGoutte && posee && u > .02) vol.classList.remove('en-goutte');
         lustre.style.opacity = (1 - sortie(borne(k / .5, 0, 1))).toFixed(3);
         if (posee) {
           var b = { x: D.x + (C.x - D.x) * u, y: D.y + (C.y - D.y) * u, w: D.w + (C.w - D.w) * u, h: D.h + (C.h - D.h) * u };
@@ -784,6 +794,7 @@
       fond.style.opacity = (1 - e3(borne((k - .25) / .6, 0, 1))).toFixed(3);
     }
     function finir() {
+      toutePeau();
       if (cible) { cible.style.visibility = ''; requestAnimationFrame(function () { requestAnimationFrame(function () { [cible, cibleImg].forEach(function (x) { x.style.transition = ''; }); cible.classList.remove('ouv-net'); }); }); }
       H.classList.remove('ouverture'); ouv.parentNode.removeChild(ouv);
       requestAnimationFrame(function () { requestAnimationFrame(function () { $$('.m > span', h1).forEach(function (x) { x.style.transition = ''; }); }); });
@@ -816,6 +827,100 @@
     })(t0);
     window.addEventListener('resize', function () { if (H.classList.contains('ouverture') && tOuv == null) placer(); });
   }
+
+
+  /* ---------------- 10/12 soir : la peau dans les lettres ----------------
+     Le nom de l'accueil (et celui du pied) est rempli d'une photo de peau. Chaque mot est un bloc à part (il ne se coupe
+     jamais) : la photo est donc posée mot par mot, au bon endroit, pour qu'elle paraisse d'un seul tenant. Au défilement,
+     la photo glisse un peu dans les lettres (la lumière bouge sur la peau). */
+  var court = window.innerWidth < 900;
+  var peaux = [];
+  function ajusterNom() {
+    var h1 = $('.heros .nom'); if (!h1) return;
+    var boite = h1.parentNode, dispo = boite.clientWidth; if (!dispo) return;
+    var cs = getComputedStyle(h1), base = parseFloat(cs.fontSize) || 100;
+    var large = 0; $$('.m', h1).forEach(function (m) { large = Math.max(large, m.offsetWidth); });
+    if (!large) return;
+    var maxi = Math.min(window.innerWidth * (court ? .2 : .155), 300);
+    var t = Math.min(maxi, base * dispo / large * .97);
+    h1.style.fontSize = t.toFixed(1) + 'px';
+    var plafond = window.innerHeight * (court ? .36 : .5);
+    if (h1.offsetHeight > plafond) h1.style.fontSize = Math.max(40, t * plafond / h1.offsetHeight).toFixed(1) + 'px';
+    placerFlotte();
+  }
+  function placerFlotte() {
+    var fl = $('.heros .flotte'), h1 = $('.heros .nom'); if (!fl || !h1) return;
+    var ms = $$('.m', h1), r0 = h1.parentNode.getBoundingClientRect(), prem = null, haut = null;
+    ms.forEach(function (m) { var r = m.getBoundingClientRect(); if (haut === null) haut = r.top; if (Math.abs(r.top - haut) < 6) prem = r; });
+    if (!prem) return;
+    var w = fl.offsetWidth, x = prem.right - r0.left - w * .55, y = prem.top - r0.top + prem.height * .5 - fl.offsetHeight * .52;
+    x = Math.min(x, r0.width - w * .9);
+    fl.style.left = x.toFixed(0) + 'px'; fl.style.top = y.toFixed(0) + 'px';
+  }
+  function poserPeau(el) {
+    var url = el.getAttribute('data-peau'); if (!url) return;
+    var im = new Image();
+    im.onload = function () {
+      el._peau = { im: im, url: url }; el.classList.add('peau-ok'); mesurerPeau(el);
+      if (peaux.indexOf(el) < 0) peaux.push(el);
+    };
+    im.src = url;
+  }
+  function mesurerPeau(el) {
+    var p = el._peau; if (!p) return;
+    var r = el.getBoundingClientRect(); if (!r.width) return;
+    var W = r.width, Hh = r.height * 1.3, k = Math.max(W / p.im.naturalWidth, Hh / p.im.naturalHeight);
+    var bw = p.im.naturalWidth * k, bh = p.im.naturalHeight * k, ox = (W - bw) / 2, oy = (r.height - bh) / 2;
+    el.style.setProperty('--bw', bw.toFixed(0) + 'px'); el.style.setProperty('--bh', bh.toFixed(0) + 'px');
+    $$('.m > span', el).forEach(function (sp) {
+      var q = sp.getBoundingClientRect();
+      sp.style.backgroundImage = 'var(--voile-peau), url("' + p.url + '")';
+      sp.style.setProperty('--bx', (ox - (q.left - r.left)).toFixed(1) + 'px');
+      sp.style.setProperty('--by', (oy - (q.top - r.top)).toFixed(1) + 'px');
+    });
+    el._top = r.top + (lenis ? lenis.scroll : window.scrollY); el._h = r.height;
+  }
+  function glisserPeau(sy) {
+    for (var i = 0; i < peaux.length; i++) {
+      var el = peaux[i]; if (el._top == null) continue;
+      var d = (sy + vh / 2 - (el._top + el._h / 2)) * -.09;
+      el.style.setProperty('--dy', Math.max(-60, Math.min(60, d)).toFixed(1) + 'px');
+    }
+  }
+  function toutePeau() { ajusterNom(); peaux.forEach(mesurerPeau); glisserPeau(lenis ? lenis.scroll : window.scrollY); }
+  $$('.peau-l').forEach(poserPeau);
+  ajusterNom();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(toutePeau);
+  window.addEventListener('resize', function () { court = window.innerWidth < 900; clearTimeout(tRedim2); tRedim2 = setTimeout(toutePeau, 120); });
+  var tRedim2 = null;
+
+  /* La goutte de verre qui flotte devant le nom : une vraie loupe (la page se déforme dedans) là où le navigateur sait
+     le faire, sinon un verre bombé. Elle suit un peu la souris. */
+  (function () {
+    var fl = $('.heros .flotte'); if (!fl || calme) return;
+    try {
+      var c = document.createElement('canvas'), n = 128; c.width = c.height = n;
+      var x = c.getContext('2d'), d = x.createImageData(n, n);
+      for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
+        var u = (i + .5) / n * 2 - 1, v = (j + .5) / n * 2 - 1, r = Math.sqrt(u * u + v * v), k = r < 1 ? Math.pow(1 - r * r, .6) : 0;
+        var o = (j * n + i) * 4;
+        d.data[o] = 128 - u * 120 * k; d.data[o + 1] = 128 - v * 120 * k; d.data[o + 2] = 128; d.data[o + 3] = 255;
+      }
+      x.putImageData(d, 0, 0);
+      var w = fl.offsetWidth, h = fl.offsetHeight;
+      document.body.insertAdjacentHTML('beforeend', '<svg class="vh" width="0" height="0" aria-hidden="true"><filter id="lentille" x="0" y="0" width="' + w + '" height="' + h + '" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
+        '<feImage href="' + c.toDataURL() + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="carte"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="carte" scale="' + Math.round(w * .55) + '" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
+      fl.classList.add('loupe');
+    } catch (x) {}
+    if (!matchMedia('(hover: hover)').matches) return;
+    var hs = $('.heros'), tx = 0, ty = 0, cx = 0, cy = 0, en = false;
+    hs.addEventListener('mousemove', function (ev) {
+      var r = hs.getBoundingClientRect(); tx = ((ev.clientX - r.left) / r.width - .5) * 36; ty = ((ev.clientY - r.top) / r.height - .5) * 24;
+      if (!en) { en = true; requestAnimationFrame(suivre); }
+    });
+    function suivre() { cx += (tx - cx) * .08; cy += (ty - cy) * .08; fl.style.translate = cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px'; if (Math.abs(tx - cx) > .2 || Math.abs(ty - cy) > .2) requestAnimationFrame(suivre); else en = false; }
+  })();
 
   var depart = (location.hash || '#accueil').slice(1);
   if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12

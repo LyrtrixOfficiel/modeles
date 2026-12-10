@@ -565,3 +565,158 @@ html.ouverture .heros .nom { visibility: hidden; }
 @media (max-width: 700px) { .galerie { gap: 10px; } .galerie .ph { height: 200px; flex-basis: calc(var(--fb, 240px) * .55); } }
 @media (min-width: 980px) { .galerie { gap: 18px; } }
 .calme .galerie .ph img, .fixe .galerie .ph img { clip-path: none !important; }
+
+/* ======================================================================================================
+   10/12 soir (retours de Mathéo) : « La peau, en très grand ».
+   La une est un magazine noir et rouge, l'institut un salon à la française : ici, la peau elle-même devient la typographie.
+   Le nom est géant et rempli d'une photo de peau qui glisse dans les lettres au défilement ; les grandes photos ont la
+   forme d'une goutte ; une seule goutte de verre flotte devant le nom (une loupe). Des couleurs franches, pas de beige.
+   Plus de petits ronds, plus de vignettes rondes, plus de linge ni de flacons.
+   ====================================================================================================== */
+:root, [data-palette=creme] { --fond: #F3EEE8; --fond2: #E7DFD5; --plaque: #FBF8F4; --encre: #18204A; --doux: #535872; --accent: #2D45D8; --sur-accent: #FFFFFF;
+  --goutte: #F2A27E; --clair: #F6AE8A; --lueur: 255, 236, 220; --ombre: 24, 32, 74; --voile-peau: linear-gradient(rgba(40, 20, 10, .05), rgba(40, 20, 10, .05)); }
+[data-palette=argile] { --fond: #F7D6C2; --fond2: #F0C2A6; --plaque: #FCE9DD; --encre: #3D1431; --doux: #764A5D; --accent: #A3215F; --sur-accent: #FFFFFF; --goutte: #A3215F; --clair: #FFC9A6; --lueur: 255, 236, 224; --ombre: 61, 20, 49; }
+[data-palette=sable] { --fond: #EFE6D4; --fond2: #E2D4B9; --plaque: #F8F2E6; --encre: #123428; --doux: #4E6156; --accent: #C1522B; --sur-accent: #FFFFFF; --goutte: #E9A27C; --clair: #F3B48E; --lueur: 255, 240, 214; --ombre: 18, 52, 40; }
+[data-palette=pierre] { --fond: #E2E7E5; --fond2: #D1D9D6; --plaque: #F1F4F3; --encre: #2A1A14; --doux: #5E5752; --accent: #B4542A; --sur-accent: #FFFFFF; --goutte: #E7A47C; --clair: #F2B48C; --lueur: 250, 244, 236; --ombre: 42, 26, 20; }
+[data-palette=olive] { --fond: #E3E9D0; --fond2: #D3DDBB; --plaque: #F1F5E7; --encre: #2F1A36; --doux: #5C4F60; --accent: #7A2F8C; --sur-accent: #FFFFFF; --goutte: #C99AD6; --clair: #E2B9EE; --lueur: 250, 248, 222; --ombre: 47, 26, 54; }
+[data-palette=ambre] { --fond: #1C130F; --fond2: #2A1C15; --plaque: #33241B; --encre: #F6E4D0; --doux: #CDB49B; --accent: #F0A15E; --sur-accent: #1C130F; --goutte: #F0A15E; --clair: #A24E16;
+  --lueur: 255, 214, 160; --ombre: 0, 0, 0; --voile-peau: linear-gradient(rgba(255, 226, 196, .2), rgba(255, 226, 196, .2)); }
+:root { --nw: 560; }
+[data-polices=nu] { --nw: 500; }
+[data-polices=ombre] { --nw: 400; }
+
+/* plus de petits ronds : la page en cours est soulignée, l'état « ouvert » se dit en mots */
+.nav a::after { left: 0; width: 100%; height: 1px; margin-left: 0; border-radius: 0; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.nav a.ici-page::after { transform: scaleX(1); }
+.etat::before, .etat.ouvert::before { display: none; }
+.etat.ouvert { color: #2F7A4A; font-weight: 500; }
+.sombre .etat.ouvert { color: #9FD8A8; }
+.marque.a-logo img { height: 46px; width: auto; max-width: 200px; object-fit: contain; }
+
+/* la peau dans les lettres */
+.peau-l.peau-ok .m > span { color: transparent; -webkit-text-fill-color: transparent; background-repeat: no-repeat; background-size: var(--bw) var(--bh);
+  background-position: var(--bx, 0) calc(var(--by, 0px) + var(--dy, 0px)); -webkit-background-clip: text; background-clip: text; }
+.peau-txt { background: var(--voile-peau, none), var(--peau) center 40% / cover no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+
+/* ================= l'accueil ================= */
+.h-x { position: relative; padding-top: clamp(8px, 2.4vh, 30px); padding-bottom: calc(var(--sec) * .5); }
+.h-x .lab { margin-bottom: clamp(4px, 1vh, 12px); }
+.h-nom { position: relative; }
+.peau-l .m > span { padding: .14em .05em .24em; margin: -.14em -.05em -.24em; }
+.nom.peau-l { font-size: clamp(54px, 15vw, 300px); font-weight: var(--nw); line-height: .9; letter-spacing: -.035em; margin-left: -.045em; padding-bottom: .04em; }
+.h-x .h-bas { display: grid; gap: 26px; margin-top: clamp(18px, 3.4vh, 40px); }
+.h-x .acc { margin-top: 0; }
+.goutte-f { clip-path: url(#goutte); border-radius: 0 !important; }
+.h-x .h-ph1.goutte-f { width: min(78vw, 400px); aspect-ratio: 4 / 5; justify-self: center; background: var(--fond2); }
+.h-x .h-ph1.goutte-f::after { background: var(--fond); }
+@media (min-width: 980px) {
+  .hx-a .h-bas { grid-template-columns: minmax(0, 1fr) minmax(0, .58fr); gap: 6vw; align-items: start; }
+  .hx-a .h-ph1.goutte-f { width: 100%; max-width: 430px; justify-self: end; }
+  .hx-c .nom.peau-l { text-align: center; margin-left: 0; }
+  .hx-c .h-nom .lab { text-align: center; }
+  .hx-c .h-bas { grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); gap: 6vw; align-items: center; }
+  .hx-c .h-ph1.goutte-f { order: -1; width: 100%; max-width: 430px; justify-self: start; }
+  .hx-c > .lab { text-align: center; }
+  .hx-b .h-bas { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
+  .hx-b .h-act { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; }
+  .hx-b .h-act .bts { margin-top: 0; justify-content: flex-end; }
+}
+.hx-b .h-ph1 { height: clamp(200px, 32vh, 380px); border-radius: clamp(22px, 3vw, 48px); margin-bottom: clamp(14px, 3vh, 34px); }
+.hx-b .h-ph1 img { object-position: 50% 45%; }
+@media (max-width: 979px) { .hx-c .h-ph1.goutte-f { order: -1; } .hx-b .h-ph1 { height: 34vh; } }
+
+/* la goutte de verre qui flotte devant le nom (le seul élément qui flotte) */
+.flotte { position: absolute; left: 72%; top: 0; z-index: 4; width: clamp(78px, 10.5vw, 180px); aspect-ratio: 4 / 5; clip-path: url(#goutte); pointer-events: none;
+  background: radial-gradient(70% 55% at 50% 62%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .22) 85%, rgba(255, 255, 255, .5) 100%);
+  -webkit-backdrop-filter: blur(.4px) saturate(1.6) brightness(1.1); backdrop-filter: blur(.4px) saturate(1.6) brightness(1.1);
+  animation: flotter 7s ease-in-out infinite; transition: opacity 1s ease .3s; }
+.flotte.loupe { -webkit-backdrop-filter: url(#lentille) saturate(1.4) brightness(1.08); backdrop-filter: url(#lentille) saturate(1.4) brightness(1.08); }
+.fl-reflet { position: absolute; inset: 0; mix-blend-mode: screen;
+  background: radial-gradient(16% 11% at 34% 44%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 72%), linear-gradient(155deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 32%),
+    radial-gradient(60% 30% at 56% 96%, rgba(var(--lueur), .7), rgba(var(--lueur), 0) 70%); }
+@keyframes flotter { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); } 50% { transform: translate3d(0, -14px, 0) rotate(3deg); } }
+html.ouverture .flotte { opacity: 0; }
+
+/* ================= une bande franche : la façon de faire ================= */
+.bande { background: var(--encre); color: var(--fond); border-radius: clamp(26px, 4.5vw, 72px); margin-inline: clamp(6px, 1.2vw, 20px); padding-block: clamp(20px, 5vh, 60px); }
+.bande .lab, .bande .sous { color: color-mix(in srgb, var(--fond) 74%, transparent); }
+.bande .phrase { font-size: clamp(36px, min(5.2vw, 10vh + 12px), 104px); line-height: 1.04; max-width: 14ch; }
+.bande .phrase em { color: var(--clair); }
+.bande .ph { background: color-mix(in srgb, var(--fond) 10%, var(--encre)); border-radius: clamp(18px, 2vw, 30px); }
+.bande .ph::after { background: var(--encre); }
+.es-ph { grid-template-columns: 1.2fr .8fr; }
+.es-ph .ph:last-child { margin-bottom: 30%; }
+
+/* ================= la carte en un regard : les familles remplies de leur photo ================= */
+.ix-n { display: inline-block; font-weight: var(--nw); font-size: clamp(38px, min(5vw, 9vh + 6px), 96px); line-height: .98; letter-spacing: -.03em;
+  background: var(--voile-peau, none), var(--peau) center 40% / cover no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: var(--encre);
+  transition: -webkit-text-fill-color .5s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.ix-a:hover .ix-n, .ix-a.on .ix-n { -webkit-text-fill-color: transparent; color: transparent; }
+.ix-a:hover, .ix-a.on { background: transparent; }
+@media (max-width: 979px) { .ix-n { -webkit-text-fill-color: transparent; font-size: clamp(36px, 11vw, 60px); } .ix-a { grid-template-columns: 1fr; } }
+.ix-vis { border-radius: clamp(22px, 3vw, 44px) !important; }
+.ix-vis .ix-leg { border-radius: 8px; }
+
+/* le diagnostic en un geste : des photos droites, plus de ronds */
+.dt-l .ph { aspect-ratio: 3 / 4; border-radius: 18px; }
+.dg-rond { border-radius: 0; box-shadow: none; aspect-ratio: 4 / 5; width: min(72vw, 400px); }
+@media (min-width: 980px) { .dg-rond { width: min(calc((100vh - var(--tete) - 160px) * .8), 30vw, 460px); min-width: 300px; } }
+
+/* cadeau en miniature, infos */
+.du-cad { grid-template-columns: minmax(0, 1fr) minmax(0, 42%); }
+.mini-bon { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; aspect-ratio: 3 / 4; padding: clamp(16px, 1.6vw, 24px); border-radius: 18px;
+  background: var(--encre); color: var(--fond); box-shadow: 0 30px 50px -32px rgba(var(--ombre), .7); overflow: hidden; }
+.mb-l { font: 500 10px/1.2 var(--texte); letter-spacing: .24em; text-transform: uppercase; opacity: .75; }
+.mb-n { font-weight: var(--nw); font-size: clamp(30px, 3.2vw, 52px); line-height: .9; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.mb-p { font: italic var(--tw2) clamp(17px, 1.4vw, 22px)/1.2 var(--titre-i); color: var(--clair); }
+@media (max-width: 600px) { .du-cad { grid-template-columns: 1fr; } .mini-bon { aspect-ratio: auto; min-height: 210px; } }
+.insta-l span { font-weight: var(--tw2); }
+
+/* ================= le bon cadeau : imprimé dans la DA ================= */
+.bc-carte { aspect-ratio: 1.42; padding: clamp(22px, 3vw, 44px); background: var(--encre); color: var(--fond); border-radius: clamp(16px, 1.8vw, 26px); gap: 4px;
+  box-shadow: 0 44px 70px -44px rgba(var(--ombre), .75); }
+.bc-haut { display: flex; justify-content: space-between; gap: 18px; font: 500 11px/1.35 var(--texte); letter-spacing: .22em; text-transform: uppercase; opacity: .78; }
+.bc-haut span:last-child { text-align: right; }
+.bc-carte .bc-nom { font-weight: var(--nw); font-size: clamp(42px, 5.2vw, 92px); line-height: .9; letter-spacing: -.035em; margin-top: auto; padding-bottom: .05em; }
+.bc-pour { margin-top: 12px; font-size: 15px; color: inherit; }
+.bc-pour b { display: block; font: italic var(--tw2) clamp(26px, 2.3vw, 40px)/1.08 var(--titre-i); color: var(--clair); letter-spacing: -.01em; }
+.bc-quoi { font: 500 clamp(15px, 1.15vw, 18px)/1.35 var(--texte); margin-top: 6px; }
+.bc-mot { color: inherit; opacity: .82; min-height: 0; }
+.bc-de { color: inherit; opacity: .8; }
+.bc-de b { color: inherit; }
+@media (max-width: 600px) { .bc-carte { aspect-ratio: auto; min-height: 340px; padding: 24px; } .bc-haut { flex-direction: column; gap: 4px; } .bc-haut span:last-child { text-align: left; } }
+
+/* ================= le pied : le nom rempli de peau ================= */
+.pied-haut { grid-template-columns: 1fr !important; }
+.pied-nom.peau-l { font-size: clamp(52px, 13vw, 250px); font-weight: var(--nw); line-height: .88; letter-spacing: -.04em; margin-left: -.04em; }
+
+/* ================= téléphone : tout est plus court ================= */
+@media (max-width: 899px) {
+  .rv { transform: translateY(14px); filter: blur(4px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1), filter .5s ease; transition-delay: calc(var(--d, 0s) * .5); }
+  .t.mots .m > span { filter: blur(5px); transition: opacity .45s ease, transform .55s cubic-bezier(.2, .7, .2, 1), filter .5s ease; transition-delay: calc(var(--d, 0s) * .5 + var(--i) * 35ms); }
+  .ph img { filter: blur(10px) saturate(.8) brightness(1.04); transform: scale(1.05); transition: filter .8s cubic-bezier(.2, .65, .2, 1), transform 1s cubic-bezier(.2, .65, .2, 1), opacity .6s ease; }
+  .ph::after { transition: opacity .7s ease; }
+  .galerie .ph img { transition: clip-path .8s cubic-bezier(.2, .7, .2, 1) calc(var(--d, 0s) * .5), transform 1s cubic-bezier(.2, .7, .2, 1) calc(var(--d, 0s) * .5), filter .8s ease, opacity .6s ease; }
+  .ix-f, .ct-f, .dg-f { transition-duration: .5s; }
+  .ct-f img, .dg-f img { transition-duration: .7s; }
+  .ct-p.on, .dg-res.change, .bc-carte .maj { animation-duration: .45s; }
+  .page.arrive { animation-duration: .45s; }
+  .menu { transition: clip-path .5s cubic-bezier(.6, 0, .25, 1), visibility 0s linear .5s; }
+  .menu.ouvert { transition: clip-path .5s cubic-bezier(.6, 0, .25, 1), visibility 0s; }
+  .menu-l a { transition: opacity .35s ease, transform .4s cubic-bezier(.2, .7, .2, 1), filter .35s; transition-delay: calc(.12s + var(--i) * 30ms); }
+  .voile.entre .vg { transition: transform .45s cubic-bezier(.55, 0, .25, 1); }
+  .voile.sort .vg { transition: opacity .4s ease; }
+  .vt { transition: opacity .28s ease .1s, filter .3s ease .08s; }
+  .bt, .ch-b, .ct-tab { transition-duration: .3s; }
+  .flotte { animation-duration: 5s; }
+}
+.ouv-ph.en-goutte { clip-path: url(#goutte); border-radius: 0 !important; box-shadow: none !important; }
+
+/* la peau dans les lettres reste lisible : un voile de la couleur du texte (sur fond clair il assombrit, sur fond sombre il éclaircit) */
+:root, [data-palette] { --voile-peau: linear-gradient(color-mix(in srgb, var(--encre) 24%, transparent), color-mix(in srgb, var(--encre) 24%, transparent)); }
+.ix-n { background: linear-gradient(color-mix(in srgb, var(--encre) 40%, transparent), color-mix(in srgb, var(--encre) 40%, transparent)), var(--peau) center 40% / cover no-repeat;
+  -webkit-background-clip: text; background-clip: text; }
+.mini-bon .peau-txt, .bc-carte .peau-txt { background: linear-gradient(color-mix(in srgb, var(--fond) 30%, transparent), color-mix(in srgb, var(--fond) 30%, transparent)), var(--peau) center 40% / cover no-repeat;
+  -webkit-background-clip: text; background-clip: text; }
+:root, [data-palette] { --voile-peau: linear-gradient(color-mix(in srgb, var(--encre) 30%, transparent), color-mix(in srgb, var(--encre) 30%, transparent)); }
+@media (max-width: 979px) { .ix-a:hover .ix-n, .ix-a.on .ix-n { transform: none; } }
