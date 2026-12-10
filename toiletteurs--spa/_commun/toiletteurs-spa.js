@@ -267,8 +267,8 @@
 
   // le manifeste, avec des photos dans le texte
   var manif = '<section class="manif"><p class="manif-t lit">' +
-    titre('Ici, on prend *le* *temps*.') + ' <span class="pil">' + img(PH.m1, '', '12vw') + '</span> ' +
-    titre('Un animal à la fois, de l’eau tiède, des gestes lents,') + ' <span class="pil rond">' + img(PH.m2, '', '12vw') + '</span> ' +
+    titre('Un seul animal *à* *la* *fois*.') + ' <span class="pil">' + img(PH.m1, '', '12vw') + '</span> ' +
+    titre('Bain tiède, brossage, griffes coupées,') + ' <span class="pil rond">' + img(PH.m2, '', '12vw') + '</span> ' +
     titre('et il repart *léger*.') + '</p>' +
     '<p class="manif-s monte">' + t('Le toilettage, c’est de l’hygiène et du confort avant d’être de la beauté : une peau saine, un poil qui respire, des griffes qui ne gênent plus. Le brillant vient en plus.') + '</p></section>';
 
@@ -785,7 +785,7 @@
      Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
   function lancerOuverture(o) {
     var Qo = location.search, m = Qo.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
-    var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1) * (Qo.indexOf('lent=') < 0 && matchMedia('(max-width: 700px)').matches ? 0.5 : 1); // 10/12 nuit : ouverture deux fois plus courte au téléphone
     var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (im) {
       return new Promise(function (ok) {
@@ -828,4 +828,23 @@
       requestAnimationFrame(pas);
     });
   }
+})();
+
+/* 10/12 nuit, passe éclair : au téléphone (moins de 700 px), fondus et animations deux fois plus courts.
+   Chaque transition ou animation CSS qui démarre est jouée à vitesse double ; les animations en boucle ne bougent pas. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches || !document.addEventListener) return;
+  var accel = function (e) {
+    var el = e.target;
+    if (!el || !el.getAnimations) return;
+    el.getAnimations().forEach(function (a) {
+      if (a._vite) return;
+      var t = a.effect && a.effect.getTiming ? a.effect.getTiming() : null;
+      if (t && t.iterations === Infinity) return;
+      a._vite = 1;
+      a.playbackRate = a.playbackRate * 2;
+    });
+  };
+  document.addEventListener('transitionrun', accel, true);
+  document.addEventListener('animationstart', accel, true);
 })();

@@ -510,3 +510,18 @@ html.calme *, html.calme *::before, html.calme *::after { transition: none !impo
   .g-ph.port { height: 78vw; }
   .m-ph .fen { width: 64%; }
 }
+
+/* 10/12 nuit, passe éclair : au téléphone (moins de 700 px), fondus, apparitions et volets nettement plus courts */
+@media (max-width: 700px) {
+  .js .rv { transition-duration: .55s, .65s; }
+  .js .rvl .l > span { transition-duration: .65s; }
+  .js .rvp { transition-duration: .6s, .75s; }
+  .js .rvp img { transition-duration: 1.2s; }
+  .h-ph img { transition-duration: 1.4s; }
+  .js .h-nom .l > span { transition-duration: .75s; }
+  .js .h-a { transition-duration: .6s, .7s; transition-delay: .15s; }
+  .fen .vitre img { transition-duration: 1.3s; }
+  .fen > i { transition-duration: 1s, 1s; }
+  .g-ph img { transition-duration: .6s; }
+  .barre-km i { transition-duration: .8s; }
+}

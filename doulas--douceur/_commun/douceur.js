@@ -39,6 +39,9 @@
 
   /* ---------------- les photos : celles de la professionnelle d'abord ---------------- */
   var P = F.ph || {};
+  /* 10/12 nuit : photo floue, tasse coupée, linge mal cadré remplacés par de meilleures photos de la banque */
+  var REMPLACE = { 'maison-01': 'pied-03', 'linge-02': 'pied-05', 'the-05': 'fenetre-02' };
+  Object.keys(P).forEach(function (k) { if (REMPLACE[P[k]]) P[k] = REMPLACE[P[k]]; });
   var PRO = (F.photos || []).map(function (p) { return { f: p.f, l: p.l, h: p.h, pro: true }; });
   var libres = PRO.slice(), Q = {};
   function proPour(forme) {
@@ -120,7 +123,7 @@
     milieu: ['grossesse', 'Le cœur de la grossesse', 'Le ventre s’arrondit, les questions se précisent.', ['Parler de vos envies pour la naissance, et de vos peurs aussi.', 'Commencer votre projet de naissance, avec vos mots.', 'Penser déjà à l’après : qui sera là, et pour quoi.'], 'ou_milieu'],
     fin: ['grossesse', 'Les derniers mois', 'La naissance se rapproche, la maison se prépare.', ['Mettre en mots votre projet de naissance, à relire avec l’équipe qui vous suit.', 'Préparer la valise, la chambre, et les relais du retour.', 'Faire une place à l’autre parent : son rôle, ses questions.'], 'ou_fin'],
     bientot: ['naissance', 'Les dernières semaines', 'Chaque jour peut être le bon.', ['Quelqu’un à appeler quand vous en avez besoin.', 'Du repos : un repas préparé, la maison prise en main un moment.', jourJ ? 'Le jour venu, une présence à vos côtés si nous l’avons convenu.' : 'Tout prévoir pour le retour, pour n’avoir plus qu’à rentrer.'], 'ou_bientot'],
-    terme: ['naissance', 'Le terme est là', 'L’attente se fait parfois longue.', ['Une voix au téléphone quand le temps s’étire.', 'Un moment pour souffler : une promenade, un repas, une conversation.', 'Pour tout ce qui touche à votre santé et à celle de bébé, votre équipe médicale reste votre repère.'], 'ou_bientot'],
+    terme: ['naissance', 'Le terme est là', 'L’attente se fait parfois longue.', ['Un appel ou un message quand vous avez une question.', 'Un moment pour souffler : une promenade, un repas, une conversation.', 'Pour tout ce qui touche à votre santé et à celle de bébé, votre équipe médicale reste votre repère.'], 'ou_bientot'],
     jours: ['semaines', 'Les tout premiers jours', 'Bébé est là, tout est nouveau.', ['Venir chez vous pour que vous puissiez dormir, manger chaud, prendre une douche.', 'Écouter le récit de la naissance, s’il a besoin d’être dit.', 'Vous soutenir pour nourrir bébé, comme vous l’avez choisi.'], 'ou_jours'],
     semaines: ['semaines', 'Les premières semaines', 'La maison change de rythme.', ['Un relais à la maison : un repas, une lessive, les aînés.', 'Du temps pour vous, pendant que je veille sur bébé tout près.', 'Parler des nuits, des émotions, sans jugement.'], 'ou_semaines'],
     trimestre: ['semaines', 'Le quatrième trimestre', 'Vous apprenez à vous connaître, tous les deux.', ['Trouver votre rythme, à votre façon.', 'Préparer la suite : la garde, la reprise, l’organisation.', 'Raconter ce qui a été difficile, et ce qui a été beau.'], 'ou_trim'],
@@ -181,7 +184,7 @@
     '<p class="chapo ap" style="--d:400ms">Neuf mois pour attendre, se questionner, se préparer. Je viens chez vous, aussi souvent que vous le souhaitez, pour en parler à votre rythme.</p></div>' +
     '<div class="pano">' + fig(ph('pano'), 'respire', '100vw', { para: true, jour: true }) + '</div><div class="large pano-l">' + (illus(ph('pano')) || '<span></span>') + '<span class="main">la lumière du matin</span></div></section>';
   grossesse += '<section class="sec serre"><div class="large"><span class="kick ap">Ce que nous faisons ensemble</span><h2 class="mots">' + T('Des rencontres, <em>chez vous.</em>') + '</h2>' +
-    '<p class="chapo lettrine ap" style="margin:34px 0 clamp(40px,5vw,80px)">Autour d’un thé, dans votre canapé : on prend le temps. Il n’y a pas de programme à suivre, seulement vos questions, et ce dont vous avez besoin ce jour-là.</p>' +
+    '<p class="chapo lettrine ap" style="margin:34px 0 clamp(40px,5vw,80px)">Chez vous, autour d’un thé, environ deux heures. Il n’y a pas de programme à suivre, seulement vos questions, et ce dont vous avez besoin ce jour-là.</p>' +
     '<div class="trois col3">' + [['ce qui se dit', 'Parler de tout', 'Les joies, la fatigue, ce qu’on vous a dit et ce que vous en pensez. Rien n’est trop petit pour être dit, rien n’est trop lourd.'],
       ['ce qui se choisit', 'Comprendre, choisir', 'Des informations claires sur les possibles, des questions à poser à votre sage-femme ou à votre médecin : pour décider en connaissance de cause.'],
       ['ce qui se partage', 'L’autre parent', 'Père, mère, partenaire : trouver sa place avant, pendant, après. On en parle ensemble, et parfois seul à seul.']].map(function (t, n) {
@@ -240,7 +243,7 @@
   var MATIN = [['9 h 30', 'J’arrive avec du pain frais. Vous me racontez la nuit.', 'm0'], ['10 h', 'Vous dormez. Je veille sur bébé, tout près.', 'm1'],
     ['11 h', 'Un thé, une douche, du temps pour parler de vous.', 'm2'], ['12 h 15', 'Le linge est plié, le repas est prêt. Je m’en vais doucement.', 'm3']];
   semaines += '<section class="sec serre" id="retour"><div class="large"><span class="kick ap">Le retour à la maison</span><h2 class="mots">' + T('Une matinée <em>ensemble.</em>') + '</h2>' +
-    '<p class="txt ap" style="margin-top:24px">Une visite ressemble souvent à ça. Elle dure le temps qu’il faut, et elle change avec vous.</p>' +
+    '<p class="txt ap" style="margin-top:24px">Une visite ressemble souvent à ça. Elle dure environ deux heures et s’adapte à vos semaines.</p>' +
     '<div class="matinee-l">' + MATIN.map(function (m, n) {
       return '<figure class="ap" style="--d:' + (n * 150) + 'ms">' + fig(P[m[2]], '', '(max-width: 560px) 90vw, (max-width: 900px) 45vw, 22vw', { d: n * 150 }) + '<span class="heure">' + m[0] + '</span><p>' + m[1] + '</p></figure>';
     }).join('') + '</div>' + illus(P.m0) + '</div></section>';
@@ -248,7 +251,7 @@
     '<p class="txt ap" style="margin-top:26px">On parle de quatrième trimestre pour les trois mois qui suivent la naissance : bébé découvre le monde, et vous découvrez votre nouvelle vie. Personne ne devrait les traverser seul.</p></div>' +
     '<div class="themes">' + [['Vos émotions, toutes', 'La joie, les larmes, le vide, la fatigue : tout a sa place. Si la tristesse dure ou vous inquiète, on en parle, et je vous aide à vous tourner vers votre sage-femme ou votre médecin.'],
       ['Votre rythme', 'Dormir quand on peut, manger chaud, sortir un peu : on cherche une organisation qui vous ressemble, pas celle des livres.'],
-      ['Le couple, les aînés', 'Chacun cherche sa place dans la nouvelle famille. On prend le temps d’en parler, avec chacun.'],
+      ['Le couple, les aînés', 'Chacun cherche sa place dans la nouvelle famille. On en parle ensemble, avec chacun.'],
       ['Le monde autour', 'Les visites, les conseils de tout le monde, la reprise qui approche : on trie ensemble ce qui vous sert.']].map(function (t, n) {
       return '<article class="ap" style="--d:' + ((n % 2) * 140) + 'ms"><h3>' + t[0] + '</h3><p>' + t[1] + '</p></article>';
     }).join('') + '</div></div></section>';
@@ -821,4 +824,24 @@
   function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
   function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* téléphone (10/12 nuit) : sous 700 px, fondus et animations deux fois plus courts */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(max-width: 700px)').matches) return;
+  var PROPS = ['transitionDuration', 'transitionDelay', 'animationDuration', 'animationDelay'];
+  function moitie(v) {
+    return v.split(',').map(function (s) {
+      s = s.trim(); var n = parseFloat(s); if (isNaN(n)) return s;
+      return Math.round((/ms$/.test(s) ? n : n * 1000) / 2) + 'ms';
+    }).join(', ');
+  }
+  function passe(regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i];
+      if (r.style) PROPS.forEach(function (p) { var v = r.style[p]; if (v && /\d/.test(v) && !/var\(/.test(v)) r.style[p] = moitie(v); });
+      if (r.cssRules && r.cssRules.length && !r.style) passe(r.cssRules);
+    }
+  }
+  for (var j = 0; j < document.styleSheets.length; j++) { try { passe(document.styleSheets[j].cssRules); } catch (e) {} }
 })();

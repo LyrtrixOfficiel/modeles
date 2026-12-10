@@ -606,3 +606,19 @@ html.ouvre .heros :is(.hb, .soir, .pelle-note) { transition-delay: .62s; }
 .ge-3 .ph, .ca-ph .ph { border-radius: 26px 26px 26px clamp(70px, 10vw, 160px); }
 .ge .ph, .sa-g .ph, .em-g .ph, .ca-ph .ph, .ch-2 .ph, .ch-trio .ph, .co-ph .ph, .re-ph .ph, .ve-ph .ph { clip-path: inset(22% 4% 0 4% round 26px); transition: clip-path 1.5s cubic-bezier(.2, .8, .2, 1); }
 .ge .ph.vu, .sa-g .ph.vu, .em-g .ph.vu, .ca-ph .ph.vu, .ch-2 .ph.vu, .ch-trio .ph.vu, .co-ph .ph.vu, .re-ph .ph.vu, .ve-ph .ph.vu, .calme .ph { clip-path: inset(0 0 0 0); }
+
+/* 10/12 nuit : au téléphone, fondus et apparitions deux fois plus courts */
+@media (max-width: 700px) {
+  .ph .ph-i, .ph .air img { transition-duration: .9s, .75s; }
+  .tm .m > span { transition-duration: .5s; }
+  .trois li { transition-duration: .35s, .45s; }
+  .pz { transition-duration: .3s, .3s, .35s; }
+  .ho-l li { transition-duration: .3s, .4s; }
+  .zo-l li { transition-duration: .25s, .35s; }
+  .jr { transition-duration: .3s, .45s; }
+  .ge .ph, .sa-g .ph, .em-g .ph, .ca-ph .ph, .ch-2 .ph, .ch-trio .ph, .co-ph .ph, .re-ph .ph, .ve-ph .ph { transition-duration: .75s; }
+}
+/* 10/12 nuit : plus de voyant rond qui pulse devant « ouvert / le four se repose » (le texte suffit) */
+.voyant { display: none; }
+/* 10/12 nuit : la mention « Photo d'illustration » n'est plus rognée par l'arche ou l'angle arrondi : en bas, au milieu */
+.ge .ph .illus, .sa-g .ph .illus, .em-g .ph .illus, .ca-ph .ph .illus, .ch-2 .ph .illus, .ch-trio .ph .illus, .co-ph .ph .illus, .re-ph .ph .illus, .ve-ph .ph .illus { top: auto; bottom: 10px; right: 50%; transform: translateX(50%); white-space: nowrap; }

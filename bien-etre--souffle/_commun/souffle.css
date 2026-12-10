@@ -779,3 +779,27 @@ html.js .cg:not(.pose) { pointer-events: none; }
 /* 10/12 : la grande vague du haut des pages n'est plus coupée net par le bas du cadre : son bas se fond dans le fond, bien avant le bord */
 @media (min-width: 981px) { .tp-forme { -webkit-mask-image: linear-gradient(to bottom, #000 46%, transparent 74%); mask-image: linear-gradient(to bottom, #000 46%, transparent 74%); } }
 @media (min-width: 561px) and (max-width: 980px) { .tp-forme { -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 64%); mask-image: linear-gradient(to bottom, #000 38%, transparent 64%); } }
+
+/* 10/12 nuit : au téléphone, fondus et animations environ deux fois plus courts */
+@media (max-width: 700px) {
+  html.js .monte { transition: opacity .5s var(--sortie), transform .6s var(--sortie); }
+  html.js .mots .m > span { transition: transform .55s var(--sortie); }
+  html.js .pf { transition: opacity .55s var(--sortie), transform .8s var(--sortie); }
+  html.js .hw > span { transition: transform .65s var(--sortie); }
+  html.js .gu { transition: opacity .5s var(--sortie), transform .7s var(--sortie); }
+  .gu-photo img { transition: transform .7s var(--sortie); }
+  html.js .tp-mot .l { transition: opacity .45s calc(var(--i) * 35ms) var(--sortie), transform .7s calc(var(--i) * 35ms) var(--sortie); }
+  html.js .ig { transition: opacity .45s var(--sortie), transform .6s cubic-bezier(.3, 1.3, .4, 1); }
+  html.js .lg { transition: opacity .5s var(--sortie), transform .7s var(--sortie); }
+  .sc-mains, .sc-eau, .couv-pose { transition: opacity .5s var(--sin), transform .6s var(--sin); }
+  .mo { transition: opacity .45s var(--sin); }
+  html.js .tg { transition: opacity .5s var(--sortie), scale .65s cubic-bezier(.3, 1.3, .4, 1); }
+  html.js .qq { transition: opacity .45s var(--sortie), transform .55s var(--sortie); }
+  html.js .ou-communes li { transition: opacity .4s calc(var(--k) * 30ms), transform .55s calc(var(--k) * 30ms) cubic-bezier(.3, 1.3, .4, 1); }
+  .menu.ouvert { transition: clip-path .55s var(--sin); }
+  .hh-mot span { transition: opacity .7s var(--sin), transform .8s var(--sin); }
+  .sc-ph { transition: opacity .7s var(--sin), transform 1.2s var(--sin); }
+}
+
+/* 10/12 nuit : plus de petite forme ronde devant le nom dans la barre du haut, le nom en typo suffit */
+.t-forme { display: none; }

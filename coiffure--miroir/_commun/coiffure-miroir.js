@@ -49,7 +49,7 @@
     homme: { t: 'Coupe homme', ti: 'La coupe *homme*', p: 'Aux ciseaux, à la tondeuse ou les deux : une nuque nette, un dégradé propre, une coupe qui repousse bien et se coiffe en deux minutes.',
       l: ['Coupe aux ciseaux', 'Coupe tondeuse et dégradé', 'Coupe et shampoing', 'Contours et nuque'],
       c: 'Un dégradé court se rafraîchit toutes les trois à quatre semaines.' },
-    enfant: { t: 'Coupe enfant', ti: 'Les *petits*', p: 'Une coupe rapide et dans le calme, pour les petits comme pour les ados. On prend le temps de rassurer avant de prendre les ciseaux.',
+    enfant: { t: 'Coupe enfant', ti: 'Les *petits*', p: 'Une coupe rapide, pour les petits comme pour les ados. Un rehausseur, un dessin animé si besoin, et les parents restent à côté.',
       l: ['Coupe enfant', 'Coupe junior'],
       c: 'Le matin, après une bonne nuit, est souvent le moment où les petits tiennent le mieux en place.' },
     couleur: { t: 'Couleur', ti: 'La *couleur*', p: 'Couvrir les cheveux blancs, raviver une teinte, changer franchement : la nuance se choisit à la lumière du jour, sur vos cheveux, après un vrai diagnostic.',
@@ -152,8 +152,8 @@
 
   var accroche = F.accroche || (domicile ? 'Coupe, couleur, coiffage : le salon vient chez vous, avec tout le matériel et le temps qu’il faut.'
     : barbier ? 'Coupe femme et homme, barbe taillée net : un salon où chacun se retrouve dans le miroir, en mieux.'
-    : aCouleur ? 'La coupe qui vous ressemble, la couleur qui vous éclaire : un salon où l’on prend le temps de vous regarder.'
-    : 'La coupe qui vous ressemble, faite avec soin : un salon où l’on prend le temps de vous regarder.');
+    : aCouleur ? 'La coupe qui vous ressemble, la couleur qui vous éclaire, sur rendez-vous.'
+    : 'La coupe qui vous ressemble, avec un vrai conseil avant les ciseaux.');
   var kicker = e(metier) + (ville ? ' <em>à&nbsp;' + e(ville) + '</em>' : '');
 
   /* --- la ligne pour le prospect et l'en-tête --- */
@@ -197,7 +197,7 @@
       : '<p class="chapo rv">' + (je ? 'Je commence toujours par vous regarder : vos cheveux, leur matière, la façon dont vous les portez. Puis on en parle, face au miroir, avant de prendre les ciseaux ou le pinceau.'
         : 'Ici, tout commence par un regard dans le miroir : vos cheveux, leur matière, la façon dont vous les portez. On en parle, puis on prend les ciseaux ou le pinceau.') + '</p>';
     return '<section class="edito s-c"><div class="edito-g">' + miroir('edito', 'arche', 'px', '(max-width: 900px) 80vw, 30vw', 'Le miroir du salon') + '</div>' +
-      '<div class="edito-d">' + lab('L’édito' + (prenom ? ' de ' + e(prenom) : '')) + t('Prendre le temps de *vous regarder*', 2, 'gt') + mot + depuis +
+      '<div class="edito-d">' + lab('L’édito' + (prenom ? ' de ' + e(prenom) : '')) + t('Une coupe qui part *de votre visage*', 2, 'gt') + mot + depuis +
       '<p class="rv">' + (je ? 'Un rendez-vous, c’est une personne à la fois : pas de chaise qui attend, pas de séchoir qui tourne pour rien. Juste le temps qu’il faut.' : 'Un rendez-vous, c’est le temps qu’il faut : ni chrono, ni chaise qui attend. Vous repartez avec une coupe et une couleur qui vous ressemblent, et les gestes pour les garder.') + '</p></div></section>';
   }
   function mur() {

@@ -11,6 +11,8 @@
   var D = document, H = D.documentElement;
   var Q = location.search;
   var CALME = H.classList.contains('calme');
+  /* 10/12 nuit : au téléphone, l'ouverture et le changement de page sont nettement plus courts (durées CSS assorties à la fin de bars.css) */
+  var COURT = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
   var PH = F.ph || {};
   var PRO = F.photos || [];
   var SEMENCE = F.h || 7;
@@ -66,51 +68,51 @@
     quartier: {
       verre: 'pinte', ligne: 'Bar de quartier',
       accroche: 'Le café du matin, l’apéro du soir, et toujours une tête connue au comptoir.',
-      esprit: ['Un bar de quartier, c’est un comptoir où l’on passe en coup de vent et où l’on reste deux heures.',
-        'On connaît votre commande, la terrasse se remplit au premier rayon de soleil, et le soir on refait le monde autour d’une pression.'],
-      carte: ['pression', 'vins', 'cocktails', 'sansalcool', 'grignoter'],
+      esprit: ['On passe pour un café, on reste pour l’apéro.',
+        'On connaît votre commande, la terrasse se remplit au premier soleil, et le soir on se retrouve autour d’une pression.'],
+      carte: ['pression', 'vins', 'cocktails', 'sansalcool', 'grignoter'], lead: 'Une pression, un verre de vin, un café, et de quoi grignoter.',
       semaine: { mardi: 'Quiz entre amis', jeudi: 'Afterwork', vendredi: 'Apéro en musique', samedi: 'Soirée match', dimanche: 'L’apéro du dimanche' },
-      soirs: ['On pousse la porte', 'La première pression', 'On trinque', 'Le soleil descend', 'Encore une ?'],
+      soirs: ['On pousse la porte', 'La première pression', 'On trinque', 'La terrasse, le soir', 'Encore une ?'],
       pages: ['Les matchs à l’écran', 'Le quiz du mardi', 'Privatiser le bar', 'La terrasse', 'Bons cadeaux']
     },
     cocktails: {
       verre: 'coupe', ligne: 'Bar à cocktails',
       accroche: 'Des classiques bien faits, des créations de saison, préparés sous vos yeux.',
-      esprit: ['Ici, chaque verre se prépare devant vous : la glace, le shaker, le zeste qu’on presse au-dessus du verre.',
-        'On vient pour un classique, on repart avec une création, et les cocktails sans alcool sont aussi soignés que les autres.'],
-      carte: ['cocktails', 'sansalcool', 'vins', 'pression', 'grignoter'],
+      esprit: ['Chaque cocktail se prépare devant vous, du shaker au zeste.',
+        'Les classiques sont toujours là, les créations changent avec la saison, et les sans alcool sont aussi soignés que les autres.'],
+      carte: ['cocktails', 'sansalcool', 'vins', 'pression', 'grignoter'], lead: 'Les classiques, les créations du moment, et une vraie carte sans alcool.',
       semaine: { mercredi: 'Les classiques revisités', jeudi: 'Afterwork cocktails', vendredi: 'Platines au comptoir', samedi: 'La création de la semaine' },
-      soirs: ['Le shaker s’agite', 'Un zeste d’orange', 'On trinque', 'L’heure dorée', 'Le dernier verre'],
+      soirs: ['On verse', 'Un zeste d’orange', 'À la vôtre', 'L’apéro au soleil', 'Le dernier verre'],
       pages: ['La carte des cocktails', 'Les ateliers cocktails', 'Privatiser le bar', 'Événements d’entreprise', 'Bons cadeaux']
     },
     bieres: {
       verre: 'pinte', ligne: 'Bar à bières',
-      accroche: 'Des pressions qui tournent, des bières de brasseurs et une mousse toujours bien tirée.',
-      esprit: ['Les fûts changent au fil des semaines : blondes, blanches, IPA, stouts, et une bière du coin qu’on aime faire découvrir.',
-        'On goûte avant de choisir, on compare en palette, et l’on repart avec le nom d’un brasseur en tête.'],
-      carte: ['pression', 'bouteilles', 'sansalcool', 'grignoter', 'vins'],
+      accroche: 'Des bières pression, des bouteilles de petits brasseurs, et toujours une nouveauté à goûter.',
+      esprit: ['Les fûts changent chaque semaine : blondes, blanches, IPA, stouts, et toujours une bière du coin.',
+        'Vous hésitez ? On vous fait goûter. Et pour comparer, il y a la planchette de quatre petits verres.'],
+      carte: ['pression', 'bouteilles', 'sansalcool', 'grignoter', 'vins'], lead: 'À la pression ou en bouteille, de la plus légère à la plus noire.',
       semaine: { mardi: 'Le quiz de la mousse', jeudi: 'Un nouveau fût à la pression', vendredi: 'Un brasseur au comptoir', samedi: 'Soirée match' },
-      soirs: ['La pression coule', 'Une mousse qui déborde', 'On trinque', 'La terrasse au soleil', 'La dernière tournée'],
+      soirs: ['La pression coule', 'Une mousse qui déborde', 'On trinque', 'En terrasse', 'La dernière tournée'],
       pages: ['Les pressions du moment', 'La cave à bières', 'Les brasseurs invités', 'Le quiz', 'Privatiser le bar']
     },
     vins: {
       verre: 'vin', ligne: 'Bar à vins',
       accroche: 'Des vins de vignerons, au verre ou à la bouteille, et de quoi grignoter autour.',
-      esprit: ['Des bouteilles choisies chez des vignerons, ouvertes au verre pour goûter sans se ruiner.',
-        'Une planche au milieu de la table, un conseil quand on hésite, et des découvertes qu’on n’aurait pas osé commander seul.'],
-      carte: ['vins', 'bulles', 'grignoter', 'sansalcool', 'pression'],
+      esprit: ['Des vins de vignerons, ouverts au verre pour goûter sans se ruiner.',
+        'Une planche au milieu de la table, et un conseil quand vous hésitez.'],
+      carte: ['vins', 'bulles', 'grignoter', 'sansalcool', 'pression'], lead: 'Au verre ou à la bouteille, avec une planche à partager.',
       semaine: { mercredi: 'Le vin du vigneron invité', jeudi: 'Dégustation à l’aveugle', vendredi: 'Apéro planches', samedi: 'Les bulles du samedi' },
-      soirs: ['On débouche', 'Le premier verre', 'On trinque', 'La planche arrive', 'Encore un verre ?'],
+      soirs: ['On sert', 'Le premier verre', 'On trinque', 'La planche arrive', 'Encore un verre ?'],
       pages: ['La carte des vins', 'Les dégustations', 'Les vignerons', 'La cave à emporter', 'Privatiser le bar']
     },
     concerts: {
       verre: 'pinte', ligne: 'Bar musical',
       accroche: 'Un comptoir, une petite scène, et des soirées où la musique se joue en vrai.',
-      esprit: ['Le soir, la salle se tourne vers la scène : un duo acoustique, un groupe du coin, une session où chacun peut monter.',
-        'Entre deux morceaux on retourne au comptoir, et l’on découvre souvent son prochain groupe préféré à trois mètres de soi.'],
-      carte: ['pression', 'cocktails', 'vins', 'sansalcool', 'grignoter'],
+      esprit: ['Le soir, la salle se tourne vers la scène : un duo acoustique, un groupe du coin, une scène ouverte.',
+        'Entre deux morceaux, on retourne au comptoir.'],
+      carte: ['pression', 'cocktails', 'vins', 'sansalcool', 'grignoter'], lead: 'De quoi boire un verre avant, pendant et après le concert.',
       semaine: { mercredi: 'Scène ouverte', jeudi: 'Concert acoustique', vendredi: 'Concert', samedi: 'Soirée platines', dimanche: 'Jam session' },
-      soirs: ['Les balances', 'Une pression en attendant', 'Le premier morceau', 'On trinque', 'Le rappel'],
+      soirs: ['La scène se prépare', 'Une pression en attendant', 'Le premier morceau', 'On trinque', 'Le rappel'],
       pages: ['L’agenda des concerts', 'Jouer chez nous', 'La scène ouverte', 'Privatiser le bar', 'Les photos des soirées']
     }
   };
@@ -193,12 +195,12 @@
 
   /* ---------------- la carte ---------------- */
   var CARTE = {
-    pression: { titre: 'À la pression', court: 'Pression', texte: 'Blonde, blanche, ambrée, IPA : les fûts tournent avec les saisons et les brasseurs. Demi, pinte ou palette pour goûter.', ex: ['La blonde de la maison', 'La blanche', 'L’ambrée', 'L’IPA du moment', 'La bière du coin'] },
+    pression: { titre: 'À la pression', court: 'Pression', texte: 'Blonde, blanche, ambrée, IPA : les bières changent au fil des saisons. En demi, en pinte, ou en petits verres pour goûter.', ex: ['La blonde de la maison', 'La blanche', 'L’ambrée', 'L’IPA du moment', 'La bière du coin'] },
     bouteilles: { titre: 'En bouteille', court: 'Bouteilles', texte: 'Une cave de bières de brasseurs, des plus légères aux plus noires, à boire ici ou à emporter.', ex: ['Les blondes et les blanches', 'Les IPA et les houblonnées', 'Les ambrées et les brunes', 'Les stouts', 'Les sans gluten'] },
     cocktails: { titre: 'Les cocktails', court: 'Cocktails', texte: 'Les grands classiques bien dosés, et des créations qui changent avec la saison et les fruits du moment.', ex: ['Spritz', 'Mojito', 'Negroni', 'Old fashioned', 'La création du moment'] },
-    vins: { titre: 'Les vins', court: 'Vins', texte: 'Au verre ou à la bouteille : des rouges, des blancs, des rosés, souvent chez de petits vignerons, et un conseil quand on hésite.', ex: ['Le rouge du moment', 'Le blanc sec', 'Le rosé bien frais', 'Le vin du vigneron invité', 'La bouteille à partager'] },
-    bulles: { titre: 'Les bulles', court: 'Bulles', texte: 'Crémants, champagnes de vignerons et pétillants naturels : pour fêter quelque chose, ou rien du tout.', ex: ['Le crémant', 'Le champagne de vigneron', 'Le pétillant naturel', 'La coupe de l’apéro'] },
-    sansalcool: { titre: 'Sans alcool', court: 'Sans alcool', texte: 'Pour ceux qui conduisent, ceux qui récupèrent, ceux qui n’ont pas envie : de vraies boissons, pas des sirops oubliés.', ex: ['Le cocktail sans alcool', 'La limonade artisanale', 'La bière sans alcool', 'Les jus de fruits', 'Café, thé, chocolat'] },
+    vins: { titre: 'Les vins', court: 'Vins', texte: 'Au verre ou à la bouteille, souvent de petits vignerons. Vous hésitez ? On vous conseille.', ex: ['Le rouge du moment', 'Le blanc sec', 'Le rosé bien frais', 'Le vin du vigneron invité', 'La bouteille à partager'] },
+    bulles: { titre: 'Les bulles', court: 'Bulles', texte: 'Crémants, champagnes de vignerons et pétillants naturels, à la coupe ou à la bouteille.', ex: ['Le crémant', 'Le champagne de vigneron', 'Le pétillant naturel', 'La coupe de l’apéro'] },
+    sansalcool: { titre: 'Sans alcool', court: 'Sans alcool', texte: 'Pour ceux qui conduisent ou qui n’ont pas envie d’alcool : de vraies boissons, pas un simple sirop à l’eau.', ex: ['Le cocktail sans alcool', 'La limonade artisanale', 'La bière sans alcool', 'Les jus de fruits', 'Café, thé, chocolat'] },
     grignoter: { titre: 'À grignoter', court: 'À grignoter', texte: 'Une planche à partager, quelques petites assiettes, de quoi faire durer l’apéro sans passer à table.', ex: ['La planche de charcuterie', 'La planche de fromages', 'La planche mixte', 'Les petites assiettes', 'Les olives et les chips'] }
   };
   var CATS = T.carte.slice();
@@ -208,6 +210,8 @@
   function verre(sorte, cls) {
     var c = cls ? ' class="' + cls + '"' : '';
     if (sorte === 'coupe') return '<svg' + c + ' viewBox="0 0 60 100" aria-hidden="true"><path d="M6 18h48c0 15-10 26-24 26S6 33 6 18z" fill="var(--liq-c)"/><path d="M6 18h48c0 15-10 26-24 26S6 33 6 18z" fill="rgba(255,255,255,.16)"/><path d="M9 21h42" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/><rect x="27.5" y="43" width="5" height="40" rx="2" fill="rgba(255,255,255,.55)"/><ellipse cx="30" cy="88" rx="17" ry="5" fill="rgba(255,255,255,.6)"/><circle cx="46" cy="16" r="6" fill="var(--zeste)"/></svg>';
+    /* 10/12 : une planche à grignoter (avant, une pinte servait d'icône aux planches) */
+    if (sorte === 'planche') return '<svg' + c + ' viewBox="2 36 56 42" aria-hidden="true"><rect x="4" y="58" width="52" height="16" rx="8" fill="#8a5a34"/><rect x="4" y="58" width="52" height="5" rx="2.5" fill="rgba(255,255,255,.18)"/><circle cx="17" cy="53" r="7" fill="#e7c37a"/><path d="M26 58c0-9 6-14 13-14s11 6 11 14z" fill="#b8483a"/><circle cx="35" cy="52" r="1.6" fill="#f3d9c9"/><circle cx="42" cy="54" r="1.4" fill="#f3d9c9"/><circle cx="10" cy="44" r="3.6" fill="#6f7a2e"/></svg>';
     if (sorte === 'vin') return '<svg' + c + ' viewBox="0 0 60 100" aria-hidden="true"><path d="M10 6h40c4 22 0 46-20 46S6 28 10 6z" fill="rgba(255,255,255,.18)"/><path d="M8.6 26h42.8c-1.6 15-8 26-21.4 26S10 41 8.6 26z" fill="var(--liq-v)"/><rect x="27.5" y="50" width="5" height="34" rx="2" fill="rgba(255,255,255,.55)"/><ellipse cx="30" cy="89" rx="17" ry="5" fill="rgba(255,255,255,.6)"/><path d="M14 10c-1 10 0 18 3 24" stroke="rgba(255,255,255,.5)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
     return '<svg' + c + ' viewBox="0 0 60 100" aria-hidden="true"><path d="M8 14h44l-5 80H13z" fill="rgba(255,255,255,.2)"/><path d="M9.6 30h40.8l-4 64H13.6z" fill="var(--liq-b)"/><path d="M7 16c0-8 7-11 12-9 3-5 13-5 16 0 5-3 13 0 13 7 4 1 5 6 4 10-1 5-8 6-11 4-3 3-9 3-12 0-3 3-9 3-11 0-6 2-12-2-11-12z" fill="var(--mousse)"/><path d="M15 36l3 50" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/></svg>';
   }
@@ -272,7 +276,7 @@
     '</div></section>';
 
   var esprit = '<section class="esprit"><div class="es-texte"><p class="surtitre">L’esprit du lieu</p>' +
-    '<p class="es-grand">' + nb(F.description ? F.description : T.esprit[0]) + '</p><p class="es-suite">' + nb(F.description ? T.esprit[0] + ' ' + T.esprit[1] : T.esprit[1]) + '</p>' +
+    '<p class="es-grand">' + nb(F.description && disp === 'c' ? F.description : T.esprit[0]) + '</p><p class="es-suite">' + nb(F.description && disp === 'c' ? T.esprit[0] : T.esprit[1]) + '</p>' +
     (F.creation ? '<p class="es-depuis">Au comptoir depuis ' + e(F.creation) + '</p>' : '') +
     (F.prenom ? '<p class="es-signe">' + e(F.prenom) + (F.sexe === 'F' ? ', la patronne' : F.sexe === 'M' ? ', le patron' : '') + '</p>' : '') + '</div>' +
     '<div class="es-photos"><figure class="es-p1 photo">' + img(ph('esprit-1'), '', '30vw') + '</figure><figure class="es-p2 photo">' + img(ph('esprit-2'), '', '25vw') + '</figure></div></section>';
@@ -283,6 +287,20 @@
 
   var galerie = GALERIE.length ? '<section class="galerie"><p class="surtitre">En images</p><div class="gal-rang">' + GALERIE.map(function (p) { return '<figure class="photo" style="--r:' + (p.l / p.h).toFixed(3) + '">' + img(p, '', '30vw') + '</figure>'; }).join('') + '</div></section>' : '';
 
+  /* 10/12 : les billets tombent les soirs de concert de l'ardoise (sinon le vendredi), jamais un 24, 25 ou 31 décembre ni un 1er janvier */
+  function datesConcert() {
+    var jours = [];
+    (SOI || []).forEach(function (t, i) { if (/concert|sc[eè]ne|jam/i.test(t || '')) jours.push(i); });
+    if (!jours.length) jours = [4];
+    var out = [];
+    for (var n = 1; n < 60 && out.length < 3; n++) {
+      var x = jourPlus(n);
+      if (jours.indexOf(x.j) < 0) continue;
+      if ((x.mois === 11 && (x.jour === 24 || x.jour === 25 || x.jour === 31)) || (x.mois === 0 && x.jour === 1)) continue;
+      out.push(x);
+    }
+    return out;
+  }
   /* l'ardoise de la semaine */
   var EXEMPLE = !SOI;
   var SEM = SOI || JOURS.map(function (j, i) {
@@ -298,7 +316,7 @@
       var hap = HAP && HAP[i].length ? 'happy hour ' + joursTxt(HAP[i]) : '';
       return '<li class="ar-l' + (dj === 0 ? ' auj' : '') + (ferme ? ' ferme' : '') + '" style="--n:' + i + '"><span class="ar-j">' + maj(j) + (complet ? ' ' + (x.jour === 1 ? '1er' : x.jour) : '') +
         (dj === 0 ? '<svg class="ar-rond" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8C110 0 30 2 12 20 0 34 22 54 90 56c70 2 110-10 104-30-4-14-34-20-70-20" /></svg>' : '') + '</span>' +
-        '<span class="ar-s">' + (SEM[i] ? nb(SEM[i]) : (ferme ? '' : '<span class="ar-vide">' + (complet ? 'ici, votre soirée' : '') + '</span>')) + '</span>' +
+        '<span class="ar-s">' + (SEM[i] ? nb(SEM[i]) : (ferme ? '' : '<span class="ar-vide">' + (complet && EXEMPLE ? 'ici, votre soirée' : '') + '</span>')) + '</span>' +
         (HOR ? '<span class="ar-h">' + nb(heures) + (hap && complet ? '<small>' + nb(hap) + '</small>' : '') + '</span>' : '') +
         '</li>';
     }).join('');
@@ -312,11 +330,11 @@
       '</div></div></div>';
   }
   var semaine = '<section class="semaine"><div class="se-texte"><p class="surtitre">L’ardoise</p><h2 class="titre-s">Le programme, <em>à la craie</em>.</h2>' +
-    '<p>' + (HAP ? 'Happy hour ' + nb(joursTxt(HAP[NOW.j].length ? HAP[NOW.j] : HAP.filter(function (r) { return r.length; })[0] || [])) + ', ' : '') + (function (t) { return HAP ? t : maj(t); })((CONCERTS ? 'des concerts, ' : '') + 'des soirées qui reviennent chaque semaine : tout est sur l’ardoise, et elle change souvent.') + '</p>' +
+    '<p>' + maj((HAP ? 'happy hour de ' + nb(joursTxt(HAP[NOW.j].length ? HAP[NOW.j] : HAP.filter(function (r) { return r.length; })[0] || [])) + ', ' : '') + (CONCERTS ? 'concerts, ' : '') + 'soirées de la semaine : tout est écrit sur l’ardoise.') + '</p>' +
     '<a class="bt" href="#programme">Toute l’ardoise</a></div>' + ardoise(false) + '</section>';
 
   var lieu = a('terrasse')
-    ? '<section class="lieu lieu-terrasse"><figure class="li-photo photo">' + img(ph('lieu'), 'La terrasse au coucher du soleil', '100vw') + '</figure><div class="li-plaque"><p class="surtitre">La terrasse</p><h2 class="titre-s">Le soleil se couche, <em>on reste dehors</em>.</h2><p>Dès les beaux jours, les tables sortent. L’apéro se prend dehors, jusqu’à ce que les lampes du comptoir prennent le relais.</p></div></section>'
+    ? '<section class="lieu lieu-terrasse"><figure class="li-photo photo">' + img(ph('lieu'), 'La terrasse au coucher du soleil', '100vw') + '</figure><div class="li-plaque"><p class="surtitre">La terrasse</p><h2 class="titre-s">Le soleil se couche, <em>on reste dehors</em>.</h2><p>Dès les beaux jours, les tables sortent et l’apéro se prend dehors, jusqu’à la nuit.</p></div></section>'
     : '<section class="lieu"><figure class="li-photo photo">' + img(ph('lieu'), 'La salle et le comptoir', '100vw') + '</figure><div class="li-plaque"><p class="surtitre">La salle</p><h2 class="titre-s">Un comptoir, des tabourets, <em>de la place pour tout le monde</em>.</h2><p>Au comptoir pour bavarder avec ' + (F.sexe === 'F' ? 'la patronne' : F.sexe === 'M' ? 'le patron' : 'l’équipe') + ', en table pour les bandes d’amis : on s’installe comme on veut.</p></div></section>';
 
   var ctaFin = '<section class="cta-fin" style="--fond:url(\'' + fond(ph('cta')) + '\')"><div class="cf-int"><p class="surtitre">Une table pour ce soir&nbsp;?</p><p class="cf-grand">' + mots('On vous garde une place au comptoir.') + '</p><div class="actions">' + resaLien + appel + '</div></div></section>';
@@ -328,30 +346,30 @@
     var c = CARTE[k], vraie = F.carte && F.carte[k] && F.carte[k].length;
     var items = vraie ? F.carte[k].map(function (x) { return '<li><span>' + e(x.nom) + '</span>' + (x.prix ? '<b>' + nb(x.prix) + '</b>' : '') + '</li>'; }).join('')
       : c.ex.map(function (x) { return '<li><span>' + e(x) + '</span></li>'; }).join('');
-    return '<li class="ca-cat' + (i === 0 ? ' on' : '') + '" data-cat="' + k + '"><button type="button" class="ca-nom" aria-expanded="' + (i === 0) + '"><span class="ca-num">' + verre(k === 'vins' || k === 'bulles' ? 'vin' : k === 'cocktails' || k === 'sansalcool' ? 'coupe' : 'pinte', 'ca-v') + '</span>' + mots(c.titre) + '</button>' +
+    return '<li class="ca-cat' + (i === 0 ? ' on' : '') + '" data-cat="' + k + '"><button type="button" class="ca-nom" aria-expanded="' + (i === 0) + '"><span class="ca-num">' + verre(k === 'vins' || k === 'bulles' ? 'vin' : k === 'cocktails' || k === 'sansalcool' ? 'coupe' : k === 'grignoter' ? 'planche' : 'pinte', 'ca-v') + '</span>' + mots(c.titre) + '</button>' +
       '<div class="ca-detail"><p>' + nb(c.texte) + '</p><ul class="ca-items">' + items + '</ul>' + (vraie ? '' : '<p class="ca-prix">Exemple de carte : vos boissons et vos prix ici.</p>') + '</div></li>';
   }).join('');
   var carteImgs = CATS.map(function (k, i) { return '<figure class="ca-img' + (i === 0 ? ' on' : '') + '" data-cat="' + k + '">' + img(ph('carte-' + k), CARTE[k].titre, '50vw') + '</figure>'; }).join('');
-  var pCarte = '<section class="tete-page tp-carte" style="--fond:url(\'' + fond(ph('carte-tete')) + '\')">' + lampes(6, 'l-page') + '<div class="tp-int"><p class="surtitre">La carte</p><h1 class="titre-p">' + mots('Ce qu’on sert') + '</h1><p class="tp-lead">' + nb(T.accroche) + '</p></div><div class="comptoir-bord" aria-hidden="true"></div></section>' +
+  var pCarte = '<section class="tete-page tp-carte" style="--fond:url(\'' + fond(ph('carte-tete')) + '\')">' + lampes(6, 'l-page') + '<div class="tp-int"><p class="surtitre">La carte</p><h1 class="titre-p">' + mots('Ce qu’on sert') + '</h1><p class="tp-lead">' + nb(T.lead || T.accroche) + '</p></div><div class="comptoir-bord" aria-hidden="true"></div></section>' +
     '<section class="carte"><ol class="ca-liste">' + carteIndex + '</ol><div class="ca-cadre">' + carteImgs + '<p class="ca-leg">Photos d’illustration</p></div></section>' +
-    (HAP ? '<section class="happy"><div class="hp-int"><p class="surtitre">Happy hour</p><p class="hp-heures">' + mots(joursTxt(HAP.filter(function (r) { return r.length; })[0] || [])) + '</p><p>' + (typeof F.happyhour === 'object' ? 'Les jours et les heures sont sur l’ardoise.' : 'Chaque jour d’ouverture.') + ' Les prix doux de la happy hour s’affichent ici, et les boissons sans alcool en font partie.</p></div>' +
+    (HAP ? '<section class="happy"><div class="hp-int"><p class="surtitre">Happy hour</p><p class="hp-heures">' + mots(joursTxt(HAP.filter(function (r) { return r.length; })[0] || [])) + '</p><p>' + (typeof F.happyhour === 'object' ? 'Les jours et les heures sont sur l’ardoise.' : 'Chaque jour d’ouverture.') + ' Vos prix de happy hour s’affichent ici, sans alcool compris.</p></div>' +
       '<div class="hp-jours">' + JOURS_C.map(function (c, i) { return '<span class="' + (HAP[i].length ? 'oui' : 'non') + (i === NOW.j ? ' auj' : '') + '">' + c + '</span>'; }).join('') +
       '<p class="hp-etat">' + nb((function () { var m = happyMaintenant(); return !m ? 'pas de happy hour aujourd’hui' : m.encours ? 'en ce moment, encore ' + (m.reste >= 60 ? Math.floor(m.reste / 60) + ' h ' + ('0' + m.reste % 60).slice(-2) : m.reste + ' min') : m.avenir ? 'aujourd’hui, à partir de ' + hh(m.p[0]) : 'terminée pour aujourd’hui'; })()) + '</p></div>' +
       verre(VERRE, 'hp-verre') + '</section>' : '') +
-    '<section class="grignoter"><figure class="gr-photo photo">' + img(ph('grignoter'), 'Une planche à partager', '50vw') + '</figure><div class="gr-texte"><p class="surtitre">' + (a('planches') ? 'Les planches' : 'À partager') + '</p><h2 class="titre-s">Une planche au milieu, <em>et l’apéro dure</em>.</h2><p>Charcuterie, fromages, petites assiettes : de quoi grignoter sans passer à table. Votre carte à grignoter s’affiche ici, avec vos producteurs si vous le souhaitez.</p></div></section>' +
-    '<section class="moderation"><p>Un verre d’eau est toujours offert au comptoir. Les boissons sans alcool sont sur la carte, toute la soirée.</p></section>';
+    '<section class="grignoter"><figure class="gr-photo photo">' + img(ph('grignoter'), 'Une planche à partager', '50vw') + '</figure><div class="gr-texte"><p class="surtitre">' + (a('planches') ? 'Les planches' : 'À partager') + '</p><h2 class="titre-s">Une planche au milieu, <em>et l’apéro dure</em>.</h2><p>Charcuterie, fromages, petites assiettes. Votre carte à grignoter s’affiche ici, avec vos producteurs si vous le souhaitez.</p></div></section>' +
+    '<section class="moderation"><p>Un verre d’eau est toujours offert au comptoir.</p></section>';
 
   /* ---- 3. l'ardoise (programme) ---- */
   var blocs = '';
-  if (CONCERTS) blocs += '<section class="scene"><figure class="sc-photo photo">' + img(ph('scene'), 'Un concert vu de la salle', '60vw') + '</figure><div class="sc-texte"><p class="surtitre">La scène</p><h2 class="titre-s">Des concerts <em>à trois mètres du comptoir</em>.</h2><p>Des groupes du coin, des duos acoustiques, des soirées où l’on découvre. L’agenda des prochaines dates s’affiche ici, avec les noms des artistes.</p>' +
-    '<ul class="billets">' + [3, 10, 17].map(function (n) { var x = jourPlus(((4 - NOW.j + 7) % 7) + n - 3); return '<li><b>' + maj(JOURS[x.j]) + ' ' + x.jour + ' ' + MOIS[x.mois] + '</b><span>Ici, le nom du groupe</span></li>'; }).join('') + '</ul></div></section>';
-  if (a('jeux') || a('matchs')) blocs += '<section class="jeux"><figure class="je-photo photo">' + img(ph('jeux'), '', '40vw') + '</figure><div class="je-texte"><p class="surtitre">' + (a('jeux') ? 'Fléchettes, baby-foot' : 'Les matchs') + '</p><h2 class="titre-s">' + (a('jeux') ? 'On joue <em>entre deux verres</em>.' : 'Les grands matchs, <em>sur grand écran</em>.') + '</h2><p>' + (a('jeux') ? 'Une partie de fléchettes, un baby-foot, les revanches qui s’enchaînent : le bar est aussi une salle de jeux.' : 'Les soirs de match, la salle vibre ensemble. Le calendrier des retransmissions s’affiche ici.') + '</p></div></section>';
-  if (!blocs) blocs = '<section class="scene sans-scene"><figure class="sc-photo photo">' + img(ph('scene'), '', '60vw') + '</figure><div class="sc-texte"><p class="surtitre">Les rendez-vous</p><h2 class="titre-s">Des soirées <em>qui reviennent</em>.</h2><p>' + nb(Object.keys(T.semaine).slice(0, 3).map(function (j) { return T.semaine[j]; }).join(', ')) + ' : les rendez-vous de la semaine donnent une raison de revenir. Les vôtres s’écrivent sur l’ardoise.</p></div></section>';
+  if (CONCERTS) blocs += '<section class="scene"><figure class="sc-photo photo">' + img(ph('scene'), 'Un concert vu de la salle', '60vw') + '</figure><div class="sc-texte"><p class="surtitre">La scène</p><h2 class="titre-s">Des concerts <em>à trois mètres du comptoir</em>.</h2><p>Des groupes du coin et des duos acoustiques, plusieurs soirs par mois. Vos prochaines dates s’affichent ici, avec le nom des artistes.</p>' +
+    '<ul class="billets">' + datesConcert().map(function (x) { return '<li><b>' + maj(JOURS[x.j]) + ' ' + x.jour + ' ' + MOIS[x.mois] + '</b><span>Ici, le nom du groupe</span></li>'; }).join('') + '</ul></div></section>';
+  if (a('jeux') || a('matchs')) blocs += '<section class="jeux"><figure class="je-photo photo">' + img(ph('jeux'), '', '40vw') + '</figure><div class="je-texte"><p class="surtitre">' + (a('jeux') ? 'Fléchettes, baby-foot' : 'Les matchs') + '</p><h2 class="titre-s">' + (a('jeux') ? 'On joue <em>entre deux verres</em>.' : 'Les grands matchs, <em>sur grand écran</em>.') + '</h2><p>' + (a('jeux') ? 'Une partie de fléchettes, un baby-foot, les revanches qui s’enchaînent : le bar est aussi une salle de jeux.' : 'Foot, rugby, grands tournois : les matchs diffusés au bar s’affichent ici, avec leurs dates.') + '</p></div></section>';
+  if (!blocs) blocs = '<section class="scene sans-scene"><figure class="sc-photo photo">' + img(ph('scene'), '', '60vw') + '</figure><div class="sc-texte"><p class="surtitre">Les rendez-vous</p><h2 class="titre-s">Des soirées <em>qui reviennent</em>.</h2><p>' + nb(Object.keys(T.semaine).slice(0, 3).map(function (j) { return T.semaine[j]; }).join(', ')) + ' : les mêmes rendez-vous chaque semaine. Les vôtres s’écrivent sur l’ardoise.</p></div></section>';
   var pProgramme = '<section class="tete-ardoise">' + lampes(5, 'l-page') + '<div class="ta-texte"><p class="surtitre">Le programme</p><h1 class="titre-p">' + mots('Les soirées') + '</h1><p class="tp-lead">Ce qui se passe au bar cette semaine' + (HOR ? ', avec les horaires de chaque jour' : '') + '.</p></div>' + ardoise(true) + '</section>' + blocs +
     '<section class="cta-fin petite" style="--fond:url(\'' + fond(ph('cta')) + '\')"><div class="cf-int"><p class="cf-grand">' + mots('Une soirée vous tente ?') + '</p><div class="actions">' + resaLien + '</div></div></section>';
 
   /* ---- 4. réserver ---- */
-  var occasions = ['Juste un verre', 'Un anniversaire', 'Un afterwork', 'Un pot de départ', 'Un enterrement de vie', CONCERTS ? 'Un concert' : 'Un match', 'Autre chose'];
+  var occasions = ['Juste un verre', 'Un anniversaire', 'Un afterwork', 'Un pot de départ', 'Un EVG ou un EVJF', CONCERTS ? 'Un concert' : 'Un match', 'Autre chose'];
   var pReserver = '<section class="resa-scene" style="--fond:url(\'' + fond(ph('resa-fond')) + '\')">' + lampes(7, 'l-page') +
     '<div class="rs-texte"><p class="surtitre">Réserver ou privatiser</p><h1 class="titre-p">' + mots('Une table ?') + '</h1></div>' +
     '<div class="rs-comptoir"><p class="rs-legende" aria-hidden="true"></p><div class="rs-verres" aria-hidden="true"></div><div class="comptoir-bord"></div></div></section>' +
@@ -377,7 +395,7 @@
     '<p class="ve-etat"><span class="voyant' + (etat && etat.ouvert ? ' allume' : '') + '"></span>' + nb(etatCourt()) + '</p>' +
     '<div class="actions">' + (carteLien ? '<a class="bt plein" href="' + carteLien + '" target="_blank" rel="noopener">L’itinéraire</a>' : '') + appel + '</div>' +
     (reseaux ? '<p class="ve-reseaux">' + reseaux + '</p>' : '') +
-    ((F.communes || []).length > 1 ? '<p class="ve-communes">On vient aussi de ' + e(F.communes.filter(function (c) { return c !== VILLE; }).join(', ')) + '.</p>' : '') + '</div>' +
+    ((F.communes || []).length > 1 ? '<p class="ve-communes">On vient aussi ' + (/^[aeiouyhâéèêîôAEIOUYHÂÉÈÊÎÔ]/.test(F.communes.filter(function (c) { return c !== VILLE; })[0] || '') ? 'd’' : 'de ') + e(F.communes.filter(function (c) { return c !== VILLE; }).join(', ')) + '.</p>' : '') + '</div>' +
     '<div class="laiton"><p class="la-titre">Horaires</p><ul>' + plaque + '</ul>' + (HAP ? '<p class="la-happy">Happy hour ' + nb(joursTxt(HAP.filter(function (r) { return r.length; })[0] || [])) + '</p>' : '') + '<span class="vis v1"></span><span class="vis v2"></span><span class="vis v3"></span><span class="vis v4"></span></div></section>' +
     '<section class="ve-photo"><figure class="photo">' + img(ph('venir'), 'Le bar le soir', '100vw') + '</figure><p class="ve-bande">' + mots('À tout à l’heure au comptoir.') + '</p></section>';
 
@@ -456,9 +474,9 @@
     var nom = (PAGES.filter(function (p) { return p[0] === id; })[0] || [])[1] || '';
     trTitre.innerHTML = mots(nom);
     tr.classList.remove('sort'); tr.classList.add('entre');
-    setTimeout(function () { montrer(id); enHaut(); }, 520);
-    setTimeout(function () { tr.classList.add('sort'); }, 980);
-    setTimeout(function () { tr.classList.remove('entre', 'sort'); enCours = false; if (ancre) aller(ancre); }, 1560);
+    setTimeout(function () { montrer(id); enHaut(); }, COURT ? 350 : 520);
+    setTimeout(function () { tr.classList.add('sort'); }, COURT ? 640 : 980);
+    setTimeout(function () { tr.classList.remove('entre', 'sort'); enCours = false; if (ancre) aller(ancre); }, COURT ? 1010 : 1560);
   }
   D.addEventListener('click', function (ev) {
     var l = ev.target.closest && ev.target.closest('a[href^="#"]');
@@ -510,7 +528,7 @@
     $('.cs-plaque').classList.toggle('allume', allume);
     /* happy hour */
     var hv = '', hs = '';
-    if (!HAP) { hv = '<span class="vide">Ici, votre happy hour</span>'; hs = 'les heures et les prix doux'; }
+    if (!HAP) { hv = '<span class="vide">Ici, votre happy hour</span>'; hs = 'vos heures et vos prix'; }
     else if (!HAP[csJ].length) { hv = 'Pas ce jour-là'; hs = ''; }
     else {
       hv = nb(joursTxt(HAP[csJ]));
@@ -680,7 +698,7 @@
     if (gel) { var g = Math.min(2, +gel[1]); requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); return; }
     (function image(t) {
       var dt = Math.min(64, t - avant); avant = t;
-      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= (o.mini || 900)) t1 = t; }
       else q = Math.min(1, (t - t1) / o.tr);
       o.rendu(p, q);
       if (q < 1) requestAnimationFrame(image); else o.fin();
@@ -699,7 +717,7 @@
     var autres = $$('.kicker, .accroche, .actions', hero), haut = $$('.apercu, .tete');
     var lps = $$('.l-heros .lampe', hero).filter(function (l) { return l.offsetParent !== null; });
     ouvrir({
-      duree: 1000, tr: 950,
+      duree: COURT ? 600 : 1000, tr: COURT ? 620 : 950, mini: COURT ? 550 : 900,
       attendre: [D.fonts ? D.fonts.ready : 0].concat($$('img', hero).map(function (i) { return i.decode ? i.decode() : 0; })),
       rendu: function (p, q) {
         var n = lps.length;

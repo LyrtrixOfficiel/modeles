@@ -72,7 +72,7 @@
   var PRA = pratique();
   // les soins : [nom, partie en italique, texte, photo, huile ?]
   var S = {
-    relaxant: ['Massage', 'relaxant', 'De longs gestes lents et enveloppants, à l’huile tiède. Le plus doux de tous : on vient pour lâcher prise, et on repart les épaules basses.', 'huile-04', 1],
+    relaxant: ['Massage', 'relaxant', 'De longs gestes lents et enveloppants, à l’huile tiède. Le plus doux de tous : idéal pour un dos et des épaules noués.', 'huile-04', 1],
     suedois: ['Massage', 'suédois', 'Plus tonique : des pressions plus fermes et des pétrissages, pour les muscles qui tirent après l’effort ou après la semaine.', 'dos-04', 1],
     californien: ['Massage', 'californien', 'Des mouvements longs qui relient tout le corps, de la nuque jusqu’aux pieds, comme une vague qui revient.', 'dos-01', 1],
     pierres: ['Pierres', 'chaudes', 'La chaleur de pierres lisses posées puis glissées le long du dos : idéal pour les corps qui ont froid tout l’hiver.', 'peau-03', 1],
@@ -113,8 +113,8 @@
   var UN = { massage: 'un massage', reflexologie: 'une séance de réflexologie', shiatsu: 'une séance de shiatsu', headspa: 'un head spa', thai: 'un massage thaï', ayurveda: 'un massage ayurvédique', drainage: 'un massage' }[PRA];
   var TITRE_SOINS = { massage: ['Les', 'massages'], reflexologie: ['Les', 'séances'], shiatsu: ['Le', 'shiatsu'], headspa: ['Les', 'rituels'], thai: ['Les', 'massages'], ayurveda: ['Les', 'massages'], drainage: ['Les', 'massages'] }[PRA];
   var PHRASE = {
-    massage: 'Des massages de bien-être, lents et enveloppants, pour poser le corps et laisser la tête se taire un peu.',
-    reflexologie: 'Une heure les pieds entre des mains attentives : tout le corps finit par lâcher prise.',
+    massage: 'Des massages de bien-être, lents et enveloppants, du dos aux pieds, à l’huile tiède.',
+    reflexologie: 'Une heure de pressions sur la plante des pieds, pour détendre tout le corps.',
     shiatsu: 'Des pressions lentes du bout des doigts jusqu’à la paume, habillé sur un futon : le corps qui se dénoue.',
     headspa: 'Le cuir chevelu, la nuque, le visage : une heure où la tête se vide enfin.',
     thai: 'Des étirements doux et des pressions rythmées, au sol et habillé : le corps qui retrouve de la place.',
@@ -245,7 +245,7 @@
 
   /* Les soins */
   function teteP(kick, t, chapo) { return '<header class="tp"><div class="l"><p class="kick ap">' + kick + '</p><h1 class="tp-t ap">' + t + '</h1>' + (chapo ? '<p class="chapo ap">' + chapo + '</p>' : '') + '</div></header>'; }
-  C.soins = teteP(e(metier) + (aVille ? ' ' + e(aVille) : ''), e(NOMBRES[SOINS.length] || 'Plusieurs') + ' façons de <em>lâcher prise.</em>', fr(e(PHRASE))) +
+  C.soins = teteP(e(metier) + (aVille ? ' ' + e(aVille) : ''), e(NOMBRES[SOINS.length] || 'Plusieurs') + ' façons de <em>vous masser.</em>', fr(e(PHRASE))) +
     '<section class="bloc soins-l"><div class="l">' + SOINS.map(function (s, i) {
       return '<article class="soin s' + (i % 2) + '" id="soin-' + s.k + '"><div class="s-ph chauffe" data-px="' + (i % 2 ? -.05 : .05) + '">' + img(s.ph, '', '(max-width: 900px) 92vw, 44vw') + '</div>' +
         '<div class="s-txt"><h2 class="s-t ap">' + e(s.n) + ' <em>' + e(s.i) + '</em></h2><p class="ap">' + fr(e(s.t)) + '</p><p class="s-meta ap">' + ici('Ici, sa durée et son prix') + '</p>' +

@@ -1,3 +1,13 @@
+/* 10/12 nuit : au téléphone (moins de 700 px), fondus et animations deux fois plus courts. */
+;(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  function ms(s) { var n = parseFloat(s); return isNaN(n) ? null : (/ms$/.test(s) ? n : n * 1000); }
+  function court(v, duree) { return String(v).split(',').map(function (s) { s = s.trim(); var x = ms(s); if (x === null || x <= 0) return s; if (duree) return x <= 300 ? s : Math.max(300, Math.round(x / 2)) + 'ms'; return Math.round(x / 2) + 'ms'; }).join(', '); }
+  function parcourt(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i]; if (r.cssRules) parcourt(r.cssRules); var st = r.style; if (!st) continue;
+    if (st.transitionDuration) st.transitionDuration = court(st.transitionDuration, 1); if (st.transitionDelay) st.transitionDelay = court(st.transitionDelay, 0);
+    if (st.animationDuration) st.animationDuration = court(st.animationDuration, 1); if (st.animationDelay) st.animationDelay = court(st.animationDelay, 0); } }
+  for (var i = 0; i < document.styleSheets.length; i++) { try { parcourt(document.styleSheets[i].cssRules); } catch (e) {} }
+})();
 /* Ongles, DA « Le geste » (Kazura, 05/12/2026) : monochrome éditorial minimal.
    Tout est en noir et blanc, sauf le vernis. La page entière est écrite ici à partir de window.FICHE.
    Script classique (pas de module) : la page s'ouvre aussi depuis le disque. ?sansbonjour saute le chargement,

@@ -525,3 +525,13 @@ html.ouv-b .apercu, html.ouv-b .tete { animation: o-tete .7s cubic-bezier(.22,1,
 .faq details { overflow: hidden; }
 .faq details.ferme summary i { transform: none; background: var(--a); }
 .faq details.ferme summary i::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+/* 10/12 nuit : pastille ronde décorative retirée ; téléphone : apparitions deux fois plus courtes */
+.pastille { display: none !important; }
+@media (max-width: 700px) {
+  .js .rv.vu { transition-duration: .35s, .45s; transition-delay: calc(var(--d, 0s) / 2); }
+  .js .ob.rv-ob.vu { transition-duration: .2s, .45s; transition-delay: calc(var(--d, 0s) / 2); }
+  .js .rebond.vu .mo { transition-duration: .42s, .15s; transition-delay: calc(var(--i) * 28ms); }
+  .js .ph-rv.vu { transition-duration: .55s, .55s; }
+  .ob.gigue img { animation-duration: .4s; }
+}

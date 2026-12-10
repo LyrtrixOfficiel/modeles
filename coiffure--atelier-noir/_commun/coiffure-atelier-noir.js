@@ -111,7 +111,7 @@
   var accroche = F.accroche || (domicile
     ? 'Coupe, couleur, coiffage : le salon vient chez vous, avec tout le matériel, pour vous ou pour toute la famille.'
     : barbier
-      ? 'Coupe, dégradé, barbe taillée net : le geste précis, dans un fauteuil où l’on prend le temps.'
+      ? 'Coupe, dégradé, barbe taillée net, aux ciseaux et au rasoir.'
       : 'Coupe, couleur, coiffage : on regarde vos cheveux avant d’y toucher, et vous repartez avec une coupe qui tient.');
 
   var nomLignes = (function () {

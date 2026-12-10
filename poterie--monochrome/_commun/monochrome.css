@@ -625,3 +625,44 @@ html.ouv-tient .couv-txt, html.ouv-tient .couv-meta { opacity: 0 !important; tra
 
 /* 10/12 : apparitions au défilement un peu plus lentes, pour qu on en profite */
 html.js:not(.calme) [data-r] { transition: opacity 1.25s var(--courbe), transform 1.4s var(--courbe); }
+
+
+/* 10/12 nuit, passe éclair : téléphone, fondus et animations deux fois plus courts sous 700 px */
+@media (max-width: 700px) {
+  .bt { transition: background .125s, color .125s, transform .125s var(--courbe); }
+  .bt::after { transition: transform .15s var(--courbe); }
+  .tete nav a::after { transition: transform .2s var(--courbe); }
+  .menu { transition: clip-path .3s var(--courbe), visibility 0s .3s; }
+  .menu.ouvert { transition: clip-path .3s var(--courbe); }
+  html.js:not(.calme) [data-r] { transition: opacity .5s var(--courbe), transform .55s var(--courbe); }
+  html.js:not(.calme) .geant[data-r] .ligne > span { transition: transform .575s var(--courbe); }
+  html.js:not(.calme) .geant[data-r].vu .ligne:nth-child(2) > span { transition-delay: .045s; }
+  html.js:not(.calme) .geant[data-r].vu .ligne:nth-child(3) > span { transition-delay: .09s; }
+  html.js:not(.calme) .cadre[data-r] { transition: background 0s .6s; }
+  html.js:not(.calme) .cadre[data-r] img { transition: clip-path .625s var(--courbe), transform .9s var(--courbe), filter .35s; }
+  .prog .t { transition: transform .3s var(--courbe); }
+  .prog .vign img { transition: transform .4s var(--courbe); }
+  .puce { transition: background .1s, color .1s; }
+  .oeuvre .cadre img { transition: filter .4s, transform .9s var(--courbe); }
+  .oeuvre .cadre .indice { transition: opacity .15s, transform .15s; }
+  .seance .pile .cadre { transition: opacity .45s; }
+  .seance .moment { transition: opacity .3s; }
+  .dessin .coupe { transition: opacity .4s; }
+  html.js:not(.calme) .dessin .vue { transition: stroke-dashoffset .8s var(--courbe); }
+  html.js:not(.calme) .dessin.vu .coupe { transition-delay: .25s; }
+  .questions summary::after { transition: transform .2s var(--courbe); }
+  .essai .tuile { transition: transform .3s var(--courbe); }
+  .essai .t-nom { transition: text-decoration-color .2s; }
+  .temoin .teinte { transition: background .4s; }
+  .four .colle { transition: background .5s, color .5s; }
+  .four .chiffre { transition: color .5s; }
+  .four .feu-photo { transition: opacity .5s; }
+  .carte .c-trait { transition: opacity .15s; }
+  .rideau.monte { transition: transform .31s cubic-bezier(.7, 0, .25, 1); }
+  .rideau.part { transition: transform .31s cubic-bezier(.7, 0, .25, 1); }
+  .rideau.monte .geant .ligne > span { transition: transform .35s .09s var(--courbe); }
+  .ouv-noir::after { transition: opacity .1s; }
+  .ouv .ouv-photo .cartel, .ouv .ouv-photo .cartel .note { transition: color .175s ease; }
+  .couv-meta { transition: opacity .45s var(--courbe), transform .5s var(--courbe); }
+  html.js:not(.calme) [data-r] { transition: opacity .625s var(--courbe), transform .7s var(--courbe); }
+}

@@ -1,3 +1,13 @@
+/* 10/12 nuit : au téléphone (moins de 700 px), fondus et animations deux fois plus courts. */
+;(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  function ms(s) { var n = parseFloat(s); return isNaN(n) ? null : (/ms$/.test(s) ? n : n * 1000); }
+  function court(v, duree) { return String(v).split(',').map(function (s) { s = s.trim(); var x = ms(s); if (x === null || x <= 0) return s; if (duree) return x <= 300 ? s : Math.max(300, Math.round(x / 2)) + 'ms'; return Math.round(x / 2) + 'ms'; }).join(', '); }
+  function parcourt(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i]; if (r.cssRules) parcourt(r.cssRules); var st = r.style; if (!st) continue;
+    if (st.transitionDuration) st.transitionDuration = court(st.transitionDuration, 1); if (st.transitionDelay) st.transitionDelay = court(st.transitionDelay, 0);
+    if (st.animationDuration) st.animationDuration = court(st.animationDuration, 1); if (st.animationDelay) st.animationDelay = court(st.animationDelay, 0); } }
+  for (var i = 0; i < document.styleSheets.length; i++) { try { parcourt(document.styleSheets[i].cssRules); } catch (e) {} }
+})();
 /* Univers « La lumière » (énergéticiens : reiki, magnétisme, soins énergétiques, EFT...), refait le 10/12/2026
    (la version du 09/12 est dans D:\_A_SUPPRIMER\lumiere-avant-refonte-2026-12-10).
    La direction : on comprend le métier en une seconde. De vraies photos de séance (quelqu'un d'allongé, habillé, des mains
@@ -124,14 +134,14 @@
   function allume(t) { return String(t).split(/\s+/).map(function (m) { return '<span class="mot">' + fr(e(m)) + '</span>'; }).join(' '); }
   var lent = '<section class="bloc lent" id="lent"><div class="l"><p class="kick ap">' + e(PR.court) + ', en vrai</p><p class="lent-t" id="lentT">' + allume(PR.lent) + '</p></div></section>';
 
-  var TEMPS_PH = PAROLE ? ['praticien-03', 'seance-09', 'visage-02', 'chezsoi-01'] : ['seance-11', 'allonge-04', 'seance-05', 'chezsoi-01'];
+  var TEMPS_PH = PAROLE ? ['praticien-06', 'seance-09', 'visage-02', 'chezsoi-01'] : ['seance-11', 'allonge-04', 'seance-05', 'chezsoi-01'];
   if (PK === 'reflexologie') TEMPS_PH[2] = 'seance-13';
   var temps = '<section class="temps" id="temps"><div class="tp-coll"><div class="tp-tete l"><p class="kick">Une séance</p><p class="gros">En quatre <em>temps.</em></p></div>' +
     '<div class="tp-rail" id="rail">' + PR.temps.map(function (t, i) {
       return '<figure class="tp-c">' + ph(TEMPS_PH[i], 'tp-ph', '', '(max-width: 900px) 80vw, 34vw') + '<figcaption><b>' + fr(e(t[0])) + '</b> ' + fr(e(t[1])) + '</figcaption></figure>';
     }).join('') + '<div class="tp-fin"><p class="gros">' + fr('Et c’est <em>tout.</em>') + '</p><a class="lien" href="#seance">La séance en détail</a></div></div></div></section>';
 
-  var VISAGES = ['visage-01', 'visage-02', 'visage-03', 'visage-06', 'allonge-02'];
+  var VISAGES = ['visage-05', 'visage-02', 'visage-03', 'visage-06', 'allonge-02'];
   var ressent = '<section class="bloc ressent" id="ressent"><div class="l rs-g"><div class="rs-ph" id="rsPh">' + VISAGES.map(function (k, i) { return '<span class="' + (i ? '' : 'on') + '">' + img(k, '', '(max-width: 900px) 60vw, 34vw') + '</span>'; }).join('') + '</div>' +
     '<div class="rs-txt"><p class="kick ap">Pendant</p><p class="gros ap">Ce qu’on <em>ressent&nbsp;?</em></p><ul class="rs-l" id="rsL">' +
     T.sensations.map(function (s, i) { return '<li data-i="' + i + '">' + fr(e(s)) + '</li>'; }).join('') + '</ul><p class="rs-fin ap">' + fr(e(T.sensationsFin)) + '</p></div></div></section>';

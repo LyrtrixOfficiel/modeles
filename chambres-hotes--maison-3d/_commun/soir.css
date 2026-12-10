@@ -521,3 +521,29 @@ details { overflow: hidden; }
 .nom-ch { border-radius: 12px; }
 /* 10/12 : accueil « a » au téléphone, le texte descend haut sur la maison : un voile du soir plus long derrière lui */
 @media (max-width: 760px) { .m-hero:not(.disp-b):not(.disp-c)::before { background: linear-gradient(0deg, rgba(8, 10, 22, .86) 0%, rgba(8, 10, 22, .62) 42%, rgba(8, 10, 22, .2) 66%, rgba(8, 10, 22, 0) 80%); } }
+
+/* 10/12 nuit : au téléphone, fondus et animations deux fois plus courts */
+@media (max-width: 700px) {
+  .scene canvas { transition-duration: .7s; }
+  .rp-ph { transition-duration: .6s, .8s, .4s; }
+  .rp-ciel { transition-duration: .6s; }
+  .panneau { transition-duration: .45s, .45s, .5s, .55s; }
+  html.js:not(.calme) .titre .mot { transition-duration: .55s, .65s; }
+  .mo img { transition-duration: .6s; }
+  .chambre-ph img { transition-duration: .8s; }
+  .ga img { transition-duration: .5s; }
+  .pa-h { transition-duration: .6s; }
+  .ouv-ciel { transition-duration: .35s; transition-delay: .08s; }
+  .ouv-m { transition-duration: .65s, .5s, .3s; }
+  .ouv-m > span { animation-duration: .4s; }
+  .ouv-genre { animation-duration: .4s; animation-delay: .22s; }
+  .hero { transition-duration: .5s, .65s; }
+  html.entree .tete, html.entree .bande { animation-duration: .45s; }
+  html.entree main { animation-duration: .3s; }
+}
+
+/* 10/12 nuit : au téléphone, le bandeau d'aperçu passe sur deux lignes au lieu de couper le nom du gîte */
+@media (max-width: 460px) {
+  html:not(.sansbande) { --bande: 46px; }
+  .bande-txt { white-space: normal; line-height: 1.28; font-size: 11.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}

@@ -13,6 +13,9 @@
   var CALME = /[?&]calme=1/.test(Q);
   var FIXE = CALME || /[?&]fixe=1/.test(Q);
   var PH = F.ph || {};
+  /* 10/12 nuit : photo floue (verre bleuté) et pousses sur fond bicolore sans rapport remplacées */
+  var REMPLACE = { 'vin-03': 'vin-02', 'produit-03': 'produit-07' };
+  Object.keys(PH).forEach(function (k) { if (REMPLACE[PH[k]]) PH[k] = REMPLACE[PH[k]]; });
   var PRO = F.photos || [];
   var CER = F.cercles || {};
   var SEMENCE = F.h || 7;
@@ -219,7 +222,7 @@
 
   /* ---------------- les pages ---------------- */
   var PAGES = [['accueil', 'Accueil'], ['menu', 'Le menu'], ['maison', 'La maison'], ['reserver', 'Réserver'], ['venir', 'Venir']];
-  var PHRASES = ['Le produit, la saison, le geste.', 'Peu de choses, mais justes.', 'La saison décide de la carte.'];
+  var PHRASES = ['La carte change avec le marché.', 'Une carte courte, changée chaque semaine.', 'La saison décide de la carte.'];
   var PHRASE = PHRASES[SEMENCE % PHRASES.length];
   var DESCR = F.description || 'Une cuisine d’aujourd’hui, construite autour du produit et de la saison : une carte courte, qui bouge avec le marché, et des assiettes nettes où chaque élément a sa raison d’être.';
   var PRESTA = { terrasse: 'Terrasse', emporter: 'À emporter', groupes: 'Groupes', privatisation: 'Privatisation', 'fait-maison': 'Fait maison' };
@@ -850,4 +853,24 @@
   window.addEventListener('resize', function () { clearTimeout(tRs); tRs = setTimeout(ajuster, 140); });
   window.addEventListener('load', ajuster);
   if ('ResizeObserver' in window) { var tRo = null; new ResizeObserver(function () { clearTimeout(tRo); tRo = setTimeout(mesurer, 120); }).observe($('main')); }
+})();
+
+/* téléphone (10/12 nuit) : sous 700 px, fondus et animations deux fois plus courts */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(max-width: 700px)').matches) return;
+  var PROPS = ['transitionDuration', 'transitionDelay', 'animationDuration', 'animationDelay'];
+  function moitie(v) {
+    return v.split(',').map(function (s) {
+      s = s.trim(); var n = parseFloat(s); if (isNaN(n)) return s;
+      return Math.round((/ms$/.test(s) ? n : n * 1000) / 2) + 'ms';
+    }).join(', ');
+  }
+  function passe(regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i];
+      if (r.style) PROPS.forEach(function (p) { var v = r.style[p]; if (v && /\d/.test(v) && !/var\(/.test(v)) r.style[p] = moitie(v); });
+      if (r.cssRules && r.cssRules.length && !r.style) passe(r.cssRules);
+    }
+  }
+  for (var j = 0; j < document.styleSheets.length; j++) { try { passe(document.styleSheets[j].cssRules); } catch (e) {} }
 })();

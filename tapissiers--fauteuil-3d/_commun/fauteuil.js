@@ -1,3 +1,20 @@
+/* 10/12 nuit, passe éclair : au téléphone (moins de 700 px), fondus et animations CSS deux fois plus rapides (délais compris). */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches || !Element.prototype.getAnimations) return;
+  function vite(e) {
+    var nom = e.propertyName || e.animationName, ps = e.pseudoElement || '';
+    e.target.getAnimations({ subtree: true }).forEach(function (a) {
+      var ef = a.effect;
+      if (a.__vite || !ef || ef.target !== e.target || (ef.pseudoElement || '') !== ps) return;
+      if ((a.transitionProperty || a.animationName) !== nom) return;
+      if (ef.getTiming && ef.getTiming().iterations === Infinity) return;
+      a.__vite = 1; a.playbackRate = 2;
+    });
+  }
+  document.addEventListener('transitionrun', vite, true);
+  document.addEventListener('animationstart', vite, true);
+})();
+
 /* Tapissiers, DA 3D « Le fauteuil » (04/12/2026). Écrit toute la page à partir de window.FICHE (script classique).
    Un cabriolet Louis XV en 3D (scene.js, module ES : la page doit être servie en http ; en file:// ou sans WebGL, une
    photo prend le relais) est le fil du site : au défilement de l'accueil il se défait couche par couche, puis se refait ;

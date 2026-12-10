@@ -411,3 +411,13 @@ html[data-palette="tenmoku"] .pi-plus li { border-color: rgba(239, 230, 218, 0.2
 
 /* 10/12 : apparitions au défilement un peu plus lentes, pour qu on en profite */
 .arrive { transition: opacity 1.25s var(--dur), transform 1.45s var(--dur); }
+
+/* 10/12 nuit : au téléphone, fondus et apparitions environ deux fois plus courts */
+@media (max-width: 700px) {
+  .arrive { transition-duration: .6s, .7s; }
+  .ph.arrive { transition-duration: .5s, .65s; }
+  .ph img { transition-duration: .8s; }
+  .tete, .apercu { transition-duration: .4s; }
+  .plaque.monte { transition-duration: .4s; }
+  .plaque.part { transition-duration: .45s; }
+}

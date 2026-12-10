@@ -40,6 +40,9 @@
 
   /* ---------------- les photos : celles du prospect d'abord, Pexels ensuite ---------------- */
   var PH = F.ph || {};
+  /* 10/12 nuit : clichés de banque d'images (pousse dans les mains, cartes vierges à plat) remplacés */
+  var REMPLACE = { 'arbre-01': 'arbre-03', 'papeterie-03': 'ecriture-04' };
+  Object.keys(PH).forEach(function (k) { if (REMPLACE[PH[k]]) PH[k] = REMPLACE[PH[k]]; });
   var VOS = (F.vos || []).slice();
   var ORDRE_VOS = ['hero', 'spe-mariage', 'hero2', 'm7', 'm2', 'definition', 'saison', 'm8', 'spe2-mariage', 'm1', 'm4', 'chap2', 'invit', 'm5', 'faq'];
   var AUX_VOS = {};
@@ -861,4 +864,24 @@
   function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
   function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* téléphone (10/12 nuit) : sous 700 px, fondus et animations deux fois plus courts */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(max-width: 700px)').matches) return;
+  var PROPS = ['transitionDuration', 'transitionDelay', 'animationDuration', 'animationDelay'];
+  function moitie(v) {
+    return v.split(',').map(function (s) {
+      s = s.trim(); var n = parseFloat(s); if (isNaN(n)) return s;
+      return Math.round((/ms$/.test(s) ? n : n * 1000) / 2) + 'ms';
+    }).join(', ');
+  }
+  function passe(regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i];
+      if (r.style) PROPS.forEach(function (p) { var v = r.style[p]; if (v && /\d/.test(v) && !/var\(/.test(v)) r.style[p] = moitie(v); });
+      if (r.cssRules && r.cssRules.length && !r.style) passe(r.cssRules);
+    }
+  }
+  for (var j = 0; j < document.styleSheets.length; j++) { try { passe(document.styleSheets[j].cssRules); } catch (e) {} }
 })();

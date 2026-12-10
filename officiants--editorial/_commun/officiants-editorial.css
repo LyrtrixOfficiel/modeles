@@ -598,3 +598,6 @@ html.ouverture .heros .h-titre{visibility:hidden}
   .cadre-vide{aspect-ratio:4/3}
   .t.enorme{font-size:clamp(46px,13vw,80px)}
 }
+
+/* 10/12 nuit : au téléphone, le sous-titre de la marque passait en « … » ; il revient à la ligne, plus serré */
+@media (max-width: 700px) { .marque small { white-space: normal; overflow: visible; text-overflow: clip; letter-spacing: .14em; font-size: 9px; } }

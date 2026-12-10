@@ -775,3 +775,24 @@ html.ouverture body { overflow: hidden; }
 
 /* passe 10/12 (2) : apparitions au défilement un peu plus lentes */
 .monte { transition: opacity 1s, transform 1.2s var(--sortie); }
+
+/* 10/12 nuit, passe éclair : au téléphone, tracés, fondus et apparitions deux fois plus courts (durées seules, les enchaînements restent) */
+@media (max-width: 700px) {
+  .etq { transition-duration: .4s; transition-delay: .45s; }
+  .teintes path { transition-duration: .45s, .5s; transition-delay: .4s, 0s; }
+  .pl.vu .tr, .pl.trace .tr, .cq.pose .tr, .ar-svg.vu .tr, .co-d.vu .tr { transition-duration: .75s; }
+  .pl-heros .pl-ph { transition-duration: .6s; }
+  .pl-heros .pl-tr { transition-duration: .5s; }
+  .pl-heros.reduit .tr { transition-duration: .75s, .3s; }
+  .pl-leg.actif .tr:not(.on) { transition-duration: .4s, .75s; }
+  .heros .h-k, .heros .h-p, .heros .h-cta, .heros .hc, .heros .h-cart { transition-duration: .4s, .45s; }
+  .entre .heros .h-p, .entre .heros .hc { transition-delay: .22s; }
+  .entre .heros .h-cta { transition-delay: .3s; }
+  .entre .heros .h-cart { transition-delay: .6s; }
+  .cote i { transition-duration: .55s; transition-delay: .1s; }
+  .cote b { transition-duration: .3s; transition-delay: .45s; }
+  .ph img { transition-duration: .8s; }
+  .cadre .ph { transition-duration: .55s; }
+  .m > span { transition-duration: .5s; }
+  .monte { transition-duration: .4s, .5s; }
+}

@@ -506,3 +506,6 @@ html.calme .attente-cit { opacity: .55; }
   .moment-photo { height: 40vh; }
   .appel { padding: 8vh 22px; }
 }
+
+/* 10/12 nuit : sur telephone, le sous-titre de la marque passe a la ligne au lieu d etre coupe par des points de suspension. */
+@media (max-width: 700px) { .marque-sous { white-space: normal; overflow: visible; text-overflow: clip; max-width: 52vw; } }

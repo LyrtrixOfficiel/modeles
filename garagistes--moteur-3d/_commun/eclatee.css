@@ -446,3 +446,28 @@ html.js .ph.vu:not(.vide)::before { animation: ph-trace 1.3s cubic-bezier(.65,0,
 @keyframes ph-trace { 0% { opacity: 1; left: 0; } 92% { opacity: 1; left: calc(100% - 3px); } 100% { opacity: 0; left: calc(100% - 3px); } }
 html.calme .ph img { clip-path: none !important; transform: none !important; transition: none !important; }
 html.calme .ph::before { display: none; }
+
+
+/* 10/12 nuit, passe éclair : téléphone, fondus et animations deux fois plus courts sous 700 px */
+@media (max-width: 700px) {
+  .bt { transition: background .1s, color .1s, transform .1s; }
+  .bt .fl, .lien .fl { transition: transform .125s; }
+  .chip { transition: background .1s, color .1s; }
+  #scene { transition: opacity .4s; }
+  .rep { transition: opacity .175s; }
+  .nav a { transition: background .1s, color .1s; }
+  .bt-menu i { transition: transform .15s; }
+  .menu { transition: transform .16s cubic-bezier(.7,0,.2,1); }
+  html.js .col, html.js .ph, html.js .faits > div, html.js details { transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+  .h-aide::before { animation: aide 1.2s cubic-bezier(.6,0,.2,1) infinite; }
+  .voir.anim li { animation: coche .25s calc(var(--i) * .07s + .1s) forwards; }
+  .nm-l { transition: background .1s; }
+  .nf, .pf { animation: monte .225s cubic-bezier(.2,.7,.2,1); }
+  .km-l li { animation: monte .2s; }
+  summary::after { transition: transform .125s; }
+  .heros .h-txt, .heros .h-carte { transition: opacity .4s cubic-bezier(.2,.7,.2,1), translate .45s cubic-bezier(.2,.7,.2,1); }
+  .planche.entre { transition: transform .28s cubic-bezier(.75,0,.25,1); }
+  .planche.sort { transition: transform .31s cubic-bezier(.75,0,.25,1); }
+  html.js .ph:not(.vide) img { transition: clip-path .65s cubic-bezier(.65,0,.25,1) .075s, transform .9s cubic-bezier(.2,.7,.2,1) .075s; }
+  html.js .ph.vu:not(.vide)::before { animation: ph-trace .65s cubic-bezier(.65,0,.25,1) .075s; }
+}

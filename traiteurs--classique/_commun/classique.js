@@ -82,7 +82,7 @@
   };
   var CHAP = [
     { id: 'veille', nom: 'La veille', heure: 'La veille, l’après-midi', s: 'd-veille', s2: 'd-veille-2',
-      p: 'Les produits arrivent, les fonds et les sauces mijotent, les pâtes reposent. Tout ce qui gagne à attendre une nuit est préparé la veille, pour que le jour venu le temps aille au goût et au dressage.',
+      p: 'Les produits arrivent, les fonds et les sauces mijotent, les pâtes reposent. Tout ce qui gagne à attendre une nuit est préparé la veille, pour que le jour même on se consacre à la cuisson et au dressage.',
       g: 'Préparer, goûter, compter.' },
     { id: 'matin', nom: 'Le matin', heure: 'Le jour J, le matin', s: 'd-matin',
       p: 'Les tables sont montées, les nappes tombent droit, les verres sont comptés. L’office s’installe dans un coin du lieu : le froid, le chaud, le chemin des plateaux jusqu’aux invités.',

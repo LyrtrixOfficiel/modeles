@@ -316,7 +316,7 @@
     if (a('privatisation')) prest.push(['La salle pour vous', 'Toute la salle, rien que pour votre soirée.']);
     if (a('emporter')) prest.push(['À emporter', 'Les plats du jour, à emporter chez vous.']);
     if (a('fait-maison')) prest.push(['Fait maison', 'Tout est préparé ici, à partir de produits bruts.']);
-    h += '<section class="plein salle"><div class="enveloppe salle-g"><div class="salle-t"><p class="kick ap">La salle</p><h2 class="t2 titre-mots">' + mots('On vous attendait.') + '</h2><p class="texte ap">' + (DISP === 'c' && F.description ? e(TXT.salle) : 'Ici, quelques mots sur votre salle&nbsp;: le nombre de couverts, la terrasse, le coin au calme.') + '</p>' +
+    h += '<section class="plein salle"><div class="enveloppe salle-g"><div class="salle-t"><p class="kick ap">La salle</p><h2 class="t2 titre-mots">' + mots('Entrez, asseyez-vous.') + '</h2><p class="texte ap">' + (DISP === 'c' && F.description ? e(TXT.salle) : 'Ici, quelques mots sur votre salle&nbsp;: le nombre de couverts, la terrasse, le coin au calme.') + '</p>' +
       (prest.length ? '<ul class="prest">' + prest.map(function (p, i) { return '<li class="ap" style="--d:' + i + '"><b>' + p[0] + '</b><span>' + p[1] + '</span></li>'; }).join('') + '</ul>' : '') + '</div>' +
       photo(pS, 'La salle', 'salle-p1 ap', '(max-width: 760px) 92vw, 46vw') + photo(pS2, 'Une table', 'salle-p2 ap', '(max-width: 760px) 60vw, 22vw') + '</div></section>';
     // l'appel
@@ -375,7 +375,7 @@
     var soir = null;
     if (HOR) HOR.forEach(function (j) { j.forEach(function (r) { if (service(r) === 'soir' && !soir) soir = r; }); });
     var h = plan('', 'soir', { heure: 0.25, h: '220vh', cls: 'entree-page soir-p', reperes: repere('bougie', { heure: 1, top: '62%' }) },
-      moment('19 h 30, on allume la bougie.') + '<h1 class="t1 titre-mots">' + mots('Sans se presser.') + '</h1><p class="chapo ap">' + e(TXT.soir) + '</p>' +
+      moment('19 h 30, on allume la bougie.') + '<h1 class="t1 titre-mots">' + mots('Le soir, à table.') + '</h1><p class="chapo ap">' + e(TXT.soir) + '</p>' +
       '<p class="petit ap">' + (HOR ? (soir ? 'Le dîner : ' + nbsp(plage(soir)) + '.' : 'Pas de service le soir : la maison vous reçoit à midi.') : 'Ici, vos horaires du soir.') + '</p>');
     var s1 = prendre('soirA', 'haut'), s2 = prendre('soirB'), s3 = prendre('soirC', 'haut');
     h += '<section class="plein soirees"><div class="enveloppe so-g">' + photo(s1, 'Un dîner', 'so-p1 ap', '(max-width: 760px) 92vw, 30vw') + photo(s2, 'La salle le soir', 'so-p2 ap', '(max-width: 760px) 92vw, 40vw') +
@@ -444,7 +444,7 @@
       '<p class="plait">Cette maquette vous plaît ? Répondez simplement au message.</p></div></div></footer>';
   }
   var corps = '<div id="scene" aria-hidden="true"></div><div class="repli" aria-hidden="true">' + img(PH.repli || PH.salle, '', '100vw') + '</div>' +
-    '<div class="apercu"><p>Aperçu préparé pour ' + e(NOM) + ' : textes, photos, couleurs, pages, tout se modifie selon vos goûts.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>' +
+    '<div class="apercu"><p>Aperçu préparé pour ' + e(NOM) + '. Tout se modifie selon vos goûts.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>' +
     '<header class="tete" id="tete"><a class="tete-nom" href="#table" data-page="table"><b>' + e(NOM) + '</b><span>' + e(LIGNE) + '</span></a>' +
     '<nav class="tete-nav" aria-label="Pages">' + PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page="' + p[0] + '">' + p[1] + '</a>'; }).join('') + '</nav>' +
     '<a class="bt plein-bt tete-r" href="#reserver" data-page="reserver">Réserver</a><button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu">Menu</button></header>' +

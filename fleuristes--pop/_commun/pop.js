@@ -414,7 +414,7 @@
       return '<button type="button" class="r-f" data-k="' + f.k + '" aria-label="Poser : ' + e(f.e) + '"><span class="r-im"><img src="../_commun/fleurs/' + f.k + '-500.webp" alt="" loading="lazy" decoding="async"></span><span class="r-n">' + e(f.e) + '</span></button>';
     }).join('');
   }
-  var OCC_MOT = { deuil: 'Pour un deuil : des fleurs blanches et du feuillage, tout en douceur.', mariage: 'Pour un mariage : du blanc, de l’ivoire et du poudré.',
+  var OCC_MOT = { deuil: 'Pour un deuil : des fleurs blanches et du feuillage, sans couleur vive.', mariage: 'Pour un mariage : du blanc, de l’ivoire et du poudré.',
     amour: 'Pour dire je t’aime : les roses rouges d’abord.', naissance: 'Pour une naissance : des tons doux et pastel d’abord.' };
   var OCC_CARTE = { offrir: 'Avec toute mon amitié', anniv: 'Joyeux anniversaire, Maman !', amour: 'Je t’aime', merci: 'Merci pour tout !', naissance: 'Bienvenue au monde !',
     maison: '', mariage: '', deuil: 'Avec toute notre affection' };

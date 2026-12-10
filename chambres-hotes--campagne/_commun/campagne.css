@@ -878,3 +878,15 @@ html.ov-charge .ov-plat { transform: scale(1); }
 /* 10/12 : dans une planche étroite (Autour, « en chemin »), la légende passe à la ligne au lieu de sortir de l'écran */
 .ph figcaption { flex-wrap: wrap; row-gap: 3px; column-gap: 10px; }
 .ph figcaption small { margin-left: auto; }
+
+/* 10/12 nuit : au téléphone, apparitions deux fois plus courtes */
+@media (max-width: 700px) {
+  html.js:not(.calme):not(.fixe) .mots .m > span { transition-duration: .55s; transition-delay: calc(var(--i) * 17ms + 30ms); }
+  html.js:not(.calme):not(.fixe) .rv { transition-duration: .45s, .55s; transition-delay: calc(var(--i, 0) * 45ms); }
+  html.js:not(.calme):not(.fixe) .rvp .ph-in { transition-duration: .6s; }
+  html.js:not(.calme):not(.fixe) .rvp .ph-in img { transition-duration: .9s; }
+}
+/* 10/12 nuit : au téléphone, le nom du gîte passe sur deux lignes au lieu d'être coupé par « … » */
+@media (max-width: 700px) {
+  .marque b { white-space: normal; font-size: 18px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}

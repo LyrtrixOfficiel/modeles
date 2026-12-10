@@ -376,3 +376,13 @@ div.mots { font-family: var(--ft); font-style: normal; font-size: 18px; }
 /* 10/12 : la FAQ glisse (hauteur animée en JS), sans saut de marge */
 .fl details { overflow: hidden; }
 .fl details.ferme summary::before { transform: none; }
+
+/* 10/12 nuit : plus de petit rond décoratif devant l'indice « Passez la main sur la photo » */
+.hi-o { display: none; }
+/* 10/12 nuit : au téléphone, fondus deux fois plus courts */
+@media (max-width: 700px) {
+  .js .ap { transition-duration: .7s, .9s; }
+  .chauffe img { transition-duration: 1.6s, 1.8s; }
+  .js .h-photo img { transition-duration: 1.2s; }
+  .js .h-nom .lt { transition-duration: .8s, 1s, .8s; transition-delay: calc(var(--i) * 28ms + .1s); }
+}

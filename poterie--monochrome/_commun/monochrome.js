@@ -323,7 +323,7 @@
   var S = SAISONS[MOIS];
   var sAller = S[3] === 'offrir' ? 'offrir' : 'venir';
   html += '<div class="bloc inverse"><div class="saison"><div class="gauche" data-r><p class="etiq"><span class="n">D</span>En ce moment : ' + NOMS_MOIS[MOIS - 1] + '</p><h2 class="sous">' + S[0] + '</h2><p class="chapeau">' + S[1] + '</p><div class="boutons" style="margin-top:26px"><a class="bt" href="#' + sAller + '"' + (sAller === 'venir' ? ' data-quoi="' + S[3] + '"' : '') + '>' + S[2] + '</a></div></div>' +
-    (noel ? '<div class="compte" data-r><span class="chiffre">' + noel + '</span><p class="etiq">jours avant Noël</p></div>' : img(illu((F.ph || {}).saison || 'cours-07'), 'Une séance à l’atelier')) + '</div></div>';
+    (noel ? '<div class="compte" data-r><span class="chiffre">' + noel + '</span><p class="etiq">jours avant Noël</p></div>' : img(illu((F.ph || {}).saison || 'cours-04'), 'Une séance à l’atelier')) + '</div></div>';
   html += '</section>';
 
   /* ----- II. Les pièces ----- */
@@ -430,7 +430,7 @@
     '<div class="chiffre" aria-live="off"><span id="four-t">20</span><small>°C</small></div>' +
     '<div class="bas"><div class="etape" id="four-etape"><h3 class="sous-petit">' + ETAPES[0][1] + '</h3><p>' + ETAPES[0][2] + '</p></div>' +
     '<div class="jauge"><div class="barre"></div><div class="plein" id="four-j"></div>' + [[20, '20 °C'], [600, '600'], [980, '980'], [1280, '1 280 °C']].map(function (j) { return '<span style="left:' + ((j[0] - 20) / 1260 * 100).toFixed(1) + '%">' + j[1] + '</span>'; }).join('') + '</div></div>' +
-    '<div class="feu-photo">' + img(illu((F.ph || {}).feu || 'matiere-08'), 'Des pièces sorties du four').replace(' data-r', '') + '</div></div></div>';
+    '<div class="feu-photo">' + img(illu((F.ph || {}).feu || 'pieces-15'), 'Des pièces sorties du four').replace(' data-r', '') + '</div></div></div>';
   var IMGS = [];
   while (proPris < PRO.length && IMGS.length < 8) IMGS.push(pro(proPris++));
   (F.images || []).forEach(function (k) { if (IMGS.length < 5) IMGS.push(illu(k)); });

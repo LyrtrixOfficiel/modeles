@@ -365,3 +365,36 @@ html.en-passage main, html.en-passage .pied { opacity: 0; }
 .bande .titre .mot:nth-child(6) { transition-delay: .35s; } .bande .titre .mot:nth-child(n+7) { transition-delay: .42s; }
 .fixe .photo img, .calme .photo img { clip-path: none !important; }
 .fixe .bande .titre .mot, .calme .bande .titre .mot { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+
+/* 10/12 nuit, passe éclair : téléphone, fondus et animations deux fois plus courts sous 700 px */
+@media (max-width: 700px) {
+  .bt { transition: background .125s, color .125s, transform .125s; }
+  .pastille { transition: background .1s, border-color .1s, color .1s; }
+  .menu { transition: opacity .175s, transform .175s; }
+  .menu.ouvert { transition: opacity .175s, transform .175s, visibility 0s; }
+  .menu:not(.ouvert) { transition: opacity .175s, transform .175s, visibility 0s .175s; }
+  main { transition: opacity .225s; }
+  .pied { transition: opacity .225s; }
+  .en-soir.ouvert i { animation: pouls 1.1s infinite; }
+  .jo-liste a { transition: background .125s, padding .125s; }
+  .jo-fl { transition: transform .125s; }
+  .passage.on { transition: transform .25s cubic-bezier(.3, .7, .2, 1); }
+  .passage.on.sort { transition: transform .35s cubic-bezier(.6, 0, .3, 1); }
+  .passage.on .pa-heure, .passage.on .pa-titre, .passage.on .pa-moment { animation: monte .35s .075s both cubic-bezier(.2, .7, .2, 1); }
+  .passage.on .pa-titre { animation-delay: .125s; }
+  .passage.on .pa-moment { animation-delay: .175s; }
+  .photo, .bande .titre, .bande .cap, .bande p, .jo-liste li, .ca-cat, .se-liste li, .vi-horaires li, .fe-dedans { transition: opacity .45s cubic-bezier(.2, .7, .2, 1), transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .photo img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .photo img { transition: clip-path .625s cubic-bezier(.65, 0, .25, 1), transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .ga-2 img, .vp-grille .photo:nth-child(2) img { transition-delay: .06s; }
+  .ga-3 img, .vp-grille .photo:nth-child(3) img { transition-delay: .12s; }
+  .ga-4 img, .vp-grille .photo:nth-child(4) img { transition-delay: .18s; }
+  .bande .titre .mot { transition: opacity .4s cubic-bezier(.2, .7, .2, 1), transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .bande .titre .mot:nth-child(2) { transition-delay: .035s; }
+  .bande .titre .mot:nth-child(3) { transition-delay: .07s; }
+  .bande .titre .mot:nth-child(4) { transition-delay: .105s; }
+  .bande .titre .mot:nth-child(5) { transition-delay: .14s; }
+  .bande .titre .mot:nth-child(6) { transition-delay: .175s; }
+  .bande .titre .mot:nth-child(n+7) { transition-delay: .21s; }
+}

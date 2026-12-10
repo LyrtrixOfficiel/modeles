@@ -421,3 +421,12 @@ html.chargement { overflow: hidden; }
 /* 10/12, seconde passe présentation : apparitions un peu plus posées, photos qui se dévoilent depuis leur forme */
 .js .monte { transition-duration: 1.15s, 1.3s; }
 .js .ph img { transition-duration: 1.2s, 1.9s; }
+
+/* 10/12 nuit : téléphone, apparitions et fondus deux fois plus courts */
+@media (max-width: 700px) {
+  .js .ph img { transition-duration: .5s, .8s; }
+  .js .monte { transition-duration: .45s, .5s; transition-delay: calc(var(--d, 0s) / 2); }
+  .js .ph.ombre img { transition-duration: .5s, .7s; }
+  .nd circle { transition-duration: .35s; }
+  .ruban.entre path { transition-duration: .4s; }
+}

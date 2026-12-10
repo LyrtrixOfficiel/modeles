@@ -618,3 +618,17 @@ html.calme .fl.penche img { animation: none; }
 /* 10/12 : un nom de fleur n'apparaît qu'une fois dans « Fleur après fleur » (deux anémones = une pastille) ; la mention « photo d'illustration » passe en bas à droite, une fleur posée sur le coin gauche la cachait au téléphone */
 .g-noms li.dbl { display: none; }
 .ph figcaption { left: auto; right: 22px; bottom: 14px; }
+
+/* 10/12 nuit : au téléphone, fondus et animations deux fois plus courts */
+@media (max-width: 700px) {
+  .ap { transition-duration: .6s, .7s; }
+  .ap.d1 { transition-delay: .08s; } .ap.d2 { transition-delay: .16s; } .ap.d3 { transition-delay: .24s; }
+  .lettres .le { transition-duration: .4s, .6s; }
+  .rv { transition-duration: .6s; }
+  .fl .fe { transition-duration: 1s; }
+  .dl2 .rv, .dl2 .ap { transition-duration: .8s !important; }
+  .calme-fl .fe { transition-duration: 1.3s, 1.5s !important; }
+  .s-fl .fe { transition-duration: .3s, .55s; }
+  .lum-p { transition-duration: .3s, .4s; }
+  .menu { transition-duration: .45s; }
+}

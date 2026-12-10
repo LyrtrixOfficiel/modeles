@@ -514,3 +514,10 @@ html.calme [data-rv] { opacity: 1; transform: none; transition: none; }
   .jours-r { grid-template-columns: repeat(3, 1fr); }
   .rubriques { gap: 1.4rem; }
 }
+
+/* 10/12 nuit : téléphone, apparitions et fondus deux fois plus courts */
+@media (max-width: 700px) {
+  [data-rv] { transition-duration: .5s, .6s; }
+  figure[data-rv] img, .cs-a img, .cs-b img, .cs-c img, .cs-d img { transition-duration: .7s; }
+  .menu { transition-duration: .4s; }
+}

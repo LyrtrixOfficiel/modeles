@@ -158,7 +158,7 @@
   var metierClair = '<p class="metier-clair rv"><b>' + e(metier) + '</b>' + (ville ? ' <span>' + e(aVille) + '</span>' : '') + '</p>';
 
   var accroche = F.accroche || ({
-    salon: 'Coupe, couleur, brushing : un salon lumineux où l’on prend le temps, et où l’on revient.',
+    salon: 'Coupe, couleur, brushing : un salon lumineux, à deux pas de chez vous.',
     mixte: 'Pour elle, pour lui, pour les enfants : le salon du quartier, où toute la famille a son fauteuil.',
     enfants: 'Une coupe dans la bonne humeur, des tout-petits aux ados, sans larmes et sans attendre des heures.',
     domicile: 'Coupe, couleur, brushing : le salon vient chez vous, avec tout le matériel, pour vous ou pour toute la famille.'
@@ -216,9 +216,9 @@
     domicile: 'Le salon vient <em>chez vous.</em>'
   }[type];
   var BIENV_P = {
-    salon: 'Un salon de quartier, c’est une porte qu’on pousse sans y penser, un fauteuil qui vous attend et quelqu’un qui se souvient de votre dernière couleur. On prend le temps de vous écouter avant de toucher à vos cheveux, et vous repartez avec une coiffure qui vous ressemble, facile à refaire chez vous.',
-    mixte: 'Une coupe pour elle, un dégradé pour lui, la frange du petit dernier : au salon, chacun a son fauteuil et son rendez-vous. On prend le temps d’écouter, de conseiller, et l’on repart avec une coupe facile à vivre.',
-    enfants: 'Le fauteuil qui monte, le miroir, le bruit de la tondeuse : pour un enfant, la première coupe est une aventure. On prend le temps de rassurer, on explique ce qu’on fait, et les parents repartent avec un enfant fier de sa nouvelle coupe.',
+    salon: 'Un salon de quartier, c’est une porte qu’on pousse sans y penser, un fauteuil qui vous attend et quelqu’un qui se souvient de votre dernière couleur. On vous demande ce que vous voulez avant de couper, et vous repartez avec une coiffure qui vous ressemble, facile à refaire chez vous.',
+    mixte: 'Une coupe pour elle, un dégradé pour lui, la frange du petit dernier : au salon, chacun a son fauteuil et son rendez-vous. On écoute, on conseille, et l’on repart avec une coupe facile à vivre.',
+    enfants: 'Le fauteuil qui monte, le miroir, le bruit de la tondeuse : pour un enfant, la première coupe est une aventure. On rassure, on explique chaque geste, et les parents repartent avec un enfant fier de sa nouvelle coupe.',
     domicile: 'Pas besoin de vous déplacer : ' + nous + ' arrive avec ciseaux, peignes, séchoir et serviettes. Une chaise près d’un point d’eau suffit. C’est idéal pour les emplois du temps serrés, les personnes qui sortent peu et les familles nombreuses.'
   }[type].replace('<em>', '');
   var signature = prenom ? '<p class="signe rv"><span class="lettrage">' + e(prenom) + '</span>' + (F.creation ? '<small>depuis ' + e(F.creation) + '</small>' : '') + '</p>' : (F.creation ? '<p class="signe rv"><small>Depuis ' + e(F.creation) + '</small></p>' : '');
@@ -227,7 +227,7 @@
     (F.description ? '' : '<p class="note-ici rv">' + ici('Ici, quelques mots sur vous, votre salon et votre façon de travailler.') + '</p>') + '</div>' +
     '<div class="bv-ph">' + photo('bienvenue', 'arche', 'bv-a', '(max-width: 760px) 90vw, 34vw', 'L’intérieur d’un salon de coiffure') + miroir('miroir3', 'bv-mi', '(max-width: 760px) 40vw, 14vw', '') + '</div></div></section>';
 
-  var QUI_TXT = { femme: 'Coupe, brushing, couleur, soin : on prend le temps qu’il faut.', homme: 'Ciseaux, tondeuse, barbe : une coupe nette, vite et bien faite.', enfant: 'Une coupe en douceur, des tout-petits aux ados.' };
+  var QUI_TXT = { femme: 'Coupe, brushing, couleur, soin, sur rendez-vous.', homme: 'Ciseaux, tondeuse, barbe : une coupe nette, vite et bien faite.', enfant: 'Une coupe en douceur, des tout-petits aux ados.' };
   var QUI_PH = { femme: 'p-femme', homme: 'p-homme', enfant: 'p-enfant' };
   var familleListe = QUI.length > 1 ? QUI : QUI.concat(presta.filter(function (k) { return k !== QUI[0][0] && ['couleur', 'balayage', 'chignon', 'lissage', 'barbe'].indexOf(k) >= 0; }).slice(0, 2).map(function (k) { return [k, P[k].titre, P[k].titre]; }));
   var famille = '<section class="famille" id="famille"><div class="mur"><i class="soleil s2" aria-hidden="true"></i><div class="fa-tete">' + sur('Pour qui ?') +
@@ -306,7 +306,7 @@
     ['m-accueil', 'On convient d’un moment', 'Un message ou un appel suffit : vous dites ce que vous voulez, je propose un créneau. Je vous confirme le jour et l’heure la veille.'],
     ['m-shampoing', 'J’arrive avec tout', 'Ciseaux, peignes, séchoir, cape et serviettes propres. Il me faut seulement une chaise, un point d’eau et une prise.'],
     ['m-coupe', 'La coupe, chez vous', 'Dans la cuisine ou la salle de bains, à la lumière du jour. Toute la famille peut passer à son tour.'],
-    ['m-coiffage', 'Je repars, tout est propre', 'Les cheveux sont balayés, le matériel rangé. Il ne reste que la nouvelle coupe.']
+    ['m-coiffage', 'Je repars', 'Un coup de miroir sur la nuque, on règle, et l’on fixe le prochain rendez-vous si vous voulez.']
   ] : [
     ['m-accueil', 'On vous accueille', 'Le manteau au portemanteau, un fauteuil près de la vitrine. On regarde vos cheveux et on parle de ce que vous voulez avant de commencer.'],
     ['m-shampoing', 'Le shampoing', 'Au bac, la tête bien calée, l’eau à la bonne température. C’est souvent le moment préféré des clients.'],

@@ -476,7 +476,7 @@
       if (!x.isIntersecting) return;
       var t = x.target;
       if (/\b(monte|kicker|ph|rs-i)\b/.test(t.className) && !t.closest('.heros')) {
-        t.style.transitionDelay = Math.min(k * 0.11, 0.55) + 's'; k++;
+        t.style.transitionDelay = Math.min(k * 0.11, 0.55) * (innerWidth < 700 ? .5 : 1) + 's'; k++;
         setTimeout(function () { t.style.transitionDelay = ''; }, 2200);
       }
       t.classList.add('vu'); vigie.unobserve(t);

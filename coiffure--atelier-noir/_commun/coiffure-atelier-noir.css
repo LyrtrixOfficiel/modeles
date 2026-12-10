@@ -580,3 +580,46 @@ html.calme .masque img { transform: none !important; }
   .edito:has(+ .ms) .ed-geant { margin-bottom: -.4em; position: relative; pointer-events: none; }
   .edito + .ms { padding-top: 0; }
 }
+
+
+/* 10/12 nuit, passe éclair : téléphone, fondus et animations deux fois plus courts sous 700 px */
+@media (max-width: 700px) {
+  .mi { transition: transform .65s cubic-bezier(.2, .8, .15, 1); }
+  .rv:not(.t) { transition: opacity .6s ease, transform .7s cubic-bezier(.2, .8, .15, 1); }
+  .masque img { transition: clip-path .725s cubic-bezier(.75, 0, .2, 1), transform 1.05s cubic-bezier(.2, .7, .15, 1); }
+  .bt { transition: background .15s, color .15s, border-color .15s, transform .15s; }
+  .tete { transition: box-shadow .2s; }
+  .nav a::after { transition: transform .225s cubic-bezier(.7, 0, .2, 1); }
+  .kz { transition: opacity .15s; }
+  .menu { transition: clip-path .25s cubic-bezier(.75, 0, .2, 1); }
+  .volet.entre { transition: clip-path .4s cubic-bezier(.75, 0, .2, 1); }
+  .volet.entre.sort { transition: clip-path .425s cubic-bezier(.75, 0, .2, 1); }
+  .volet-c { transition: transform .8s cubic-bezier(.2, .8, .15, 1); }
+  .ouv-n { transition: opacity .125s; }
+  .ouv-l { transition: opacity .2s .075s; }
+  .nli { transition: transform .6s cubic-bezier(.2, .8, .15, 1); }
+  .nl + .nl .nli { transition-delay: .06s; }
+  .heros .rv { transition-delay: .25s; }
+  .heros .bts.rv { transition-delay: .325s; }
+  .couv-l b { transition: color .15s; }
+  .heros .masque img { transition-delay: .1s; }
+  .hb-mos .masque:nth-child(2) img { transition-delay: .2s; }
+  .hb-mos .masque:nth-child(3) img { transition-delay: .3s; }
+  .som-t { transition: transform .25s cubic-bezier(.2, .8, .15, 1), color .15s; }
+  .som-ph .sp { transition: clip-path .375s cubic-bezier(.75, 0, .2, 1); }
+  .som-ph img { transition: transform .65s cubic-bezier(.2, .7, .15, 1); }
+  .ct-nav a { transition: background .15s, color .15s; }
+  .ct-t { transition: transform .5s cubic-bezier(.2, .8, .15, 1), opacity .4s; }
+  .ct-stick .cf { transition: clip-path .4s cubic-bezier(.75, 0, .2, 1); }
+  .ct-stick img { transition: transform .7s cubic-bezier(.2, .7, .15, 1); }
+  .gs-v { transition: transform .7s cubic-bezier(.2, .8, .15, 1), opacity .5s; }
+  .coul-ph img.cl { transition: clip-path .95s .55s cubic-bezier(.75, 0, .2, 1), transform .85s cubic-bezier(.2, .7, .15, 1); }
+  .ig-h { transition: transform .3s cubic-bezier(.2, .8, .15, 1); }
+  .pu { transition: background .125s, color .125s, border-color .125s, transform .125s; }
+  .jr { transition: background .125s, color .125s, border-color .125s; }
+  .lg-sous { transition: transform .275s cubic-bezier(.2, .8, .15, 1); }
+  .lg-trait { transition: transform .275s cubic-bezier(.2, .8, .15, 1); }
+  .faq summary::after { transition: transform .2s cubic-bezier(.2, .8, .15, 1); }
+  .kzp { transition: opacity .15s; }
+  html.calme *, html.calme *::before, html.calme *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+}

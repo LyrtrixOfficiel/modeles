@@ -319,7 +319,7 @@
   var deuil =
     '<section class="deuil-t bloc"><div class="l deuil-g">' + cadre(tire('deuil', 0), 'rv', '(max-width: 900px) 100vw, 46vw') +
       '<div class="deuil-col"><p class="kick maj ap"><b>Deuil</b></p><h1 class="t titre-p lettres">Dire <em>au revoir</em></h1>' +
-      '<p class="chapeau ap d1" style="margin-top:26px">Des fleurs pour accompagner, pour remercier, pour se souvenir. Appelez&nbsp;: on prend le temps de vous écouter et de vous conseiller.</p>' +
+      '<p class="chapeau ap d1" style="margin-top:26px">Des fleurs pour accompagner, pour remercier, pour se souvenir. Appelez&nbsp;: dites-nous l’occasion et votre budget, on vous propose un bouquet.</p>' +
       '<ul class="compos">' + COMPOS.map(function (x, i) { return '<li class="ap d' + (i % 3) + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ul>' +
       '<p class="p ap">Les fleurs peuvent être portées au funérarium, à l’église, au cimetière ou chez la famille, avec un ruban et quelques mots.</p>' +
       '<p class="p ap">' + ici('Ici, les communes et les délais de livraison') + '</p>' +

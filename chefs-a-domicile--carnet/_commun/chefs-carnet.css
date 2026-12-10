@@ -565,3 +565,22 @@ html.ouverture .heros :is(.h-metier,.h-mots,.h-cuisine,.boutons,.h-marche,.h-jou
 .js .rv>*{transition:opacity 1.15s cubic-bezier(.2,.7,.2,1),transform 1.25s cubic-bezier(.2,.7,.2,1)}
 .js .rv>*:nth-child(2){transition-delay:.16s}.js .rv>*:nth-child(3){transition-delay:.32s}
 .js .rv>.marge{transition-delay:.7s}
+/* 10/12 nuit, passe éclair : au téléphone, apparitions, tracés et écriture deux fois plus courts */
+@media (max-width:700px){
+.js .rv>*{transition-duration:.55s,.6s}
+.js .rv>*:nth-child(2){transition-delay:.08s}.js .rv>*:nth-child(3){transition-delay:.16s}
+.js .rv>.marge{transition-delay:.35s}
+.heros :is(.h-metier,.h-mots,.h-cuisine,.boutons,.h-marche,.h-jour,.folio,.cq-titre){transition-duration:.4s,.45s}
+.trace svg{transition-duration:.4s;transition-delay:.18s}
+.collee{transition-duration:.4s,.5s}
+.croquis path.en{transition-duration:.45s;transition-delay:calc(var(--d,0s) / 2)}
+.cq-photo{transition-duration:.65s,.25s;transition-delay:1.05s,1.05s}
+.cq-photo.rect{transition-duration:.4s,.5s}
+.cq-note i{transition-duration:.07s;transition-delay:calc(var(--d,0s) / 2 + var(--i) * .022s)}
+.ecrit i{animation-duration:.06s;animation-delay:calc(var(--i) * .015s)}
+.ingr path,.coche path,.lm-col path{transition-duration:.25s}
+.marge path{transition-duration:.4s;transition-delay:.5s}
+.f-l,.f-ombre{transition-duration:.6s}
+.pli-ombre.go{animation-duration:.6s}
+.am-feuille.feuillette{animation-duration:.3s}
+}

@@ -1,3 +1,32 @@
+/* 10/12 nuit : au telephone (moins de 700 px), fondus, apparitions et delais deux fois plus courts.
+   Les boucles infinies (ambiance) ne sont pas touchees. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  var moitie = function (v) {
+    return v.split(',').map(function (t) {
+      t = t.trim(); var n = parseFloat(t);
+      if (isNaN(n) || n === 0) return t;
+      return /ms$/.test(t) ? (n / 2) + 'ms' : (n / 2) + 's';
+    }).join(', ');
+  };
+  var parcourt = function (regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i], s = r.style;
+      if (r.cssRules && r.cssRules.length) { try { parcourt(r.cssRules); } catch (e) {} }
+      if (!s || r.type === 8) continue;
+      if (s.transitionDuration) s.transitionDuration = moitie(s.transitionDuration);
+      if (s.transitionDelay) s.transitionDelay = moitie(s.transitionDelay);
+      if (s.animationDuration && !/infinite/.test(s.animationIterationCount || '')) {
+        s.animationDuration = moitie(s.animationDuration);
+        if (s.animationDelay) s.animationDelay = moitie(s.animationDelay);
+      }
+    }
+  };
+  for (var k = 0; k < document.styleSheets.length; k++) {
+    try { parcourt(document.styleSheets[k].cssRules); } catch (e) {}
+  }
+})();
+
 /* Famille « paysagistes, DA Le jardin vivant » (3D, 04/12/2026). Écrit toute la maquette à partir de window.FICHE (voir
    _outils/generer.py) autour de la scène 3D de _commun/jardin-scene.js.
    L'idée : un jardin français en 3D temps réel. L'herbe ondule au vent et se couche sous la main (souris ou doigt), les

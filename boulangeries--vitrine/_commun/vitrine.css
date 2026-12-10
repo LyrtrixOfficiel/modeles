@@ -620,3 +620,19 @@ html:not(.js) .ph::after { display: none; }
 
 /* 10/12 : « Aujourd'hui » ne passe plus sur les horaires du jour (il suit le texte au lieu d'être posé en bas) */
 .sm-l li i { position: static; margin-top: auto; padding-top: 8px; }
+
+/* 10/12 nuit, passe éclair : au téléphone, arrivées et fondus deux fois plus courts */
+@media (max-width: 700px) {
+  .js .monte, .js .kicker { transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .js .prod { transition: opacity .35s, transform .52s cubic-bezier(.2,.9,.25,1.25); }
+  .js .tm .m { transition: opacity .35s calc(var(--i) * 40ms), transform .5s cubic-bezier(.2,.9,.25,1.2) calc(var(--i) * 40ms); }
+  .js .nom .m { transition: opacity .3s calc(.08s + var(--i) * 45ms), transform .45s cubic-bezier(.2,.9,.25,1.25) calc(.08s + var(--i) * 45ms); }
+  .js .sm-l li { transition-duration: .45s; }
+  .js .sa-p .sa-i { transition: transform .5s cubic-bezier(.2,.9,.25,1.3), opacity .3s; }
+  .ch-l .ph::after, .ga-g .ph::after { transition: transform .68s cubic-bezier(.7,0,.2,1) .1s; }
+  .ch-l .ph img, .ga-g .ph img { transition: transform .8s cubic-bezier(.2,.8,.2,1) .12s; }
+  .passage.entre .ps-et img { animation-duration: .5s; }
+  html.ouvre .heros .monte, html.ouvre.ouv-a .heros .monte { transition-delay: .28s; }
+}
+/* 10/12 nuit : au téléphone, la ligne « Boulangerie pâtisserie, Saumur » de l'en-tête passe à la ligne au lieu d'être coupée par « … » */
+@media (max-width: 700px) { .mq-m { white-space: normal; text-overflow: clip; line-height: 1.25; } }

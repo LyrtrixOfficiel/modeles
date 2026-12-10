@@ -65,7 +65,7 @@
     while ((m = re.exec(t || ''))) { var d = +m[1] * 60 + (+m[2] || 0), f = +m[3] * 60 + (+m[4] || 0); if (f <= d) f += 1440; r.push([d, f]); }
     return r;
   }
-  function hm(min) { min = ((min % 1440) + 1440) % 1440; var h = Math.floor(min / 60), m = min % 60; return h + ' h' + (m ? ' ' + (m < 10 ? '0' : '') + m : ''); }
+  function hm(min) { min = ((min % 1440) + 1440) % 1440; var h = Math.floor(min / 60), m = min % 60; return h + ' h' + (m ? ' ' + (m < 10 ? '0' : '') + m : ''); }
   var MAINTENANT = (function () {
     var m = /[?&]date=([0-9T:\-]+)/.exec(Q);
     if (m) { var d = new Date(m[1]); if (!isNaN(d)) return d; }
@@ -150,7 +150,7 @@
   function pFour() {
     var phrase = (TYPE === 'camion' ? 'Un camion, un four, et chaque soir sa place.' :
       TYPE === 'emporter' ? 'Vous choisissez, elle part au four, et vous la récupérez encore brûlante' + (a_('livraison') ? ', ou elle vient jusqu’à vous.' : '.') :
-        'Une pâte qui a pris son temps, un four qui chauffe fort, et une table qui vous attend' + (a_('emporter') ? ', ou une boîte pour l’emporter.' : '.'));
+        'Une pâte levée lentement, un four qui chauffe fort, et une table qui vous attend' + (a_('emporter') ? ', ou une boîte pour l’emporter.' : '.'));
     var h = '';
     var hero = '<p class="sur">' + e(metierAff) + '</p>' +
       '<h1 class="nom" aria-label="' + e(NOM) + '">' + NOM.split(' ').map(function (m, i) { return '<span class="mo"><span style="--i:' + i + '">' + e(m) + '</span></span>'; }).join(' ') + '</h1>' +

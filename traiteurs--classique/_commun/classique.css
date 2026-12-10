@@ -630,3 +630,20 @@ footer.generique { display: flow-root; }
 .rideau i:first-child { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accent) 55%, transparent); }
 .rideau b { color: var(--encre); }
 .rideau small { color: var(--accent); }
+
+/* 10/12 nuit, passe éclair : au téléphone, fondus et apparitions deux fois plus courts (durées seules, les enchaînements restent) */
+@media (max-width: 700px) {
+  .ap { transition-duration: .6s, .7s; }
+  .mots .mot > span { transition-duration: .5s, .6s; }
+  .cadre-ap { transition-duration: .9s; }
+  .cadre-ap img { transition-duration: 1.2s; }
+  .plan { transition-duration: 1s; }
+  .sous-titre span { transition-duration: .45s, .6s; }
+  .ouverture .entree > * { transition-duration: .7s, .8s; }
+  .salles .fond .photo { transition-duration: .8s; }
+  .chap .cadre2 { transition-duration: .8s; }
+  .chap .cadre2 img { transition-duration: 1.2s; }
+  .chap .texte > * { transition-duration: .6s, .7s; }
+  .simu .scene .photo { transition-duration: .7s; }
+  .simu .scene .photo img { transition-duration: .8s; }
+}

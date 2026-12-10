@@ -405,7 +405,7 @@ html.chargement .tete, html.chargement .apercu, html.chargement #p-table .nom { 
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .apercu { font-size: 11.5px; padding: 6px 16px; }
-  .apercu p { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .apercu p { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
   .tete { height: 60px; margin-bottom: -60px; gap: 14px; padding: 0 14px 0 18px; }
   .tete-nom b { font-size: calc(19px * var(--tz)); }
   .tete-nom span { font-size: 11px; }
@@ -493,3 +493,12 @@ html.chargement .tete, html.chargement .apercu, html.chargement #p-table .nom { 
 .ph.vu .ph-c, .vu > .ph-c { clip-path: inset(0 0 0 0); }
 .calme .ap { transform: none; }
 .calme .ph-c { clip-path: none; }
+
+/* 10/12 nuit : au téléphone, apparitions deux fois plus courtes */
+@media (max-width: 700px) {
+  #scene { transition-duration: .7s; }
+  .titre-mots .mo > span { transition-duration: .55s; transition-delay: calc(var(--i) * 40ms); }
+  .ap { transition-duration: .45s, .55s; transition-delay: calc(var(--d, 0) * 45ms + 60ms); }
+  .ph-c img, .mur-p img { transition-duration: .9s; }
+  .ph-c { transition-duration: .65s; }
+}

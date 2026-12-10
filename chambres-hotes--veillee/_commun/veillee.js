@@ -186,11 +186,11 @@
 
   /* les moments du soir (illustrés, puisqu'on ne sait pas ce que montrent les photos du propriétaire) */
   var SOIRS = [];
-  if (A_CHEM) SOIRS.push({ k: 'feu', t: 'Le coin du feu', p: px(PH.feu), txt: 'Cheminée ou poêle : on s’y assoit avec un livre, le bois craque, on ne regarde plus l’heure.', petit: 'Le bois, l’usage du feu : à préciser ' + PAR_HOTE + '.' });
+  if (A_CHEM) SOIRS.push({ k: 'feu', t: 'Le coin du feu', p: px(PH.feu), txt: 'Une cheminée ou un poêle dans la maison, pour les soirées froides.', petit: 'Le bois, l’usage du feu : à préciser ' + PAR_HOTE + '.' });
   if (A_TABLE) SOIRS.push({ k: 'table', t: 'La table d’hôtes', p: px(PH.table), txt: 'Dîner ici, à la table de la maison : il suffit de le dire dans votre demande.', petit: 'Le menu, les jours et le prix : à préciser ' + PAR_HOTE + '.' });
-  if (A_SPA) SOIRS.push({ k: 'bain', t: 'Le bain du soir', p: px(PH.bain), txt: 'Spa, jacuzzi ou sauna : le plus beau moment, c’est la nuit, quand tout le reste est éteint.', petit: 'Les horaires et l’accès : à préciser ' + PAR_HOTE + '.' });
-  if (A_JARDIN || A_TERRASSE) SOIRS.push({ k: 'dehors', t: A_JARDIN && !A_TERRASSE ? 'Le jardin, le soir' : 'La terrasse, le soir', p: px(PH.dehors), txt: 'Un dernier verre dehors quand il fait doux, les bruits de la nuit à la place de ceux de la ville.' });
-  if (SOIRS.length < 3) SOIRS.push({ k: 'salon', t: 'Lire, ne rien prévoir', p: px(PH.salon), txt: 'Une lampe, un fauteuil, un livre : ce qu’on n’a plus le temps de faire chez soi.' });
+  if (A_SPA) SOIRS.push({ k: 'bain', t: 'Le bain du soir', p: px(PH.bain), txt: 'Spa, jacuzzi ou sauna sur place, pour finir la journée au chaud.', petit: 'Les horaires et l’accès : à préciser ' + PAR_HOTE + '.' });
+  if (A_JARDIN || A_TERRASSE) SOIRS.push({ k: 'dehors', t: A_JARDIN && !A_TERRASSE ? 'Le jardin, le soir' : 'La terrasse, le soir', p: px(PH.dehors), txt: 'Dîner ou prendre un verre dehors les soirs d’été.' });
+  if (SOIRS.length < 3) SOIRS.push({ k: 'salon', t: 'Le salon, le soir', p: px(PH.salon), txt: 'Des fauteuils et de quoi lire pour les soirées à la maison.' });
   SOIRS.push({ k: 'ciel', t: 'Une vraie nuit', p: px(PH.ciel), txt: 'Loin des villes, la nuit est noire et silencieuse. Si le ciel est clair, on voit les étoiles depuis ' + M.ville + '.' });
 
   function stete(etiq, titre, droite) {
@@ -251,8 +251,8 @@
     var lieux = AUTOUR.slice(0, 4);
     var sMatin = '<section class="sec s-matin" data-ciel="aube"><div class="matin larg">' +
       '<div class="m-g">' + fig(px(PH.matin), 'monte', { sizes: '(max-width: 960px) 100vw, 44vw' }) + '</div>' +
-      '<div class="m-d"><p class="etiq monte">Le matin</p><h2 class="titre g2 monte ajuste" data-lignes="2">' + (CH ? 'Le petit-déjeuner, <em>compris</em>' : 'Le matin, <em>rien ne presse</em>') + '</h2>' +
-        '<p class="txt monte">' + (CH ? 'Il est servi à la maison. Ce qu’il y a sur la table (le pain, les confitures, les produits d’ici) : <span class="trou-mot">à raconter ' + e(PAR_HOTE) + '</span>.' : 'La cuisine, la terrasse, le temps de traîner : la maison est à vous, la journée peut attendre.') + '</p>' +
+      '<div class="m-d"><p class="etiq monte">Le matin</p><h2 class="titre g2 monte ajuste" data-lignes="2">' + (CH ? 'Le petit-déjeuner, <em>compris</em>' : 'Le matin, <em>la cuisine est à vous</em>') + '</h2>' +
+        '<p class="txt monte">' + (CH ? 'Il est servi à la maison. Ce qu’il y a sur la table (le pain, les confitures, les produits d’ici) : <span class="trou-mot">à raconter ' + e(PAR_HOTE) + '</span>.' : 'Vous préparez le petit-déjeuner dans la cuisine de la maison, à l’heure qui vous va.') + '</p>' +
         (lieux.length ? '<p class="etiq monte" style="margin-top:44px">Et pour la journée</p><ul class="lieux court">' + lieux.map(function (a) {
           return '<li class="monte"><span class="km">' + e(a[2]) + '<small>km</small></span><span class="n">' + e(nettoie(a[0])) + '</span></li>'; }).join('') + '</ul>' +
           '<div class="bts monte" style="margin-top:26px">' + lienPage('autour', 'Les alentours ' + FLECHE, 'lien') + '</div>' : '') +

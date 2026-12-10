@@ -1,3 +1,32 @@
+/* 10/12 nuit : au telephone (moins de 700 px), fondus, apparitions et delais deux fois plus courts.
+   Les boucles infinies (ambiance) ne sont pas touchees. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  var moitie = function (v) {
+    return v.split(',').map(function (t) {
+      t = t.trim(); var n = parseFloat(t);
+      if (isNaN(n) || n === 0) return t;
+      return /ms$/.test(t) ? (n / 2) + 'ms' : (n / 2) + 's';
+    }).join(', ');
+  };
+  var parcourt = function (regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i], s = r.style;
+      if (r.cssRules && r.cssRules.length) { try { parcourt(r.cssRules); } catch (e) {} }
+      if (!s || r.type === 8) continue;
+      if (s.transitionDuration) s.transitionDuration = moitie(s.transitionDuration);
+      if (s.transitionDelay) s.transitionDelay = moitie(s.transitionDelay);
+      if (s.animationDuration && !/infinite/.test(s.animationIterationCount || '')) {
+        s.animationDuration = moitie(s.animationDuration);
+        if (s.animationDelay) s.animationDelay = moitie(s.animationDelay);
+      }
+    }
+  };
+  for (var k = 0; k < document.styleSheets.length; k++) {
+    try { parcourt(document.styleSheets[k].cssRules); } catch (e) {}
+  }
+})();
+
 /* Chambres d'hôtes et gîtes, DA « La demeure » (Kazura, 05/12/2026). Sobre et classique.
    Le site est le livret d'une maison de famille de grande tenue, composé comme un beau livre :
    un filet d'encre trace le cadre du nom à l'ouverture ; la serpente (le papier de soie) se soulève d'une page à l'autre et sur chaque photo ;
@@ -260,7 +289,7 @@
         '</section>';
     }
     /* la citation, sur la page de garde */
-    var cit = CITATION && CITATION !== titreMot ? CITATION : (CH ? 'Une chambre, un petit-déjeuner, et tout le temps qu’il faut.' : 'Une maison à soi, et le pays tout autour.');
+    var cit = CITATION && CITATION !== titreMot ? CITATION : (CH ? 'Une chambre et le petit-déjeuner, réservés en direct.' : 'Une maison à soi, et le pays tout autour.');
     h += '<section class="garde"><div class="cadre">' + nomType('g-nt rv') + '<p class="garde-txt rv-mots">' + mots(cit) + '</p>' +
       (CITATION && CITATION !== titreMot ? '<p class="garde-sig">' + e(NOM) + ', en quelques mots</p>' : '') + '</div></section>';
     /* votre séjour ici */
@@ -303,7 +332,7 @@
   function pageChambres() {
     var t, chapo;
     if (CH) {
-      t = NCH > 1 && NOMBRES[NCH] ? cap(NOMBRES[NCH]) + ' chambres, un même soin.' : NCH === 1 ? 'Une chambre, et tout le soin de la maison.' : 'Une nuit à la maison.';   /* 10/12 : le titre ne répète plus l’onglet */
+      t = NCH > 1 && NOMBRES[NCH] ? cap(NOMBRES[NCH]) + ' chambres, à réserver en direct.' : NCH === 1 ? 'Une chambre, à réserver en direct.' : 'Une nuit à la maison.';   /* 10/12 : le titre ne répète plus l’onglet */
       chapo = 'Le petit-déjeuner est compris, le linge de maison fourni. Touchez le nom d’une chambre pour la voir.';
     } else {
       t = M.capa ? 'Une maison pour ' + (NOMBRESM[M.capa] || M.capa) + ' personnes.' : 'Une maison pour vous seuls.';

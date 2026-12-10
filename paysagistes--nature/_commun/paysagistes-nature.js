@@ -755,3 +755,22 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mesurerJournee(); if (lenis) lenis.resize(); });
   addEventListener('load', function () { mesurerJournee(); if (lenis) lenis.resize(); });
 })();
+
+/* 10/12 nuit, passe éclair : au téléphone (moins de 700 px), fondus et animations deux fois plus courts.
+   Chaque transition ou animation CSS qui démarre est jouée à vitesse double ; les animations en boucle ne bougent pas. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches || !document.addEventListener) return;
+  var accel = function (e) {
+    var el = e.target;
+    if (!el || !el.getAnimations) return;
+    el.getAnimations().forEach(function (a) {
+      if (a._vite) return;
+      var t = a.effect && a.effect.getTiming ? a.effect.getTiming() : null;
+      if (t && t.iterations === Infinity) return;
+      a._vite = 1;
+      a.playbackRate = a.playbackRate * 2;
+    });
+  };
+  document.addEventListener('transitionrun', accel, true);
+  document.addEventListener('animationstart', accel, true);
+})();

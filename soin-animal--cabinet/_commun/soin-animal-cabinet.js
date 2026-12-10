@@ -1,3 +1,31 @@
+/* 10/12 nuit : sur telephone (moins de 700 px), fondus et animations CSS deux fois plus courts. */
+(function () {
+  if (window.__demiDurees || !window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  window.__demiDurees = true;
+  var P = ['transitionDuration', 'transitionDelay', 'animationDuration', 'animationDelay'];
+  function moitie(v) { return String(v).split(',').map(function (s) { s = s.trim(); var n = parseFloat(s); if (isNaN(n) || n === 0) return s; return (n / 2) + (/ms$/.test(s) ? 'ms' : 's'); }).join(', '); }
+  function parcours(regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i];
+      if (r.style && r.type !== 8) { for (var j = 0; j < P.length; j++) { var v = r.style[P[j]]; if (v) r.style[P[j]] = moitie(v); } }
+      if (r.cssRules && r.cssRules.length && r.type !== 7) parcours(r.cssRules);
+    }
+  }
+  var bloque = false;
+  for (var k = 0; k < document.styleSheets.length; k++) { try { parcours(document.styleSheets[k].cssRules); } catch (x) { bloque = true; } }
+  if (!bloque) return;
+  /* Feuilles illisibles (ouverture en file://) : on raccourcit element par element, une fois la page construite. */
+  function parElements() {
+    var els = document.querySelectorAll('body *');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], cs = getComputedStyle(el);
+      if (/[1-9]/.test(cs.transitionDuration)) { el.style.transitionDuration = moitie(cs.transitionDuration); el.style.transitionDelay = moitie(cs.transitionDelay); }
+      if (cs.animationName !== 'none' && /[1-9]/.test(cs.animationDuration)) { el.style.animationDuration = moitie(cs.animationDuration); el.style.animationDelay = moitie(cs.animationDelay); }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(parElements, 0); });
+  else setTimeout(parElements, 0);
+})();
 /* Soin animal, DA « La main » (Kazura, 05/12/2026). Monochrome éditorial : une monographie de photographe consacrée à une séance.
    La page entière est écrite ici à partir de window.FICHE (voir _outils/generer.py). Script classique, s'ouvre aussi en file://.
    Le fil : regarder l'animal marcher (la planche contact et le crayon gras), poser la main, le laisser se reposer ; puis « Votre
@@ -377,7 +405,7 @@
     [['Combien de séances faut-il ?', 'Cela dépend de lui et de ce qui vous amène. Souvent une séance, parfois une deuxième quelques semaines plus tard ; je vous le dis honnêtement à la fin de la première.'],
      ['Faut-il prévenir mon vétérinaire ?', 'C’est toujours mieux. Pour une chute, une boiterie ou un changement brutal, il passe avant moi ; sinon, dites-lui simplement que vous me faites venir.'],
      ['Que dois-je préparer ?', (cheval ? 'Un endroit calme et un sol plat pour le voir marcher, l’animal propre et sec. ' : '') + (petit ? 'Chez vous, une pièce calme suffit ; il peut garder son panier près de lui.' : '')],
-     ['Et s’il est nerveux ?', 'On prend le temps. Je commence là où il accepte la main, et on s’arrête s’il le faut : une séance ne se force jamais.']].map(function (q) {
+     ['Et s’il est nerveux ?', 'Je commence là où il accepte la main, et on s’arrête s’il le faut : une séance ne se force jamais.']].map(function (q) {
       return '<details><summary>' + nb(q[0]) + '</summary><p>' + nb(q[1]) + '</p></details>';
     }).join('') + '</div></div></div></div>');
   h.push('</section>');

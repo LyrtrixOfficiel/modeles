@@ -644,3 +644,16 @@ html.chargement { overflow: hidden; }
 @keyframes partez-porte { from { clip-path: inset(22% 14% 0 14% round 999px 999px 0 0); } to { clip-path: inset(0 0 0 0 round 999px 999px 0 0); } }
 @keyframes partez-zoom { from { transform: scale(1.22); } to { transform: scale(1.02); } }
 .confies .lignes .colle { white-space: nowrap; }
+
+/* 10/12 nuit : au téléphone, fondus et animations deux fois plus courts */
+@media (max-width: 700px) {
+  .js [data-r] { transition-duration: .45s, .5s; }
+  .js [data-r="2"] { transition-delay: .06s; } .js [data-r="3"] { transition-delay: .12s; } .js [data-r="4"] { transition-delay: .18s; }
+  .js .ouvre { transition-duration: .65s; }
+  .js .ouvre img { transition-duration: .8s; }
+  .js .pastille { transition-duration: .55s; transition-delay: .12s; }
+  .case path { transition-duration: .35s; transition-delay: .15s; }
+  .lc .tx { transition-duration: .45s; }
+  .lc .ck path { transition-delay: .4s; }
+  html:not(.calme) .crochet.balance .pend { animation-duration: .8s; }
+}

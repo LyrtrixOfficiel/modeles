@@ -558,3 +558,36 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .t1 .ln, .t2 .ln { transition: transform 1.25s cubic-bezier(.2, .8, .2, 1), opacity .9s; }
 .t1 .ln + .ln, .t2 .ln + .ln { transition-delay: .16s; }
 .rv { transition: opacity 1s, transform 1.25s cubic-bezier(.2, .8, .2, 1); }
+
+
+/* 10/12 nuit, passe éclair : fondus et animations deux fois plus courts au téléphone */
+@media (max-width: 700px) {
+  .t1 .ln, .t2 .ln { transition: transform 0.5s cubic-bezier(.2, .8, .2, 1), opacity 0.35s; }
+  .rv { transition: opacity 0.4s, transform 0.5s cubic-bezier(.2, .8, .2, 1); }
+  .menu { transition: clip-path 0.25s cubic-bezier(.7, 0, .2, 1); }
+  .menu-in a:not(.bt) { transition: transform 0.3s calc(0.075s + var(--i) * 0.025s), opacity 0.3s calc(0.075s + var(--i) * 0.025s); }
+  .feuille.entre { transition: transform 0.28s cubic-bezier(.7, 0, .25, 1); }
+  .feuille.sort { transition: transform 0.3s cubic-bezier(.6, 0, .2, 1); }
+  .feuille.entre .f-c > * { animation: fMonte 0.25s 0.09s both cubic-bezier(.2, .8, .2, 1); }
+  .pl-in img { transition: clip-path 0.575s cubic-bezier(.75, 0, .2, 1) 0.2s, transform 0.9s cubic-bezier(.2, .7, .2, 1) 0.2s; }
+  .hach { transition: transform 0.275s cubic-bezier(.6, 0, .2, 1), opacity 0.25s 0.675s; }
+  /* les traits de construction : les bords de la photo prolongés */
+.tr { transition: transform 0.45s cubic-bezier(.6, 0, .2, 1); }
+  .cote i { transition: transform 0.4s cubic-bezier(.6, 0, .2, 1) 0.125s; }
+  .cote b { transition: opacity 0.25s 0.425s; }
+  /* le repère posé sur la matière */
+.rep { transition: opacity 0.25s 0.7s, transform 0.3s 0.7s; }
+  .nom .le { transition: transform 0.45s cubic-bezier(.2, .8, .2, 1) calc(0.125s + var(--i) * 0.016s), opacity 0.25s calc(0.125s + var(--i) * 0.016s), font-stretch 0.5s cubic-bezier(.2, .8, .2, 1) calc(0.125s + var(--i) * 0.016s); }
+  .ouvert .apercu, .ouvert .tete, .ouvert .h-kick, .ouvert .h-phr, .ouvert .h-bt, .ouvert .h-bas, .ouvert .page > section, .ouvert .pied, .ouvert .heros figcaption { transition: opacity 0.4s cubic-bezier(.2, .8, .2, 1), transform 0.45s cubic-bezier(.2, .8, .2, 1); }
+  .ouverture .heros .cote b { transition-delay: 0.45s; }
+  .ouverture .heros .pl-in img { transition: clip-path 0.475s cubic-bezier(.7, 0, .25, 1), transform 0.75s cubic-bezier(.2, .7, .2, 1); }
+  .heros.rempli .hach { transition: transform 0.275s cubic-bezier(.6, 0, .2, 1), opacity 0.225s 0.275s; }
+  .n-ph img { transition: transform 0.3s; }
+  .g-et.vu .g-tx { animation: fMonte 0.3s both cubic-bezier(.2, .8, .2, 1); }
+  .cert.vu .tampon { animation: tampon 0.35s 0.15s both cubic-bezier(.3, 1.6, .5, 1); }
+  .zd { transition: r 0.25s cubic-bezier(.2, .8, .2, 1); }
+  .zb { transition: r 0.25s cubic-bezier(.2, .8, .2, 1); }
+  /* 10/12 seconde passe : apparitions un peu plus lentes, qu'on en profite */
+.t1 .ln, .t2 .ln { transition: transform 0.625s cubic-bezier(.2, .8, .2, 1), opacity 0.45s; }
+  .rv { transition: opacity 0.5s, transform 0.625s cubic-bezier(.2, .8, .2, 1); }
+}

@@ -1,3 +1,31 @@
+/* 10/12 nuit : sur telephone (moins de 700 px), fondus et animations CSS deux fois plus courts. */
+(function () {
+  if (window.__demiDurees || !window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  window.__demiDurees = true;
+  var P = ['transitionDuration', 'transitionDelay', 'animationDuration', 'animationDelay'];
+  function moitie(v) { return String(v).split(',').map(function (s) { s = s.trim(); var n = parseFloat(s); if (isNaN(n) || n === 0) return s; return (n / 2) + (/ms$/.test(s) ? 'ms' : 's'); }).join(', '); }
+  function parcours(regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i];
+      if (r.style && r.type !== 8) { for (var j = 0; j < P.length; j++) { var v = r.style[P[j]]; if (v) r.style[P[j]] = moitie(v); } }
+      if (r.cssRules && r.cssRules.length && r.type !== 7) parcours(r.cssRules);
+    }
+  }
+  var bloque = false;
+  for (var k = 0; k < document.styleSheets.length; k++) { try { parcours(document.styleSheets[k].cssRules); } catch (x) { bloque = true; } }
+  if (!bloque) return;
+  /* Feuilles illisibles (ouverture en file://) : on raccourcit element par element, une fois la page construite. */
+  function parElements() {
+    var els = document.querySelectorAll('body *');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], cs = getComputedStyle(el);
+      if (/[1-9]/.test(cs.transitionDuration)) { el.style.transitionDuration = moitie(cs.transitionDuration); el.style.transitionDelay = moitie(cs.transitionDelay); }
+      if (cs.animationName !== 'none' && /[1-9]/.test(cs.animationDuration)) { el.style.animationDuration = moitie(cs.animationDuration); el.style.animationDelay = moitie(cs.animationDelay); }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(parElements, 0); });
+  else setTimeout(parElements, 0);
+})();
 /* Famille « Boulangeries », DA « La pâtisserie de créateur » (boulangeries--patisserie, 09/12/2026).
    La page entière est écrite ici à partir de window.FICHE (voir _outils/generer.py).
    L'idée : chaque gâteau est présenté comme une pièce de joaillerie ou un parfum de luxe. Un écrin de couleur unie

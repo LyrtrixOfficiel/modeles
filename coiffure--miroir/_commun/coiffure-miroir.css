@@ -490,3 +490,11 @@ html.calme .w > span, html.calme .mir-in, html.calme .volet-in { transform: none
   .bts .bt { flex: 1 1 auto; }
   .couv-lignes span { font-size: 21px; }
 }
+
+/* 10/12 nuit : au téléphone, fondus et apparitions environ deux fois plus courts */
+@media (max-width: 700px) {
+  .w > span { transition-duration: .55s; }
+  .rv { transition-duration: .6s, .7s; }
+  .mir-in { transition-duration: .65s; }
+  .mir-in img { transition-duration: .9s; }
+}

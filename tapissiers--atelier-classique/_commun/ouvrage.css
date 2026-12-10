@@ -576,3 +576,13 @@ html.ouv-tient .estampille.rv-s { opacity: 0 !important; transform: rotate(-1.2d
 .js .rv { transition-duration: 1.15s, 1.25s; }
 .js .ph.rv-p::before, .js .ph.rv-p::after { transition-duration: 1.4s; }
 .etoffe .ph img, .reco-l .ph img, .heros-ph .ph img { outline: none; }
+
+/* 10/12 nuit : au téléphone, apparitions deux fois plus courtes */
+@media (max-width: 700px) {
+  .js .rv { transition-duration: .55s, .6s; }
+  .js .rv-t .rv-in { transition-duration: .6s; }
+  .js .cordeau-ligne.rv-l { transition-duration: .6s; }
+  .js .ph.rv-p::before, .js .ph.rv-p::after { transition-duration: .7s; }
+  .js .ph.rv-p img { transition-duration: .9s; }
+  .vu .dessine .trait, .vu.dessine .trait { animation-duration: .8s; }
+}

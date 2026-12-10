@@ -611,3 +611,31 @@ html.calme .lampes .cone { opacity: 1; }
 html.calme .photo img, html.fixe .photo img { clip-path: none; filter: none; transform: none; }
 html.calme .titre-s em, html.fixe .titre-s em { background-size: 100% 2px; }
 html.calme .titre-p .mot, html.fixe .titre-p .mot { opacity: 1; transform: none; }
+
+/* 10/12 nuit : au téléphone, fondus et apparitions environ deux fois plus courts */
+@media (max-width: 700px) {
+  .photo img, .ca-img, .titre-s, .titre-p, .titre-p .mot, .surtitre, .es-grand, .cf-grand, .us-tete, .gal-rang, .ardoise, .cs-int, .rz fieldset, .billets li, .titre-s em { transition-duration: .5s !important; }
+  .ha-photo img { animation-duration: 1.7s; }
+  .transit.entre .tr-verre { animation-duration: .75s; }
+  .enseigne.allume .l { animation-duration: .55s; animation-delay: calc(120ms + var(--k) * 22ms); }
+}
+
+/* 10/12 nuit, passe de fond : au téléphone, le reste des mouvements est raccourci aussi (plaques, ardoise, ticket),
+   et le changement de page tient en 1 s (durées de bars.js, COURT) */
+@media (max-width: 700px) {
+  .li-plaque, .laiton, .ticket { transition-duration: .5s !important; transition-delay: 0s !important; }
+  .photo img { transition-delay: 0s, 0s, .1s !important; }
+  .es-p2 img, .us-2 img, .us-4 img { transition-delay: .08s, .08s, .18s !important; }
+  .us-3 img, .us-5 img { transition-delay: .16s, .16s, .26s !important; }
+  .titre-s em { transition-delay: .25s !important; }
+  .ar-l { transition-duration: .45s; transition-delay: calc(.1s + var(--n) * .07s); }
+  .ar-rond path { transition-duration: .6s; transition-delay: .7s; }
+  .cs-craie.ecrit { animation-duration: .5s; }
+  .billets li:nth-child(2) { transition-delay: .06s; }
+  .billets li:nth-child(3) { transition-delay: .12s; }
+  .transit.entre { transition-duration: .33s; }
+  .transit.entre.sort { transition-duration: .36s; }
+  .transit.entre .tr-verre { animation-duration: .62s; }
+  .allumees .ampoule, .allumees .cone { transition-delay: calc(var(--i) * 70ms); }
+  .cone { transition-duration: .4s; }
+}

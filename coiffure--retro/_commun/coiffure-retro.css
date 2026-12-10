@@ -604,3 +604,16 @@ html.ouverture-active body { overflow: hidden; }
 .calme .gal .gi.rv, .calme .gal .gi.ph img { transform: none; }
 .calme .gal .gi.rv:nth-child(4n+2) { transform: translateY(40px); }
 @media (max-width: 980px) { .gal .gi.rv.vu:nth-child(4n+2), .calme .gal .gi.rv:nth-child(4n+2) { transform: none; } }
+
+/* 10/12 nuit : plus de petit rond décoratif dans le bouton Menu, numéros des questions en typo (sans pastille) */
+.mbt i { display: none; }
+.q-t span { background: none; color: var(--b1); width: auto; height: auto; font-size: 1em; }
+/* 10/12 nuit : au téléphone, apparitions deux fois plus courtes */
+@media (max-width: 700px) {
+  .tt .w > span { transition-duration: .5s; }
+  .rv { transition-duration: .4s, .5s; }
+  .arc-ph img { transition-duration: .8s; }
+  .pil img { transition-duration: .75s, .55s; }
+  .rb { transition-duration: .9s; }
+  .une-logo .lc { transition-duration: .45s, .25s; }
+}

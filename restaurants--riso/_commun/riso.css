@@ -507,3 +507,12 @@ html.js .machine .imp .imp-b { opacity: 1; }
 /* la carte en trois temps : des mots longs (« Grands classiques », « À grignoter ») tiennent dans leur colonne */
 .trois .imp.xl { font-size: calc(clamp(2.6rem, 6vw, 7.4rem) * var(--ech)); }
 @media (max-width: 960px) { .trois .imp.xl { font-size: calc(clamp(2.4rem, 11vw, 5rem) * var(--ech)); } }
+
+/* ---------------- téléphone (10/12 nuit) : fondus deux fois plus courts ---------------- */
+@media (max-width: 699px) {
+  html.js .riso.vu .enc { animation-duration: .5s; }
+  html.js [data-rv] { transition: opacity .5s, transform .62s cubic-bezier(.2, .8, .2, 1); }
+  html.js .imp .imp-b { transition: transform .5s cubic-bezier(.3, 1.4, .4, 1) .08s, opacity .2s .08s; }
+  html.imprime .heros .enc.j, html.imprime .heros .forme[data-encre="j"], html.imprime .heros .imp-b, html.imprime .heros .enc.m, html.imprime .heros .forme[data-encre="m"], html.imprime .heros .forme[data-encre="a"], html.imprime .heros .enc.c, html.imprime .heros .imp-a { animation-duration: 1.05s; }
+  html.imprime .page > :not(.heros), html.imprime .pied { animation-duration: 1.05s; }
+}

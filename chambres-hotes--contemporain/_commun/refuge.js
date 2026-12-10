@@ -1,3 +1,20 @@
+/* 10/12 nuit, passe éclair : au téléphone (moins de 700 px), fondus et animations CSS deux fois plus rapides (délais compris). */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches || !Element.prototype.getAnimations) return;
+  function vite(e) {
+    var nom = e.propertyName || e.animationName, ps = e.pseudoElement || '';
+    e.target.getAnimations({ subtree: true }).forEach(function (a) {
+      var ef = a.effect;
+      if (a.__vite || !ef || ef.target !== e.target || (ef.pseudoElement || '') !== ps) return;
+      if ((a.transitionProperty || a.animationName) !== nom) return;
+      if (ef.getTiming && ef.getTiming().iterations === Infinity) return;
+      a.__vite = 1; a.playbackRate = 2;
+    });
+  }
+  document.addEventListener('transitionrun', vite, true);
+  document.addEventListener('animationstart', vite, true);
+})();
+
 /* Chambres d'hôtes et gîtes, « Le refuge » (contemporain minimal, photo plein écran), 05/12/2026.
    Toute la maquette est écrite ici à partir de window.FICHE (voir _outils/generer.py).
    Le fil : la fente panoramique. À l'ouverture, un trait se tire, s'écarte en fente sur la photo puis s'ouvre en plein cadre ; d'une page à l'autre,
@@ -132,7 +149,7 @@
     else { premiere = ''; reste = tout; }
     if (/^\S+ \d+ ?km/.test(premiere) && premiere.length < 60) { reste = tout.slice(premiere.length).trim(); var m2 = reste.match(/^(.{20,190}?[.!?])(\s|$)/); premiere = m2 ? m2[1] : ''; reste = m2 ? reste.slice(m2[0].length).trim() : reste; }
   }
-  var lieuGrand = premiere || (ch ? 'Une maison habitée, où l’on dort bien, où l’on prend le temps du petit-déjeuner, et d’où l’on repart reposé.' : 'Une maison pour vous seuls : on pose les sacs, on ouvre les fenêtres, et l’on ne prévoit plus rien.');
+  var lieuGrand = premiere || (ch ? 'Une maison habitée, des chambres d’hôtes et le petit-déjeuner servi chaque matin.' : 'Une maison entière pour vous seuls, avec sa cuisine et ses chambres.');
   var lieuMots = reste ? '<div class="lieu-mots">' + reste.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý])/).reduce(function (acc, s) { var d = acc[acc.length - 1]; if (d && d.length < 260) acc[acc.length - 1] = d + ' ' + s; else acc.push(s); return acc; }, []).map(function (p) { return '<p>' + e(p) + '</p>'; }).join('') + '</div>'
     : '<div class="lieu-mots"><p>' + (ch ? 'Des chambres d’hôtes, c’est une maison où l’on est reçu : un lit fait, le petit-déjeuner servi le matin, et quelqu’un pour vous indiquer la bonne balade ou la table du soir.' : 'Un gîte, c’est une maison entière à vous, avec sa cuisine, ses chambres et son extérieur, le temps d’un week-end ou d’une semaine.') +
       ' À ' + e(F.ville) + ', ' + e(dans) + '.</p><p class="attente"><span class="mono">À écrire avec vous</span> L’histoire de la maison, ce que l’on voit depuis les fenêtres, ce que vous aimez faire découvrir.</p></div>';

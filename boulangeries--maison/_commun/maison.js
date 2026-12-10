@@ -46,6 +46,9 @@
   var TEL = MOBILE || FIXE_T;
   function intl(n) { n = String(n).replace(/[^\d+]/g, ''); return n.charAt(0) === '0' ? '+33' + n.slice(1) : n; }
   var PH = F.ph || {}, PR = F.pr || {}, PRO = F.photos || [];
+  /* 10/12 nuit : photos clichés écartées (boîtes cadeau, intérieur sans rapport) */
+  var ECARTEES = { 'papier-01': 1, 'papier-02': 1, 'boutique-01': 1 };
+  Object.keys(PH).forEach(function (c) { if (PH[c] && PH[c].filter) PH[c] = PH[c].filter(function (k) { return !ECARTEES[k]; }); });
   var DOSSIER = '../_commun/photos/';
   var INITIALES = NOM.replace(/^(boulangerie|pâtisserie|maison|la|le|les|au|aux|l’|l')\s+/i, '').replace(/^(de|du|des)\s+/i, '');
   INITIALES = (INITIALES.match(/[A-ZÀ-Ý]/g) || [NOM.charAt(0)]).slice(0, 2).join('');
@@ -156,7 +159,7 @@
 
   /* ---------------- le catalogue (des exemples, jamais présentés comme la carte de la maison) ---------------- */
   var CAT = {
-    tradition: ['Baguette de tradition', 'Farine, eau, sel, levain ou levure : rien d’autre. Une croûte qui chante, une mie crème.', 'pains', ['fournee-02', 'fournee-01', 'fournee-06', 'fournee-12'], 1],
+    tradition: ['Baguette de tradition', 'Farine, eau, sel, levain ou levure : rien d’autre. Une croûte qui craque, une mie souple.', 'pains', ['fournee-02', 'fournee-01', 'fournee-06', 'fournee-12'], 1],
     baguette: ['Baguette', 'La blanche de tous les jours, croustillante, pour le midi comme pour le soir.', 'pains', ['fournee-12', 'fournee-02'], 1],
     campagne: ['Pain de campagne', 'Un peu de seigle, une croûte épaisse et farinée : il tient plusieurs jours.', 'pains', ['fournee-13', 'fournee-10'], 4],
     levain: ['Pain au levain', 'Fermentation lente, mie dense et parfumée, une pointe d’acidité.', 'pains', ['fournee-11', 'fournee-03', 'fournee-08'], 6],
@@ -170,10 +173,10 @@
     chocolat: ['Pain au chocolat', 'Deux barres de chocolat dans la pâte feuilletée.', 'vienno', ['vienno-07', 'vienno-08', 'vienno-06', 'vienno-05'], 0],
     brioche: ['Brioche tressée', 'Du beurre, des œufs, une mie qui file : pour le dimanche matin.', 'vienno', ['vienno-10'], 0],
     chouquettes: ['Chouquettes', 'Pâte à choux et sucre perlé, au cornet.', 'gouter', ['gouter-02', 'gouter-01'], 0],
-    madeleines: ['Madeleines', 'La bosse dorée, le parfum de beurre, pour quatre heures.', 'gouter', ['gouter-04', 'gouter-03'], 0],
+    madeleines: ['Madeleines', 'Au beurre, avec leur bosse dorée : pour le goûter.', 'gouter', ['gouter-04', 'gouter-03'], 0],
     eclair: ['Éclair', 'Pâte à choux, crème au chocolat ou au café, glaçage brillant.', 'patis', ['patisserie-02', 'patisserie-01'], 0],
     tartefruits: ['Tartelette aux fruits', 'Pâte sablée, crème, fruits frais posés un à un.', 'patis', ['patisserie-05', 'patisserie-04', 'patisserie-06'], 0],
-    millefeuille: ['Mille-feuille', 'Trois feuilletages, deux crèmes, une glace royale.', 'patis', ['patisserie-10'], 0],
+    millefeuille: ['Mille-feuille', 'Pâte feuilletée, crème pâtissière, glaçage blanc.', 'patis', ['patisserie-10'], 0],
     citron: ['Tarte au citron meringuée', 'Le citron acidulé sous une meringue dorée au chalumeau.', 'patis', ['patisserie-12'], 0],
     fraisier: ['Tarte aux fraises', 'Les fraises du moment sur une crème vanillée.', 'patis', ['patisserie-13', 'patisserie-08'], 0],
     sandwich: ['Sandwich jambon beurre', 'Une demi-baguette, du beurre, du jambon : le classique.', 'midi', ['midi-02', 'midi-01'], 0],
@@ -291,7 +294,7 @@
   function heros() {
     var disp = (H.className.match(/disp-([abc])/) || [0, 'a'])[1];
     var p1 = photoMaison('fournee', disp === 'b' ? 'p' : 'l');
-    var dit = '<p class="h-dit rv">' + (PATISSERIE ? 'Le pain du jour, les viennoiseries du matin, les gâteaux du dimanche : une maison de boulangers et de pâtissiers.' : LEVAIN ? 'Des pains au levain, cuits chaque jour, et ce qu’il faut de douceurs pour le dimanche.' : 'Le pain du jour, les viennoiseries du matin, et ce qu’il faut de douceurs pour le goûter.') + '</p>';
+    var dit = '<p class="h-dit rv">' + (PATISSERIE ? 'Le pain du jour, les viennoiseries du matin, les gâteaux du dimanche : une maison de boulangers et de pâtissiers.' : LEVAIN ? 'Des pains au levain cuits chaque jour, et des douceurs pour le dimanche.' : 'Le pain du jour, les viennoiseries du matin et des gâteaux pour le goûter.') + '</p>';
     var actions = '<div class="h-actions rv">' + bouton('commander', 'Commander pour ' + POUR, true) + '<a class="bt" ' + telLien + '>' + (TEL ? 'Appeler, ' + e(TEL) : 'Ici, votre téléphone') + '</a></div>';
     var vitres = PATISSERIE ? ['Pains', 'Viennoiseries', 'Pâtisseries'] : LEVAIN ? ['Pains au levain', 'Farines choisies', 'Viennoiseries'] : ['Pains', 'Viennoiseries', 'Douceurs'];
     if (disp === 'b') {
@@ -321,7 +324,7 @@
       var sig = PRENOM ? PRENOM + ', et toute la maison' : 'Toute la maison';
       return '<section class="mot"><div class="mot-in">' + EPI + '<blockquote class="rv"><p>« ' + e(F.description) + ' »</p><footer>' + e(sig) + '</footer></blockquote>' + an + '</div></section>';
     }
-    var t = LEVAIN ? 'Un pain qui prend son temps, des farines choisies, et une boutique où l’on se dit bonjour.' : 'Du pain chaque matin, des viennoiseries dorées, des gâteaux pour le dimanche : une boulangerie de quartier, comme on les aime.';
+    var t = LEVAIN ? 'Du pain au levain, des farines de meunier et une boutique de quartier.' : 'Du pain chaque matin, des viennoiseries et des gâteaux pour le dimanche : la boulangerie du quartier.';
     return '<section class="mot"><div class="mot-in">' + EPI + '<p class="mot-gen rv">' + t + '</p><p class="mot-ici rv">Ici, quelques mots de vous : votre histoire, votre farine, votre façon de faire.</p>' + an + '</div></section>';
   }
 
@@ -395,7 +398,7 @@
     var l = PRO.slice(HERO_N);
     if (l.length < 3) l = PRO;
     if (l.length < 3) return '';
-    return '<section class="album"><div class="al-tete">' + surtitre('Chez nous') + titre('La boutique, <em>la vraie</em>') + '</div><div class="al-l">' +
+    return '<section class="album"><div class="al-tete">' + surtitre('Chez nous') + titre('La boutique, <em>en photos</em>') + '</div><div class="al-l">' +
       l.slice(0, 8).map(function (p) { return '<figure class="ph al-f" style="--r:' + p.r + '"><div class="ph-in">' + img(p, 'Photo de ' + NOM) + '<span class="soie" aria-hidden="true"></span></div></figure>'; }).join('') + '</div></section>';
   }
 
@@ -431,7 +434,7 @@
         return '<div class="ga-c rv"><b>' + c[0] + '</b><p>' + c[1] + '</p></div>';
       }).join('') + '</div></section>';
     var mains = '<section class="geste"><div class="ge-l">' + cadre(prendre('mains', 'p'), 'Le façonnage', 'ge-1', '30vw', 'Façonner') + cadre(prendre('mains', 'l'), 'La pâte', 'ge-2', '40vw', 'Pétrir, laisser reposer') + '</div>' +
-      '<div class="ge-tx">' + surtitre('Le geste') + titre('Du temps, <em>et des mains</em>') + '<p class="rv">' + (LEVAIN ? 'Le levain se nourrit chaque jour, la pâte fermente longtemps, chaque pain est façonné un à un : c’est ce temps-là qui donne la mie, la croûte et le goût.' : 'Pétrir, laisser pousser, diviser, façonner, grigner, cuire : un bon pain demande des heures, et des mains qui savent attendre.') + '</p></div></section>';
+      '<div class="ge-tx">' + surtitre('Le geste') + titre('Fait main, <em>sur place</em>') + '<p class="rv">' + (LEVAIN ? 'Le levain est nourri chaque jour, la pâte lève de longues heures et chaque pain est façonné à la main.' : 'Pétrir, laisser lever, façonner, cuire : chaque pain est fait sur place, à la main, en plusieurs heures.') + '</p></div></section>';
     return tete + miroir + mains + echelle + bandeCommande();
   }
 
@@ -448,9 +451,9 @@
     if (MIDI) s += rayon('midi', 'À midi', 'Le midi', 'Sur le pain de la maison, à emporter.', L_MIDI, prendre('midi', 'p'), i++ % 2);
     s += rayon('gouter', 'Quatre heures', 'Le goûter', 'Les petites choses qu’on mange en marchant.', L_GOUTER, prendre('gouter', 'p'), i++ % 2);
     if (PATISSERIE) s += '<section class="gateaux"><div class="gt-in"><div class="gt-tx">' + surtitre('Sur commande') + titre('Les gâteaux <em>du dimanche</em>', 'h2', 'sur-peint') +
-      '<p class="rv">Anniversaires, baptêmes, communions, simples dimanches : entremets, grandes tartes et pièces à partager se commandent quelques jours avant. Le parfum, le nombre de parts et les mots écrits dessus se choisissent.</p>' + bouton('commander', 'Commander un gâteau', true) + '</div>' +
+      '<p class="rv">Anniversaire, baptême ou simple dimanche : entremets et grandes tartes se commandent quelques jours avant. Vous choisissez le parfum, le nombre de parts et l’inscription.</p>' + bouton('commander', 'Commander un gâteau', true) + '</div>' +
       '<div class="gt-ph">' + cadre(prendre('patisserie', 'p'), 'Un gâteau', 'g1', '25vw') + cadre(prendre('papier', 'p'), 'Le paquet', 'g2', '25vw') + '</div></div></section>';
-    s += '<p class="note-vitrine rv">' + (F.carte ? 'Les prix indiqués sont ceux de la maison ; les autres attendent les vôtres.' : 'Les produits sont des exemples : votre vitrine, vos noms et vos prix prendront leur place.') + '</p>';
+    s += '<p class="note-vitrine rv">' + (F.carte ? 'Les prix indiqués sont ceux de la maison ; les autres sont à compléter.' : 'Les produits sont des exemples : votre vitrine, vos noms et vos prix prendront leur place.') + '</p>';
     return s + bandeCommande();
   }
 
@@ -509,7 +512,7 @@
       '<section class="venir"><div class="vn-adr"><p class="surtitre rv"><span>L’adresse</span></p><p class="vn-a rv">' + adr + '</p><p class="vn-v rv">' + e((F.cp ? F.cp + ' ' : '') + VILLE) + (F.dans ? ', ' + e(F.dans) : '') + '</p>' + etat('rv') +
       '<div class="vn-bt rv">' + plan + (TEL ? '<a class="bt plein" ' + telLien + '>Appeler</a>' : '') + '</div>' +
       (tels ? '<p class="vn-tels rv">' + tels + '</p>' : '<p class="vn-tels vide rv">Ici, votre téléphone</p>') + (reseaux ? '<p class="vn-res rv">' + reseaux + '</p>' : '') +
-      ((F.communes || []).length ? '<p class="vn-com rv">On vient aussi de ' + F.communes.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.</p>' : '') + '</div>' +
+      ((F.communes || []).length ? '<p class="vn-com rv">' + (function (l) { return 'On vient aussi ' + (/^[aeiouyhâéèêîôûAEIOUYHÂÉÈÊÎÔÛ]/.test(l) ? 'd’' : 'de ') + l; })(F.communes.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1')) + '.</p>' : '') + '</div>' +
       '<div class="vn-sem"><h2 class="vn-h rv">La semaine</h2><table class="semaine rv"><tbody>' + semaine + '</tbody></table>' + (HOR ? '' : '<p class="cm-note">Vos horaires prendront place ici, et le site saura tout seul si la boutique est ouverte.</p>') + '</div></section>' +
       '<section class="galerie">' + gal.map(function (p, i) { return cadre(p, 'La boutique', 'gl-' + i, '33vw'); }).join('') + '</section>';
   }
@@ -716,7 +719,7 @@
     var choix = l.indexOf(9 * 60) >= 0 ? 9 * 60 : l[Math.min(2, l.length - 1)];
     HEURE = hm(choix);
     $('#cm-heures').innerHTML = l.map(function (m) { return '<button type="button" class="ch' + (m === choix ? ' on' : '') + '" aria-pressed="' + (m === choix) + '" data-h="' + hm(m) + '">' + hm(m) + '</button>'; }).join('') +
-      (HOR ? '' : '<p class="cm-note">Une heure souhaitée, que la maison vous confirme.</p>');
+      (HOR ? '' : '<p class="cm-note">La maison vous confirme l’heure.</p>');
   }
   /* « 2 baguettes de tradition », « 3 pains au chocolat » : le premier mot (et l'adjectif qui le suit) au pluriel */
   function pluriel(nom, n) {
@@ -899,4 +902,24 @@
     return { fige: figer, TL: TL, TT: TT };
   })();
   if (!window.OUVERTURE && lenis) lenis.start();
+})();
+
+/* téléphone (10/12 nuit) : sous 700 px, fondus et animations deux fois plus courts */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(max-width: 700px)').matches) return;
+  var PROPS = ['transitionDuration', 'transitionDelay', 'animationDuration', 'animationDelay'];
+  function moitie(v) {
+    return v.split(',').map(function (s) {
+      s = s.trim(); var n = parseFloat(s); if (isNaN(n)) return s;
+      return Math.round((/ms$/.test(s) ? n : n * 1000) / 2) + 'ms';
+    }).join(', ');
+  }
+  function passe(regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i];
+      if (r.style) PROPS.forEach(function (p) { var v = r.style[p]; if (v && /\d/.test(v) && !/var\(/.test(v)) r.style[p] = moitie(v); });
+      if (r.cssRules && r.cssRules.length && !r.style) passe(r.cssRules);
+    }
+  }
+  for (var j = 0; j < document.styleSheets.length; j++) { try { passe(document.styleSheets[j].cssRules); } catch (e) {} }
 })();

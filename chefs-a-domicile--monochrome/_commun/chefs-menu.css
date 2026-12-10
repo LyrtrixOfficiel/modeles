@@ -621,3 +621,40 @@ body:has(#p-menu:not([hidden]) .envoi + .contact) .pied { border-top: 1px solid 
 .gr-txt { color: var(--encre); }
 .gr-t { font-size: min(7vw, 11vh); }
 [data-palette="encre"] .gr-n { color: var(--encre); }
+
+
+/* 10/12 nuit, passe éclair : fondus et animations deux fois plus courts au téléphone */
+@media (max-width: 700px) {
+  .compose.vu .l { transition: opacity 0.25s ease calc(var(--i) * 0.012s), transform 0.425s var(--doux) calc(var(--i) * 0.012s); }
+  .etiq.vu, .une-desc.vu, .une-lignes.vu, .sv-p.vu, .sv-qui.vu, .px-l.vu, .so-som.vu, .bande.vu, .pr-fin.vu, .rv.vu { transition: opacity 0.35s ease 0.05s, transform 0.5s var(--doux) 0.05s; }
+  .ph.vu .ph-c { transition: clip-path 0.575s var(--ease); }
+  .ph.vu img { transition: transform 0.85s var(--doux), filter 0.7s ease; }
+  .sommaire.vu li { transition: opacity 0.225s ease, transform 0.35s var(--doux); }
+  .grille.entre > i { transition: transform 0.29s var(--ease) calc(var(--c) * 0.025s); }
+  .grille.entre .gr-txt .l { transition: opacity 0.15s ease calc(0.12s + var(--i) * 0.015s), transform 0.3s var(--doux) calc(0.12s + var(--i) * 0.015s); }
+  .grille.sort .gr-txt { transition: opacity 0.15s ease, transform 0.25s var(--ease); }
+  .pr-i.vu .mot { transition: opacity 0.3s ease, transform 0.5s var(--doux); }
+  .ca-nom { transition: transform 0.3s var(--doux), color 0.2s; }
+  .ca-s { transition: max-height 0.25s var(--doux), opacity 0.2s, margin 0.2s; }
+  .ca-ph { transition: opacity 0.35s ease; }
+  .ca-ph .ph-c { transition: clip-path 0.45s var(--ease); }
+  .ca-ph img { transition: transform 0.8s var(--doux); }
+  .ma-cols.vu li { transition: opacity 0.225s ease calc(var(--n) * 0.019s), transform 0.35s var(--doux) calc(var(--n) * 0.019s); }
+  .rg-l.vu li { transition: opacity 0.25s ease calc(var(--n) * 0.06s), transform 0.4s var(--doux) calc(var(--n) * 0.06s); }
+  .occ-t { transition: transform 0.3s var(--doux); }
+  .occ-b i::before, .occ-b i::after { transition: transform 0.25s var(--doux); }
+  .occ-c { transition: grid-template-rows 0.35s var(--doux); }
+  .ex.vu { transition: opacity 0.3s ease 0.125s, transform 0.4s var(--doux) 0.125s; }
+  .sacs ol.vu li { transition: opacity 0.25s ease calc(var(--n) * 0.045s), transform 0.4s var(--doux) calc(var(--n) * 0.045s); }
+  .q-r { animation: deplie 0.25s var(--doux); }
+  .imprime.roule .im-l { animation: imprime 0.275s var(--doux) forwards; }
+  .imprime.roule .im-tete { animation: tete 0.625s linear forwards; }
+  /* 10/12, seconde passe présentation : les apparitions au défilement, un peu plus lentes pour qu'on en profite */
+.etiq.vu, .une-desc.vu, .une-lignes.vu, .sv-p.vu, .sv-qui.vu, .px-l.vu, .so-som.vu, .bande.vu, .pr-fin.vu, .rv.vu { transition: opacity 0.475s ease 0.06s, transform 0.65s var(--doux) 0.06s; }
+  .ph.vu .ph-c { transition: clip-path 0.725s var(--ease); }
+  .ph.vu img { transition: transform 1.05s var(--doux), filter 0.8s ease; }
+  .compose.vu .l { transition: opacity 0.325s ease calc(var(--i) * 0.015s), transform 0.525s var(--doux) calc(var(--i) * 0.015s); }
+  .pr-i.vu .mot { transition: opacity 0.4s ease, transform 0.625s var(--doux); }
+  .ma-cols.vu li { transition: opacity 0.3s ease calc(var(--n) * 0.025s), transform 0.475s var(--doux) calc(var(--n) * 0.025s); }
+  .rg-l.vu li { transition: opacity 0.325s ease calc(var(--n) * 0.07s), transform 0.5s var(--doux) calc(var(--n) * 0.07s); }
+}

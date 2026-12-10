@@ -110,7 +110,7 @@
   var heroTxt = '<div class="heros-txt">' +
     '<p class="sur monte"><span class="pastille">' + e(nom) + '</span></p>' +
     '<h1 class="heros-titre ajuste"><span class="l1">' + mots(titreMetier) + '</span><span class="l2">' + mots(sousMetier + aVille) + '</span></h1>' +
-    '<p class="chapo monte">' + (AN === 'cheval' ? 'Une main, un cheval, et le temps qu’il faut. ' : AN === 'ferme' ? 'Une main, un animal de la ferme, et le temps qu’il faut. ' : 'Une main, un chien, et le temps qu’il faut. ') +
+    '<p class="chapo monte">' + (AN === 'cheval' ? 'On caresse, on brosse, on promène le cheval. ' : AN === 'ferme' ? 'On nourrit, on caresse, on soigne les animaux de la ferme. ' : 'On caresse, on joue, on promène le chien. ') +
     'Des séances pour les enfants, les aînés et les établissements, <b>en complément des soins.</b></p>' +
     '<div class="actions monte"><a class="bt plein" href="#pourqui">Composer ma demande</a>' + (tel ? '<a class="bt" href="tel:' + tel + '">' + e(telTxt) + '</a>' : '') + '</div></div>';
   var heroPh = dispo === 'b' ? '<div class="heros-duo">' + photo(heros, 'heros h1p ombre', true, '(max-width: 760px) 100vw, 34vw') + photo(animalPh, 'heros h2p', true, '(max-width: 760px) 60vw, 26vw') + '<p class="duo-mot" aria-hidden="true">le lien</p></div>' :
@@ -147,7 +147,7 @@
 
   /* ================= LA SÉANCE ================= */
   var MOM = [
-    ['En arrivant', 'On prend le temps d’arriver.', 'On pose ses affaires, on regarde ' + (AN === 'chien' ? 'le chien de loin' : 'les animaux de loin') + '. On se dit bonjour, on parle de la semaine. Rien à réussir, rien à prouver.'],
+    ['En arrivant', 'On découvre les lieux.', 'On pose ses affaires, on regarde ' + (AN === 'chien' ? 'le chien de loin' : 'les animaux de loin') + '. On se dit bonjour, on parle de la semaine. Rien à réussir, rien à prouver.'],
     ['Pour faire connaissance', 'On s’approche, doucement.', (AN === 'chien' ? 'Le chien' : 'L’animal') + ' reste libre de venir ou non. On apprend à lire ses oreilles, son regard, sa façon de se tenir. Et à demander, plutôt qu’à prendre.'],
     ['Au contact', 'On prend soin.', 'Des gestes simples : ' + A.geste + '. Des gestes qui demandent d’être là, vraiment, et qui rendent fier.'],
     ['Ensemble', 'On fait ensemble.', A.faire.charAt(0).toUpperCase() + A.faire.slice(1) + '. Chacun trouve son rôle, à sa mesure.'],

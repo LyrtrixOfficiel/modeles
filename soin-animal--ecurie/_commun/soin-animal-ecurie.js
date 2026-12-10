@@ -160,7 +160,7 @@
       comportement: 'Un changement brutal se montre d’abord à un vétérinaire : la cause est souvent physique. Si tout va bien de ce côté, on prend un temps d’écoute pour lui.',
       arrivee: 'On ne refait pas son histoire. Mais on peut prendre un moment pour faire connaissance autrement, sans rien forcer.',
       separation: 'Un déménagement, un nouveau venu, un départ : un temps d’écoute aide souvent à traverser ce moment, pour lui comme pour vous.',
-      age: 'Il vieillit, il change. Prendre le temps de l’écouter, c’est aussi se préparer, ensemble.',
+      age: 'Il vieillit : raideurs, fatigue, moins d’appétit. On regarde ce qui le gêne et ce qui le soulage.',
       decision: 'Je ne décide pas à votre place, et lui non plus. Mais ce temps d’écoute aide souvent à y voir plus clair.',
       comprendre: 'Une oreille, un regard, une façon de se tenir : je vous aide d’abord à lire ce qu’il montre déjà.',
       douleur: 'S’il semble avoir mal, c’est le vétérinaire, toujours, et avant tout le reste. La communication animale ne soigne pas.'
@@ -210,7 +210,7 @@
     ['Combien de séances faut-il ?', MAS ? 'Cela dépend de ce qu’il fait et de son âge. Un cheval de sport au rythme des concours, un vieux chien une fois par mois : on en parle ensemble, sans abonnement.' : 'Souvent une seule, parfois deux ou trois espacées de quelques semaines. Je vous le dis honnêtement à la fin de la première.'],
     ['Faut-il l’avis du vétérinaire ?', 'Pour un problème de santé, oui, toujours d’abord. Pour un moment de confort ou un bilan, ce n’est pas obligatoire, mais je travaille volontiers avec lui.'],
     ['Que préparer avant ma venue ?', 'Un endroit calme et plat, à l’abri, où l’on peut le faire marcher un peu. ' + (LISTE.indexOf('cheval') >= 0 ? 'Un cheval propre et sec, sans avoir travaillé juste avant.' : 'Son coussin ou son panier à portée, pour qu’il se sente chez lui.')],
-    ['Il est craintif, ça se passe comment ?', 'On prend le temps. Il a le droit de dire non : on fait des pauses, on le laisse venir, et parfois on revient un autre jour.'],
+    ['Il est craintif, ça se passe comment ?', 'Il a le droit de dire non : on fait des pauses, on le laisse venir, et parfois on revient un autre jour.'],
     ['Et après la séance ?', MAS ? 'De l’eau, du calme, souvent une bonne sieste. Je vous montre deux ou trois gestes simples à refaire.' : 'Du repos deux ou trois jours, de l’eau à volonté, pas de gros effort. Je reste joignable si vous avez une question.']
   ];
   /* une seule espèce : trois portraits de ceux qu'on voit le plus */
@@ -273,7 +273,7 @@
     '<p class="chapo ar">' + TXT.regarde[1] + '</p><div class="actions ar">' + bouton('geste', COM ? 'Voir ce qu’il montre' : 'Suivre le geste') + '</div></div>' +
     '<div class="reg-ph">' + photo(suivante(PH.regarde), 'r1', '', '40vw') + photo(suivante(PH.mains), 'r2', '', '30vw', { court: true }) + '</div></div></section>' +
     // le pré, en grand : une respiration
-    (PH.large ? '<section class="panorama">' + photo(suivante(PH.large, 'large'), 'pano', '', '100vw', { long: true }) + '<div class="large pano-t"><p class="ar">' + (COM ? 'Il vous parle déjà. <em>Il suffit de prendre le temps.</em>' : 'Chez lui, au calme, <em>à son rythme.</em>') + '</p></div></section>' : '') +
+    (PH.large ? '<section class="panorama">' + photo(suivante(PH.large, 'large'), 'pano', '', '100vw', { long: true }) + '<div class="large pano-t"><p class="ar">' + (COM ? 'Il vous montre déjà où ça coince. <em>Je vous aide à le voir.</em>' : 'Chez lui, au calme, <em>à son rythme.</em>') + '</p></div></section>' : '') +
     // ce qui vous inquiète
     '<section class="bloc fonce signes-a"><div class="large sa-g"><div class="sa-t"><p class="kicker ar">Pourquoi consulter ?</p>' + titre('Ce que vous <em>remarquez.</em>') +
     '<p class="chapo ar">Choisissez ce qui ressemble à ce que vous voyez. Je vous dis franchement si ' + (COM ? 'un temps d’écoute' : 'une séance') + ' peut l’aider, ou s’il faut d’abord appeler le vétérinaire.</p></div>' +

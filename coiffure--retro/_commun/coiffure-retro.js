@@ -55,7 +55,7 @@
     homme: { t: 'Coupe homme', ti: 'La coupe *homme*', face: 'A', p: 'Aux ciseaux, à la tondeuse ou les deux : une nuque nette, un dégradé propre, une coupe qui repousse bien et se coiffe en deux minutes.',
       l: ['Coupe aux ciseaux', 'Coupe tondeuse et dégradé', 'Coupe et shampoing', 'Contours et nuque'],
       c: 'Un dégradé court se rafraîchit toutes les trois à quatre semaines.' },
-    enfant: { t: 'Coupe enfant', ti: 'Les *petits*', face: 'A', p: 'Une coupe rapide et dans la bonne humeur, pour les petits comme pour les ados. On prend le temps de rassurer avant de sortir les ciseaux.',
+    enfant: { t: 'Coupe enfant', ti: 'Les *petits*', face: 'A', p: 'Une coupe rapide et dans la bonne humeur, pour les petits comme pour les ados. On rassure les plus petits avant de sortir les ciseaux.',
       l: ['Coupe enfant', 'Coupe junior'],
       c: 'Le matin, après une bonne nuit, les petits tiennent souvent mieux en place.' },
     couleur: { t: 'Couleur', ti: 'La *couleur*', face: 'B', p: 'Couvrir les cheveux blancs, raviver une teinte, changer franchement : la nuance se choisit à la lumière du jour, sur vos cheveux, après un vrai diagnostic.',
@@ -73,7 +73,7 @@
     chignon: { t: 'Chignons et mariées', ti: 'Le *chignon*', face: 'B', p: 'Le chignon de la mariée, celui des invitées, une attache pour un soir : pensé avec la robe, essayé avant le jour, fait pour tenir jusqu’au bout de la nuit.',
       l: ['Chignon ou attache', 'Coiffure de mariée, avec essai', 'Coiffure d’invitée'],
       c: 'L’essai se fait de préférence un à deux mois avant le mariage, avec une photo de la robe.' },
-    barbe: { t: 'Barbier', ti: 'La *barbe*', face: 'A', p: 'Taillée à la tondeuse et aux ciseaux, contours nets au rasoir, serviette chaude : le rituel du barbier, sans se presser.',
+    barbe: { t: 'Barbier', ti: 'La *barbe*', face: 'A', p: 'Taillée à la tondeuse et aux ciseaux, contours nets au rasoir, serviette chaude : le rituel du barbier.',
       l: ['Taille de barbe', 'Contours au rasoir', 'Coupe et barbe'],
       c: 'Une barbe se reprend toutes les deux à trois semaines pour garder ses lignes.' }
   };
@@ -247,7 +247,7 @@
     var corps = desc ? '<blockquote class="cit rv">« ' + e(desc) + ' »' + (prenom ? '<cite>' + e(prenom) + '</cite>' : '') + '</blockquote>' :
       '<p class="rv">' + (domicile ? 'Pas besoin de bouger : ' + (je ? 'j’arrive' : 'on arrive') + ' avec les ciseaux, le séchoir, les couleurs et la serviette. Une coupe dans votre cuisine, un brushing avant de sortir, toute la famille à la suite.' :
         barbier ? 'Un fauteuil, une serviette chaude, des gestes précis et le temps de discuter. Une coupe nette qui repousse bien, une barbe taillée à votre visage.' :
-        'On vient pour une coupe, une couleur, un brushing, et l’on repart avec la tête légère. Ici, on prend le temps de regarder vos cheveux avant d’y toucher, et de vous dire ce qui vous ira vraiment.') + '</p>' +
+        'On vient pour une coupe, une couleur, un brushing, et l’on repart avec la tête légère. Avant de couper, on regarde vos cheveux et on vous dit ce qui vous ira vraiment.') + '</p>' +
       '<p class="rv mots-ici">' + ici('Ici, quelques mots sur vous, votre ' + (domicile ? 'tournée' : 'salon') + ' et votre façon de travailler.') + '</p>';
     return '<section class="intro" data-ton="fond">' + ruban('r-haut', 1) + '<div class="intro-in"><div class="intro-txt">' + lab(domicile ? 'À domicile' : 'Le salon') + t(titre, 2, 'xl') + corps +
       '<div class="bts rv">' + bouton('salon', domicile ? 'Comment ça se passe' : 'Entrer dans le salon') + '</div></div>' +
@@ -387,7 +387,7 @@
   }
   function pageSalon() {
     var tete = '<section class="ptete st" data-ton="c1"><div class="pt-in">' + lab(domicile ? 'À domicile' : 'Le salon') + t(domicile ? 'Le salon *chez* vous' : 'Entrez, *installez*-vous', 1, 'xxl') +
-      '<p class="rv">' + e(F.description || (domicile ? 'Une coupe sans sortir de chez soi, pour toute la famille, avec le matériel et le savoir-faire du salon.' : 'Des fauteuils, de la lumière, de la musique : un salon où l’on prend le temps, et où l’on repart content.')) + '</p></div>' +
+      '<p class="rv">' + e(F.description || (domicile ? 'Une coupe sans sortir de chez soi, pour toute la famille, avec le matériel et le savoir-faire du salon.' : 'Des fauteuils, de la lumière, de la musique : coupe, couleur, brushing et barbe.')) + '</p></div>' +
       '<div class="pt-p">' + arche('sal1', 'st-arc', 5, '(max-width: 800px) 80vw, 34vw', '') + '</div></section>';
     var face = '<section class="mom" data-ton="fond"><div class="mom-in"><div class="mom-ph" aria-hidden="true">' + MOMENTS.map(function (m, i) {
       return '<div class="mom-img ph' + (i === 0 ? ' on' : '') + '" data-m="' + i + '">' + img(m[0], '(max-width: 800px) 80vw, 40vw', '') + '</div>';

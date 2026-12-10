@@ -292,7 +292,7 @@
       '<div class="matin-txt">' + chapitre(2) + '<p class="rub">' + e(NOMTABLE) + '</p>' +
         '<h2>' + titreMots(CH ? 'Le petit-déjeuner est compris.' : 'La maison est à vous.') + '</h2>' +
         '<p>' + e(CH ? 'Dans une chambre d’hôtes, le petit-déjeuner fait partie de la nuit : il est servi à la maison, ' + CHEZ + '.' :
-          'Un gîte, c’est une maison pour vous seuls : vous arrivez, on vous donne les clés, et vous vivez à votre rythme.') + '</p>' +
+          'Un gîte, c’est une maison pour vous seuls : vous arrivez, on vous donne les clés, et vous cuisinez, sortez et rentrez quand vous voulez.') + '</p>' +
         '<p class="a-ecrire">' + e(CH ? 'Ce que vous servez le matin : à vos mots.' : 'Ce que vos voyageurs trouvent en arrivant : à vos mots.') + '</p>' +
         lien('table', (CH ? 'La table' : 'Le séjour') + ' ' + FLECHE, 'bt clair') +
         (phM2 ? '<div class="matin-p2">' + photo(phM2, { tailles: '(max-width: 760px) 40vw, 14vw', vis: false, mention: false }) + '</div>' : '') +

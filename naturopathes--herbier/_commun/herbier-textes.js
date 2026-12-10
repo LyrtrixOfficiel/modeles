@@ -44,7 +44,7 @@ window.HERBIER_TEXTES = {
 
   /* le premier rendez-vous : cinq moments, sans numéros */
   feuille: [
-    ['D’abord', 'Vous racontez : votre rythme, ce qui vous amène. On prend le temps.'],
+    ['D’abord', 'Vous racontez votre rythme, votre sommeil, ce qui vous amène.'],
     ['Ensuite', 'On fait le tour : l’assiette, le sommeil, le mouvement, le stress. Sans jugement.'],
     ['Puis', 'On repère ce qui va bien, et sur quoi s’appuyer. Jamais un diagnostic.'],
     ['À la fin', 'Vous repartez avec quelques conseils écrits, faciles à tenir.'],
@@ -101,7 +101,7 @@ window.HERBIER_TEXTES = {
       gestes: ['Des horaires réguliers', 'Des soupes, des courges, des racines', 'La lumière du matin', 'Dormir un peu plus', 'Des aliments fermentés'],
       plantes: [['Thym', 'Thymus vulgaris'], ['Sureau noir', 'Sambucus nigra'], ['Églantier', 'Rosa canina'], ['Échinacée', 'Echinacea purpurea']],
       marche: 'Courges, pommes, poires, champignons, châtaignes.' },
-    { id: 'hiver', n: 'L’hiver', verbe: 'on se ressource', debut: [11, 21], ph: 'hiver',
+    { id: 'hiver', n: 'L’hiver', verbe: 'on se repose', debut: [11, 21], ph: 'hiver',
       t: 'Le froid, le peu de lumière, la fatigue de fin d’année. On ralentit, on mange chaud, on garde du temps pour soi.',
       gestes: ['Dormir davantage', 'Des plats mijotés, des épices douces', 'Sortir chaque jour, à la lumière', 'Bouger doucement', 'Un moment pour soi, à l’abri'],
       plantes: [['Thym', 'Thymus vulgaris'], ['Romarin', 'Salvia rosmarinus'], ['Gingembre', 'Zingiber officinale'], ['Citron', 'Citrus limon']],

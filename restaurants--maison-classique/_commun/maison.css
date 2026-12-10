@@ -557,3 +557,15 @@ html.chargement #main,html.chargement .pied,html.chargement .tete,html.chargemen
   .saison{font-size:12px;letter-spacing:.14em}
   .jour-c{margin:-50px 8px 0}
 }
+
+/* 10/12 nuit : au téléphone, fondus et apparitions environ deux fois plus courts */
+@media (max-width:700px){
+.js .ap{transition:opacity .55s cubic-bezier(.2,.6,.2,1) calc(var(--d,0)*65ms),transform .65s cubic-bezier(.2,.6,.2,1) calc(var(--d,0)*65ms)}
+.mo>span{transition:transform .6s cubic-bezier(.2,.75,.1,1) calc(var(--i)*35ms + 60ms)}
+.ph-c{transition:clip-path .75s cubic-bezier(.65,0,.25,1)}
+.ph-p img{transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.ph figcaption{transition:opacity .5s .3s}
+.filet{transition:transform .6s cubic-bezier(.2,.7,.2,1) .1s}
+.fleuron path{transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1) .1s}
+.fleuron .plein{transition:opacity .3s .6s}
+}

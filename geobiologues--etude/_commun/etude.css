@@ -548,3 +548,12 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 
 /* 10/12 : apparitions au défilement un peu plus lentes, pour qu on en profite */
 .rev { transition: opacity 1.2s ease, transform 1.35s var(--courbe); }
+
+/* 10/12 nuit : au téléphone, fondus et apparitions environ deux fois plus courts */
+@media (max-width: 700px) {
+  .rev { transition-duration: .6s, .7s; }
+  .t-rev .m > span, .citation .m > span { transition-duration: .5s; }
+  .rev-photo .cadre { transition-duration: .65s; }
+  .rev-photo .cadre img { transition-duration: .9s; }
+  .plan .tr { transition-duration: .8s; }
+}

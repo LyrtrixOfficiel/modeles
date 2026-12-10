@@ -62,9 +62,9 @@
   var TYPES = {
     cocktails: {
       ligne: 'Bar à cocktails', scene: 'cocktails',
-      accroche: 'Des classiques bien faits et des créations de saison, préparés sous vos yeux sur le zinc, de la fin d’après-midi jusqu’au soir.',
-      esprit: ['Quand le soleil passe la vitrine, le zinc s’allume. Le verre à mélange tinte, on presse un zeste au-dessus du verre, on prend le temps de bien faire.',
-        'Au comptoir, on regarde le geste ; en salle, on regarde passer la rue. Et pour ceux qui ne boivent pas d’alcool, de vrais verres aussi, préparés avec le même soin.'],
+      accroche: 'Des classiques et des créations de saison, préparés devant vous, de la fin d’après-midi au soir.',
+      esprit: ['Les cocktails se préparent devant vous, sur le zinc : de la glace, un verre à mélange, un zeste pressé au dernier moment.',
+        'Asseyez-vous au comptoir ou en salle. Si vous ne buvez pas d’alcool, la carte a aussi de vrais cocktails sans alcool.'],
       verres: ['cocktail', 'spritz', 'sans', 'vin', 'cafe'],
       carte: ['cocktails', 'sansalcool', 'bulles', 'vins', 'grignoter'],
       soirees: { mercredi: 'Les classiques revisités', jeudi: 'Afterwork au comptoir', vendredi: 'Platines en fin de journée', samedi: 'La création de la semaine' },
@@ -73,8 +73,8 @@
     hotel: {
       ligne: 'Bar d’hôtel', scene: 'cocktails',
       accroche: 'Un fauteuil près de la vitrine, un classique bien dosé, et la lumière de fin de journée sur le zinc.',
-      esprit: ['Avant le dîner ou après une journée de rendez-vous, on descend prendre un verre. Le service est attentif, la musique ne couvre jamais la conversation.',
-        'Les grands classiques sont là, servis comme il se doit, à côté de créations plus libres et d’une belle carte sans alcool.'],
+      esprit: ['Avant le dîner ou après une journée de rendez-vous, on descend prendre un verre. La musique reste assez basse pour parler.',
+        'Les grands classiques, quelques créations de la maison et une vraie carte sans alcool.'],
       verres: ['cocktail', 'vin', 'spritz', 'sans', 'cafe'],
       carte: ['cocktails', 'bulles', 'vins', 'sansalcool', 'grignoter'],
       soirees: { jeudi: 'Piano au bar', vendredi: 'Les classiques du barman', samedi: 'Soirée jazz' },
@@ -82,9 +82,9 @@
     },
     vins: {
       ligne: 'Bar à vins', scene: 'vins',
-      accroche: 'Des vins de vignerons au verre ou à la bouteille, une planche sur le zinc, et la fin de journée qui s’étire.',
-      esprit: ['On débouche les premières bouteilles pendant que le soleil entre encore par la vitrine. On goûte, on hésite entre deux verres, le conseil vient tout seul.',
-        'Rouge léger, blanc minéral, bulles de vigneron : on choisit selon l’humeur et selon ce qui arrive sur la planche.'],
+      accroche: 'Des vins de vignerons au verre ou à la bouteille, et des planches à partager.',
+      esprit: ['Des vins ouverts au verre, qui changent souvent. Vous hésitez entre deux ? On vous fait goûter.',
+        'Rouge léger, blanc sec, bulles : on vous conseille selon vos goûts et ce que vous mangez.'],
       verres: ['vin', 'spritz', 'sans', 'cafe'],
       carte: ['vins', 'bulles', 'grignoter', 'sansalcool', 'cocktails'],
       soirees: { mercredi: 'Le vigneron invité', jeudi: 'Dégustation à l’aveugle', vendredi: 'Apéro planches', samedi: 'Les bulles du samedi' },
@@ -93,8 +93,8 @@
     quartier: {
       ligne: 'Bar', scene: 'quartier',
       accroche: 'Un comptoir en zinc, la porte ouverte sur la rue, et le quartier qui se retrouve autour d’un verre.',
-      esprit: ['À la sortie du travail, on passe dire bonjour. Un verre au comptoir, une table près de la vitrine, et la fin de journée dure un peu plus que prévu.',
-        'Les habitués ont leur place, les nouveaux trouvent vite la leur. On parle, on rit, on trinque, avec ou sans alcool.'],
+      esprit: ['Le café du matin, le verre après le travail : au comptoir ou à une table près de la vitrine.',
+        'Bière pression, vin au verre, café et boissons sans alcool : il y en a pour tout le monde.'],
       verres: ['biere', 'vin', 'spritz', 'sans', 'cafe'],
       carte: ['pression', 'vins', 'cocktails', 'sansalcool', 'cafe', 'grignoter'],
       soirees: { mardi: 'Le quiz du mardi', jeudi: 'Afterwork', vendredi: 'Apéro en musique', samedi: 'Soirée concert' },
@@ -102,9 +102,9 @@
     },
     bieres: {
       ligne: 'Bar à bières', scene: 'bieres',
-      accroche: 'Des pressions qui tournent, des bières de brasseurs, et le soleil qui traverse les verres sur le zinc.',
-      esprit: ['Les fûts changent au fil des semaines. On goûte avant de choisir, on compare, on se laisse guider vers la bière du coin.',
-        'Une blonde légère quand il fait encore jour, une ambrée quand le soleil descend : chacun sa pente, et de quoi faire pour ceux qui ne boivent pas d’alcool.'],
+      accroche: 'Des bières pression qui changent souvent et des bouteilles de petits brasseurs.',
+      esprit: ['Les bières pression changent au fil des semaines. Vous hésitez ? On vous fait goûter avant de servir.',
+        'Blonde, blanche, ambrée, brune, et des bières sans alcool aussi.'],
       verres: ['biere', 'sans', 'vin', 'cafe'],
       carte: ['pression', 'bouteilles', 'sansalcool', 'grignoter', 'vins'],
       soirees: { mardi: 'Le quiz de la mousse', jeudi: 'Un nouveau fût', vendredi: 'Un brasseur au comptoir', samedi: 'Soirée concert' },
@@ -117,9 +117,9 @@
     cocktail: ['Un cocktail', 'Au verre à mélange, sur un gros glaçon, un zeste d’orange pressé au-dessus.'],
     spritz: ['Un spritz', 'Dans un grand verre, sur beaucoup de glace, des bulles et une rondelle d’orange.'],
     vin: ['Un verre de vin', 'Au verre ou à la bouteille, de petits vignerons, servi à la bonne température.'],
-    biere: ['Une pression', 'Tirée doucement, deux doigts de mousse, et la lumière qui passe à travers.'],
-    sans: ['Sans alcool', 'Une citronnade pressée minute, de la glace et de la menthe : un vrai verre, sans un degré.'],
-    cafe: ['Un café', 'Pour ceux qui passent tôt, ou qui finissent leur journée doucement.']
+    biere: ['Une pression', 'Bien tirée, avec deux doigts de mousse.'],
+    sans: ['Sans alcool', 'Une citronnade pressée minute, avec de la glace et de la menthe.'],
+    cafe: ['Un café', 'Expresso, crème ou noisette, à toute heure.']
   };
 
   var NOM = F.nom || 'Votre bar';
@@ -206,10 +206,10 @@
   /* ---------------- la carte ---------------- */
   var CARTE = {
     cocktails: { titre: 'Les cocktails', texte: 'Les grands classiques bien dosés, et des créations qui changent avec la saison.', ex: [['Negroni', 'gin, vermouth rouge, bitter'], ['Old fashioned', 'whisky, sucre, amers, zeste d’orange'], ['Daiquiri', 'rhum, citron vert, sucre'], ['Spritz', 'apéritif amer, prosecco, eau gazeuse'], ['La création du moment', 'selon la saison']] },
-    sansalcool: { titre: 'Sans alcool', texte: 'De vrais verres pour ceux qui conduisent, ceux qui récupèrent, ceux qui n’ont pas envie.', ex: [['Le cocktail sans alcool', 'préparé comme les autres'], ['La citronnade maison', 'citron pressé, eau pétillante, menthe'], ['Le spritz sans alcool', 'amer sans alcool, raisin pétillant'], ['Les jus pressés', 'selon la saison']] },
+    sansalcool: { titre: 'Sans alcool', texte: 'Pour ceux qui conduisent ou qui ne boivent pas d’alcool.', ex: [['Le cocktail sans alcool', 'préparé comme les autres'], ['La citronnade maison', 'citron pressé, eau pétillante, menthe'], ['Le spritz sans alcool', 'amer sans alcool, raisin pétillant'], ['Les jus pressés', 'selon la saison']] },
     bulles: { titre: 'Les bulles', texte: 'Crémants, champagnes de vignerons et pétillants naturels, à la coupe ou à la bouteille.', ex: [['Le crémant', 'à la coupe'], ['Le champagne de vigneron', 'à la coupe ou à la bouteille'], ['Le pétillant naturel', 'pour changer']] },
-    vins: { titre: 'Les vins', texte: 'Au verre ou à la bouteille, souvent chez de petits vignerons, avec un conseil quand on hésite.', ex: [['Le rouge du moment', 'souple, à boire frais'], ['Le blanc minéral', 'sec et tendu'], ['L’orange', 'macéré, pour les curieux'], ['Le rosé de la terrasse', 'quand il fait beau'], ['La bouteille à partager', 'à choisir avec nous']] },
-    pression: { titre: 'À la pression', texte: 'Des fûts qui tournent avec les saisons : blonde, blanche, ambrée, et la bière du coin.', ex: [['La blonde', 'légère, pour commencer'], ['La blanche', 'fraîche, un zeste'], ['L’ambrée', 'ronde, un peu caramel'], ['La bière du coin', 'd’un brasseur voisin']] },
+    vins: { titre: 'Les vins', texte: 'Au verre ou à la bouteille, souvent chez de petits vignerons, avec un conseil quand on hésite.', ex: [['Le rouge du moment', 'souple, à boire frais'], ['Le blanc du moment', 'sec et frais'], ['Le vin orange', 'un blanc fait comme un rouge'], ['Le rosé de la terrasse', 'quand il fait beau'], ['La bouteille à partager', 'à choisir avec nous']] },
+    pression: { titre: 'À la pression', texte: 'Blonde, blanche, ambrée, et la bière d’un brasseur du coin, qui change avec la saison.', ex: [['La blonde', 'légère, pour commencer'], ['La blanche', 'fraîche, un zeste'], ['L’ambrée', 'ronde, un peu caramel'], ['La bière du coin', 'd’un brasseur voisin']] },
     bouteilles: { titre: 'En bouteille', texte: 'Une cave de bières de brasseurs, des plus légères aux plus noires.', ex: [['Les blondes et les blanches', 'légères'], ['Les houblonnées', 'amères, parfumées'], ['Les brunes', 'torréfiées'], ['Les sans alcool', 'de brasseurs aussi']] },
     grignoter: { titre: 'À grignoter', texte: 'De quoi accompagner le verre sans passer à table.', ex: [['La planche de charcuterie', 'à partager'], ['La planche de fromages', 'affinés'], ['La planche mixte', 'pour deux ou pour six'], ['Les olives et les amandes', 'pour patienter']] },
     cafe: { titre: 'Au comptoir, le jour', texte: 'Le café serré, le chocolat, le thé : le zinc sert aussi avant l’heure de l’apéritif.', ex: [['L’expresso', 'serré'], ['Le café crème', 'en tasse'], ['Le thé, l’infusion', 'en théière'], ['Le chocolat chaud', 'l’hiver']] }
@@ -282,16 +282,16 @@
     '<div class="boutons">' + boutonsContact + '</div></div></div></div>' +
     '<p class="defiler" aria-hidden="true">Faites défiler : la caméra glisse le long du zinc</p></section>' +
     '<section class="bande esprit"><div class="store-bord" aria-hidden="true"></div><div class="es-grille">' +
-    '<div class="es-texte">' + cap('L’esprit du lieu') + titre(TYPE === 'vins' ? 'Le verre et la planche.' : TYPE === 'bieres' ? 'La mousse et le zinc.' : TYPE === 'quartier' ? 'Le zinc du quartier.' : 'Le geste, sous vos yeux.') +
+    '<div class="es-texte">' + cap('L’esprit du lieu') + titre(TYPE === 'vins' ? 'Le verre et la planche.' : TYPE === 'bieres' ? 'La mousse et le zinc.' : TYPE === 'quartier' ? 'Le zinc du quartier.' : 'Préparés devant vous.') +
     T.esprit.map(function (p) { return '<p>' + nb(p) + '</p>'; }).join('') +
     (prestListe.length ? '<p class="es-aussi">Ici aussi : ' + e(prestListe.join(', ')) + '.</p>' : '') +
     (F.creation ? '<p class="es-depuis"><span class="chiffre">' + e(F.creation) + '</span> <span>Le zinc sert depuis ' + e(F.creation) + '.</span></p>' : '') + '</div>' +
     figure('esprit-1', 'Un verre sur le comptoir, au soleil', '(min-width: 900px) 30vw, 70vw', 'es-p1') +
     figure('esprit-2', 'Le comptoir, en plein jour', '(min-width: 900px) 40vw, 100vw', 'es-p2') + '</div></section>' +
     fenetre('verre', 'verre2', 'g', cap('Le premier verre') + titre('Il est ' + hh(heureDe(POSES.verre.heure)) + ', le soleil est sur le zinc.') +
-      '<p>Le premier verre arrive pendant que la lumière entre encore par la vitrine. Sur le zinc, le dessous de verre au nom du bar, et l’ombre colorée du verre qui s’allonge.</p>' +
+      '<p>Le premier verre se prend encore au soleil, au comptoir ou près de la vitrine.</p>' +
       '<a class="lien" href="#carte">Voir la carte et choisir votre verre</a>') +
-    '<section class="bande journee"><div class="store-bord" aria-hidden="true"></div>' + cap('La fin de journée, au comptoir') + titre('Une page, un moment.') +
+    '<section class="bande journee"><div class="store-bord" aria-hidden="true"></div>' + cap('La fin de journée, au comptoir') + titre('Ce que vous trouverez ici.') +
     '<ul class="jo-liste">' + PAGES.slice(1).map(function (p) { return '<li><a href="#' + p.id + '"><span class="jo-h">' + nb(p.heure) + '</span><span class="titre jo-nom">' + mots(p.nom) + '</span><span class="jo-m">' + e(maj(p.moment)) + '</span><span class="jo-fl" aria-hidden="true">&rarr;</span></a></li>'; }).join('') + '</ul></section>' +
     '<section class="bande galerie">' + cap(PRO.length ? 'Le bar en photos' : 'En images') +
     '<div class="ga-grille">' + [1, 2, 3, 4].map(function (i) { return figure('galerie-' + i, 'Au bar', '(min-width: 900px) 30vw, 50vw', 'ga-' + i); }).join('') + '</div></section>';
@@ -310,7 +310,7 @@
     fenetre('carte', 'carte2', 'd', cap('Votre verre') + titre('Choisissez, on vous sert.') +
       '<p>Touchez un verre : sur le zinc, il change et se remplit, à contre-jour.</p><div class="pastilles" id="verres" role="group" aria-label="Votre verre">' + verresBt + '</div>' +
       '<p class="ve-desc" id="ve-desc" aria-live="polite">' + nb(VERRES[T.verres[0]][1]) + '</p><a class="lien" href="#la-carte">Lire la carte</a>', 'premiere') +
-    '<section class="bande carte-liste" id="la-carte"><div class="store-bord" aria-hidden="true"></div>' + cap('La carte') + titre(F.carte ? 'Ce qu’on sert au comptoir.' : 'Ce qu’on sert, à votre façon.') +
+    '<section class="bande carte-liste" id="la-carte"><div class="store-bord" aria-hidden="true"></div>' + cap('La carte') + titre(F.carte ? 'Ce qu’on sert au comptoir.' : 'Ce qu’on sert au comptoir.') +
     '<nav class="ca-nav" aria-label="Rubriques de la carte">' + CATS.map(function (k) { return '<a href="#carte-' + k + '">' + e(CARTE[k].titre) + '</a>'; }).join('') + '</nav>' +
     '<div class="ca-grille">' + CATS.map(carteCat).join('') + '</div></section>';
 
@@ -328,7 +328,7 @@
     : '<div class="happy vide-bloc"><p class="cap">Happy hour</p><p class="vide">Ici, votre happy hour, si vous en faites une.</p></div>';
   var pSoir =
     fenetre('soir', 'soir2', 'g', cap('Le soir') + titre('Le soleil monte sur les bouteilles.') +
-      '<p>Vers ' + nb(hh(heureDe(POSES.soir.heure))) + ', la lumière quitte le zinc et grimpe sur les étagères. Le bar se remplit, la rue rentre, la soirée commence.</p>' +
+      '<p>Vers ' + nb(hh(heureDe(POSES.soir.heure))) + ', le bar se remplit. Voici les rendez-vous de la semaine.</p>' +
       (FER != null ? '<p class="fe-fort">Ouvert jusqu’à ' + nb(hh(FER)) + ' la plupart des soirs.</p>' : '') + '<a class="lien" href="#la-semaine">La semaine au bar</a>', 'premiere') +
     '<section class="bande semaine" id="la-semaine"><div class="store-bord" aria-hidden="true"></div><div class="se-grille"><div>' + cap('La semaine') + titre(SOI ? 'Chaque soir, son rendez-vous.' : 'Les soirées, à votre idée.') +
     (SOI ? '' : '<p class="vide-note">Exemples de soirées : les vôtres ici.</p>') + '<ul class="se-liste">' + semaine + '</ul></div>' +
@@ -340,12 +340,12 @@
 
   /* ---- page 4 : la terrasse ou la salle ---- */
   var pDehors =
-    fenetre('dehors', 'dehors2', 'd', cap(NOM_DEHORS) + titre(DEHORS === 'terrasse' ? 'Dehors, la lumière dure plus longtemps.' : 'Une table près de la vitrine.') +
-      '<p>' + (DEHORS === 'terrasse' ? 'Quand il fait beau, les tables sortent sur le trottoir. On s’assoit face à la rue, le verre attrape les derniers rayons, et personne n’est pressé de rentrer.'
-        : 'Derrière la grande vitrine, des tables pour deux ou pour huit. La rue passe de l’autre côté de la vitre, la lumière tourne avec l’heure, le bruit du comptoir arrive juste assez.') + '</p>', 'premiere') +
+    fenetre('dehors', 'dehors2', 'd', cap(NOM_DEHORS) + titre(DEHORS === 'terrasse' ? 'La terrasse, aux beaux jours.' : 'Une table près de la vitrine.') +
+      '<p>' + (DEHORS === 'terrasse' ? 'Quand il fait beau, les tables sortent sur le trottoir, face à la rue.'
+        : 'Derrière la grande vitrine, des tables pour deux ou pour huit, un peu à l’écart du comptoir.') + '</p>', 'premiere') +
     '<section class="bande dehors-photos"><div class="store-bord" aria-hidden="true"></div><div class="de-grille">' +
     figure('dehors-1', NOM_DEHORS, '(min-width: 900px) 30vw, 60vw', 'de-1') + figure('dehors-2', NOM_DEHORS, '(min-width: 900px) 46vw, 100vw', 'de-2') +
-    '<div class="de-texte">' + cap(DEHORS === 'terrasse' ? 'Au soleil' : 'À l’abri') + titre(DEHORS === 'terrasse' ? 'Des tables au soleil, des parasols à l’ombre.' : 'Au comptoir, en salle, ou à deux près de la fenêtre.') +
+    '<div class="de-texte">' + cap(DEHORS === 'terrasse' ? 'Au soleil' : 'À l’abri') + titre(DEHORS === 'terrasse' ? 'Au soleil ou sous les parasols.' : 'Au comptoir, en salle, ou à deux près de la fenêtre.') +
     '<p>' + (DEHORS === 'terrasse' ? 'La terrasse ouvre aux beaux jours, aux heures du bar. Pas de réservation pour un verre en passant ; pour une grande tablée, prévenez-nous.' : 'Pour un verre en passant, pas besoin de réserver. Pour une tablée, une date à fêter ou une soirée entière, un message suffit.') + '</p>' +
     '<a class="bt bt-fort" href="#reserver">Réserver une table</a></div>' + figure('dehors-3', NOM_DEHORS, '(min-width: 900px) 24vw, 60vw', 'de-3') + '</div></section>' +
     (VOS_PHOTOS.length ? '<section class="bande vos-photos">' + cap('Et encore') + '<div class="vp-grille">' + VOS_PHOTOS.map(function (p) { return '<figure class="photo pro">' + img(p, NOM, '(min-width: 900px) 24vw, 50vw') + '</figure>'; }).join('') + '</div></section>' : '');
@@ -359,7 +359,7 @@
       '<fieldset><legend>Vers quelle heure</legend><div class="pastilles" id="rz-heures"></div></fieldset>' +
       '<fieldset><legend>Combien</legend><div class="rz-n"><button type="button" id="rz-moins" aria-label="Une personne de moins">&minus;</button><output id="rz-n" aria-live="polite">4</output><button type="button" id="rz-plus" aria-label="Une personne de plus">+</button><span class="rz-mot-n"></span></div></fieldset>' +
       '<label class="rz-champ">Votre prénom <input type="text" id="rz-prenom" maxlength="24" autocomplete="given-name" placeholder="Julie"></label>' +
-      '<label class="rz-champ">Un mot <input type="text" id="rz-mot" maxlength="90" placeholder="Une table en terrasse, si possible"></label>' +
+      '<label class="rz-champ">Un mot <input type="text" id="rz-mot" maxlength="90" placeholder="' + (DEHORS === 'terrasse' ? 'Une table en terrasse, si possible' : 'Une table près de la vitrine, si possible') + '"></label>' +
       '<p class="rz-msg" id="rz-msg"></p><div class="boutons" id="rz-actions"></div>' +
       '<p class="rz-note">Le bar vous répond pour confirmer.</p></div>', 'premiere') +
     '<section class="bande resa-infos"><div class="store-bord" aria-hidden="true"></div><div class="ri-grille">' +
@@ -523,9 +523,11 @@
     H.classList.add('en-passage');
     passage.classList.remove('sort'); passage.classList.add('on');
     if (troisD) { Z.pause(false); }
-    setTimeout(function () { montrer(id); enHaut(); poser(POSES[pg.pose]); }, 420);
-    setTimeout(function () { passage.classList.add('sort'); H.classList.remove('en-passage'); }, 1500);
-    setTimeout(function () { passage.classList.remove('on', 'sort'); enCours = false; mesurerReperes(); surDefile(0); if (ancre) aller(ancre); }, 2300);
+    // au téléphone, le feuillet passe presque deux fois plus vite (passe de fond du 10/12)
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.55 : 1;
+    setTimeout(function () { montrer(id); enHaut(); poser(POSES[pg.pose]); }, 420 * kp);
+    setTimeout(function () { passage.classList.add('sort'); H.classList.remove('en-passage'); }, 1500 * kp);
+    setTimeout(function () { passage.classList.remove('on', 'sort'); enCours = false; mesurerReperes(); surDefile(0); if (ancre) aller(ancre); }, 2300 * kp);
   }
   D.addEventListener('click', function (ev) {
     var l = ev.target.closest && ev.target.closest('a[href^="#"]');
@@ -694,6 +696,7 @@
   function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function sortie(x) { return 1 - Math.pow(1 - x, 3); }
 
+  var PETIT_O = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
   var heroO = H.classList.contains('chargement') && troisD && idDepart === 'zinc' ? $('#zinc .enseigne') : null;
   if (heroO) {
     if (lenis) lenis.stop();
@@ -702,7 +705,7 @@
     var voileO = D.createElement('div'); voileO.className = 'ouv-voile'; voileO.setAttribute('aria-hidden', 'true'); D.body.insertBefore(voileO, D.body.firstChild.nextSibling);
     var B = POSES.zinc, premiere = new Promise(function (ok) { requestAnimationFrame(function () { requestAnimationFrame(ok); }); });
     ouvrir({
-      duree: 1050, tr: 1000,
+      duree: PETIT_O ? 800 : 1050, tr: PETIT_O ? 650 : 1000,
       attendre: [D.fonts ? D.fonts.ready : 0, premiere],
       rendu: function (p, q) {
         var c = doux(.58 * p + .42 * q), pose = {};

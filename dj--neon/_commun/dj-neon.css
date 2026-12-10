@@ -713,3 +713,15 @@ html.ouverture { overflow: hidden; }
 .js .t2.vu em { animation: neon-allume 1.3s steps(1, end) .45s both; }
 @keyframes neon-allume { 0% { opacity: .12; } 9% { opacity: 1; } 13% { opacity: .2; } 24% { opacity: 1; } 28% { opacity: .35; } 42% { opacity: 1; } 100% { opacity: 1; } }
 .calme .mur-ph img { clip-path: none; filter: saturate(1.08); transform: none; }
+
+/* ---------------- téléphone (10/12 nuit) : fondus deux fois plus courts ---------------- */
+@media (max-width: 699px) {
+  .js .monte, .js .t2, .js .kicker, .js .tb-l { transition: opacity .5s ease, transform .58s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 45ms); }
+  .js .mur-ph { transition: opacity .4s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .dm-noir::after { transition-duration: .7s; }
+  .sp-dm { transition-duration: .4s; }
+  .an-ph { transition: opacity .25s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .su-tete { transition-duration: .6s; }
+  .js .mur-ph.vu::before { animation-duration: .6s; }
+  .js .t2.vu em { animation-duration: .65s; animation-delay: .2s; }
+}

@@ -192,12 +192,12 @@
   /* [nom, quelques mots, photo d'illustration] ; aucun prix n'est jamais inventé */
   var MAISON = {
     hiver: [
-      [['Soupe à l’oignon gratinée', 'sous sa croûte dorée', 'entree-01'], ['Œufs mayonnaise', 'à la ciboulette', 'entree-02'], ['Terrine de campagne', 'cornichons et pain grillé', 'plat-09']],
+      [['Soupe à l’oignon gratinée', 'sous sa croûte dorée', 'entree-01'], ['Escargots de Bourgogne', 'beurre persillé', 'entree-06'], ['Terrine de campagne', 'cornichons et pain grillé', 'plat-09']],
       [['Bœuf bourguignon', 'mijoté au vin rouge, purée de pommes de terre', 'plat-02'], ['Quenelle de brochet', 'sauce Nantua', 'entree-04'], ['Poisson du jour au beurre blanc', 'selon la marée', 'plat-01']],
       [['Tarte Tatin', 'crème crue', 'dessert-01'], ['Crème brûlée', 'à la vanille', 'dessert-04'], ['Mousse au chocolat', 'comme à la maison', 'dessert-07']]
     ],
     printemps: [
-      [['Œufs mayonnaise', 'à la ciboulette', 'entree-02'], ['Rillettes et pain brioché', 'pickles de légumes', 'entree-03'], ['Salade de saison', 'vinaigrette à la moutarde', 'entree-08']],
+      [['Tartare de bœuf', 'au couteau, pain toasté', 'entree-07'], ['Rillettes et pain brioché', 'pickles de légumes', 'entree-03'], ['Salade de saison', 'vinaigrette à la moutarde', 'entree-08']],
       [['Sole meunière', 'beurre noisette, asperges vertes', 'plat-06'], ['Pièce de bœuf, sauce au vin', 'pommes rissolées', 'plat-04'], ['Joue de bœuf braisée', 'carottes fondantes', 'plat-03']],
       [['Tarte au citron meringuée', 'pâte sablée', 'dessert-08'], ['Île flottante', 'crème anglaise, caramel', 'dessert-05'], ['Crème brûlée', 'à la vanille', 'dessert-04']]
     ],
@@ -213,7 +213,7 @@
     ]
   };
   var BRASSERIE = [
-    [['Huîtres', 'la douzaine ou la demi-douzaine', 'entree-09'], ['Soupe à l’oignon gratinée', 'sous sa croûte dorée', 'entree-01'], ['Escargots de Bourgogne', 'beurre persillé', 'entree-06'], ['Œufs mayonnaise', 'à la ciboulette', 'entree-02']],
+    [['Huîtres', 'la douzaine ou la demi-douzaine', 'entree-09'], ['Soupe à l’oignon gratinée', 'sous sa croûte dorée', 'entree-01'], ['Escargots de Bourgogne', 'beurre persillé', 'entree-06'], ['Terrine de campagne', 'cornichons et pain grillé', 'plat-09']],
     [['Tartare de bœuf', 'préparé ou à préparer, frites', 'entree-07'], ['Pièce du boucher', 'sauce au poivre, pommes rissolées', 'plat-04'], ['Sole meunière', 'beurre noisette', 'plat-06'], ['Souris d’agneau confite', 'jus au thym', 'plat-08']],
     [['Profiteroles', 'sauce chocolat chaude', 'dessert-06'], ['Crème brûlée', 'à la vanille', 'dessert-04'], ['Tarte au citron meringuée', 'pâte sablée', 'dessert-08'], ['Le plateau de fromages', 'affinés', 'dessert-09']]
   ];
@@ -224,7 +224,7 @@
     vietnamienne: [[['Nems', 'salade et menthe'], ['Rouleaux de printemps', 'crevettes, herbes fraîches'], ['Salade de papaye verte', '']], [['Phở au bœuf', 'bouillon parfumé'], ['Bò bún', 'vermicelles, bœuf sauté'], ['Porc au caramel', 'riz blanc']], [['Perles de coco', ''], ['Banane flambée', ''], ['Chè', 'haricots et lait de coco']]]
   };
   var COURS = ['Les entrées', 'Les plats', 'Les desserts'];
-  var COURS_PH = TYPE === 'monde' || CARTE_FICHE_PRESENTE() ? ['table-03', 'salle-05', 'table-05'] : ['entree-08', 'plat-04', 'dessert-04'];
+  var COURS_PH = TYPE === 'monde' || CARTE_FICHE_PRESENTE() ? ['table-03', 'salle-05', 'table-01'] : ['entree-08', 'plat-04', 'dessert-04'];
   function CARTE_FICHE_PRESENTE() { return !!F.carte; }
   var CARTE_FICHE = F.carte ? [F.carte.entrees || [], F.carte.plats || [], F.carte.desserts || []] : null;
   var SAISONNIER = !CARTE_FICHE && (TYPE === 'traditionnel' || TYPE === 'bistrot');
@@ -388,7 +388,7 @@
   function maison() {
     var h = '<section class="page" id="maison" data-n="2">' + tete('maison', 2, 'La maison', 'Une salle, une cuisine, une équipe : ce qui fait qu’on revient.');
     h += '<div class="salle">' + fig(PH.salle, 'La salle', 'La salle.', 'salle-ph', '100vw', false, 0.12) +
-      '<div class="salle-t grille"><h3 class="ap titre-mots">' + mots('Une salle où l’on prend le temps') + '</h3><div class="ap" style="--d:1"><p>Des nappes, de la lumière, des tables assez espacées pour parler sans hausser la voix. ' +
+      '<div class="salle-t grille"><h3 class="ap titre-mots">' + mots('La salle et ses tables') + '</h3><div class="ap" style="--d:1"><p>Des nappes, de la lumière, des tables assez espacées pour parler sans hausser la voix. ' +
       (a('terrasse') ? 'Aux beaux jours, la terrasse prend le relais. ' : '') + (a('privatisation') ? 'La salle se privatise pour vos événements. ' : '') + '</p><p class="note">Ici : le nombre de couverts, la cheminée, la véranda, ce qui rend votre salle unique.</p></div></div></div>';
     h += '<div class="cuisine grille">' + fig(PH.cuisineA, 'En cuisine', 'Le passe, au moment du service.', 'cu-a', '30vw') + fig(PH.cuisineB, 'Une sauce', 'La sauce, au dernier moment.', 'cu-b', '25vw') +
       '<div class="cu-t ap"><p class="petites">La cuisine</p><h3 class="titre-mots">' + mots('Les gestes du métier') + '</h3><p>' + nbsp(TXT.cuisine) + '</p></div></div>';

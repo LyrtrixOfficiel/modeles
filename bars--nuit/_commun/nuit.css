@@ -625,3 +625,22 @@ html.js .page .heros .titre .mot { opacity: 1; filter: none; text-shadow: none; 
 }
 .ga-rang .photo::after { transition-delay: inherit; }
 html.calme .page .titre .mot { opacity: 1; filter: none; text-shadow: none; }
+
+/* 10/12 nuit : au téléphone, fondus et apparitions deux fois plus courts */
+@media (max-width: 700px) {
+  .photo img { transition-duration: 1.2s; }
+  .photo::after { transition-duration: .8s; transition-delay: 0s; }
+  html.js .page :is(.titre, .cap, .ch-texte > p, .tp-texte > p, .fo-texte > p, .cs-droite, .hu-choix, .ra-liste li, .pg-liste li, .se-liste li, .rz fieldset, .sa-liste li, .gr-liste li, .carton) { transition-duration: .55s, .6s; }
+  .h-nom.allume .l { transition-duration: .5s, .65s; }
+}
+
+/* 10/12 nuit, passe de fond : au téléphone, le changement de page (la lumière qu'on baisse) suit les délais raccourcis de nuit.js */
+@media (max-width: 699px) {
+  .ex-iris { transition: transform .55s cubic-bezier(.55, 0, .3, 1), opacity .25s ease; }
+  .extinction.rouvre .ex-iris { transition: transform .6s cubic-bezier(.3, 0, .2, 1), opacity .45s ease .12s; }
+  .ex-noir { transition: opacity .3s ease; }
+  .extinction.rouvre .ex-noir { transition: opacity .4s ease; }
+  .extinction.rouvre .ex-lueur { transition: opacity .45s ease, transform .6s ease; }
+  .ex-texte { transition: opacity .3s ease, transform .5s ease; }
+  .extinction.noir .ex-texte { transition-delay: .15s; }
+}

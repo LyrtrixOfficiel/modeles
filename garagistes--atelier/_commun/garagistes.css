@@ -685,3 +685,19 @@ h1,h2,h3{margin:0;font-weight:inherit}
 .tuile.ap.vu img, .rg-ph.ap.vu img, .carro-ph.ap.vu img { clip-path: inset(0 0 0 0); transform: none; }
 .calme .tuile.ap img, .calme .rg-ph.ap img, .calme .carro-ph.ap img { clip-path: none; transform: none; transition: none; }
 .tuile.ap.vu:hover img { transform: scale(1.05); }
+/* 10/12 nuit, passe éclair : au téléphone, apparitions et mouvements deux fois plus courts */
+@media (max-width:700px){
+.ap{transition-duration:.55s,.6s}
+.tt .mot>span{transition-duration:.48s;transition-delay:calc(var(--i)*35ms)}
+.rl-b{transition-duration:.75s}
+.tuile img{transition-duration:.6s}
+.rg-ph img{transition-duration:.8s}
+.sc-pr i{transition-duration:.55s;transition-delay:calc(var(--d)*.075s + .05s)}
+.scotch{transition-duration:.5s,.4s;transition-delay:.25s,.45s}
+.disque{transition-duration:.8s;transition-delay:calc(var(--d)*.06s)}
+.sv-p.entre .sv-ph img{animation-duration:.35s}
+.sv-p.entre .sv-txt>*{animation-duration:.3s}
+.menu nav a{animation-duration:.25s}
+.etq li span{transition-duration:.2s,.25s;transition-delay:.08s,.08s}
+}
+@media (max-width:700px){.ap{transition-delay:calc(var(--d,0)*55ms)}}

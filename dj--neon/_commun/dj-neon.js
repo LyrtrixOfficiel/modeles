@@ -140,7 +140,7 @@
       ['Blind test', 'en équipes', 'Des extraits choisis pour votre public, les réponses criées, les scores au micro.', 8, 'evenement'],
       ['Karaoké', 'deux micros', 'Les paroles à l’écran et les classiques que tout le monde connaît, du timide au chanteur.', 7, 'evenement'],
       ['Fête de village', 'en plein air', 'De l’apéritif au bal, pour toutes les générations, sous les étoiles.', 6, 'foule'],
-      ['Soirée à thème', 'années 80, disco', 'La musique, la lumière et les mots au micro vont tous dans le même sens.', 9, 'lasers'],
+      ['Soirée à thème', 'années 80, disco', 'Musique, lumières et annonces au micro : une seule personne règle les trois.', 9, 'lasers'],
       ['Départ, pot, fin d’année', 'entre collègues', 'Un son discret pour parler, puis la piste quand les verres sont levés.', 5, 'evenement']
     ]
   }[GENRE];

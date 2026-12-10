@@ -151,8 +151,8 @@
   var TEXTES = {
     bistrot: { court: 'Le bistrot', accroche: 'Une ardoise qui change avec le marché, des assiettes généreuses et un comptoir où l’on se sent vite chez soi.', salle: 'Des tables serrées comme il faut, le bruit joyeux des couverts, le plat du jour annoncé de vive voix.', pages: ['Le menu du midi', 'Les vins au verre', 'Privatiser la salle', 'Les soirées'] },
     brasserie: { court: 'La brasserie', accroche: 'Les grands classiques servis comme il faut, du midi au soir, et une salle qui ne dort jamais vraiment.', salle: 'Une grande salle, des banquettes, le ballet des plateaux et le café serré au comptoir.', pages: ['Les fruits de mer', 'Le menu du midi', 'Les groupes', 'Le brunch du dimanche'] },
-    traditionnel: { court: 'La maison', accroche: 'Une cuisine de saison, faite ici, avec des produits qu’on va chercher près de chez nous.', salle: 'Une salle où l’on prend le temps : le pain tiède, la carafe d’eau, une assiette qui sent bon.', pages: ['Les menus', 'Les produits et les producteurs', 'Les repas de famille', 'Les bons cadeaux'] },
-    monde: { court: 'La cuisine', accroche: 'Des recettes de famille, des épices qui voyagent et des plats faits pour être partagés.', salle: 'Une salle chaleureuse, des plats qui arrivent fumants au milieu de la table, des parfums qui donnent faim dès la porte.', pages: ['Les plats à emporter', 'Les menus du midi', 'Les épices de la maison', 'Les soirées à thème'] },
+    traditionnel: { court: 'La maison', accroche: 'Une cuisine de saison, faite ici, avec des produits qu’on va chercher près de chez nous.', salle: 'Le pain tiède, la carafe d’eau sur la table, des assiettes qui arrivent chaudes.', pages: ['Les menus', 'Les produits et les producteurs', 'Les repas de famille', 'Les bons cadeaux'] },
+    monde: { court: 'La cuisine', accroche: 'Des recettes de famille, des épices qui voyagent et des plats faits pour être partagés.', salle: 'Des plats qui arrivent fumants au milieu de la table, des parfums qui donnent faim dès la porte.', pages: ['Les plats à emporter', 'Les menus du midi', 'Les épices de la maison', 'Les soirées à thème'] },
     creperie: { court: 'La crêperie', accroche: 'Des galettes de sarrasin dorées au beurre, des crêpes qui sentent bon le sucre, et la bolée de cidre qui va avec.', salle: 'Le bruit du bilig, la pâte qui s’étale en un tour de main, la galette qui arrive croustillante sur les bords.', pages: ['Les galettes du moment', 'Les cidres', 'Les goûters', 'À emporter'] },
     cantine: { court: 'La cantine', accroche: 'Des assiettes à partager, une cuisine de quartier franche et joyeuse, et la table qu’on rallonge pour les copains.', salle: 'On s’assoit au coude à coude, on commande trois assiettes pour deux, on goûte tout et on recommence.', pages: ['Les assiettes du soir', 'Le brunch', 'Les vins nature', 'Les événements'] }
   };
@@ -333,7 +333,7 @@
         '<p class="sv-h">' + (h ? nbsp(maj(j)) + '<br><b>' + nbsp(h) + '</b>' : '<span class="vide">Ici, vos horaires du ' + sv + '</span>') + '</p></div></div>';
     }
     var midi = bloc('midi', 'Le midi', TYPE === 'creperie' ? 'Une galette, une crêpe, une bolée : la pause qui fait du bien.' : 'Le plat du jour, rapide et fait ici, pour ceux qui n’ont qu’une heure.', ph('midi'));
-    var soir = bloc('soir', 'Le soir', 'On allume les lampes, on prend le temps, on recommande un dessert.', ph('soir'));
+    var soir = bloc('soir', 'Le soir', 'On allume les lampes, on reste pour le dessert et le café.', ph('soir'));
     return '<section class="s-services"><div class="sv-tete"><p class="etiq">Les heures</p>' + imp('Midi, soir, on vous attend.', 'h2', 'gros') + tampon('grand') + '</div><div class="sv-duo">' + midi + soir + '</div></section>';
   }
   function sectionResaCta() {

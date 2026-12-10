@@ -15,7 +15,7 @@ window.LUMIERE_TEXTES = {
       court: 'Magnétisme', un: 'une séance de magnétisme', groupe: 'corps',
       phrase: 'Assis ou allongé, habillé. Les mains passent lentement le long du corps.',
       lent: 'Vous restez habillé. Vous dites ce qui vous amène. Les mains passent lentement le long du corps, avec ou sans contact, là où vous en avez parlé.',
-      titre: ['Les mains,', 'sans se presser.'],
+      titre: ['Les mains,', 'posées sans appuyer.'],
       temps: [['On se parle.', 'Ce qui vous amène, depuis quand. Vous posez vos questions.'], ['On s’installe.', 'Assis ou allongé, habillé, comme vous êtes le mieux.'],
         ['Les mains.', 'Elles passent le long du corps, avec ou sans contact.'], ['On revient.', 'Un verre d’eau, quelques mots sur ce que vous avez ressenti, ou pas.']],
       plus: ['Les soins à distance', 'Les animaux', 'Les enfants', 'Les bons cadeaux', 'Le cabinet en images', 'La géobiologie']

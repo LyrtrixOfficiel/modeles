@@ -543,3 +543,17 @@ html.servir .hero-texte>:nth-child(2){animation-delay:.1s}html.servir .hero-text
 .servi{transition:opacity .95s ease,transform 1.4s cubic-bezier(.16,.84,.24,1)}
 /* 10/12 : au téléphone, le nom de la maison sur le voile ne touche plus les bords */
 @media (max-width:640px){.voile-nom{padding:0 22px;font-size:clamp(30px,8.6vw,42px);line-height:1.1}}
+
+/* 10/12 nuit : au téléphone, fondus et animations deux fois plus courts (l'ouverture à la cloche n'est pas touchée) */
+@media (max-width: 700px) {
+  .servi { transition-duration: .5s, .7s; }
+  .titre .m>span { transition-duration: .5s; transition-delay: calc(var(--i, 0) * 30ms); }
+  html.servir .hero-texte>* { animation-duration: .5s; }
+  .heure-t { transition-duration: .45s, .5s; transition-delay: .12s; }
+  .portrait { transition-duration: .5s, .6s; }
+  .avis-u { transition-duration: .45s, .55s; }
+  .avis-u:nth-child(2) { transition-delay: .08s; } .avis-u:nth-child(3) { transition-delay: .15s; }
+  .menu.ouvert { transition-duration: .4s, 0s; }
+  .assiette.mini .ph { transition-duration: .4s; }
+  .cl-leg { transition-duration: .3s; }
+}

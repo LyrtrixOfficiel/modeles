@@ -332,7 +332,7 @@
     '<section class="bloc deuil tetep" data-sans-massif><div class="bloc-l de-g">' +
       '<div class="de-couronne" id="deCouronne"><div class="de-rond">' + img(phDe[0], 'Des fleurs blanches', '(max-width: 900px) 60vw, 26vw') + '</div><div class="de-tour" id="deTour"></div></div>' +
       '<div class="de-txt"><p class="kicker">Deuil</p><h1 class="h-page monte">Quand les mots <em>manquent.</em></h1>' +
-        '<p class="chapo monte">Couronnes, gerbes et compositions, préparées avec soin. On s’occupe de tout, avec délicatesse.</p>' +
+        '<p class="chapo monte">Couronnes, gerbes et compositions de deuil. Donnez-nous la date et le lieu de la cérémonie, on s’occupe du reste.</p>' +
         (tel ? '<p class="monte de-appel">Un appel suffit&nbsp;: <a ' + telLien + '>' + e(tel) + '</a></p>' : '') + '</div>' +
     '</div></section>' +
     '<section class="bloc de-liste" data-massif="deuil"><div class="bloc-l dl-g">' +
@@ -1095,4 +1095,23 @@
   if (H.classList.contains('ouverture') && !calme && ouvEl) ouvrir();
   else { H.classList.remove('ouverture'); if (ouvEl) ouvEl.parentNode.removeChild(ouvEl); H.classList.add('entre'); }
   E.demarrer();
+})();
+
+/* 10/12 nuit, passe éclair : au téléphone (moins de 700 px), fondus et animations deux fois plus courts.
+   Chaque transition ou animation CSS qui démarre est jouée à vitesse double ; les animations en boucle ne bougent pas. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches || !document.addEventListener) return;
+  var accel = function (e) {
+    var el = e.target;
+    if (!el || !el.getAnimations) return;
+    el.getAnimations().forEach(function (a) {
+      if (a._vite) return;
+      var t = a.effect && a.effect.getTiming ? a.effect.getTiming() : null;
+      if (t && t.iterations === Infinity) return;
+      a._vite = 1;
+      a.playbackRate = a.playbackRate * 2;
+    });
+  };
+  document.addEventListener('transitionrun', accel, true);
+  document.addEventListener('animationstart', accel, true);
 })();

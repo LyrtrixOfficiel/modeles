@@ -672,3 +672,12 @@ html.chargement { overflow: hidden; }
 .passage.entre .pa-mot small, .passage.entre .pa-mot b { opacity: 1; transform: none; transition: opacity .35s .22s, transform .55s .22s cubic-bezier(.2, .8, .15, 1); }
 .passage.entre .pa-mot b { transition-delay: .3s; }
 .passage.sort .pa-mot small, .passage.sort .pa-mot b { opacity: 1; transform: none; }
+
+/* 10/12 nuit, passe éclair : au téléphone, apparitions et fondus deux fois plus courts */
+@media (max-width: 700px) {
+  .rv { transition: opacity .45s ease, transform .55s cubic-bezier(.2, .8, .15, 1); transition-delay: calc(var(--i, 0) * 45ms); }
+  .ph img, .pq .ph img { transition-duration: .55s; }
+  .heros .h-nom-in { transition-duration: .35s, .4s; }
+  .trace .t-trace { transition-duration: .55s; }
+  .co-coureur { transition-duration: .45s; }
+}

@@ -215,7 +215,7 @@
   var listeP = presta.slice(0, 3).map(function (k) { return minus(P[k].t); });
   var accroche = F.accroche || (listeP.join(', ').replace(/, ([^,]*)$/, ' et $1').replace(/^./, function (c) { return c.toUpperCase(); }) + (domicile
     ? ' : vos ongles faits chez vous, avec tout le matériel, une lampe et des limes neuves.'
-    : ' : des ongles nets, brillants et qui tiennent, dans un salon où l’on prend son temps.'));
+    : ' : des ongles nets, brillants et qui tiennent, sur rendez-vous, une cliente à la fois.'));
   var pill = '<p class="pill rv">' + capsule(teinteDe(0), 'amande', PAL === 'chrome' ? 'chrome' : 'brillant', 'pill-o') + '<span><b>' + e(metierLigne) + '</b> ' + e(ouLigne) + '</span></p>';
   var nomH = '<h1 class="t nom brille rv">' + titreMots(nom) + '</h1>';
   var bts = '<div class="bts rv">' + bt('Choisir ma teinte', 'rdv', 'plein') + (btTel || bt('Voir la carte', 'carte')) + '</div>';
@@ -371,7 +371,7 @@
       '<section class="ho dom"><div>' + lab('Les disponibilités') + '<h2 class="t rv">Quand passer <em>chez vous</em>.</h2>' + horBloc + '</div><div>' + lab('Me joindre') + contact + bt('Composer ma demande', 'rdv', 'plein') + '</div></section>';
   } else {
     CONTENUS.lieu = '<section class="tete-p dom">' + lab('Le salon') + '<h1 class="t geant brille rv">' + titreMots('L’adresse') + '</h1>' +
-      '<p class="intro rv">Une table, une lampe, des flacons rangés par couleur : on s’assoit, on pose les mains, et on prend son temps.</p></section>' +
+      '<p class="intro rv">Une table, une lampe, des flacons rangés par couleur : on s’assoit, on choisit sa teinte, et la pose commence.</p></section>' +
       '<section class="sa dom">' + ongle('sal1', 'rond', 'sa-ph1 rv', 'Le salon') + '<div class="sa-i">' + lab('Venir') + '<p class="sa-adr t rv">' + (F.adresse ? e(F.adresse) : ici('Ici, votre adresse')) + '</p><p class="rv">' + e((F.cp ? F.cp + ' ' : '') + ville) + '</p>' +
       contact + '<div class="plan rv" aria-label="Plan d’accès à venir">' + coulure('plan-coul', 5, 60) + '<span>' + ici('Ici, le plan d’accès') + '</span></div></div></section>' +
       '<section class="ho dom"><div>' + lab('Les horaires') + '<h2 class="t rv">Quand <em>venir</em>.</h2>' + horBloc + '</div><div class="am">' + cadre('sal2', 'am-ph rv', 'Le poste de pose') + cadre('sal3', 'am-ph rv', 'Les flacons') + '</div></section>';

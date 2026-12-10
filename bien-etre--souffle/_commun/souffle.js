@@ -186,7 +186,7 @@
   var PAGES = [
     { id: 'arriver', mot: 'Accueil', t: 'clair' },
     { id: 'se-poser', mot: T.nom, t: 'doux', titre: 'Comprendre, puis essayer.' },
-    { id: 'relacher', mot: 'Les séances', t: 'profond', titre: 'Une heure rien que pour vous.' },
+    { id: 'relacher', mot: 'Les séances', t: 'profond', titre: 'Comment se passe une séance.' },
     { id: 'revenir', mot: 'Rendez-vous', t: 'mer', titre: 'Prenons le temps ensemble.' }
   ];
   /* le haut de page : une phrase à elle, jamais le mot de l'onglet qu'on vient de toucher (10/12) */

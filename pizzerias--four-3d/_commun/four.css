@@ -439,3 +439,12 @@ html.ouvre .heros .panneau .mo > span { transition-delay: calc(var(--i) * 60ms +
 .js .panneau, .js .bande .b-in > *, .js .lignes li, .js .prod, .js .rub li, .js .sem li { transform: translateY(34px); transition-duration: 1s, 1.15s; }
 .js .vu.panneau, .js .bande .b-in > .vu, .js .lignes li.vu, .js .prod.vu, .js .rub li.vu, .js .sem li.vu { transform: none; }
 .calme .ph { clip-path: none !important; }
+/* 10/12 nuit, passe éclair : au téléphone, apparitions et fondus deux fois plus courts */
+@media (max-width: 700px) {
+  .js .panneau, .js .bande .b-in > *, .js .lignes li, .js .prod, .js .rub li, .js .sem li { transition-duration: .4s, .45s; }
+  .js .panneau .mo > span, .js .bande .mo > span { transition-duration: .45s; }
+  .js .ph { transition-duration: .7s; }
+  .js .ph img { transition-duration: .95s, .7s; }
+  html.ouvre .apercu, html.ouvre .tete { transition-duration: .35s, .45s; transition-delay: .28s, .28s; }
+  html.ouvre .heros .indice { transition-duration: .4s; transition-delay: .5s; }
+}

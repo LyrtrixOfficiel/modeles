@@ -154,7 +154,7 @@
       '<div class="dev-sc"><div class="mur" aria-hidden="true"></div><div class="dev-plein" id="devPlein" aria-hidden="true">' + img(dedans, '', '100vw', 'eager') + '</div>' +
       '<div class="fac" id="fac"><div class="corniche"></div><div class="bandeau"><h1 class="enseigne" id="enseigne"><span class="eg">' + enseigne + '</span></h1></div>' +
       '<div class="store" aria-hidden="true"><i class="toile"></i><i class="festons"></i></div>' +
-      '<div class="rdc"><i class="pil"></i>' + vitrine('g', tire('flacon', 1), specs) + '<i class="pil"></i>' +
+      '<div class="rdc"><i class="pil"></i>' + vitrine('g', tire('mortier', 1), specs) + '<i class="pil"></i>' +
       '<div class="porte" id="porte"><div class="imposte"><span>' + ef(metier) + '</span></div><div class="baie" id="baie">' + vantail('g', false) + vantail('d', true) + '</div><i class="seuil"></i></div>' +
       '<i class="pil"></i>' + vitrine('d', tire('mortier', 7), vitD) + '<i class="pil"></i></div></div>' +
       '<div class="trottoir" aria-hidden="true"></div>' +

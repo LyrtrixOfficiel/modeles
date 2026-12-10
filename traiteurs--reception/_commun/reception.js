@@ -241,7 +241,7 @@
       ['Et si le nombre d’invités change ?', 'Le devis part d’une estimation. Le nombre définitif se donne en général quelques jours avant, à une date convenue ensemble.'],
       ['Peut-on goûter avant ?', 'Beaucoup de traiteurs proposent une dégustation pour les mariages. ' + nom + ' vous dira comment elle se passe ici.'],
       ['Les allergies et les régimes ?', 'Dites-les dès la demande : végétarien, sans gluten, allergies. Les assiettes concernées sont prévues à part et repérées au service.'],
-      ['La vaisselle, le service, les boissons sont-ils compris ?', 'Cela dépend de la formule. Le devis détaille ce qui est inclus, ligne par ligne, pour que rien ne surprenne le jour venu.'],
+      ['La vaisselle, le service, les boissons sont-ils compris ?', 'Cela dépend de la formule. Le devis détaille ce qui est inclus, ligne par ligne, avec le prix de chaque poste.'],
       ['Faut-il une cuisine sur place ?', 'Pas toujours. La salle se regarde ensemble : un office, de l’eau et de l’électricité suffisent souvent. Sinon, on s’organise autrement.']];
     var faq = '<section class="bloc faq">' + titre('Les questions *qu’on pose avant.*') + '<div class="faq-l">' + FAQ.map(function (q) {
       return '<details><summary><span>' + e(q[0]) + '</span><i aria-hidden="true"></i></summary><p>' + e(q[1]) + '</p></details>';

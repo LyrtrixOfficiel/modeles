@@ -56,32 +56,32 @@
     corps: { serv: 'Les massages bien-être', bes: 'Relâcher le corps', kick: 'Le corps', un: 'un massage bien-être', unB: 'un moment pour relâcher le corps',
       p1: 'Des mains, une huile tiède, du temps : un massage bien-être, c’est une heure où le corps n’a plus rien à porter.',
       p2: 'On vient pour un dos noué, des jambes lourdes, une fatigue qui s’installe, ou simplement pour le plaisir d’être bien.',
-      pb: 'Un dos noué, des jambes lourdes, une fatigue qui s’installe : le corps garde tout. Ici, on prend le temps de le relâcher, sans se presser.',
+      pb: 'Un dos noué, des jambes lourdes, une fatigue qui s’installe : le massage relâche le dos, la nuque et les jambes.',
       pour: ['Le dos et la nuque', 'Les jambes lourdes', 'Le plaisir, tout simplement'], ph: ['massage-02', 'massage-03', 'massage-10', 'massage-04', 'massage-09'], ob: ['flacons', 'main-ouverte'], det: 'vos massages' },
     energie: { serv: 'Les soins énergétiques', bes: 'Retrouver de l’élan', kick: 'L’énergie', un: 'un soin énergétique', unB: 'un moment pour retrouver de l’élan',
       p1: 'Un soin énergétique se reçoit allongé, habillé, les yeux fermés. Les mains se posent ou restent juste au-dessus, et l’on se laisse aller.',
       p2: 'Beaucoup y viennent quand ils se sentent vidés, éparpillés, ou au moment d’un changement de saison ou de vie.',
       pb: 'Rien de grave, juste plus d’élan. Un temps calme, allongé, les yeux fermés, pour se recentrer et repartir avec un peu de soleil en réserve.',
-      pour: ['Un coup de mou', 'Un changement', 'Le besoin de se recentrer'], ph: ['energie-01', 'energie-06', 'energie-02', 'energie-03'], ob: ['freesia', 'main-levee'], det: 'vos soins énergétiques' },
+      pour: ['Un coup de mou', 'Un changement', 'Le besoin de se recentrer'], ph: ['energie-01', 'energie-06', 'energie-05', 'energie-03'], ob: ['freesia', 'main-levee'], det: 'vos soins énergétiques' },
     calme: { serv: 'La relaxation', bes: 'Faire le calme', kick: 'Le calme', un: 'une séance de relaxation', unB: 'un moment pour faire le calme',
       p1: 'Respirer, relâcher, se poser : la relaxation guide pas à pas vers un état plus tranquille, avec des gestes simples à refaire chez soi.',
       p2: 'Pour les nuits agitées, les journées qui débordent, ou un rendez-vous important qui approche.',
       pb: 'Les listes, les messages, les pensées qui tournent la nuit... Un temps guidé, au calme, pour poser tout ça et retrouver un peu d’espace.',
-      pour: ['Le sommeil', 'Les journées qui débordent', 'Un grand rendez-vous'], ph: ['detente-01', 'cocon-04', 'detente-05', 'energie-07'], ob: ['tasses-duo', 'plante-verte'], det: 'vos séances' },
+      pour: ['Le sommeil', 'Les journées qui débordent', 'Un grand rendez-vous'], ph: ['detente-01', 'cocon-04', 'cocon-11', 'energie-07'], ob: ['tasses-duo', 'plante-verte'], det: 'vos séances' },
     ecoute: { serv: 'L’accompagnement', bes: 'Déposer ce qui pèse', kick: 'L’écoute', un: 'un accompagnement', unB: 'un temps pour déposer ce qui pèse',
       p1: 'Parfois, ce qui fait du bien, c’est d’abord d’être écouté. Un temps pour parler, mettre des mots, et repartir avec quelques clés à soi.',
       p2: 'Une période chargée, une décision à prendre, des émotions qui débordent : on avance à votre rythme, sans jugement.',
       pb: 'Une période chargée, une décision à prendre, des émotions qui débordent. Parfois, ce qui fait du bien, c’est d’abord d’être écouté.',
       pour: ['Une période chargée', 'Un cap à passer', 'Mettre des mots'], ph: ['cocon-03', 'cocon-05', 'cocon-06', 'cocon-08'], ob: ['coussins', 'tasses-duo'], det: 'vos accompagnements' },
-    visage: { serv: 'Les soins du visage', bes: 'Un moment pour soi', kick: 'Le visage', un: 'un soin du visage', unB: 'un moment rien qu’à moi',
+    visage: { serv: 'Les soins du visage', bes: 'Détendre les traits', kick: 'Le visage', un: 'un soin du visage', unB: 'un moment rien qu’à moi',
       p1: 'Des gestes doux sur le visage, la nuque et le cuir chevelu : les traits se relâchent, le visage se repose.',
       p2: 'Un soin pour se faire du bien, avant un grand jour ou juste comme ça.',
-      pb: 'Pas besoin d’avoir mal quelque part pour s’offrir un moment. Une parenthèse douce, juste parce que ça fait du bien.',
-      pour: ['Les traits tirés', 'Avant un grand jour', 'Juste comme ça'], ph: ['visage-01', 'visage-04', 'visage-03', 'visage-05'], ob: ['rose-jaune', 'agrumes'], det: 'vos soins du visage' },
+      pb: 'Nettoyage, gommage, masque et massage du visage : la peau respire, les traits se détendent.',
+      pour: ['Les traits tirés', 'Avant un grand jour', 'Juste comme ça'], ph: ['visage-01', 'visage-04', 'visage-03', 'massage-04'], ob: ['rose-jaune', 'agrumes'], det: 'vos soins du visage' },
     ateliers: { serv: 'Les ateliers', bes: 'Se retrouver à plusieurs', kick: 'À plusieurs', un: 'un atelier', unB: 'un atelier à plusieurs',
-      p1: 'En petit groupe, on apprend des gestes simples pour prendre soin de soi au quotidien : respirer, s’étirer, se masser les mains, ralentir.',
+      p1: 'En petit groupe, on apprend des gestes simples à refaire chez soi : respirer, s’étirer, se masser les mains, ralentir.',
       p2: 'Entre amis, entre collègues ou en famille, c’est aussi une jolie idée de sortie.',
-      pb: 'En petit groupe, on apprend des gestes simples pour prendre soin de soi au quotidien. Entre amis, entre collègues ou en famille.',
+      pb: 'En petit groupe, on apprend des gestes simples à refaire chez soi. Entre amis, entre collègues ou en famille.',
       pour: ['Entre amis', 'En entreprise', 'En famille'], ph: ['atelier-02', 'atelier-04', 'atelier-03'], ob: ['tasses-pile', 'palmier'], det: 'vos ateliers' }
   };
   var SPEC_CLE = { massage: 'corps', energie: 'energie', relaxation: 'calme', accompagnement: 'ecoute', visage: 'visage', ateliers: 'ateliers',
@@ -196,8 +196,8 @@
   var nomMots = nom.split(/\s+/).filter(Boolean).reduce(function (r, m) { if (r.length && /^[-:;,.!?\/|&+]+$/.test(m)) r[r.length - 1] += ' ' + m; else r.push(m); return r; }, []);
   var listeServ = connues.map(function (k) { return RUB[k].serv.replace(/^(Les |La |L’)/, ''); });
   var couvTxt = connues.length
-    ? '<b>' + e(cap(listeServ.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' et $1'))) + '</b> : un moment rien qu’à vous, ' + e(rdv.charAt(0).toLowerCase() + rdv.slice(1)) + (ville ? ', ' + e(aVille) : '') + '.'
-    : '<b>Un moment rien qu’à vous</b>, pour relâcher le corps, faire le calme et repartir plus léger. ' + e(rdv) + (ville ? ', ' + e(aVille) : '') + '.';
+    ? '<b>' + e(cap(listeServ.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' et $1'))) + '</b>, ' + e(rdv.charAt(0).toLowerCase() + rdv.slice(1)) + (ville ? ', ' + e(aVille) : '') + '.'
+    : '<b>Des soins bien-être</b> pour relâcher le corps, faire le calme et repartir plus léger. ' + e(rdv) + (ville ? ', ' + e(aVille) : '') + '.';
   var prochaineFete = PROCHAINES[0];
   var TITRES = [
     { h: '#test', s: 'Le test', b: 'De quoi avez-vous besoin ?', p: 'Six réponses, une suggestion sur mesure.' },
@@ -314,7 +314,7 @@
 
   var pSoins = tete(PAGES[1], 'Au programme', connues.length ? 'Ce que je vous propose' : 'Ce qu’on vient chercher ici',
     connues.length ? e(cap(listeServ.join(', ').replace(/, ([^,]*)$/, ' et $1'))) + ' : chaque rubrique raconte un moment, à prendre pour soi ou à offrir.' : 'Relâcher le corps, faire le calme, retrouver de l’élan : chaque rubrique est un moment possible. Les soins de ' + e(qui) + ' s’y rangent, tout simplement.',
-    ['lieu-03', 'lieu-01', 'detente-04', 'cocon-11']) + rubs + recit + tarifs + faq;
+    ['lieu-03', 'lieu-01', 'detente-07', 'cocon-11']) + rubs + recit + tarifs + faq;
   if (connues.length) pSoins = pSoins.replace('Ce que je vous propose', 'Ce qui vous attend');
 
   /* =============================== page : la pause =============================== */
@@ -343,7 +343,7 @@
   else if (H.getAttribute('data-palette') === 'pistache') PAPIERS = [['var(--a)', 'Pistache'], ['var(--b)', 'Abricot'], ['var(--c)', 'Citron'], ['var(--d)', 'Ciel']];
   var QUOI = RUBS.map(function (r) { return { k: r.k, l: r.m === 'serv' ? cap(RUB[r.k].un) : RUB[r.k].bes, q: unRub(r) }; })
     .concat([{ k: 'choix', l: 'Une séance, au choix', q: 'une séance, au choix' }]);
-  var pOffrir = tete(PAGES[3], 'Offrir', 'Le bon cadeau', 'Du temps pour quelqu’un qui en manque. La carte se dessine à mesure, la demande part de votre téléphone.', ['cadeau-01', 'cadeau-03', 'cadeau-02']) +
+  var pOffrir = tete(PAGES[3], 'Offrir', 'Le bon cadeau', 'Du temps pour quelqu’un qui en manque. La carte se dessine à mesure, la demande part de votre téléphone.', ['massage-01', 'cocon-02', 'detente-07']) +
     '<section class="sec" aria-labelledby="t-bon"><div class="sec-in bon-in"><div><h2 class="vh" id="t-bon">Composer le bon cadeau</h2>' +
     '<div class="champ"><label for="bPour">Pour qui ?</label><input type="text" id="bPour" maxlength="30" placeholder="Son prénom" autocomplete="off"></div>' +
     '<fieldset class="champ"><legend>Quel moment ?</legend><div class="pils" data-g="quoi">' + QUOI.map(function (q, i) { return '<button class="pil" type="button" data-v="' + q.k + '" aria-pressed="' + (i === 0) + '">' + e(q.l) + '</button>'; }).join('') + '</div></fieldset>' +
@@ -357,7 +357,7 @@
 
   /* =============================== page : rendez-vous =============================== */
   var DISPOS = [['semaine', 'En semaine'], ['weekend', 'Le week-end'], ['soir', 'En soirée'], ['tout', 'Quand vous voulez']];
-  var pRdv = tete(PAGES[4], 'Rendez-vous', 'Le courrier', 'Choisissez, la lettre s’écrit toute seule et part de votre téléphone. ' + e(qui) + ' vous répond pour fixer le moment.', ['lieu-02', 'lieu-04', 'cocon-05']) +
+  var pRdv = tete(PAGES[4], 'Rendez-vous', 'Le courrier', 'Choisissez, la lettre s’écrit toute seule et part de votre téléphone. ' + e(qui) + ' vous répond pour fixer le moment.', ['lieu-01', 'lieu-04', 'cocon-05']) +
     '<section class="sec" aria-labelledby="t-cour"><div class="sec-in cour-in"><div><h2 class="vh" id="t-cour">Composer la demande</h2>' +
     '<fieldset class="champ"><legend>En ce moment, plutôt</legend><div class="pils" data-g="etat">' + ETATS.map(function (s) { return '<button class="pil" type="button" data-v="' + s.id + '" aria-pressed="false">' + e(s.l) + '</button>'; }).join('') + '</div></fieldset>' +
     '<fieldset class="champ"><legend>Ce qui vous ferait envie</legend><div class="pils" data-g="rub">' + RUBS.map(function (r) { return '<button class="pil" type="button" data-v="' + r.k + '" aria-pressed="false">' + e(cap(unRub(r))) + '</button>'; }).join('') + '<button class="pil" type="button" data-v="info" aria-pressed="false">En savoir un peu plus</button></div></fieldset>' +

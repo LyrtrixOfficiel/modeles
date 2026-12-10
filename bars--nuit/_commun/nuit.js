@@ -66,43 +66,43 @@
   var TYPES = {
     cocktails: {
       ligne: 'Bar à cocktails', recettes: 'cocktails',
-      accroche: 'Des classiques bien faits et des créations de saison, préparés sous vos yeux, à la lumière basse.',
-      apero: ['Les premières lumières s’allument, la glace tinte dans le verre à mélange. C’est l’heure des amers, des spritz et des conversations qui commencent.',
-        'Au comptoir, on regarde le geste : la mesure, la glace, le zeste pressé au-dessus du verre. Rien n’est préparé à l’avance.'],
+      accroche: 'Des classiques bien dosés et des créations de saison, préparés devant vous au comptoir.',
+      apero: ['À partir de 17 h : spritz, amers et cocktails courts pour l’apéritif.',
+        'Chaque cocktail est préparé à la commande, avec des sirops faits maison et des fruits frais.'],
       grignoter: 'De quoi accompagner un deuxième verre sans passer à table : une planche à partager, quelques assiettes à picorer.',
-      soirees: { mercredi: 'Les classiques revisités', jeudi: 'Afterwork au comptoir', vendredi: 'Platines à la lumière basse', samedi: 'La création de la semaine' },
+      soirees: { mercredi: 'Les classiques revisités', jeudi: 'Afterwork au comptoir', vendredi: 'Platines au comptoir', samedi: 'La création de la semaine' },
       degust: ['Les ateliers cocktails', 'Apprendre trois classiques avec le barman : la mesure, la glace, le bon verre. On repart avec les gestes et les recettes.'],
       carte: ['cocktails', 'sansalcool', 'bulles', 'vins', 'grignoter'],
       pages: ['La carte des cocktails', 'Les ateliers cocktails', 'Événements d’entreprise', 'Bons cadeaux', 'Les créations de saison']
     },
     hotel: {
       ligne: 'Bar d’hôtel', recettes: 'hotel',
-      accroche: 'Un fauteuil profond, un classique bien dosé, et la ville qui s’allume derrière la vitre.',
-      apero: ['Avant le dîner ou après une journée de rendez-vous, on descend prendre un verre. La lumière est basse, le service attentif, la musique ne couvre jamais la conversation.',
-        'Les grands classiques sont là, servis comme il se doit, à côté de créations plus libres et d’une belle carte sans alcool.'],
-      grignoter: 'Quelques assiettes à partager pour accompagner le verre : on picore, on parle, on reste.',
+      accroche: 'Des fauteuils, des grands classiques bien dosés et une vue sur la ville.',
+      apero: ['Ouvert aux clients de l’hôtel comme à ceux de passage, avant ou après le dîner. Service à table, musique douce.',
+        'La carte : les grands classiques, quelques créations et une vraie carte sans alcool.'],
+      grignoter: 'Quelques assiettes à partager pour accompagner le verre.',
       soirees: { jeudi: 'Piano au bar', vendredi: 'Les classiques du barman', samedi: 'Soirée jazz' },
-      degust: ['Les soirées du barman', 'Un soir par mois, le barman raconte trois grands classiques, leur histoire et leur bonne mesure, verre en main.'],
+      degust: ['Les soirées du barman', 'Un soir par mois, le barman prépare trois grands classiques et raconte leur histoire.'],
       carte: ['cocktails', 'bulles', 'vins', 'sansalcool', 'grignoter'],
       pages: ['Les cocktails signature', 'L’hôtel et les chambres', 'Le salon privatisable', 'Les soirées jazz', 'Bons cadeaux']
     },
     vins: {
       ligne: 'Bar à vins', recettes: 'vins',
-      accroche: 'Des vins de vignerons au verre ou à la bouteille, une planche au milieu de la table, et la soirée qui s’étire.',
-      apero: ['On débouche les premières bouteilles, on goûte, on hésite entre deux verres. Le conseil vient tout seul, sans grands mots.',
-        'Rouge léger, blanc minéral, bulles de vigneron : on choisit selon l’humeur et selon ce qui arrive sur la planche.'],
-      grignoter: 'Fromages affinés, charcuterie tranchée au moment, petites assiettes de saison : de quoi faire de l’apéritif un dîner sans y penser.',
+      accroche: 'Des vins de vignerons au verre ou à la bouteille, et des planches à partager.',
+      apero: ['Plusieurs vins ouverts chaque soir, à goûter avant de choisir.',
+        'Vous hésitez ? Dites ce que vous aimez, on vous conseille un verre.'],
+      grignoter: 'Fromages affinés, charcuterie tranchée à la commande, petites assiettes de saison : de quoi dîner sur place.',
       soirees: { mercredi: 'Le vigneron invité', jeudi: 'Dégustation à l’aveugle', vendredi: 'Apéro planches', samedi: 'Les bulles du samedi' },
-      degust: ['Les dégustations', 'Un vigneron invité, une région, ou trois verres à l’aveugle : on goûte, on compare, on apprend à mettre des mots sur ce qu’on aime.'],
+      degust: ['Les dégustations', 'Un vigneron invité, une région, ou trois verres à l’aveugle : on goûte et on compare.'],
       carte: ['vins', 'bulles', 'grignoter', 'sansalcool', 'cocktails'],
       pages: ['La carte des vins', 'Les vignerons', 'La cave à emporter', 'Les dégustations du mois', 'Bons cadeaux']
     },
     quartier: {
       ligne: 'Bar', recettes: 'quartier',
-      accroche: 'Le soir, les lumières baissent, le comptoir se remplit et le quartier se retrouve autour d’un verre.',
-      apero: ['À la sortie du travail, on passe dire bonsoir. Un verre au comptoir, une table près de la fenêtre, et l’apéritif dure un peu plus que prévu.',
-        'Les habitués ont leur place, les nouveaux trouvent vite la leur. On parle, on rit, on trinque.'],
-      grignoter: 'Une planche à partager, des olives, quelques assiettes : de quoi tenir jusqu’au bout de la soirée.',
+      accroche: 'Le bar du quartier : un verre au comptoir, une planche à partager, des soirées chaque semaine.',
+      apero: ['Pour l’apéritif après le travail : pression, vin au verre ou cocktail, au comptoir ou en salle.',
+        'Et chaque semaine, des soirées à thème : quiz, afterwork, musique.'],
+      grignoter: 'Une planche à partager, des olives, quelques assiettes à picorer.',
       soirees: { mardi: 'Le quiz du mardi', jeudi: 'Afterwork', vendredi: 'Apéro en musique', samedi: 'Soirée concert' },
       degust: ['Les soirées à thème', 'Un quiz, une dégustation, un invité au comptoir : chaque semaine, une bonne raison de passer.'],
       carte: ['pression', 'vins', 'cocktails', 'sansalcool', 'grignoter'],
@@ -110,12 +110,12 @@
     },
     bieres: {
       ligne: 'Bar à bières', recettes: 'quartier',
-      accroche: 'Des pressions qui tournent, des bières de brasseurs et la lumière ambrée d’une fin de soirée.',
-      apero: ['Les fûts changent au fil des semaines. On goûte avant de choisir, on compare, on se laisse guider vers la bière du coin.',
-        'Une blonde légère pour commencer, une ambrée ou une brune quand la nuit avance : chacun sa pente.'],
-      grignoter: 'Une planche, des bretzels, du fromage du coin : ce qui va avec une bonne pression.',
+      accroche: 'Des pressions qui changent chaque semaine et des bières de brasseurs de la région.',
+      apero: ['Les fûts changent chaque semaine. Demandez à goûter avant de choisir.',
+        'Blonde, blanche, ambrée, brune : il y en a pour tous les goûts, et toujours une bière du coin.'],
+      grignoter: 'Une planche, des bretzels, du fromage du coin pour accompagner la pression.',
       soirees: { mardi: 'Le quiz de la mousse', jeudi: 'Un nouveau fût', vendredi: 'Un brasseur au comptoir', samedi: 'Soirée concert' },
-      degust: ['Les brasseurs invités', 'Un brasseur vient avec ses fûts et raconte ses bières : on goûte en petits verres, on compare, on choisit sa préférée.'],
+      degust: ['Les brasseurs invités', 'Un brasseur vient avec ses fûts et présente ses bières, à goûter en petits verres.'],
       carte: ['pression', 'bouteilles', 'sansalcool', 'grignoter', 'vins'],
       pages: ['Les pressions du moment', 'La cave à bières', 'Les brasseurs invités', 'Le quiz', 'Bons cadeaux']
     }
@@ -241,13 +241,13 @@
       sans: { nom: 'Le Fizz du jardin', verre: 'highball', glace: true, c: [['Jus de pomme pressée', 6, C.pomme], ['Jus de citron', 2, C.citron], ['Sirop de romarin', 1.5, C.romarin], ['Eau pétillante', 8, C.eau]], geste: 'Sur glace, dans le verre, allongé d’eau pétillante au dernier moment.', garni: 'Une branche de romarin.', note: 'Frais, végétal, à peine sucré.' }
     },
     vins: {
-      doux: { nom: 'Le Kir', verre: 'vin', c: [['Crème de cassis', 1.5, C.cassis], ['Vin blanc sec', 10, C.blanc]], geste: 'La crème de cassis au fond du verre, le vin blanc bien froid par-dessus.', garni: 'Rien : il se suffit.', note: 'Fruité, doux, le grand classique de l’apéritif.' },
+      doux: { nom: 'Le Kir', verre: 'vin', c: [['Crème de cassis', 1.5, C.cassis], ['Vin blanc sec', 10, C.blanc]], geste: 'La crème de cassis au fond du verre, le vin blanc bien froid par-dessus.', garni: 'Rien.', note: 'Fruité, doux, le grand classique de l’apéritif.' },
       amer: { nom: 'L’Americano', verre: 'tumbler', glace: true, c: [['Bitter italien', 3, C.bitter], ['Vermouth rouge', 3, C.vermouth], ['Eau gazeuse', 6, C.eau]], geste: 'Sur glace, directement dans le verre, allongé d’eau gazeuse.', garni: 'Une demi-rondelle d’orange.', note: 'Amer, léger, désaltérant.' },
       petillant: { nom: 'Le Kir pétillant', verre: 'flute', c: [['Crème de mûre', 1, C.mure], ['Crémant', 12, C.champ]], geste: 'La crème de mûre au fond de la flûte, le crémant versé doucement.', garni: 'Une mûre, si la saison le permet.', note: 'Bulles fines, une note de fruits noirs.' },
       sans: { nom: 'Le Spritz sans alcool', verre: 'vin', glace: true, c: [['Amer sans alcool', 6, C.amer], ['Jus de raisin pétillant', 9, C.raisin], ['Eau gazeuse', 3, C.eau]], geste: 'Sur glace, dans un grand verre à vin, comme son grand frère.', garni: 'Une rondelle d’orange.', note: 'Doux-amer, pétillant, sans un degré.' }
     },
     quartier: {
-      doux: { nom: 'Le Monaco', verre: 'pinte', c: [['Sirop de grenadine', 2, C.grenadine], ['Limonade', 10, C.limonade], ['Bière blonde', 13, C.biere]], geste: 'La grenadine au fond, la limonade, puis la bière tirée doucement.', garni: 'Rien de plus.', note: 'Doux, frais, couleur rubis.' },
+      doux: { nom: 'Le Monaco', verre: 'pinte', c: [['Sirop de grenadine', 2, C.grenadine], ['Limonade', 10, C.limonade], ['Bière blonde', 13, C.biere]], geste: 'La grenadine au fond, la limonade, puis la bière tirée doucement.', garni: 'Rien.', note: 'Doux, frais, couleur rubis.' },
       amer: { nom: 'L’Amer bière', verre: 'pinte', c: [['Amer', 3, C.amerb], ['Bière blonde', 25, C.biere]], geste: 'L’amer au fond du verre, la bière tirée par-dessus.', garni: 'Un zeste de citron, pour qui aime.', note: 'Le classique du Nord et de l’Est : amer, orangé, désaltérant.' },
       petillant: { nom: 'Le Spritz', verre: 'vin', glace: true, c: [['Apéritif amer', 6, C.amer], ['Prosecco', 9, C.prosecco], ['Eau gazeuse', 3, C.eau]], geste: 'Directement dans le verre, sur beaucoup de glace : l’apéritif, les bulles, un trait d’eau gazeuse.', garni: 'Une rondelle d’orange.', note: 'Léger, pétillant, doux-amer.' },
       sans: { nom: 'La Citronnade maison', verre: 'highball', glace: true, c: [['Jus de citron', 4, C.citron], ['Sirop de sucre', 2, C.sucre], ['Eau pétillante', 14, C.eau]], geste: 'Le citron pressé minute, le sucre, l’eau pétillante, sur glace.', garni: 'Quelques feuilles de menthe.', note: 'Acidulée, fraîche, faite à la minute.' }
@@ -345,7 +345,7 @@
   var humeurBts = HUMEURS.map(function (x, i) { return '<button type="button" class="hu-bt' + (i === 0 ? ' on' : '') + '" data-h="' + x[0] + '" aria-pressed="' + (i === 0) + '"><span>' + e(x[1]) + '</span></button>'; }).join('');
   var humeurPhotos = HUMEURS.map(function (x, i) { return '<figure class="hu-ph' + (i === 0 ? ' on' : '') + '" data-h="' + x[0] + '">' + img(ph('humeur-' + x[0]), 'Un verre ' + x[1].toLowerCase(), '(min-width: 900px) 34vw, 90vw') + '</figure>'; }).join('');
   var humeur = '<section class="chap humeur" id="humeur"><div class="hu-gauche"><div class="hu-tete"><div><p class="cap moment">' + e(CHAP[1]) + '</p><h2 class="titre">' + mots('Le verre de votre humeur') + '</h2></div>' +
-    '<p class="hu-ex">Choisissez une humeur : une recette d’exemple se verse. <em>Votre carte ici.</em></p></div>' +
+    '<p class="hu-ex">Choisissez une humeur, on vous propose un verre. <em>Exemples : votre carte ici.</em></p></div>' +
     '<div class="hu-choix" role="group" aria-label="Votre humeur">' + humeurBts + '</div></div>' +
     '<div class="hu-scene"><div class="hu-verre"></div><div class="hu-recette" aria-live="polite"></div><div class="hu-photos">' + humeurPhotos + '<p class="mention">Photo d’illustration</p></div><div class="hu-baisse" aria-hidden="true"></div></div></section>';
 
@@ -416,7 +416,7 @@
       '<span class="pr-quoi">' + (ferme ? 'Relâche' : s ? e(s) : '<span class="vide">Ici, votre soirée</span>') + '</span><span class="pr-heure">' + (HOR && !ferme ? nb(joursTxt(HOR[x.j])) : '') + '</span></li>';
   }
   var formats = [
-    ['soirees-concerts', CONCERTS || TYPE === 'hotel' ? 'Les concerts' : 'La musique', CONCERTS ? 'Un duo acoustique, un piano, une voix : la musique se joue près du comptoir, assez bas pour qu’on s’entende encore.' : 'Une playlist choisie, parfois un musicien invité : la musique accompagne la soirée sans jamais la couvrir.', CONCERTS ? 'Les dates sont au programme. Vous jouez et la salle vous plaît ? Écrivez-nous.' : 'Les soirs de musique sont annoncés au programme.'],
+    ['soirees-concerts', CONCERTS || TYPE === 'hotel' ? 'Les concerts' : 'La musique', CONCERTS ? 'Un duo acoustique, un piano ou une voix, près du comptoir. Le son reste assez bas pour discuter.' : 'Une playlist le soir, parfois un musicien invité. Le son reste assez bas pour discuter.', CONCERTS ? 'Les dates sont au programme. Vous jouez et la salle vous plaît ? Écrivez-nous.' : 'Les soirs de musique sont annoncés au programme.'],
     ['soirees-degust', T.degust[0], T.degust[1], 'Les prochaines dates sont annoncées au programme, et l’on peut en organiser une pour votre groupe.'],
     ['soirees-privat', 'Privatiser le bar', 'Un anniversaire, un pot de départ, une soirée d’entreprise : le bar pour vous et vos invités, avec une carte pensée pour l’occasion.', 'Dites-nous la date, le nombre d’invités et l’envie : on vous répond avec une proposition.']
   ];
@@ -452,7 +452,7 @@
   var pVenir = '<section class="venir">' + '<div class="ve-texte"><p class="cap moment">Venir</p><h1 class="titre ve-adr">' + (adr ? mots(adr.split(',')[0]) : mots(VILLE)) + '</h1>' +
     '<p class="ve-ville">' + e(adr ? adr.split(',').slice(1).join(',').trim() || VILLE : (F.dans ? maj(F.dans) : METIER + ' à ' + VILLE)) + '</p>' + (adr ? '' : '<p class="vide">Ici, votre adresse exacte.</p>') +
     '<div class="actions"><a class="bt bt-or" href="' + e(carteLien) + '" target="_blank" rel="noopener">L’itinéraire</a>' + appel + '</div>' + (reseaux ? '<p class="ve-reseaux">' + reseaux + '</p>' : '') +
-    ((F.communes || []).length > 1 ? '<p class="ve-communes">On vient aussi de ' + e(F.communes.filter(function (c) { return c !== VILLE; }).join(', ')) + '.</p>' : '') + '</div>' +
+    ((F.communes || []).length > 1 ? '<p class="ve-communes">' + (function (l) { return 'On vient aussi ' + (/^[aeiouyhâéèêîôûAEIOUYHÂÉÈÊÎÔÛ]/.test(l) ? 'd’' : 'de ') + e(l); })(F.communes.filter(function (c) { return c !== VILLE; }).join(', ')) + '.</p>' : '') + '</div>' +
     figure('venir', 'Le bar vu de la rue, le soir', '(min-width: 900px) 46vw, 100vw', 've-photo') + '</section>' +
     '<section class="semaine"><div class="se-tete"><p class="cap">Les nuits de la semaine</p><h2 class="titre">' + mots(HOR ? 'Ouvert ' + (FER != null ? 'jusqu’à ' + hh(FER) : '') : 'Vos horaires') + '</h2>' +
     '<p>' + (HOR ? 'La bande éclairée, ce sont les heures d’ouverture ; l’aiguille, c’est maintenant.' : 'Chaque bande s’éclairera aux heures où le bar est ouvert.') + (HAP ? ' Happy hour ' + nb(joursTxt(HAP.filter(function (r) { return r.length; })[0] || [])) + '.' : '') + '</p></div>' +
@@ -540,10 +540,12 @@
     ex.classList.remove('rouvre', 'noir'); ex.classList.add('on');
     void ex.offsetWidth;
     ex.classList.add('ferme');
-    setTimeout(function () { ex.classList.add('noir'); }, 380);
-    setTimeout(function () { montrer(id); enHaut(); }, 850);
-    setTimeout(function () { ex.classList.add('rouvre'); ex.classList.remove('ferme'); }, 1500);
-    setTimeout(function () { ex.classList.remove('on', 'rouvre', 'noir'); enCours = false; if (ancre) aller(ancre); }, 2400);
+    /* 10/12 nuit : au téléphone, le changement de page dure un peu plus d'une seconde au lieu de 2,4 s */
+    var k = innerWidth < 700 ? .55 : 1;
+    setTimeout(function () { ex.classList.add('noir'); }, 380 * k);
+    setTimeout(function () { montrer(id); enHaut(); }, 850 * k);
+    setTimeout(function () { ex.classList.add('rouvre'); ex.classList.remove('ferme'); }, 1500 * k);
+    setTimeout(function () { ex.classList.remove('on', 'rouvre', 'noir'); enCours = false; if (ancre) aller(ancre); }, 2400 * k);
   }
   D.addEventListener('click', function (ev) {
     var l = ev.target.closest && ev.target.closest('a[href^="#"]');
@@ -593,8 +595,8 @@
     if (HOR && NOW.min < 6 * 60) { var hier = HOR[(NOW.j + 6) % 7]; r = hier.filter(function (p) { return p[1] > 1440; }); }
     $('.cs-date').textContent = 'Ce soir, ' + JOURS[NOW.min < 6 * 60 ? (NOW.j + 6) % 7 : NOW.j] + ' ' + quantieme(NOW.min < 6 * 60 ? jourPlus(-1).jour : NOW.jour) + ' ' + MOIS[NOW.min < 6 * 60 ? jourPlus(-1).mois : NOW.mois];
     if (!HOR) { g = 'Ce soir au bar'; s = 'Il est ' + hh(NOW.min) + '. Ici s’afficheront vos horaires, et si le bar est ouvert à cette minute.'; allume = true; }
-    else if (etat.ouvert) { mot = 'ouvert'; allume = true; g = 'Jusqu’à ' + hh(etat.finAbs); s = 'Il est ' + hh(NOW.min) + '. Encore ' + duree(etat.reste) + ' de nuit devant vous.'; }
-    else if (etat.plusTard) { mot = 'ouvert'; g = 'Dès ' + hh(etat.plusTard[0]); s = 'Il est ' + hh(NOW.min) + '. Encore ' + duree(etat.dans) + ' avant que la lumière ne s’allume.'; }
+    else if (etat.ouvert) { mot = 'ouvert'; allume = true; g = 'Jusqu’à ' + hh(etat.finAbs); s = 'Il est ' + hh(NOW.min) + '. Fermeture dans ' + duree(etat.reste) + '.'; }
+    else if (etat.plusTard) { mot = 'ouvert'; g = 'Dès ' + hh(etat.plusTard[0]); s = 'Il est ' + hh(NOW.min) + '. Ouverture dans ' + duree(etat.dans) + '.'; }
     else if (etat.prochain != null) { mot = 'fermé'; g = etat.jours === 1 ? 'Relâche, à demain' : 'Relâche ce soir'; s = 'On rouvre ' + quand(etat.jours, etat.prochain) + ' à ' + hh(etat.debut) + '.'; }
     neon.textContent = mot;
     neon.parentNode.classList.toggle('allume', allume);
@@ -751,7 +753,7 @@
     if (gel) { var g = Math.min(2, +gel[1]); requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); return; }
     (function image(t) {
       var dt = Math.min(64, t - avant); avant = t;
-      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= (o.mini || 900)) t1 = t; }
       else q = Math.min(1, (t - t1) / o.tr);
       o.rendu(p, q);
       if (q < 1) requestAnimationFrame(image); else o.fin();
@@ -772,7 +774,8 @@
     var letsO = $$('.l', nomO), vraies = $$('.l', hnO), autresO = $$('.kicker, .h-accroche, .h-actions', heroO), hautO = $$('.apercu, .tete');
     hnO.style.opacity = 0;
     ouvrir({
-      duree: 1050, tr: 1000,
+      /* 10/12 nuit : plus court au téléphone (1,2 s en tout au lieu de 2 s) */
+      duree: innerWidth < 700 ? 600 : 1050, tr: innerWidth < 700 ? 620 : 1000, mini: innerWidth < 700 ? 550 : 900,
       attendre: [D.fonts ? D.fonts.ready : 0].concat($$('img', heroO).map(function (i) { return i.decode ? i.decode() : 0; })),
       rendu: function (p, q) {
         var r = hnO.getBoundingClientRect(), W = innerWidth, Hh = innerHeight;

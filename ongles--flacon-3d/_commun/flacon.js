@@ -117,7 +117,7 @@
   // 0. Accueil
   var accroche = D.accroche || (domicile
     ? 'Semi-permanent, gel et manucure chez vous, avec tout le matériel.'
-    : 'Semi-permanent, gel et nail art, dans un salon où l’on prend son temps.');
+    : 'Semi-permanent, gel et nail art, posés pour tenir trois semaines.');
   var titreNom = nom.split(/\s+/).map(function (m) { return '<span class="mot">' + e(m) + '</span>'; }).join(' ');
   CH.push(['accueil', 'Accueil',
     '<div class="contenu heros">' +

@@ -68,7 +68,7 @@
     },
     traditionnel: {
       mot: 'Restaurant', ligne: 'Restaurant traditionnel', maison: 'le restaurant',
-      accroche: 'La cuisine qu’on aime retrouver : des recettes de toujours, des produits de saison, et l’on prend le temps.',
+      accroche: 'La cuisine qu’on aime retrouver : des recettes de toujours, des produits de saison, une carte courte.',
       midi: 'Le menu du jour, une nappe, un service attentionné : la pause qui fait du bien.',
       soir: 'La carte, un bon vin, des plats mijotés : le soir, on reste à table.',
       salle: 'Des nappes, de la place entre les tables, et une salle où l’on s’entend parler.',

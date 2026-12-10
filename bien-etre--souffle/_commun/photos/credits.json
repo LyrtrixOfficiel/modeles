@@ -129,26 +129,6 @@
 "h": 1067,
 "pexels_id": 5793898
 },
-"galets-01": {
-"photographe": "Mohan Nannapaneni",
-"page": "https://www.pexels.com/photo/photo-of-a-stack-of-stones-13231553/",
-"alt": "Serene stone stack by the seaside, evoking tranquility and balance.",
-"requete": "zen stones balance",
-"portrait": false,
-"l": 1600,
-"h": 1068,
-"pexels_id": 13231553
-},
-"galets-02": {
-"photographe": "Mohan Nannapaneni",
-"page": "https://www.pexels.com/photo/stack-of-gray-and-brown-stones-near-the-ocean-13231557/",
-"alt": "A serene view of balanced stones stacked by a calm waterside, capturing tranquility and harmony.",
-"requete": "zen stones balance",
-"portrait": false,
-"l": 1600,
-"h": 1068,
-"pexels_id": 13231557
-},
 "galets-03": {
 "photographe": "Mario Spencer",
 "page": "https://www.pexels.com/photo/close-up-of-natural-pebbles-texture-36346266/",
@@ -158,36 +138,6 @@
 "l": 1600,
 "h": 1200,
 "pexels_id": 36346266
-},
-"galets-04": {
-"photographe": "Maximilian Summakate",
-"page": "https://www.pexels.com/photo/close-up-shot-of-stack-of-stones-7134897/",
-"alt": "Peaceful stacked stones on a sunny pebble beach, symbolizing balance and tranquility.",
-"requete": "stacked stones beach",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 7134897
-},
-"galets-05": {
-"photographe": "Elona Agug",
-"page": "https://www.pexels.com/photo/a-stack-of-rocks-on-the-beach-with-the-ocean-in-the-background-17721476/",
-"alt": "Balanced stones stacked on a sandy beach with a calm ocean backdrop, evoking tranquility and zen.",
-"requete": "stacked stones beach",
-"portrait": false,
-"l": 1600,
-"h": 956,
-"pexels_id": 17721476
-},
-"galets-06": {
-"photographe": "Julissa Pires",
-"page": "https://www.pexels.com/photo/stack-of-gray-stones-on-brown-sand-10112985/",
-"alt": "Stack of stones balancing on a sandy beach with a calm sky backdrop, symbolizing tranquility.",
-"requete": "stacked stones beach",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 10112985
 },
 "galets-07": {
 "photographe": "Milada Vigerova",
@@ -399,16 +349,6 @@
 "h": 1600,
 "pexels_id": 6628529
 },
-"salle-07": {
-"photographe": "aiseleer",
-"page": "https://www.pexels.com/photo/serene-spa-room-with-towel-and-greenery-36837602/",
-"alt": "Calm spa setting showcasing a neatly folded towel and indoor plant, ideal for relaxation and wellness themes.",
-"requete": "wellness room plants linen",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 36837602
-},
 "respire-01": {
 "photographe": "Alex Nikita",
 "page": "https://www.pexels.com/photo/woman-meditating-overlooking-scenic-countryside-33720978/",
@@ -558,16 +498,6 @@
 "l": 899,
 "h": 1600,
 "pexels_id": 11187413
-},
-"energie-02": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/hand-holding-crystal-6633842/",
-"alt": "Close-up of a hand holding an amethyst crystal on a textured white blanket for holistic healing.",
-"requete": "reiki hands healing",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 6633842
 },
 "energie-03": {
 "photographe": "RDNE Stock project",

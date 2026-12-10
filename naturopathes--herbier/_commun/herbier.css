@@ -617,3 +617,17 @@ html.calme .tt.monte .m > span { transform: none; }
 @media (max-width: 899px) { .qui-in, .ss-in, .tp-in, .tarif-in, .meuble-in, .s-corps, .cure-in, .rdv-in, .cab-in, .pied-in { grid-template-columns: minmax(0, 1fr); } .qui-in > *, .ss-in > *, .tp-in > *, .tarif-in > *, .meuble-in > *, .s-corps > *, .cure-in > *, .rdv-in > *, .cab-in > *, .pied-in > * { min-width: 0; } }
 /* 10/12 : « rendez-vous » ne se coupe plus au trait d'union dans les boutons */
 .insec { white-space: nowrap; }
+
+/* ---------------- téléphone (10/12 nuit) : fondus deux fois plus courts ---------------- */
+@media (max-width: 699px) {
+  .menu { transition-duration: .4s; }
+  .tt.monte .m > span { transition-duration: .62s; transition-delay: calc(var(--i) * 35ms); }
+  .monte:not(.tt) { transition: opacity .6s ease, transform .65s cubic-bezier(.2, .7, .1, 1); transition-delay: calc(var(--d, 0s) / 2); }
+  .rideau.remonte { transition-duration: .45s; }
+  .sa-l.neuf { animation-duration: .7s; }
+  html.ouverture.pret .store { transition: transform .75s cubic-bezier(.3, .75, .2, 1) .08s; }
+  html.ouverture.pret .eg .l { transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .1, 1), filter .5s; transition-delay: calc(.35s + var(--i) * 30ms); }
+  html.ouverture.pret .vit-v img { transition: filter .9s ease .55s; }
+  html.ouverture.pret .pancarte { transition: opacity .5s .85s; }
+  html.ouverture.pret .tete, html.ouverture.pret .apercu, html.ouverture.pret .dev-met, html.ouverture.pret .dev-act, html.ouverture.pret .entrez { transition: opacity .5s .95s, transform .6s .95s; }
+}

@@ -276,14 +276,14 @@
   }
   var NUIT = LEVAIN ? [
     ['3 h', 'Le levain', 'Nourri la veille, il a travaillé toute la soirée. Avec la farine, l’eau et le sel, la pâte se lisse au pétrin.', 'n1'],
-    ['4 h', 'Elle lève', 'Le levain prend son temps, et donne au pain son goût et sa tenue. Le temps, c’est l’ingrédient qu’on ne voit pas.', 'n2'],
+    ['4 h', 'Elle lève', 'Le levain fermente de longues heures : c’est lui qui donne au pain son goût et sa tenue.', 'n2'],
     ['4 h 30', 'À la main', 'Chaque boule serrée, chaque miche façonnée, une à une sur le plan fariné.', 'n3'],
     ['5 h', 'La grigne', 'Un coup de lame, net. Au four, la croûte s’ouvrira là où on l’a dessinée.', 'n4'],
     ['5 h 30', 'Au four', 'La pelle glisse, la sole est brûlante. Une heure plus tard, la croûte chante en refroidissant.', 'n5'],
     ['6 h 30', 'Sur les claies', 'Les miches refroidissent, la boutique s’éclaire. Le jour se lève.', 'n6']
   ] : [
     ['3 h', 'La pâte', 'Farine, eau, sel, et le levain ou la levure. Le pétrin tourne doucement : la pâte se lisse, se tient.', 'n1'],
-    ['4 h', 'Elle lève', 'On la laisse pousser, prendre son goût. Le temps, c’est l’ingrédient qu’on ne voit pas.', 'n2'],
+    ['4 h', 'Elle lève', 'On la laisse pousser deux à trois heures : c’est là qu’elle prend son goût.', 'n2'],
     ['4 h 30', 'À la main', 'Chaque baguette roulée, chaque boule serrée, une à une sur le plan fariné.', 'n3'],
     ['5 h', 'La grigne', 'Un coup de lame, net. Au four, la croûte s’ouvrira en oreille.', 'n4'],
     ['5 h 30', 'Au four', 'La pelle glisse, la vapeur monte. Vingt minutes plus tard, la croûte chante en refroidissant.', 'n5'],

@@ -1,3 +1,13 @@
+/* 10/12 nuit : au téléphone (moins de 700 px), fondus et animations deux fois plus courts. */
+;(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  function ms(s) { var n = parseFloat(s); return isNaN(n) ? null : (/ms$/.test(s) ? n : n * 1000); }
+  function court(v, duree) { return String(v).split(',').map(function (s) { s = s.trim(); var x = ms(s); if (x === null || x <= 0) return s; if (duree) return x <= 300 ? s : Math.max(300, Math.round(x / 2)) + 'ms'; return Math.round(x / 2) + 'ms'; }).join(', '); }
+  function parcourt(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i]; if (r.cssRules) parcourt(r.cssRules); var st = r.style; if (!st) continue;
+    if (st.transitionDuration) st.transitionDuration = court(st.transitionDuration, 1); if (st.transitionDelay) st.transitionDelay = court(st.transitionDelay, 0);
+    if (st.animationDuration) st.animationDuration = court(st.animationDuration, 1); if (st.animationDelay) st.animationDelay = court(st.animationDelay, 0); } }
+  for (var i = 0; i < document.styleSheets.length; i++) { try { parcourt(document.styleSheets[i].cssRules); } catch (e) {} }
+})();
 /* Famille « sophrologues, DA Les yeux fermés » (10/12/2026). Écrit toute la maquette à partir de window.FICHE (voir
    _outils/generer.py), de window.YEUX_TEXTES (yeux-textes.js) et de window.YEUX_PHOTOS (photos/catalogue.js).
    L'idée : une séance commence par « fermez les yeux ». À l'accueil, on descend et les paupières se ferment sur la photo
@@ -52,7 +62,7 @@
   var P = T.pratiques[PRAT] || T.pratiques.bienetre;
   var ACCROCHES = {
     sophrologie: 'Des exercices simples pour mieux vivre ce qui pèse.',
-    hypnose: 'S’appuyer sur ses propres ressources, en douceur.',
+    hypnose: 'Un état de concentration guidé par la voix, les yeux fermés.',
     kinesiologie: 'Repérer ce qui crée du stress, et retrouver l’équilibre.',
     pnl: 'Faire bouger ce qui bloque, avec vos mots.',
     relaxation: 'Relâcher le corps pour apaiser l’esprit.',

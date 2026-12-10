@@ -729,3 +729,26 @@ html.calme *, html.calme *::before, html.calme *::after { animation-duration: 0s
 
 /* 10/12 : au telephone, chaque jour garde ses heures sur deux lignes regulieres (avant : Mercredi passait a la ligne, Mardi non) */
 @media (max-width: 480px) { .hj { flex-direction: column; align-items: flex-end; gap: 2px; } }
+
+
+/* 10/12 nuit, passe éclair : fondus et animations deux fois plus courts au téléphone */
+@media (max-width: 700px) {
+  .illus { transition: opacity 0.2s 0.45s; }
+  /* ---------- apparitions ---------- */
+.js .ap { transition: opacity 0.55s var(--ease), transform 0.6s var(--ease); }
+  .tt .mot > span { transition: transform 0.45s var(--ease); }
+  .volet.vu::after { animation: volet 0.525s var(--volet) forwards; }
+  .volet.vu .vo-img { animation: volet-img 0.7s var(--ease) forwards; }
+  .b-plein { transition: transform 0.275s var(--ease); }
+  .pret .h-txt > * { transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+  .sv-p { transition: opacity 0.275s var(--ease), transform 0.275s var(--ease); }
+  .sy-res.neuf .sr-c > * { animation: entre 0.25s var(--ease) both; }
+  .sr-v li { transition: opacity 0.2s, transform 0.25s var(--ease); }
+  .rp-d.neuf .rp-c > * { animation: entre 0.25s var(--ease) both; }
+  .rl-r { transition: transform 0.25s var(--ease); }
+  .vpage.monte { transition: transform 0.275s var(--volet); }
+  .vpage.part { transition: transform 0.31s var(--volet); }
+}
+
+/* 10/12 nuit, passe éclair : plus de numéros dans des pastilles rondes au menu, le nom suffit */
+.mn-pt { display: none !important; }

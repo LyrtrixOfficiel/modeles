@@ -1,3 +1,32 @@
+/* 10/12 nuit : au telephone (moins de 700 px), fondus, apparitions et delais deux fois plus courts.
+   Les boucles infinies (ambiance) ne sont pas touchees. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  var moitie = function (v) {
+    return v.split(',').map(function (t) {
+      t = t.trim(); var n = parseFloat(t);
+      if (isNaN(n) || n === 0) return t;
+      return /ms$/.test(t) ? (n / 2) + 'ms' : (n / 2) + 's';
+    }).join(', ');
+  };
+  var parcourt = function (regles) {
+    for (var i = 0; i < regles.length; i++) {
+      var r = regles[i], s = r.style;
+      if (r.cssRules && r.cssRules.length) { try { parcourt(r.cssRules); } catch (e) {} }
+      if (!s || r.type === 8) continue;
+      if (s.transitionDuration) s.transitionDuration = moitie(s.transitionDuration);
+      if (s.transitionDelay) s.transitionDelay = moitie(s.transitionDelay);
+      if (s.animationDuration && !/infinite/.test(s.animationIterationCount || '')) {
+        s.animationDuration = moitie(s.animationDuration);
+        if (s.animationDelay) s.animationDelay = moitie(s.animationDelay);
+      }
+    }
+  };
+  for (var k = 0; k < document.styleSheets.length; k++) {
+    try { parcourt(document.styleSheets[k].cssRules); } catch (e) {}
+  }
+})();
+
 /* Toiletteurs, DA « Le salon » (monochrome éditorial, Kazura, 05/12/2026).
    La page entière est écrite ici à partir de window.FICHE (voir _outils/generer.py). Script classique, s'ouvre aussi en file://.
    L'idée : le site est un numéro de magazine de mode dont les chiens et les chats sont les mannequins. Le nom du salon est le
@@ -310,7 +339,7 @@
   ];
   if (epil) petits.push(['L’épilation', 'À la main, pour les poils durs : la texture reste.']);
   if (chat) petits.push(['Le chat', 'Démêlage, bain si possible, tonte des nœuds.']);
-  if (nac) petits.push(['Lapins et rongeurs', 'Brossage, griffes, et beaucoup de douceur.']);
+  if (nac) petits.push(['Lapins et rongeurs', 'Brossage et coupe des griffes, sur rendez-vous.']);
   if (chatsSeuls) petits = petits.filter(function (x) { return !/coussinets|chiot/.test(x[0]); });
 
   var p0 = PELAGES[0];
@@ -394,7 +423,7 @@
   var ours = '<footer class="ours inv"><p class="ours-g t-mots r">' + mots('Ce numéro peut compter *autant de pages* que vous voulez.') + '</p>' +
     '<div class="ours-cols"><div><p class="sur">Au sommaire</p><ul>' + PAGES.map(function (p) { return '<li><a href="#' + p[0] + '">' + folio(p[0]) + ' · ' + e(p[1]) + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><p class="sur">Pages à ajouter</p><ul>' + aAjouter.map(function (x) { return '<li><a href="#rendez-vous" class="plus">+ ' + e(x) + '</a></li>'; }).join('') + '</ul></div>' +
-    '<div class="ours-box"><p class="sur">L’ours</p><dl>' +
+    '<div class="ours-box"><p class="sur">Infos pratiques</p><dl>' +
     '<div><dt>Publication</dt><dd>' + e(nom) + ', ' + e(met) + ', ' + e(ville) + '</dd></div>' +
     '<div><dt>Direction</dt><dd>' + (prenom ? e(prenom) : emp('Ici, votre nom')) + '</dd></div>' +
     (tel ? '<div><dt>Contact</dt><dd><a href="tel:' + tel + '">' + e(telAff) + '</a></dd></div>' : '') +

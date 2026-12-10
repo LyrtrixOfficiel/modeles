@@ -472,3 +472,18 @@ html.calme .rideau { clip-path: none; }
 .chez .photo.m:nth-of-type(odd) { border-radius: 3px 120px 3px 3px; }
 /* apparitions un peu plus posées */
 .apparait { transition-duration: 1.3s, 1.5s; }
+
+/* 10/12 nuit : au téléphone, fondus et apparitions environ deux fois plus courts */
+@media (max-width: 700px) {
+  .photo .net { transition: opacity .8s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+  .apparait { transition: opacity .55s ease, transform .65s cubic-bezier(.2, .7, .2, 1); }
+  .mots-un .m { transition: opacity .45s ease, transform .55s cubic-bezier(.2, .7, .2, 1); }
+  .rideau .t1 { transition: opacity .35s ease .08s, transform .5s cubic-bezier(.2, .7, .2, 1) .08s; }
+  .rideau .etiq { transition: opacity .35s ease .03s; }
+  .pourqui > .photo { transition: opacity .7s ease; }
+  .lignes .ou-l { transition: max-height .35s ease, opacity .35s ease; }
+  .deroule .ecran .photo, .projet .ecran .photo { transition: opacity .65s ease; }
+  .deroule .pas { transition: opacity .4s; }
+  .planche .vue .photo img.net { transition: opacity .8s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .lumiere { transition: background-color .65s ease; }
+}
