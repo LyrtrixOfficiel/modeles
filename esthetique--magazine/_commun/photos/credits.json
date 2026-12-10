@@ -1338,5 +1338,625 @@
 "l": 1067,
 "h": 1600,
 "pexels_id": 5725863
+},
+"glam-01": {
+"photographe": "Lazarus Ziridis",
+"page": "https://www.pexels.com/photo/elegant-female-portrait-with-dramatic-lighting-33497594/",
+"alt": "A woman poses elegantly against a bold red backdrop, creating a striking and dramatic portrait.",
+"requete": "beauty editorial portrait woman glowing skin",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33497594
+},
+"glam-02": {
+"photographe": "Alina  Rossoshanska",
+"page": "https://www.pexels.com/photo/model-wearing-makeup-19831081/",
+"alt": "Elegant close-up portrait of a woman with glamorous makeup and emerald earrings.",
+"requete": "beauty editorial portrait woman glowing skin",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19831081
+},
+"glam-03": {
+"photographe": "Itamar  Osorio",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-luminous-skin-33680032/",
+"alt": "Minimalist portrait of an elegant woman with luminous skin and soft lighting.",
+"requete": "beauty editorial portrait woman glowing skin",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 33680032
+},
+"glam-04": {
+"photographe": "Ifeyinka Adeyemo",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-striking-red-lips-39569860/",
+"alt": "Close-up portrait of a woman with red lipstick, emphasizing beauty and elegance.",
+"requete": "beauty editorial portrait woman glowing skin",
+"portrait": true,
+"l": 1143,
+"h": 1600,
+"pexels_id": 39569860
+},
+"glam-05": {
+"photographe": "Ifeyinka Adeyemo",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-bold-red-lips-39569861/",
+"alt": "Close-up portrait of a woman with smooth skin, red lipstick, and an intense gaze under studio lighting.",
+"requete": "beauty editorial portrait woman glowing skin",
+"portrait": true,
+"l": 1129,
+"h": 1600,
+"pexels_id": 39569861
+},
+"glam-06": {
+"photographe": "KOPIKO_EFFECT📸 Austin Akputu",
+"page": "https://www.pexels.com/photo/model-with-makeup-17566310/",
+"alt": "A striking studio portrait of a woman with bold lipstick and makeup, showcasing elegance and beauty.",
+"requete": "glamour makeup model portrait studio",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 17566310
+},
+"glam-07": {
+"photographe": "Faza Zeed",
+"page": "https://www.pexels.com/photo/face-of-woman-in-gloves-13624748/",
+"alt": "Elegant woman with black gloves and hoop earrings against a gray backdrop, exuding fashion and style.",
+"requete": "glamour makeup model portrait studio",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 13624748
+},
+"glam-08": {
+"photographe": "Alina  Rossoshanska",
+"page": "https://www.pexels.com/photo/portrait-of-a-young-woman-touching-her-neck-17014184/",
+"alt": "Elegant woman in a red dress embodies sophistication and sensuality with a graceful pose.",
+"requete": "fashion beauty portrait red lipstick",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17014184
+},
+"glam-09": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/grayscale-photo-of-woman-s-face-6554601/",
+"alt": "Close-up black and white portrait of a woman with elegant makeup, showcasing natural beauty.",
+"requete": "beauty model close up flawless skin studio light",
+"portrait": true,
+"l": 1251,
+"h": 1600,
+"pexels_id": 6554601
+},
+"glam-10": {
+"photographe": "Ifeyinka Adeyemo",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-a-young-woman-with-makeup-39569867/",
+"alt": "Portrait of a young woman with sophisticated makeup and loose hair, posing elegantly.",
+"requete": "beauty model close up flawless skin studio light",
+"portrait": true,
+"l": 1143,
+"h": 1600,
+"pexels_id": 39569867
+},
+"glam-11": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/close-up-of-woman-with-brown-eyeshadow-7622742/",
+"alt": "A close-up portrait of a woman exuding confidence with flawless skin and elegant eyeshadow.",
+"requete": "beauty model close up flawless skin studio light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7622742
+},
+"glam-12": {
+"photographe": "Amir SeilSepour",
+"page": "https://www.pexels.com/photo/woman-with-red-lipstick-and-black-mascara-4497469/",
+"alt": "Close-up portrait of a woman with striking makeup and healthy skin, showcasing red lips.",
+"requete": "beauty model close up flawless skin studio light",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 4497469
+},
+"glam-13": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/close-up-a-flawless-face-of-a-woman-16311371/",
+"alt": "Detailed side profile of a woman's face with flawless skin and subtle makeup.",
+"requete": "beauty model close up flawless skin studio light",
+"portrait": false,
+"l": 1600,
+"h": 1499,
+"pexels_id": 16311371
+},
+"glam-14": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/woman-with-lashes-make-up-6896644/",
+"alt": "Close-up portrait of a young woman with closed eyes, emphasizing beauty and elegance.",
+"requete": "beauty model close up flawless skin studio light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6896644
+},
+"soinv-01": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/woman-having-a-head-massage-5659016/",
+"alt": "Woman receiving a therapeutic head massage at a spa, promoting relaxation and wellness.",
+"requete": "facial treatment beauty salon woman relaxing",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659016
+},
+"soinv-02": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/woman-with-white-facial-mask-3985325/",
+"alt": "A serene spa facial treatment with a skincare mask being applied.",
+"requete": "facial mask spa woman luxury",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3985325
+},
+"soinv-03": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/woman-lying-on-blue-textile-3997981/",
+"alt": "A serene facial massage providing relaxation and stress relief.",
+"requete": "esthetician facial massage",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3997981
+},
+"regard-14": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/close-up-of-beautiful-woman-eye-7588357/",
+"alt": "Detailed close-up of a woman's eye with elegant makeup, highlighting natural beauty.",
+"requete": "eyelash extensions close up model",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7588357
+},
+"regard-15": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/right-human-eye-3373720/",
+"alt": "Detailed close-up of a woman's brown eye showcasing natural beauty and minimal makeup.",
+"requete": "eyelash extensions close up model",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3373720
+},
+"regard-16": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/close-up-photo-of-a-woman-s-face-with-makeup-6860127/",
+"alt": "A serene close-up portrait of a woman with closed eyes, highlighting natural beauty and subtle makeup.",
+"requete": "eyebrows beauty model close up",
+"portrait": true,
+"l": 1585,
+"h": 1600,
+"pexels_id": 6860127
+},
+"regard-17": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-beautiful-woman-10658352/",
+"alt": "A stunning close-up portrait of a woman with natural beauty and captivating eyes.",
+"requete": "eyebrows beauty model close up",
+"portrait": true,
+"l": 1538,
+"h": 1600,
+"pexels_id": 10658352
+},
+"regard-18": {
+"photographe": "Amir SeilSepour",
+"page": "https://www.pexels.com/photo/crop-stylish-model-with-makeup-near-wall-5324749/",
+"alt": "Crop feminine lady with bright makeup and deep gaze looking at camera near wall",
+"requete": "eyebrows beauty model close up",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 5324749
+},
+"regard-19": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/woman-applying-black-mascara-3762757/",
+"alt": "Close-up of a woman's face applying mascara for a natural beauty look.",
+"requete": "mascara eyelashes beauty portrait",
+"portrait": true,
+"l": 977,
+"h": 1600,
+"pexels_id": 3762757
+},
+"regard-20": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/woman-applying-mascara-3762768/",
+"alt": "Detailed close-up of a woman applying mascara to emphasize lashes and eye beauty.",
+"requete": "mascara eyelashes beauty portrait",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3762768
+},
+"maquillage-15": {
+"photographe": "Nivedita  Singh",
+"page": "https://www.pexels.com/photo/calm-ethnic-model-during-makeup-session-4287397/",
+"alt": "Crop visagiste applying mascara on eyelashes of gorgeous Indian woman with elegant hairstyle",
+"requete": "makeup artist applying makeup model glamour",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4287397
+},
+"maquillage-16": {
+"photographe": "Chrichna Munkita",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-a-woman-getting-makeup-done-38846093/",
+"alt": "A beautiful woman having makeup applied in a professional setting.",
+"requete": "makeup artist applying makeup model glamour",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38846093
+},
+"maquillage-17": {
+"photographe": "aymen a.mahmood",
+"page": "https://www.pexels.com/photo/a-portrait-of-a-woman-wearing-makeup-10487915/",
+"alt": "Close-up portrait of a woman with curly hair and striking makeup.",
+"requete": "glamour makeup woman smokey eyes",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 10487915
+},
+"maquillage-18": {
+"photographe": "rasul lotfi",
+"page": "https://www.pexels.com/photo/a-beautiful-woman-with-makeup-14411688/",
+"alt": "Close-up portrait of a woman with striking makeup and wet hair for a bold, dramatic effect.",
+"requete": "glamour makeup woman smokey eyes",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14411688
+},
+"maquillage-19": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-woman-with-silver-hair-30063351/",
+"alt": "Striking portrait of a woman with silver hair and elegant jewelry.",
+"requete": "glamour makeup woman smokey eyes",
+"portrait": true,
+"l": 1106,
+"h": 1600,
+"pexels_id": 30063351
+},
+"maquillage-20": {
+"photographe": "Ángel Rkaoz",
+"page": "https://www.pexels.com/photo/elegant-woman-with-striking-makeup-and-nails-32396329/",
+"alt": "Close-up portrait of a stylish woman with bold makeup and striking red nails, exuding confidence.",
+"requete": "glamour makeup woman smokey eyes",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32396329
+},
+"maquillage-21": {
+"photographe": "Elias Momoh",
+"page": "https://www.pexels.com/photo/stylist-preparing-woman-hair-18623177/",
+"alt": "A stylist applying hairspray on a model's hair as part of beauty preparation indoors.",
+"requete": "model makeup backstage fashion",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 18623177
+},
+"corps-01": {
+"photographe": "alirezamani wedding team",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-woman-with-tattoo-34607166/",
+"alt": "A mysterious portrait capturing a woman with bird tattoo on her shoulder",
+"requete": "woman body skin glow beauty shoulders",
+"portrait": true,
+"l": 900,
+"h": 1600,
+"pexels_id": 34607166
+},
+"corps-02": {
+"photographe": "Clara Ngo",
+"page": "https://www.pexels.com/photo/topless-woman-standing-near-white-wall-4026254/",
+"alt": "Artistic close-up of a woman's bare shoulder in soft lighting.",
+"requete": "woman body skin glow beauty shoulders",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4026254
+},
+"corps-03": {
+"photographe": "Kristina Paukshtite",
+"page": "https://www.pexels.com/photo/woman-wearing-pink-manicure-1330725/",
+"alt": "Artistic close-up photo of a woman's neck and hand with a focus on skin texture and nails.",
+"requete": "woman body skin glow beauty shoulders",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 1330725
+},
+"corps-04": {
+"photographe": "Ifeyinka Adeyemo",
+"page": "https://www.pexels.com/photo/elegant-profile-portrait-of-a-woman-29853199/",
+"alt": "Artistic profile portrait of a woman with short curly hair and smooth skin.",
+"requete": "woman body skin glow beauty shoulders",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 29853199
+},
+"corps-05": {
+"photographe": "Maddy Freddie",
+"page": "https://www.pexels.com/photo/crop-nude-woman-embracing-shoulders-5393457/",
+"alt": "Back view of crop naked woman embracing self with arms standing in studio on black background",
+"requete": "body care beauty woman bare shoulders studio",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5393457
+},
+"corps-06": {
+"photographe": "Natalia Olivera",
+"page": "https://www.pexels.com/photo/intimate-portrait-of-a-thoughtful-woman-33890480/",
+"alt": "Moody portrait of a woman with wet hair embracing simplicity and contemplation.",
+"requete": "body care beauty woman bare shoulders studio",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 33890480
+},
+"epil-01": {
+"photographe": "ROCKETMANN TEAM",
+"page": "https://www.pexels.com/photo/persons-feet-on-gray-surface-9486655/",
+"alt": "A studio shot of female legs demonstrating flexibility against a gray background.",
+"requete": "smooth legs woman beauty",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 9486655
+},
+"epil-02": {
+"photographe": "光术 山影",
+"page": "https://www.pexels.com/photo/woman-legs-on-white-fabric-26850851/",
+"alt": "Artistic capture of female legs elegantly posed on sunlit white fabric, emphasizing grace and beauty.",
+"requete": "smooth legs woman beauty",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 26850851
+},
+"epil-03": {
+"photographe": "光术 山影",
+"page": "https://www.pexels.com/photo/legs-of-a-woman-sitting-on-a-white-fabric-26850852/",
+"alt": "Soft depiction of bare legs gracefully resting on flowing white fabric, creating a delicate and serene image.",
+"requete": "smooth legs woman beauty",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 26850852
+},
+"epil-04": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/bare-leg-of-a-woman-sticking-in-the-air-6809861/",
+"alt": "Artistic vertical shot of a woman's leg in studio, highlighting minimalist elegance against a black background.",
+"requete": "smooth legs woman beauty",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6809861
+},
+"epil-05": {
+"photographe": "ROCKETMANN TEAM",
+"page": "https://www.pexels.com/photo/a-person-raising-her-leg-9486632/",
+"alt": "Artistic shot of elegant bare legs on a neutral gray background.",
+"requete": "smooth legs woman beauty",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 9486632
+},
+"epil-06": {
+"photographe": "ROCKETMANN TEAM",
+"page": "https://www.pexels.com/photo/womans-legs-on-white-surface-9486656/",
+"alt": "Elegant studio shot of bare legs crossed on a neutral background.",
+"requete": "woman legs smooth skin elegant",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 9486656
+},
+"mains-12": {
+"photographe": "Salim Da",
+"page": "https://www.pexels.com/photo/elegant-hand-with-french-manicure-and-jewelry-34997575/",
+"alt": "Close-up of a hand with French manicure adorned with rings and a gold watch.",
+"requete": "manicure nails elegant hands beauty",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34997575
+},
+"mains-13": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/close-up-photo-of-person-with-red-manicured-nails-touching-a-green-leaf-7683058/",
+"alt": "Close-up of hands with red manicured nails gracefully touching a vibrant green leaf.",
+"requete": "red nails hands fashion",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7683058
+},
+"mains-14": {
+"photographe": "Lisa Fotios",
+"page": "https://www.pexels.com/photo/female-hands-with-red-nails-and-a-ring-5802584/",
+"alt": "Close-up of a woman's hands with red nails and a ring, showcasing elegance.",
+"requete": "red nails hands fashion",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5802584
+},
+"mains-15": {
+"photographe": "Ilya Komov",
+"page": "https://www.pexels.com/photo/woman-with-a-pearl-earring-10146052/",
+"alt": "Detailed close-up of a woman with pearl earring and painted red nails, showcasing elegant jewelry.",
+"requete": "red nails hands fashion",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10146052
+},
+"mains-16": {
+"photographe": "Andrea Mosti",
+"page": "https://www.pexels.com/photo/close-up-of-womans-hands-with-red-nails-17010956/",
+"alt": "Elegant hands with red nails and tattoos in a minimalist vertical composition.",
+"requete": "red nails hands fashion",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 17010956
+},
+"mains-17": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-woman-s-feet-in-a-bathtub-6724373/",
+"alt": "A serene image of feet soaking in a floral bath surrounded by vibrant flowers and petals.",
+"requete": "pedicure feet beauty spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6724373
+},
+"levres-12": {
+"photographe": "Mohammadreza Babaei",
+"page": "https://www.pexels.com/photo/model-with-glamour-makeup-15783136/",
+"alt": "Close-up portrait of a woman with wet hair showcasing glamorous makeup.",
+"requete": "glossy lips close up beauty",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15783136
+},
+"levres-13": {
+"photographe": "Amir SeilSepour",
+"page": "https://www.pexels.com/photo/close-up-photo-of-a-woman-s-face-4691454/",
+"alt": "A detailed close-up of a woman's face showcasing glossy makeup and elegant eyebrows.",
+"requete": "glossy lips close up beauty",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 4691454
+},
+"levres-14": {
+"photographe": "Mohammadreza Babaei",
+"page": "https://www.pexels.com/photo/woman-face-and-reflection-in-mirror-15783143/",
+"alt": "Close-up portrait of a woman admiring her reflection, highlighting bold eye makeup and piercings.",
+"requete": "glossy lips close up beauty",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15783143
+},
+"levres-15": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-woman-10658354/",
+"alt": "Elegant close-up portrait of a woman showcasing natural beauty and glamour.",
+"requete": "glossy lips close up beauty",
+"portrait": true,
+"l": 1448,
+"h": 1600,
+"pexels_id": 10658354
+},
+"levres-16": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/close-up-of-a-beautiful-woman-with-hand-on-lip-6641222/",
+"alt": "Close-up of a woman with pearls, red lips, and elegant makeup.",
+"requete": "glossy lips close up beauty",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6641222
+},
+"levres-17": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/a-person-applying-lipstick-to-a-woman-6648495/",
+"alt": "A young woman artistically applies lipstick in a vibrant close-up shot.",
+"requete": "lip care balm lips close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6648495
+},
+"levres-18": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/a-woman-s-face-10658350/",
+"alt": "Close-up studio portrait of a woman showcasing elegant beauty with soft nude makeup and clear skin.",
+"requete": "nude lips beauty close up model",
+"portrait": true,
+"l": 1276,
+"h": 1600,
+"pexels_id": 10658350
+},
+"levres-19": {
+"photographe": "Alexander Krivitskiy",
+"page": "https://www.pexels.com/photo/woman-with-gray-eyes-in-close-up-photography-12634014/",
+"alt": "Detailed close-up of a woman's face with blue eyes and red lips.",
+"requete": "nude lips beauty close up model",
+"portrait": true,
+"l": 1559,
+"h": 1600,
+"pexels_id": 12634014
+},
+"cadeau-09": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/white-and-black-gift-box-5632349/",
+"alt": "A minimalist white gift box with a black ribbon, perfect for celebrations and special occasions.",
+"requete": "gift voucher spa elegant",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5632349
+},
+"cadeau-10": {
+"photographe": "Max Fischer",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-gift-box-wrapped-with-black-ribbon-5872188/",
+"alt": "A stylish white gift box adorned with a black satin ribbon on a pure white background.",
+"requete": "beauty products gift ribbon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5872188
+},
+"lieu-11": {
+"photographe": "aiseleer",
+"page": "https://www.pexels.com/photo/cozy-spa-room-interior-design-with-soft-lighting-36837604/",
+"alt": "Warm and inviting spa room interior with soft lighting, green walls, and elegant decor.",
+"requete": "spa treatment room elegant",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36837604
+},
+"lieu-12": {
+"photographe": "aiseleer",
+"page": "https://www.pexels.com/photo/serene-spa-room-with-towel-and-greenery-36837602/",
+"alt": "Calm spa setting showcasing a neatly folded towel and indoor plant, ideal for relaxation and wellness themes.",
+"requete": "spa treatment room elegant",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36837602
+},
+"lieu-13": {
+"photographe": "Daniel & Hannah Snipes",
+"page": "https://www.pexels.com/photo/modern-spa-treatment-room-with-minimalist-decor-34220297/",
+"alt": "Elegant spa room in Brevard, North Carolina featuring minimalist decor with soft pink tones.",
+"requete": "spa treatment room elegant",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34220297
 }
 }

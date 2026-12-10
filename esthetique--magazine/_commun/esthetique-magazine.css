@@ -149,8 +149,8 @@ html.ouvert .une-grosse { opacity: 1; transform: rotate(-1.5deg); }
 .som-d { grid-column: 2; font-size: 14px; color: var(--gris); margin-top: 2px; }
 .som a:hover .som-t { transform: translateX(10px); color: var(--c-t); }
 .etat { margin: 18px 0 0; font: 600 13px/1.3 var(--f-c); font-stretch: 85%; letter-spacing: .06em; display: flex; align-items: center; gap: 9px; }
-.etat::before { content: ''; flex: none; width: 10px; height: 10px; background: var(--gris); transform: rotate(45deg); }
-.etat.ouvert::before { background: var(--c); }
+.etat.ouvert { color: var(--c-t); }
+.une-b .etat.ouvert, .une-c .etat.ouvert { color: var(--c); }
 .une-detail { position: relative; margin: 0; overflow: hidden; display: none; }
 .une-detail img { width: 100%; height: 100%; object-fit: cover; }
 .une-detail figcaption { position: absolute; left: 16px; bottom: 16px; right: 16px; color: #fff; font: 700 11px/1.3 var(--f-c); letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
@@ -460,10 +460,6 @@ html.ouvert .une-grosse { opacity: 1; transform: rotate(-1.5deg); }
 .vig img { width: 100%; height: 100%; object-fit: cover; }
 .vig.actif { border-color: var(--c); transform: translateY(-4px); }
 .envoi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.couv-cadeau .couv-mot { position: absolute; left: 16px; right: 16px; top: 52%; font: italic 400 21px/1.2 var(--f-i); text-shadow: 0 1px 16px rgba(0,0,0,.5); }
-.couv-reflet { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%); transform: translateX(-120%); }
-.couv.brille .couv-reflet { animation: reflet 1.1s var(--ease); }
-@keyframes reflet { to { transform: translateX(120%); } }
 
 /* ========== RENDEZ-VOUS ========== */
 .jeu-rdv { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(30px, 5vw, 100px); padding: clamp(40px, 6vw, 100px) clamp(16px, 5vw, 110px); align-items: start; }
@@ -481,10 +477,12 @@ html.ouvert .une-grosse { opacity: 1; transform: rotate(-1.5deg); }
 .pied { background: var(--noir); color: var(--papier); padding: clamp(50px, 6vw, 90px) clamp(16px, 4vw, 72px) 26px; }
 .pied .kick { color: var(--c); }
 .pied-haut { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(26px, 4vw, 70px); }
-.ours dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 15px; }
-.ours dt { font: 700 11px/1.6 var(--f-c); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
-.ours dd { margin: 0; }
-.ours .credits { font-size: 13px; color: rgba(255,255,255,.7); }
+.pied-contact p { margin: 0 0 14px; }
+.pc-ou { font: italic 400 22px/1.3 var(--f-i); }
+.pc-tel { font: var(--w-t) 26px/1.25 var(--f-t); }
+.pc-tel a { text-decoration: none; }
+.pc-tel .pc-mail { font: 500 15px/1.4 var(--f-x); text-decoration: underline; text-underline-offset: 4px; word-break: break-word; }
+.pied-bas span { max-width: 70em; }
 .pied-som nav { display: flex; flex-direction: column; }
 .pied-som a { display: flex; gap: 12px; align-items: baseline; text-decoration: none; padding: 5px 0; font: var(--w-t) 24px/1.1 var(--f-t); }
 .pied-som .nf { font: 700 11px/1 var(--f-c); color: var(--c); width: 22px; }
@@ -631,8 +629,74 @@ html.disp-c .pr-mast { color: var(--c); }
 .tf-f { position: relative; padding-bottom: 12px; }
 .tf-f::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 46px; height: 2px; margin-left: -23px; background: var(--c-t); transform: scaleX(0); transition: transform .5s cubic-bezier(.2, .8, .2, 1) .25s; }
 .tourne.entre .tf-f::after { transform: none; }
-/* Photos : la cabine en arche, le détail de texture en médaillon rond, au lieu de rectangles */
-.lieu-ph img { border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
-.rep-ph2 img { border-radius: 50%; }
+/* 10/12 soir : plus d'arche ni de médaillon rond, des photos rectangulaires comme dans un magazine */
 /* Les blocs de texte arrivent un peu plus lentement */
 .rv { transition: opacity 1.1s var(--ease) var(--d, 0s), transform 1.3s var(--ease) var(--d, 0s); }
+
+/* ========== 10/12 soir, retours de Mathéo ========== */
+/* Le bon cadeau : une vraie couverture. Le nom de l'institut en titre, « Pour » + le prénom en grand italique,
+   le cadeau en ligne de couverture, l'adresse et « Prix : offert » en pied, comme le bas d'une une. */
+.couv-cadeau .couv-voile { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 48%, rgba(0,0,0,.78) 100%); }
+.couv-cadeau .couv-f span, .couv-cadeau .couv-f i { font-style: normal; }
+.couv-cadeau .couv-mast { --hmax: 120; }
+.cad-pour { position: absolute; left: 16px; right: 16px; bottom: 132px; color: #fff; text-shadow: 0 1px 18px rgba(0,0,0,.4); }
+.cad-pour small { display: block; font: 700 11px/1 var(--f-c); letter-spacing: .24em; text-transform: uppercase; color: var(--c); margin-bottom: 2px; }
+[data-palette="rouge"] .cad-pour small { color: #ff6b7f; }
+.cad-pour b { display: block; font: italic 400 clamp(46px, 4.6vw, 66px)/.95 var(--f-i); overflow-wrap: anywhere; }
+[data-polices="fatface"] .cad-pour b { font-weight: 700; }
+.couv-cadeau .couv-l { bottom: 40px; right: 16px; }
+.couv-cadeau .cl-t { font-size: clamp(22px, 2vw, 30px); }
+.couv-cadeau .couv-mot { font: italic 400 17px/1.25 var(--f-i); opacity: .92; }
+.couv-cadeau .couv-mot:empty { display: none; }
+.cad-pied { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.35); font: 700 10px/1.2 var(--f-c); letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.cad-pied span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cad-pied span:last-child { flex: none; }
+
+/* La une au téléphone : le nom sur le noir, au-dessus de la photo (plus jamais en couleur sur le visage),
+   la photo cadrée sur le visage en dessous, les lignes de couverture sur le bas de la photo. */
+@media (max-width: 899px) {
+  .une-cadre { display: flex; flex-direction: column; height: max(600px, calc(100svh - var(--tete) - 50px)); padding: 14px 16px 18px; }
+  .une-ph { position: relative; inset: auto; flex: 1 1 auto; min-height: 300px; margin: 14px -16px -18px; order: 5; }
+  .une-ph img, .une-b .une-ph img { object-position: 50% 22%; }
+  .une-voile { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,.82) 100%) !important; }
+  .une-mast { margin-top: 12px; }
+  .une-lignes { position: absolute; left: 16px; right: 16px; bottom: 18px; max-width: none; gap: 12px; z-index: 1; }
+  .ligne span { display: none; }
+  .ligne b { font-size: 22px; }
+  .une-grosse { display: none; }
+  .une-leg { top: 32px; right: 16px; font-size: 12px; }
+  html.disp-c .pr-cadre::after { background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.82) 100%); }
+  .pr-cadre::after { background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.82) 100%); }
+  .pr-cadre img { object-position: 50% 22%; }
+
+  /* animations et fondus nettement plus courts au téléphone */
+  .rv { transition: opacity .45s var(--ease) calc(var(--d, 0s) * .5), transform .5s var(--ease) calc(var(--d, 0s) * .5); transform: translateY(14px); }
+  .m > span { transition-duration: .5s; transition-delay: calc(var(--d, 0s) * .5 + var(--i, 0) * .035s); }
+  .rv-ph::after { transition-duration: .55s; transition-delay: 0s; }
+  .rv-ph img { transform: scale(1.06); transition-duration: .8s; transition-delay: 0s; }
+  .ligne { transition: opacity .4s, transform .45s var(--ease); transition-delay: calc(.1s + var(--i) * .05s); }
+  .une-ph img { transition-duration: 1.1s; }
+  .soin { transition: opacity .4s, transform .45s var(--ease), background .3s; transform: translateY(10px); }
+  .quiz-in.entre > * { animation-duration: .4s; }
+  .neuf { animation-duration: .4s; }
+  .couv, .couv-ph img { transition-duration: .5s; }
+  .menu nav a { transition: opacity .3s, transform .35s var(--ease); transition-delay: calc(var(--i) * .03s); }
+  .tourne.entre .feuille { animation-duration: .3s; }
+  .tourne.entre.sort .feuille { animation-duration: .34s; }
+  .tf-t { transition: transform .35s cubic-bezier(.2, .8, .2, 1) .05s, opacity .25s ease .05s; }
+  .tf-f::after { transition-duration: .3s; transition-delay: .1s; }
+}
+/* la mention verticale « Photo d'illustration » : texte tourné plutôt qu'écriture verticale (l'apostrophe se cassait) */
+.bande-leg { writing-mode: horizontal-tb; right: 14px; top: 50%; bottom: auto; white-space: nowrap; transform: translate(50%, -50%) rotate(-90deg); }
+@media (max-width: 899px) {
+  /* les filtres défilent de côté : un fondu à droite montre qu'il y en a d'autres */
+  .filtres-in { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); padding-right: 40px; }
+  .fam-ph img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+}
+/* 10/12 soir : disposition c sur ordinateur, le nom de titre reste sur le noir, en deux lignes, à gauche de la photo (plus de rouge sur le visage) */
+@media (min-width: 900px) {
+  .une-c .une-ph { width: min(50vw, calc(var(--h-une) * 1.05)); }
+  .une-c .une-mast { --hmax: 150; max-width: calc(100% + clamp(20px, 3vw, 56px) - clamp(20px, 5vw, 110px) - min(50vw, calc(var(--h-une) * 1.05)) - 36px); }
+  .une-c .une-mast .md { display: none; }
+  .une-c .une-mast .mm { display: flex; }
+}

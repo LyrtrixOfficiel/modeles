@@ -37,7 +37,7 @@
       { k: 'v-hydra', t: 'Soin hydratant', d: 'Pour les peaux sèches qui tiraillent : des textures riches, un masque crème, un modelage lent. La peau redevient souple.', du: 'environ 1 h', a: 'un soin hydratant' },
       { k: 'v-purif', t: 'Soin purifiant', d: 'Pour les peaux mixtes à grasses : nettoyage profond, vapeur, extraction douce des points noirs, masque à l’argile.', du: 'environ 1 h', a: 'un soin purifiant' },
       { k: 'v-apais', t: 'Soin apaisant', d: 'Pour les peaux sensibles ou réactives : peu de produits, des textures douces, des gestes enveloppants.', du: 'environ 50 min', a: 'un soin apaisant' },
-      { k: 'v-modelage', t: 'Modelage du visage', d: 'Des gestes lents sur le visage, la nuque et le cuir chevelu, pour relâcher les traits et souffler.', du: 'environ 30 min', a: 'un modelage du visage' }] },
+      { k: 'v-modelage', t: 'Modelage du visage', d: 'Le visage, la nuque et le cuir chevelu, massés lentement : les traits se détendent.', du: 'environ 30 min', a: 'un modelage du visage' }] },
     cils: { t: 'Regard', titre: 'Le regard', court: 'forme, couleur, courbe', intro: 'Le regard se travaille au millimètre : une forme qui vous ressemble, une couleur naturelle, une courbe qui tient.', l: [
       { k: 'c-sourcils', t: 'Restructuration des sourcils', d: 'On dessine ensemble la forme qui va à votre visage, puis on épile à la pince et à la cire.', du: 'environ 20 min', a: 'une restructuration des sourcils' },
       { k: 'c-teinture', t: 'Teinture des cils ou des sourcils', d: 'Une couleur qui densifie le regard, sans mascara.', du: 'environ 20 min', a: 'une teinture des cils ou des sourcils' },
@@ -47,7 +47,7 @@
     epilation: { t: 'Épilation', titre: 'La peau nette', court: 'à la cire tiède ou chaude', intro: 'À la cire, tiède ou chaude selon la zone et votre peau. Des gestes rapides et sûrs, et un soin apaisant pour finir.', l: [
       { k: 'e-visage', t: 'Sourcils, lèvre ou menton', d: 'Une zone du visage, nette et précise.', du: 'environ 10 min', a: 'une épilation du visage' },
       { k: 'e-aisselles', t: 'Aisselles', d: 'À la cire tiède ou chaude, selon votre peau.', du: 'environ 10 min', a: 'une épilation des aisselles' },
-      { k: 'e-maillot', t: 'Maillot', d: 'Simple, échancré ou intégral : on en parle simplement, en toute discrétion.', du: '15 à 30 min', a: 'une épilation du maillot' },
+      { k: 'e-maillot', t: 'Maillot', d: 'Simple, échancré ou intégral.', du: '15 à 30 min', a: 'une épilation du maillot' },
       { k: 'e-demi', t: 'Demi-jambes', d: 'Jusqu’au genou, ou les cuisses seules.', du: 'environ 20 min', a: 'une épilation des demi-jambes' },
       { k: 'e-jambes', t: 'Jambes entières', d: 'Des chevilles au haut des cuisses.', du: 'environ 40 min', a: 'une épilation des jambes entières' },
       { k: 'e-bras', t: 'Bras', d: 'Les avant-bras ou les bras entiers.', du: 'environ 20 min', a: 'une épilation des bras' }] },
@@ -55,7 +55,7 @@
       { k: 'm-jour', t: 'Maquillage jour ou soirée', d: 'Un teint lumineux, un regard travaillé, une bouche nette, qui tient toute la soirée.', du: 'environ 45 min', a: 'un maquillage' },
       { k: 'm-mariee', t: 'Maquillage de mariée', d: 'Avec un essai avant le jour J, pour choisir ensemble et être sereine.', du: 'essai, puis le jour J', a: 'un maquillage de mariée' },
       { k: 'm-cours', t: 'Cours d’automaquillage', d: 'Les gestes et les produits qui vous vont, pour vous maquiller seule chez vous.', du: 'environ 1 h', a: 'un cours d’automaquillage' }] },
-    corps: { t: 'Corps', titre: 'Le corps', court: 'gommer, envelopper, détendre', intro: 'Gommer, nourrir, détendre : des soins du corps qui laissent la peau douce et l’esprit léger.', l: [
+    corps: { t: 'Corps', titre: 'Le corps', court: 'gommer, envelopper, détendre', intro: 'Gommage, enveloppement, modelage : la peau ressort douce et nourrie.', l: [
       { k: 'k-gommage', t: 'Gommage du corps', d: 'Un grain fin retire les peaux mortes, puis une huile nourrit : la peau est lisse et douce.', du: 'environ 30 min', a: 'un gommage du corps' },
       { k: 'k-envel', t: 'Enveloppement', d: 'Un masque crème ou argile sur tout le corps, et un temps de pause au chaud.', du: 'environ 45 min', a: 'un enveloppement' },
       { k: 'k-dos', t: 'Soin du dos', d: 'Nettoyage, gommage et masque sur la zone qu’on ne soigne jamais soi-même.', du: 'environ 45 min', a: 'un soin du dos' },
@@ -89,9 +89,17 @@
   /* le soin du mois : celui que la saison appelle, parmi les soins de la carte */
   var MOIS_SOINS = { hiver: ['v-hydra', 'v-apais', 'k-envel', 'c-rehauss', 'p-mains', 'm-jour'], printemps: ['v-eclat', 'e-jambes', 'c-rehauss', 'k-gommage', 'p-semi', 'm-mariee'],
     'été': ['p-pieds', 'e-maillot', 'c-ext', 'k-gommage', 'p-semi', 'm-jour'], automne: ['v-eclat', 'v-purif', 'k-modelage', 'c-teinture', 'p-mains', 'm-cours'] };
-  var DU_MOIS = { hiver: 'La peau tiraille au froid : on la nourrit, on la protège, et elle retrouve son confort.', printemps: 'Le printemps rallume le teint : on gomme l’hiver, on réveille l’éclat.',
-    'été': 'Les beaux jours se préparent : une peau nette, des pieds doux, un regard qui tient au soleil.', automne: 'La rentrée de la peau : on efface l’été, on resserre les pores, on retrouve l’éclat.' };
+  /* 10/12 soir : la phrase du soin du mois parle du soin choisi (avant, une phrase de saison sur la peau pouvait tomber sur un soin des cils) */
+  var DU_MOIS = { 'v-hydra': 'Le froid dessèche la peau. Ce mois-ci, on la nourrit.', 'v-apais': 'Le froid rougit les peaux fragiles. Ce mois-ci, on les calme.',
+    'v-eclat': 'Un teint gris ? Une heure, et il se réveille.', 'v-purif': 'Après l’été, on resserre les pores.', 'k-envel': 'L’hiver, la peau du corps a soif aussi.',
+    'k-gommage': 'On gomme, et la peau redevient douce.', 'k-modelage': 'Une heure de modelage, et le dos se relâche.', 'c-rehauss': 'Des cils recourbés tous les matins, sans mascara.',
+    'c-ext': 'Des cils qui tiennent au soleil et à la mer.', 'c-teinture': 'Une couleur qui densifie le regard, sans mascara.', 'p-mains': 'Le froid abîme les mains. Ce mois-ci, on les soigne.',
+    'p-semi': 'Une couleur qui tient trois semaines.', 'p-pieds': 'Des pieds doux avant les sandales.', 'e-jambes': 'Des jambes nettes avant les beaux jours.',
+    'e-maillot': 'Le maillot, net avant l’été.', 'm-jour': 'Un maquillage pour les fêtes, qui tient toute la soirée.', 'm-mariee': 'La saison des mariages commence : on prépare l’essai.',
+    'm-cours': 'Les bons gestes, pour vous maquiller seule.' };
   var soinMois = MOIS_SOINS[saison].map(function (k) { return SOIN[k]; }).filter(Boolean)[0] || SOIN[FAM[fams[0]].l[0].k];
+  /* la photo du soin du mois : celle de sa famille (une photo du prospect si elle a été placée là) */
+  var slotMois = ((F.vos || []).some(function (v) { return v.s === 'mois'; })) ? 'mois' : 'q-' + soinMois.fam;
 
   /* ================= les photos ================= */
   var AUX_VOS = {};
@@ -229,9 +237,9 @@
   var PAGES = [
     { id: 'une', t: 'La une', f: 1, d: 'Le numéro en un regard' },
     { id: 'soins', t: 'Les soins', f: 12, d: nbSoins + ' soins, du ' + FAM[fams[0]].titre.replace(/^(Le|La|Les) /, '').toLowerCase() + (fams.length > 1 ? ' ' + (fams[fams.length - 1] === 'mains' ? 'aux mains' : fams[fams.length - 1] === 'epilation' ? 'à l’épilation' : 'au ' + FAM[fams[fams.length - 1]].t.toLowerCase()) : '') },
-    { id: 'test', t: 'Le test', f: 24, d: 'Quelle une êtes-vous ? Trois questions' },
+    { id: 'test', t: 'Le test', f: 24, d: 'Le soin qui vous va, en trois questions' },
     { id: 'lieu', t: lieuMot, f: 38, d: domicile ? 'L’institut vient chez vous' : (adresse || 'L’adresse, les horaires') },
-    { id: 'cadeau', t: 'Offrir', f: 46, d: 'Le bon cadeau en couverture' },
+    { id: 'cadeau', t: 'Offrir', f: 46, d: 'Un bon cadeau à son prénom' },
     { id: 'rdv', t: 'Rendez-vous', f: 52, d: 'Les soins, le jour, un message' }
   ];
   var PG = {}; PAGES.forEach(function (p) { PG[p.id] = p; });
@@ -251,7 +259,7 @@
   var lignesUne = [
     { p: 'soins', k: 'La carte', t: nbSoins + ' soins', s: fams.map(function (f) { return FAM[f].t.toLowerCase(); }).join(', ') },
     { p: 'lieu', k: domicile ? 'À domicile' : 'L’adresse', t: domicile ? 'Chez vous' : (adresse ? adresse : ville), s: domicile ? ville + (communes.length ? ' et ' + communes.length + ' communes' : ' et autour') : etatX.txt },
-    { p: 'cadeau', k: 'Offrir', t: 'Le bon cadeau', s: 'en couverture, à son prénom' }
+    { p: 'cadeau', k: 'Offrir', t: 'Le bon cadeau', s: 'un soin ou un montant, à son prénom' }
   ];
   var accroche = F.accroche || (specCils ? 'Le regard, dessiné au millimètre.' : specOngles ? 'Des mains nettes, une couleur qui tient.' : domicile ? 'L’institut, chez vous.' : 'La peau, prise au sérieux.');
   var une = '<section class="une une-' + disp + '" id="une-cover">' +
@@ -264,7 +272,7 @@
       '<div class="une-lignes">' + lignesUne.map(function (l, i) {
         return '<a class="ligne" href="#' + l.p + '" data-p="' + l.p + '" style="--i:' + i + '"><small>' + e(l.k) + '</small><b>' + e(l.t) + '</b><span>' + e(l.s) + '</span></a>';
       }).join('') + '</div>' +
-      '<a class="une-grosse" href="#test" data-p="test"><small>Le test du numéro</small><b>Quelle une<br>êtes-vous ?</b><span>Trois questions, votre soin ' + fl + '</span></a>' +
+      '<a class="une-grosse" href="#test" data-p="test"><small>Le test</small><b>Quel soin<br>pour vous ?</b><span>Trois questions ' + fl + '</span></a>' +
       (AUX_VOS.une ? '' : '<span class="une-leg">Photo d’illustration</span>') +
     '</div>' +
     '<div class="une-page">' +
@@ -276,29 +284,29 @@
       '<div class="bts">' + bt('Prendre rendez-vous ' + fl, 'rdv', 'plein') + (telBrut ? '<a class="bt" ' + telLien + '>' + e(tel) + '</a>' : '') + '</div>' +
       '<p class="etat' + (etatX.ouvert ? ' ouvert' : '') + '" data-etat>' + e(etatX.txt) + '</p>' +
     '</div>' +
-    (disp === 'a' ? '<figure class="une-detail">' + img('mois', 'Détail beauté', { petit: true }) + '<figcaption><b>' + e(soinMois.t) + '</b>Le soin du mois</figcaption></figure>' : '') +
+    (disp === 'a' ? '<figure class="une-detail">' + img(slotMois, 'Détail beauté', { petit: true }) + '<figcaption><b>' + e(soinMois.t) + '</b>Le soin du mois</figcaption></figure>' : '') +
     '</section>';
 
   /* l'édito */
   var signe = prenom ? prenom : nom;
   var texteEdito = F.description ? F.description : (domicile
-    ? 'Le linge, les produits, la table de soin : tout arrive avec moi. Vous n’avez qu’à ouvrir la porte, et l’heure qui suit vous appartient. Les soins de l’institut, sans le trajet, à ' + ville + ' et autour.'
-    : specCils ? 'Un regard change tout un visage. Une forme de sourcil juste, des cils recourbés ou allongés cil à cil : on cherche ensemble ce qui vous ressemble, et on le dessine au millimètre.'
-    : 'Chaque peau a son histoire. Avant le moindre geste, on la regarde, on en parle, puis on choisit le soin et les textures du jour. Le reste, c’est du temps pour vous, ' + chezMot + ', à ' + ville + '.');
+    ? 'La table, le linge et les produits : j’apporte tout. Vous n’avez rien à préparer et pas de trajet. Les soins d’un institut, chez vous, à ' + ville + ' et autour.'
+    : specCils ? 'Un regard change tout un visage. On choisit ensemble la forme de sourcil qui vous va et la courbe de cils qui vous ressemble, puis on la dessine au millimètre.'
+    : 'Avant chaque soin, on regarde votre peau et on en parle deux minutes. Ensuite seulement, on choisit le soin. ' + fams.map(function (f) { return FAM[f].t; }).join(', ') + ' : tout se fait ' + chezMot + ', à ' + ville + '.');
   var edito = '<section class="edito">' +
     '<div class="edito-t"><p class="kick rv">L’édito</p><h2 class="titre-s rv">' + mots(F.description ? 'Le mot de ' + e(signe) : domicile ? 'Le soin, <em>sans le trajet</em>' : specCils ? 'Le regard, <em>d’abord</em>' : 'La peau, <em>d’abord</em>') + '</h2></div>' +
     '<div class="edito-txt rv" style="--d:.15s"><p class="lettrine">' + e(texteEdito) + '</p>' +
-      (F.description ? '' : '<p>' + (domicile ? 'Sur rendez-vous, du visage aux mains, pour une heure à soi ou pour un grand jour.' : 'Des soins du visage au regard, des mains au corps : une carte courte et nette, des gestes précis, et le temps qu’il faut.') + '</p>') +
+      (F.description ? '' : '<p>' + (domicile ? 'Sur rendez-vous : ' + fams.map(function (f) { return FAM[f].t.toLowerCase(); }).join(', ') + '.' : 'Une carte courte, et la durée de chaque soin annoncée à l’avance.') + '</p>') +
       '<p class="signe">' + e(signe) + (prenom ? ', ' + e(nom) : '') + '</p></div>' +
-    '<figure class="edito-ph rv-ph">' + img('edito', 'Peau en lumière', { sizes: '(max-width: 700px) 100vw, 36vw' }) + legende('edito', 'La peau en pleine lumière') + '</figure>' +
+    '<figure class="edito-ph rv-ph">' + img('edito', 'Portrait beauté', { sizes: '(max-width: 700px) 100vw, 36vw' }) + legende('edito', 'Le teint, au naturel') + '</figure>' +
     '</section>';
 
   /* le soin du mois */
   var mois = '<section class="mois">' +
-    '<figure class="mois-ph rv-ph">' + img('mois', 'Gros plan beauté', { sizes: '(max-width: 700px) 100vw, 55vw' }) + '</figure>' +
+    '<figure class="mois-ph rv-ph">' + img(slotMois, e(soinMois.t), { sizes: '(max-width: 700px) 100vw, 55vw' }) + '</figure>' +
     '<div class="mois-t"><p class="kick rv">Le soin du mois, ' + e(MOIS[MOIS_I]) + '</p>' +
       '<h2 class="titre-g rv"><span class="etiq">' + mots(e(soinMois.t)) + '</span></h2>' +
-      '<p class="mois-chapo rv" style="--d:.15s">' + DU_MOIS[saison] + '</p>' +
+      '<p class="mois-chapo rv" style="--d:.15s">' + (DU_MOIS[soinMois.k] || e(soinMois.d)) + '</p>' +
       '<p class="mois-d rv" style="--d:.25s">' + e(soinMois.d) + '</p>' +
       '<p class="mois-m rv" style="--d:.3s"><span>' + e(soinMois.du) + '</span><span class="prix">votre tarif</span></p>' +
       '<div class="bts rv" style="--d:.35s"><button class="bt plein" type="button" data-ajout="' + soinMois.k + '" data-vers="rdv">Le demander ' + fl + '</button>' + bt('Toute la carte', 'soins') + '</div>' +
@@ -307,8 +315,8 @@
   /* le test, en appel */
   var appelTest = '<section class="appel-test">' +
     '<div class="appel-couv" aria-hidden="true"><div class="mini-couv">' + img('b-test', '', { petit: true }) + '<span class="mc-f">' + e(edition) + '</span><span class="mc-m">Vous</span><span class="mc-l">Le soin<br>qui vous va</span></div></div>' +
-    '<div class="appel-t"><p class="kick rv">Le test, p. 24</p><h2 class="titre-g rv">' + mots('Quelle une <em>êtes-vous ?</em>') + '</h2>' +
-    '<p class="rv" style="--d:.15s">Trois questions sur votre peau et votre envie. La couverture se compose à votre prénom, avec le soin qui vous va, et votre demande de rendez-vous est prête.</p>' +
+    '<div class="appel-t"><p class="kick rv">Le test, p. 24</p><h2 class="titre-g rv">' + mots('Quel soin <em>pour vous ?</em>') + '</h2>' +
+    '<p class="rv" style="--d:.15s">Trois questions sur votre peau et votre envie. À la fin : le soin conseillé, votre prénom en couverture, et la demande de rendez-vous déjà écrite.</p>' +
     '<div class="bts rv" style="--d:.25s">' + bt('Faire le test ' + fl, 'test', 'plein') + '</div></div></section>';
 
   /* portfolio : les photos du prospect quand il y en a assez */
@@ -333,7 +341,7 @@
 
   /* ================= LES SOINS (le sommaire) ================= */
   var LBL = { tout: 'Tout' }; fams.forEach(function (f) { LBL[f] = FAM[f].t; });
-  var pageSoins = bande('b-soins', 'soins', 'Le sommaire <em>des soins</em>', 'Les durées sont indiquées pour vous repérer. Les soins ajoutés sont cochés dans votre demande de rendez-vous.', 'Texture de soin') +
+  var pageSoins = bande('b-soins', 'soins', 'Le sommaire <em>des soins</em>', 'Touchez « Ajouter » : le soin est coché dans votre demande de rendez-vous.', 'Texture de soin') +
     '<div class="filtres" role="toolbar" aria-label="Filtrer les soins"><div class="filtres-in">' +
       ['tout'].concat(fams).map(function (f, i) { return '<button type="button" class="filtre' + (i ? '' : ' actif') + '" data-filtre="' + f + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + e(LBL[f]) + '</button>'; }).join('') +
       '<a class="ma-sel" href="#rdv" data-p="rdv" hidden><span class="ms-n">0</span> <span class="ms-t">soin choisi</span> ' + fl + '</a>' +
@@ -350,7 +358,7 @@
               '<button type="button" class="ajout" data-ajout="' + s.k + '" aria-pressed="false"><span class="aj-on">Ajouté</span><span class="aj-off">Ajouter</span></button></div></li>';
           }).join('') + '</ul></section>';
       }).join('') +
-      '<p class="note-prix">Les tarifs s’afficheront ici. Les durées sont indicatives et se précisent au premier rendez-vous.</p></div>' +
+      '<p class="note-prix">Les tarifs s’afficheront ici. Les durées sont indicatives.</p></div>' +
     '</div>';
 
   /* ================= LE TEST (le diagnostic de la une) ================= */
@@ -359,19 +367,19 @@
     cils: { q: 'Votre regard, plutôt ?', o: [['droits', 'Des cils droits', 'qui tombent un peu', 'c-rehauss', 'Cils droits'], ['clairs', 'Des cils clairs', 'qu’on ne voit pas', 'c-teinture', 'Cils clairs'], ['courts', 'Des cils courts', 'ou clairsemés', 'c-ext', 'Cils courts'], ['sourcils', 'Des sourcils sans forme', 'à redessiner', 'c-sourcils', 'Sourcils']] },
     epilation: { q: 'La zone qui vous occupe ?', o: [['visage', 'Le visage', 'sourcils, lèvre, menton', 'e-visage', 'Visage net'], ['maillot', 'Le maillot', 'simple ou plus échancré', 'e-maillot', 'Maillot'], ['jambes', 'Les jambes', 'entières ou demi', 'e-jambes', 'Jambes'], ['aisselles', 'Les aisselles', 'vite fait, bien fait', 'e-aisselles', 'Aisselles']] },
     maquillage: { q: 'L’occasion ?', o: [['mariage', 'Un mariage', 'le mien, ou celui d’une amie', 'm-mariee', 'Spécial mariée'], ['soiree', 'Une soirée', 'une photo, un dîner', 'm-jour', 'Spécial soirée'], ['apprendre', 'Apprendre', 'les bons gestes, chez moi', 'm-cours', 'Leçon de beauté']] },
-    corps: { q: 'Votre envie ?', o: [['douce', 'Une peau douce', 'lisse comme neuve', 'k-gommage', 'Peau de soie'], ['cocon', 'Un cocon', 'au chaud, une pause', 'k-envel', 'Effet cocon'], ['dos', 'Le dos', 'la zone oubliée', 'k-dos', 'Le dos, enfin'], ['relacher', 'Tout relâcher', 'les épaules, la tête', 'k-modelage', 'Lâcher prise']] },
+    corps: { q: 'Votre envie ?', o: [['douce', 'Une peau douce', 'lisse comme neuve', 'k-gommage', 'Peau de soie'], ['chaud', 'Avoir chaud', 'un masque, une couverture', 'k-envel', 'Enveloppement'], ['dos', 'Le dos', 'la zone oubliée', 'k-dos', 'Le dos, enfin'], ['relacher', 'Tout relâcher', 'les épaules, la tête', 'k-modelage', 'Détente']] },
     mains: { q: 'Vos mains, vous les voulez ?', o: [['nettes', 'Nettes et naturelles', 'un soin, sans couleur', 'p-mains', 'Mains nettes'], ['couleur', 'En couleur', 'un brillant qui dure', 'p-semi', 'Couleur qui dure'], ['pieds', 'Et les pieds', 'prêts pour les sandales', 'p-pieds', 'Pieds nus']] }
   };
   var Q1 = { visage: ['Mon visage', 'le teint, la peau'], cils: ['Mon regard', 'cils et sourcils'], epilation: ['Une peau nette', 'l’épilation'], maquillage: ['Un grand jour', 'le maquillage'], corps: ['Mon corps', 'gommer, détendre'], mains: ['Mes mains', 'ongles, mains, pieds'] };
   var QUAND = [['semaine', 'Cette semaine'], ['mois', 'Ce mois-ci'], ['date', 'Pour une date précise']];
-  var pageTest = bande('b-test', 'test', 'Quelle une <em>êtes-vous ?</em>', 'Le test du numéro, en trois questions. Votre couverture se compose à votre prénom, avec le soin qui vous va.', 'Portrait beauté') +
+  var pageTest = bande('b-test', 'test', 'Quel soin <em>pour vous ?</em>', 'Trois questions, une minute. Vous repartez avec le soin conseillé et votre prénom en couverture.', 'Portrait beauté') +
     '<section class="jeu-test">' +
       '<div class="quiz" aria-live="polite"><div class="quiz-in" id="quiz"></div></div>' +
       '<div class="couv-zone"><div class="couv" id="couv-test">' +
         '<figure class="couv-ph"><img src="' + src('b-test', true) + '" alt="" data-ph></figure><div class="couv-voile" aria-hidden="true"></div>' +
         '<span class="couv-f">' + e(edition) + '<i>' + e(nom) + '</i></span>' +
         '<div class="couv-mast">' + mast('Vous', 'mast-couv', 9) + '</div>' +
-        '<div class="couv-l"><span class="cl-k" data-cl="k">Spécial vous</span><span class="cl-t" data-cl="t">Le soin qui vous va</span><span class="cl-s" data-cl="s">Trois questions, et la une est à vous</span></div>' +
+        '<div class="couv-l"><span class="cl-k" data-cl="k">Spécial vous</span><span class="cl-t" data-cl="t">Le soin qui vous va</span><span class="cl-s" data-cl="s">Trois questions</span></div>' +
         '<span class="couv-gros" data-cl="g">' + e(nom) + '</span>' +
       '</div><p class="couv-leg">Votre couverture, composée en direct</p></div>' +
     '</section>';
@@ -393,8 +401,8 @@
         '<p class="communes rv" style="--d:.1s">' + (communes.length ? communes.map(function (c) { return '<span>' + e(c) + '</span>'; }).join('') : '<span>' + e(ville) + '</span><span class="vide">ici, les communes où vous vous déplacez</span>') + '</p>' +
         '<p class="etat rv" style="--d:.2s">' + e(etatTxt().txt) + '</p>' +
         '<div class="bts rv" style="--d:.25s">' + bt('Demander un passage ' + fl, 'rdv', 'plein') + (tel ? '<a class="bt" ' + telLien + '>' + e(tel) + '</a>' : '') + '</div></div>' +
-        '<div class="lieu-col rv" style="--d:.15s"><h3>Ce que j’apporte</h3><p>La table de soin, le linge propre, les produits et les instruments, désinfectés entre chaque cliente. Tout repart avec moi.</p>' +
-        '<h3>Ce que vous préparez</h3><p>Une pièce calme et tempérée, un peu de place autour de la table, une prise électrique à proximité. C’est tout.</p></div>' +
+        '<div class="lieu-col rv" style="--d:.15s"><h3>Ce que j’apporte</h3><p>La table de soin, le linge, les produits et le matériel. Tout repart avec moi.</p>' +
+        '<h3>Ce qu’il faut chez vous</h3><p>Une pièce chauffée, deux mètres de place et une prise électrique.</p></div>' +
         '<figure class="lieu-ph rv-ph">' + img('lieu1', 'Le soin à la maison', { sizes: '(max-width: 700px) 100vw, 30vw' }) + legende('lieu1', 'Le soin à la maison') + '</figure>' +
       '</section>'
     : '<section class="lieu-g">' +
@@ -406,16 +414,16 @@
         '<figure class="lieu-ph rv-ph">' + img('lieu1', 'La cabine de soin', { sizes: '(max-width: 700px) 100vw, 30vw' }) + legende('lieu1', domicile ? 'Le soin à la maison' : 'La cabine') + '</figure>' +
       '</section>';
   var reportage = '<section class="reportage">' +
-    '<div class="rep-t"><p class="kick rv">Reportage</p><h2 class="titre-g rv">' + mots('Une heure <em>' + (domicile ? 'à la maison' : 'en cabine') + '</em>') + '</h2><p class="rep-chapo rv" style="--d:.1s">Ce qui se passe vraiment pendant un soin, du premier mot au dernier geste.</p></div>' +
+    '<div class="rep-t"><p class="kick rv">Reportage</p><h2 class="titre-g rv">' + mots('Une heure <em>' + (domicile ? 'à la maison' : 'en cabine') + '</em>') + '</h2><p class="rep-chapo rv" style="--d:.1s">Ce qui se passe pendant un soin du visage, du premier mot au dernier geste.</p></div>' +
     '<div class="rep-cols rv" style="--d:.15s">' +
-      '<p><b class="inter">L’arrivée.</b> On s’assoit, on parle cinq minutes : votre peau en ce moment, ce que vous aimez, ce que vous voulez éviter. ' + (domicile ? 'Pendant ce temps, la table s’installe.' : 'La cabine est déjà prête, le linge est chaud.') + '</p>' +
-      '<p><b class="inter">Le regard.</b> Sous une bonne lumière, on observe la peau, la zone à épiler ou le regard. C’est là que le soin se décide vraiment, et qu’il peut changer en route.</p>' +
-      '<blockquote class="exergue">« Le soin se décide en regardant, pas en lisant la carte. »</blockquote>' +
-      '<p><b class="inter">Le soin.</b> Des gestes précis, des textures choisies pour le jour, et des pauses : on vous explique ce qu’on fait, ou on vous laisse en paix, selon votre envie.</p>' +
-      '<p><b class="inter">Après.</b> Quelques conseils simples pour les jours qui suivent, et le prochain rendez-vous si vous le souhaitez. Rien à acheter, rien d’obligatoire.</p>' +
+      '<p><b class="inter">L’arrivée.</b> Cinq minutes pour parler : votre peau en ce moment, ce que vous aimez, ce que vous voulez éviter.' + (domicile ? ' Pendant ce temps, la table s’installe.' : '') + '</p>' +
+      '<p><b class="inter">Le diagnostic.</b> Sous une lampe loupe, la peau est regardée de près. C’est là que le soin se choisit.</p>' +
+      '<blockquote class="exergue">« Le soin se choisit en regardant la peau, pas la carte. »</blockquote>' +
+      '<p><b class="inter">Le soin.</b> Nettoyage, gommage, masque, modelage. On vous explique chaque geste, ou on se tait si vous préférez.</p>' +
+      '<p><b class="inter">Après.</b> Deux ou trois conseils pour les jours qui suivent. Rien à acheter.</p>' +
     '</div>' +
     '<figure class="rep-ph1 rv-ph">' + img('rep1', 'Un soin en cours', { sizes: '(max-width: 700px) 100vw, 34vw' }) + legende('rep1', 'Le soin, geste après geste') + '</figure>' +
-    '<figure class="rep-ph2 rv-ph">' + img('rep2', 'Une texture de soin', { sizes: '(max-width: 700px) 60vw, 20vw' }) + legende('rep2', 'Les textures du jour') + '</figure>' +
+    '<figure class="rep-ph2 rv-ph">' + img('rep2', 'Détail beauté', { sizes: '(max-width: 700px) 60vw, 20vw' }) + legende('rep2', 'Le détail') + '</figure>' +
     '</section>';
   var FAQ = [
     ['Faut-il venir démaquillée ?', 'Non, le démaquillage fait partie du soin. Pour un maquillage, venez au contraire la peau nue et propre.'],
@@ -423,15 +431,15 @@
     fams.indexOf('cils') >= 0 ? ['Les extensions abîment-elles les cils ?', 'Posées cil à cil, avec une longueur adaptée et un remplissage régulier, elles respectent vos cils naturels. On en parle avant la pose.'] : null,
     fams.indexOf('maquillage') >= 0 ? ['Quand faire l’essai maquillage avant un mariage ?', 'Un à deux mois avant le jour J, idéalement avec la coiffure, pour avoir le temps d’ajuster.'] : null,
     ['Je dois annuler, comment faire ?', 'Prévenez dès que possible, par SMS ou par téléphone : on trouve une autre date ensemble.'],
-    ['Peut-on offrir un soin ?', 'Oui : le bon cadeau se compose en couverture, à son prénom, dans la rubrique Offrir.']
+    ['Peut-on offrir un soin ?', 'Oui, avec un bon cadeau à son prénom : voir la page Offrir.']
   ].filter(Boolean);
-  var courrier = '<section class="courrier"><div class="cour-t"><p class="kick rv">Le courrier</p><h2 class="titre-g rv">' + mots('Vos <em>questions</em>') + '</h2></div><div class="cour-l">' +
+  var courrier = '<section class="courrier"><div class="cour-t"><p class="kick rv">Avant de venir</p><h2 class="titre-g rv">' + mots('Vos <em>questions</em>') + '</h2></div><div class="cour-l">' +
     FAQ.map(function (q, i) { return '<details class="q rv" style="--d:' + (i * 0.05) + 's"' + (i === 0 ? ' open' : '') + '><summary>' + e(q[0]) + '</summary><p>' + e(q[1]) + '</p></details>'; }).join('') + '</div></section>';
-  var pageLieu = bande(domicile ? 'b-dom' : 'b-lieu', 'lieu', domicile ? 'L’institut <em>chez vous</em>' : 'Derrière <em>la porte</em>', domicile ? 'Sur rendez-vous, à ' + e(ville) + ' et autour : les soins de l’institut, sans le trajet.' : 'L’adresse, les horaires, et une heure en cabine.', domicile ? 'Les soins à domicile' : 'La cabine') + lieuHaut + reportage + courrier;
+  var pageLieu = bande(domicile ? 'b-dom' : 'b-lieu', 'lieu', domicile ? 'L’institut <em>chez vous</em>' : 'Derrière <em>la porte</em>', domicile ? 'Sur rendez-vous, à ' + e(ville) + ' et autour.' : 'L’adresse, les horaires, et le déroulé d’un soin.', domicile ? 'Les soins à domicile' : 'La cabine') + lieuHaut + reportage + courrier;
 
   /* ================= OFFRIR (le bon cadeau en couverture) ================= */
   var cadeauxSoins = fams.map(function (f) { return FAM[f].l[0]; }).concat([soinMois]).filter(function (s, i, a) { return a.indexOf(s) === i; }).slice(0, 5);
-  var pageCadeau = bande('b-cadeau', 'cadeau', 'Le bon cadeau <em>en couverture</em>', 'Un soin ou un montant, à son prénom, en une de magazine. ' + e(prenom || nom) + ' vous répond pour le régler et le remettre.', 'Un cadeau') +
+  var pageCadeau = bande('b-cadeau', 'cadeau', 'Le bon <em>cadeau</em>', 'Un soin ou un montant, avec son prénom en couverture. ' + e(prenom || nom) + ' vous répond pour le paiement et la remise du bon.', 'Un cadeau') +
     '<section class="jeu-cadeau">' +
       '<form class="cad-form" id="cad-form" autocomplete="off" onsubmit="return false">' +
         '<label class="champ"><span>Pour</span><input name="pour" maxlength="22" placeholder="Son prénom"></label>' +
@@ -439,17 +447,19 @@
         '<fieldset class="choix"><legend>Le cadeau</legend><div class="puces">' + cadeauxSoins.map(function (s, i) { return '<button type="button" class="puce' + (i ? '' : ' actif') + '" data-cad="' + s.k + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + e(s.t) + '</button>'; }).join('') + '<button type="button" class="puce" data-cad="montant" aria-pressed="false">Un montant</button></div>' +
           '<label class="champ montant" hidden><span>Le montant, en euros</span><input name="montant" inputmode="numeric" maxlength="4" placeholder="50"></label></fieldset>' +
         '<fieldset class="choix"><legend>La couverture</legend><div class="vignettes">' + ['cad1', 'cad2', 'cad3'].map(function (s, i) { return '<button type="button" class="vig' + (i ? '' : ' actif') + '" data-vig="' + s + '" aria-pressed="' + (i ? 'false' : 'true') + '" aria-label="Couverture ' + (i + 1) + '"><img src="' + src(s, true) + '" alt="" loading="lazy"></button>'; }).join('') + '</div></fieldset>' +
-        '<label class="champ"><span>Un mot sur la couverture</span><input name="mot" maxlength="60" placeholder="Pour toi, une heure rien qu’à toi"></label>' +
+        '<label class="champ"><span>Un mot sur la couverture</span><input name="mot" maxlength="60" placeholder="Joyeux anniversaire !"></label>' +
         '<div class="envoi">' + (telBrut ? '<a class="bt plein" id="cad-sms" href="#">Demander par SMS ' + fl + '</a>' : '') + (mail ? '<a class="bt' + (telBrut ? '' : ' plein') + '" id="cad-mail" href="#">Par e-mail</a>' : '') + (!telBrut && !mail ? '<span class="vide">Ici, votre numéro ou votre e-mail</span>' : '') + '</div>' +
         '<p class="petit">Le règlement se fait avec ' + e(prenom || nom) + '.</p>' +
       '</form>' +
+      /* 10/12 soir : le bon est une vraie couverture. Le nom de l'institut en titre, le prénom offert en gros
+         titre italique, les lignes de couverture, la date d'édition et le « prix » en pied, sans effet ajouté. */
       '<div class="couv-zone"><div class="couv couv-cadeau" id="couv-cad">' +
         '<figure class="couv-ph"><img src="' + src('cad1', true) + '" alt="" data-ph></figure><div class="couv-voile" aria-hidden="true"></div>' +
-        '<span class="couv-f">Bon cadeau<i>' + e(nom) + '</i></span>' +
-        '<div class="couv-mast">' + mast('Pour toi', 'mast-couv', 9) + '</div>' +
-        '<div class="couv-l"><span class="cl-k" data-cl="k">Offert</span><span class="cl-t" data-cl="t">' + e(cadeauxSoins[0].t) + '</span><span class="cl-s" data-cl="s">' + e(nom) + ', ' + e(ville) + '</span></div>' +
-        '<span class="couv-mot" data-cl="m"></span>' +
-        '<span class="couv-reflet" aria-hidden="true"></span>' +
+        '<span class="couv-f"><span>Bon cadeau</span><i>' + e(MOIS[MOIS_I]) + ' ' + NOW.getFullYear() + '</i></span>' +
+        '<div class="couv-mast">' + mast(nom, 'mast-couv', 20) + '</div>' +
+        '<div class="cad-pour"><small>Pour</small><b data-cl="p">Vous</b></div>' +
+        '<div class="couv-l"><span class="cl-k" data-cl="k">Offert</span><span class="cl-t" data-cl="t">' + e(cadeauxSoins[0].t) + '</span><span class="couv-mot" data-cl="m"></span></div>' +
+        '<div class="cad-pied"><span>' + e(nom) + (ville ? ', ' + e(ville) : '') + '</span><span>Prix : offert</span></div>' +
       '</div><p class="couv-leg">Le bon, tel qu’il sera remis</p></div>' +
     '</section>';
 
@@ -486,16 +496,15 @@
   var autres = ['Spécial mariée', 'Les marques', 'La carte fidélité', 'Avant, après votre soin', 'Le journal beauté', domicile ? 'Les tournées de la semaine' : 'Visiter l’institut'];
   var pied = '<footer class="pied">' +
     '<div class="pied-haut">' +
-      '<div class="ours"><p class="kick">L’ours</p>' +
-        '<dl><dt>Rédaction</dt><dd>' + e(nom) + (prenom ? ', ' + e(prenom) : '') + '</dd><dt>Rubrique</dt><dd>' + e(metier) + ', ' + e(ville) + '</dd>' +
-        '<dt>' + (domicile ? 'Secteur' : 'Adresse') + '</dt><dd>' + (domicile ? e(ville) + ' et autour' : adresse ? e(adresse) + ', ' + e(ville) : '<span class="vide">Ici, votre adresse</span>') + '</dd>' +
-        '<dt>Contact</dt><dd>' + (tel ? '<a ' + telLien + '>' + e(tel) + '</a>' : '<span class="vide">Ici, votre numéro</span>') + (mail ? '<br><a href="mailto:' + e(mail) + '">' + e(mail) + '</a>' : '') + '</dd>' +
-        (F.credits && F.credits.length ? '<dt>Photographies</dt><dd class="credits">' + F.credits.map(e).join(', ') + ' (Pexels)</dd>' : '') + '</dl></div>' +
+      /* 10/12 soir : plus d'« ours » (jargon de presse), un contact simple */
+      '<div class="pied-contact"><p class="kick">Contact</p>' +
+        '<p class="pc-ou">' + (domicile ? 'À domicile, ' + e(ville) + ' et autour' : adresse ? e(adresse) + '<br>' + e(ville) : '<span class="vide">Ici, votre adresse</span>') + '</p>' +
+        '<p class="pc-tel">' + (tel ? '<a ' + telLien + '>' + e(tel) + '</a>' : '<span class="vide">Ici, votre numéro</span>') + (mail ? '<br><a class="pc-mail" href="mailto:' + e(mail) + '">' + e(mail) + '</a>' : '') + '</p></div>' +
       '<div class="pied-som"><p class="kick">Ce numéro</p><nav aria-label="Pages">' + nav + '</nav></div>' +
       '<div class="pied-plus"><p class="kick">Les prochains numéros</p><p>Votre site peut avoir autant de pages que vous voulez. Par exemple :</p><ul>' + autres.map(function (a) { return '<li>' + e(a) + '</li>'; }).join('') + '</ul></div>' +
     '</div>' +
     '<div class="pied-mast">' + mast(nom, 'mast-pied', 16) + '</div>' +
-    '<div class="pied-bas">' + (illu ? '<span>Photos d’illustration, à remplacer par les vôtres.</span>' : '<span>' + e(edition) + '</span>') +
+    '<div class="pied-bas">' + (illu ? '<span>Photos d’illustration (Pexels), à remplacer par les vôtres.</span>' : '<span>' + e(edition) + '</span>') +
       '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>' +
     '<p class="pour-bas">Cette maquette vous plaît ? Répondez simplement au message.</p>' +
     '</footer>';
@@ -551,6 +560,9 @@
   /* ================= pages et tourne-page ================= */
   var ids = PAGES.map(function (p) { return p.id; });
   var courante = null, enCours = false;
+  /* 10/12 soir : au téléphone, tout va plus vite (tourne-page, ouverture, apparitions) */
+  var vif = window.matchMedia && window.matchMedia('(max-width: 899px)').matches;
+  var T_IN = vif ? 300 : 560, T_OUT = vif ? 340 : 620;
   var tourne = $('.tourne'), feuille = $('.feuille');
   function activer(id) {
     $$('.page').forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-page') === id); });
@@ -577,8 +589,8 @@
     setTimeout(function () {
       activer(id);
       tourne.classList.add('sort');
-      setTimeout(function () { tourne.classList.remove('entre', 'sort', 'arriere'); enCours = false; }, 620);
-    }, 560);
+      setTimeout(function () { tourne.classList.remove('entre', 'sort', 'arriere'); enCours = false; }, T_OUT);
+    }, T_IN);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-p]');
@@ -670,10 +682,10 @@
         return '<button type="button" class="opt" data-o="' + i + '"><span class="ol">' + LETTRES[i] + '</span><span class="ot">' + e(o[1]) + '</span><span class="os">' + e(o[2]) + '</span></button>';
       }).join('') + '</div><button type="button" class="qz-retour" data-retour="0">Revenir</button>';
     } else if (T.n === 2) {
-      h = '<p class="qz-n">Question 3 sur 3</p><h2 class="qz-q">Votre prénom, pour la une ?</h2>' +
-        '<label class="champ grand"><span>Votre prénom</span><input id="qz-prenom" maxlength="16" placeholder="Camille" value="' + e(T.prenom) + '"></label>' +
+      h = '<p class="qz-n">Question 3 sur 3</p><h2 class="qz-q">Votre prénom ?</h2>' +
+        '<label class="champ grand"><span>Il s’affiche en couverture</span><input id="qz-prenom" maxlength="16" placeholder="Camille" value="' + e(T.prenom) + '"></label>' +
         '<p class="qz-sous">Et quand ?</p><div class="puces">' + QUAND.map(function (x, i) { return '<button type="button" class="puce" data-quand="' + i + '" aria-pressed="' + (T.quand === i ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-        '<div class="bts"><button type="button" class="bt plein" id="qz-fin">Voir ma une ' + fl + '</button><button type="button" class="qz-retour" data-retour="1">Revenir</button></div>';
+        '<div class="bts"><button type="button" class="bt plein" id="qz-fin">Voir mon soin ' + fl + '</button><button type="button" class="qz-retour" data-retour="1">Revenir</button></div>';
     } else {
       var o = Q2[T.f].o[T.o], s = SOIN[o[3]];
       var msg = messageTest();
@@ -711,7 +723,7 @@
       if (window.innerWidth < 900 && lenis) lenis.scrollTo($('.jeu-test'), { offset: -80, duration: 0.9 });
     } else if (b.hasAttribute('data-retour')) {
       var r = +b.getAttribute('data-retour');
-      if (r === 9) { T = { f: null, o: null, prenom: '', quand: null, n: 0 }; couvT.classList.remove('finie'); couvPhoto(couvT, src('b-test', true)); couvMast(couvT, 'Vous'); couvLigne(couvT, 'k', 'Spécial vous'); couvLigne(couvT, 't', 'Le soin qui vous va'); couvLigne(couvT, 's', 'Trois questions, et la une est à vous'); couvLigne(couvT, 'g', nom); }
+      if (r === 9) { T = { f: null, o: null, prenom: '', quand: null, n: 0 }; couvT.classList.remove('finie'); couvPhoto(couvT, src('b-test', true)); couvMast(couvT, 'Vous'); couvLigne(couvT, 'k', 'Spécial vous'); couvLigne(couvT, 't', 'Le soin qui vous va'); couvLigne(couvT, 's', 'Trois questions'); couvLigne(couvT, 'g', nom); }
       else T.n = r;
       etape();
     }
@@ -729,14 +741,12 @@
     var corps = sal('je voudrais offrir un bon cadeau' + (cad.pour ? ' à ' + cad.pour : '') + ' : ' + (cad.soin === 'montant' ? (cad.montant ? 'un bon de ' + cad.montant + ' €' : 'un bon d’un montant à définir') : SOIN[cad.soin].a) + '.' + (cad.mot ? ' Le mot sur le bon : « ' + cad.mot + ' ».' : '') + (cad.de ? ' De la part de ' + cad.de + '.' : '') + ' Comment le régler et le récupérer ? Merci !');
     var s = $('#cad-sms'), m = $('#cad-mail');
     if (s) s.href = lienSms(corps); if (m) m.href = lienMail('Bon cadeau', corps);
-    if (!calme) { couvC.classList.remove('brille'); void couvC.offsetWidth; couvC.classList.add('brille'); }
   }
-  var tMast = null;
   fC.addEventListener('input', function (ev) {
     var n = ev.target.name; if (!n) return;
     cad[n] = ev.target.value.trim();
     if (n === 'montant') { cad.montant = cad.montant.replace(/[^\d]/g, ''); }
-    if (n === 'pour') { clearTimeout(tMast); tMast = setTimeout(function () { couvMast(couvC, cad.pour || 'Pour toi'); }, 120); }
+    if (n === 'pour') couvLigne(couvC, 'p', cad.pour || 'Vous');
     majCadeau();
   });
   fC.addEventListener('click', function (ev) {
@@ -825,8 +835,11 @@
     prMast.style.clipPath = 'inset(-10% ' + ((1 - t) * 100).toFixed(1) + '% -10% 0)';
     cases.forEach(function (c, i) { c.classList.toggle('plein', p >= (i + 1) / 5 - 0.001); });
     var o = douce(cl(q));
-    $('.pr-g', presse).style.transform = 'translate3d(' + (-o * 101) + '%,0,0)';
-    $('.pr-d', presse).style.transform = 'translate3d(' + (o * 101) + '%,0,0)';
+    if (vif) { $('.pr-g', presse).style.opacity = $('.pr-d', presse).style.opacity = (1 - o).toFixed(3); }
+    else {
+      $('.pr-g', presse).style.transform = 'translate3d(' + (-o * 101) + '%,0,0)';
+      $('.pr-d', presse).style.transform = 'translate3d(' + (o * 101) + '%,0,0)';
+    }
     $('.pr-barre', presse).style.opacity = 1 - cl(q * 3);
     prCadre.style.opacity = prMast.style.opacity = q > 0.85 ? 1 - (q - 0.85) / 0.15 : 1;
   }
@@ -840,15 +853,15 @@
   var attendre = [polices];
   if (phUne && phUne.decode) attendre.push(phUne.decode().catch(function () {}));
   Promise.all(attendre).then(function () { pret = true; });
-  setTimeout(function () { pret = true; }, 2300);
+  setTimeout(function () { pret = true; }, vif ? 1400 : 2300);
   var tq = 0;
   function tic(t) {
-    var p = (t - t0) / 1150;
-    if (!pret || t - t0 < 800) p = Math.min(p, 0.94);
+    var p = (t - t0) / (vif ? 700 : 1150);
+    if (!pret || t - t0 < (vif ? 450 : 800)) p = Math.min(p, 0.94);
     p = Math.min(p, 1);
     if (p >= 1) {
       if (!tq) { tq = t; placer(); H.classList.add('ouvert'); }
-      var q = (t - tq) / 700;
+      var q = (t - tq) / (vif ? 420 : 700);
       rendre(1, Math.min(q, 1));
       if (q >= 1) { presse.parentNode.removeChild(presse); H.classList.remove('ouverture'); return; }
     } else rendre(p, 0);
@@ -879,6 +892,7 @@
     ev.preventDefault();
     var d = s.parentNode;
     if (d._glisse) return;
+    var k = window.innerWidth < 900 ? 0.6 : 1;
     var r = d.querySelector(':scope > .acc-r');
     if (!r) { r = document.createElement('div'); r.className = 'acc-r'; r.style.display = 'flow-root'; while (s.nextSibling) r.appendChild(s.nextSibling); d.appendChild(r); }
     d._glisse = true;
@@ -888,15 +902,15 @@
       d.open = true;
       var h = r.scrollHeight;
       r.style.height = '0px'; r.style.opacity = '0'; r.offsetHeight;
-      r.style.transition = 'height .55s cubic-bezier(.25,.8,.25,1), opacity .5s ease .08s';
+      r.style.transition = 'height ' + (.55 * k) + 's cubic-bezier(.25,.8,.25,1), opacity ' + (.5 * k) + 's ease .05s';
       r.style.height = h + 'px'; r.style.opacity = '1';
-      setTimeout(fin, 580);
+      setTimeout(fin, 580 * k);
     } else {
       d.classList.add('acc-ferme');
       r.style.height = r.scrollHeight + 'px'; r.offsetHeight;
-      r.style.transition = 'height .45s cubic-bezier(.4,0,.2,1), opacity .3s ease';
+      r.style.transition = 'height ' + (.45 * k) + 's cubic-bezier(.4,0,.2,1), opacity .3s ease';
       r.style.height = '0px'; r.style.opacity = '0';
-      setTimeout(function () { d.open = false; fin(); }, 470);
+      setTimeout(function () { d.open = false; fin(); }, 470 * k);
     }
   });
 })();
