@@ -1,195 +1,325 @@
 {
-"visage-01": {
-"photographe": "Kerim Eveyik",
-"page": "https://www.pexels.com/photo/woman-during-beauty-treatment-15866041/",
-"alt": "Woman receiving a soothing facial mask application at a spa, promoting relaxation and skincare.",
-"requete": "facial treatment esthetician dark",
+"portrait-01": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/a-woman-with-bare-shoulders-in-close-up-photography-6651644/",
+"alt": "A woman in a studio with captivating neon lighting, showcasing beauty and elegance.",
+"requete": "woman glowing skin colorful background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6651644
+},
+"portrait-02": {
+"photographe": "Anna Frolova",
+"page": "https://www.pexels.com/photo/portrait-of-a-young-woman-with-dark-curly-hair-26741237/",
+"alt": "Close-up portrait of a young woman with curly hair, posing elegantly against a yellow background.",
+"requete": "woman glowing skin colorful background",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 15866041
+"pexels_id": 26741237
+},
+"portrait-03": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/a-woman-with-blush-on-in-close-up-photography-6651650/",
+"alt": "Elegant close-up portrait of a woman with natural makeup and subtle blush.",
+"requete": "beauty portrait blue background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6651650
+},
+"portrait-04": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/woman-with-red-under-eye-mask-3762477/",
+"alt": "Close-up of a woman wearing red under-eye masks on a vibrant yellow background.",
+"requete": "woman skincare portrait yellow background",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3762477
+},
+"portrait-05": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/woman-with-black-under-eye-mask-smiling-3762532/",
+"alt": "Smiling woman applying a black under eye mask on her face, skincare routine.",
+"requete": "woman skincare portrait yellow background",
+"portrait": true,
+"l": 1184,
+"h": 1600,
+"pexels_id": 3762532
+},
+"portrait-06": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/woman-with-red-lipstick-and-red-background-3762772/",
+"alt": "Elegant portrait of a young woman with red lipstick against a vibrant red background.",
+"requete": "fresh face woman studio color",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3762772
+},
+"portrait-07": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/woman-covering-her-face-with-her-hand-8128697/",
+"alt": "Portrait of a woman in a studio showcasing lip color swatches on her hand against a blue backdrop.",
+"requete": "fresh face woman studio color",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8128697
+},
+"portrait-08": {
+"photographe": "Sound On",
+"page": "https://www.pexels.com/photo/smiling-in-woman-in-red-crew-neck-sweatshirt-3760761/",
+"alt": "Bright and elegant portrait of a young woman against an orange background, exuding confidence.",
+"requete": "fresh face woman studio color",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3760761
+},
+"portrait-09": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/a-woman-in-close-up-photography-6651646/",
+"alt": "Artistic close-up portrait of a woman with dramatic lighting and bold red lipstick.",
+"requete": "fresh face woman studio color",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6651646
+},
+"portrait-10": {
+"photographe": "Minh Tâm Nguyễn Ngọc",
+"page": "https://www.pexels.com/photo/portrait-of-young-woman-on-white-studio-background-17236551/",
+"alt": "Close-up portrait of a young woman with natural makeup on a white background.",
+"requete": "fresh face woman studio color",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17236551
+},
+"portrait-11": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/woman-in-pink-blazer-and-green-earrings-10669639/",
+"alt": "Serious portrait of a woman wearing a pink blazer with light and shadow contrast on a pink background.",
+"requete": "beauty portrait pink background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10669639
+},
+"portrait-12": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/woman-with-red-lipstick-3762763/",
+"alt": "Studio portrait of a woman with clear skin and soft expression on a neutral background.",
+"requete": "fresh face woman studio color",
+"portrait": true,
+"l": 957,
+"h": 1600,
+"pexels_id": 3762763
+},
+"visage-01": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/womans-hand-painting-her-friends-nose-with-gray-clay-mask-9775027/",
+"alt": "A woman with curly hair applies a gray clay mask, promoting self-care and skincare.",
+"requete": "face mask skincare woman pink",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9775027
 },
 "visage-02": {
-"photographe": "Denys Mikhalevych",
-"page": "https://www.pexels.com/photo/beautician-removing-clay-cosmetic-mask-from-woman-face-12115041/",
-"alt": "A relaxing skincare session with a woman receiving a facial treatment at a spa.",
-"requete": "facial treatment esthetician dark",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 12115041
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/white-foil-wrapping-masks-covering-face-and-neck-of-woman-9774974/",
+"alt": "A woman in a bathrobe applying a moisturizing face mask on a pink background.",
+"requete": "face mask skincare woman pink",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9774974
 },
 "visage-03": {
-"photographe": "Ivan S",
-"page": "https://www.pexels.com/photo/a-person-applying-facial-mask-on-woman-s-face-5659018/",
-"alt": "Woman receiving a rejuvenating facial treatment at a spa, promoting skin care and relaxation.",
-"requete": "facial treatment esthetician dark",
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/woman-lying-on-blue-textile-3997981/",
+"alt": "A serene facial massage providing relaxation and stress relief.",
+"requete": "facial massage esthetician",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 5659018
+"pexels_id": 3997981
 },
 "visage-04": {
-"photographe": "olia danilevich",
-"page": "https://www.pexels.com/photo/a-person-having-face-massage-9336034/",
-"alt": "An adult receiving a soothing green clay face mask during a spa therapy session, promoting relaxation and skincare.",
-"requete": "facial mask application spa",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 9336034
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/woman-with-white-facial-mask-3985331/",
+"alt": "Close-up of a woman receiving a facial treatment at a spa with a cream mask applied using a brush.",
+"requete": "facial treatment beauty salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3985331
 },
 "visage-05": {
-"photographe": "Kerim Eveyik",
-"page": "https://www.pexels.com/photo/woman-with-mask-16100124/",
-"alt": "Close-up of a relaxing facial mud mask application in a spa setting.",
-"requete": "facial mask application spa",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 16100124
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/woman-removing-the-face-mask-9775053/",
+"alt": "A woman with curly hair enjoys a relaxing facial treatment with a clay mask and sponge.",
+"requete": "skincare routine woman colorful",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9775053
 },
 "visage-06": {
-"photographe": "olia danilevich",
-"page": "https://www.pexels.com/photo/a-person-with-facial-cream-while-lying-down-9336028/",
-"alt": "A woman enjoys a calming facial mask treatment in a spa setting, promoting relaxation and skincare.",
-"requete": "facial mask application spa",
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/woman-with-face-mask-3851669/",
+"alt": "Tattooed woman with green and orange facial mask, towel on head, focusing on skincare.",
+"requete": "skincare routine woman colorful",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 9336028
+"pexels_id": 3851669
 },
 "visage-07": {
-"photographe": "olia danilevich",
-"page": "https://www.pexels.com/photo/close-up-shot-of-a-woman-having-a-face-massage-9335964/",
-"alt": "Woman receiving a calming facial massage at a wellness spa.",
-"requete": "face massage beauty salon warm light",
+"photographe": "Ornella Delfino",
+"page": "https://www.pexels.com/photo/woman-having-a-facial-massage-8460604/",
+"alt": "Woman receiving a soothing facial massage at a spa, eyes closed, relaxing atmosphere.",
+"requete": "facial massage esthetician",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8460604
+},
+"regard-01": {
+"photographe": "Kerim Eveyik",
+"page": "https://www.pexels.com/photo/close-up-of-eyelash-extension-procedure-36930354/",
+"alt": "Detailed close-up of an eyelash extension application in a beauty salon.",
+"requete": "eyelash extension",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 9335964
+"pexels_id": 36930354
 },
-"visage-08": {
-"photographe": "Ivan S",
-"page": "https://www.pexels.com/photo/woman-having-a-head-massage-5659016/",
-"alt": "Woman receiving a therapeutic head massage at a spa, promoting relaxation and wellness.",
-"requete": "face massage beauty salon warm light",
+"regard-02": {
+"photographe": "Lisa Fotios",
+"page": "https://www.pexels.com/photo/person-blue-eyes-photography-890550/",
+"alt": "Detailed close-up of a woman's blue eye, showcasing makeup and eyelashes.",
+"requete": "lash lift",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 5659016
+"pexels_id": 890550
 },
-"visage-09": {
-"photographe": "Ionela Mat",
-"page": "https://www.pexels.com/photo/relaxing-facial-massage-in-spa-setting-31151817/",
-"alt": "A soothing facial massage session promoting relaxation and skincare in a spa environment.",
-"requete": "face massage beauty salon warm light",
+"regard-03": {
+"photographe": "Maria Camila Castaño",
+"page": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-applying-a-mascara-makeup-7712438/",
+"alt": "Detailed close-up of an eye with mascara being applied for beauty enhancement.",
+"requete": "lash lift",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 31151817
+"pexels_id": 7712438
 },
-"corps-01": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/a-masseuse-massaging-a-woman-6629610/",
-"alt": "A soothing massage session in a tranquil spa, focusing on relaxation and wellness.",
-"requete": "back massage oil spa dim light",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6629610
+"regard-04": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/right-human-eye-3373720/",
+"alt": "Detailed close-up of a woman's brown eye showcasing natural beauty and minimal makeup.",
+"requete": "lash lift",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3373720
 },
-"corps-02": {
-"photographe": "Nothing Ahead",
-"page": "https://www.pexels.com/photo/professional-therapeutic-massage-session-37719629/",
-"alt": "Therapist giving a professional massage to a client lying face-down indoors.",
-"requete": "back massage oil spa dim light",
+"regard-05": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/a-hand-plucking-the-eyebrow-hair-of-the-client-8558247/",
+"alt": "Close-up of a woman having her eyebrows groomed with a brush and tweezers.",
+"requete": "eyebrow shaping beauty salon",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 37719629
+"pexels_id": 8558247
 },
-"corps-03": {
-"photographe": "KoolShooters",
-"page": "https://www.pexels.com/photo/a-person-holding-a-bottle-6628696/",
-"alt": "A serene moment during an aromatherapy massage session focused on relaxation and self-care.",
-"requete": "back massage oil spa dim light",
+"regard-06": {
+"photographe": "Екатерина Мясоед",
+"page": "https://www.pexels.com/photo/close-up-of-woman-at-beautician-8554941/",
+"alt": "Detailed view of a beautician applying eyelash extensions to a woman's eyes.",
+"requete": "eyelash extension",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 6628696
+"pexels_id": 8554941
 },
-"corps-04": {
-"photographe": "Salim Serdar Balı",
-"page": "https://www.pexels.com/photo/relaxing-spa-massage-with-aromatherapy-oils-36327500/",
-"alt": "A serene spa massage setting with a therapist applying essential oils under low light.",
-"requete": "back massage oil spa dim light",
+"maquillage-01": {
+"photographe": "MART  PRODUCTION",
+"page": "https://www.pexels.com/photo/makeup-artists-putting-makeup-on-a-woman-7290096/",
+"alt": "Close-up of a woman with colorful makeup applying with brushes against a purple background.",
+"requete": "makeup brushes colorful",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7290096
+},
+"maquillage-02": {
+"photographe": "MART  PRODUCTION",
+"page": "https://www.pexels.com/photo/woman-in-yellow-blazer-holding-an-eyeshadow-palette-7290102/",
+"alt": "Woman holding colorful eyeshadow palette wearing yellow blazer, purple backdrop enhances vibrant makeup look.",
+"requete": "eyeshadow palette colorful",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7290102
+},
+"maquillage-03": {
+"photographe": "MART  PRODUCTION",
+"page": "https://www.pexels.com/photo/a-person-holding-an-eyeshadow-palette-in-close-up-shot-7290609/",
+"alt": "Colorful eye shadow palette held in hand, showcasing various shades.",
+"requete": "eyeshadow palette colorful",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7290609
+},
+"maquillage-04": {
+"photographe": "George Milton",
+"page": "https://www.pexels.com/photo/young-black-visagiste-applying-eyeshadow-on-eyelids-of-female-customer-6954005/",
+"alt": "Crop young ethnic female makeup artist using brush while applying eyeshadow on eyelid of client with closed eyes in light beauty salon",
+"requete": "makeup artist applying makeup",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6954005
+},
+"maquillage-05": {
+"photographe": "Wolf  Art",
+"page": "https://www.pexels.com/photo/joyful-woman-getting-her-makeup-done-indoors-36807075/",
+"alt": "Smiling woman with beautiful hairstyle and professional makeup application indoors.",
+"requete": "bride makeup",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 36327500
+"pexels_id": 36807075
 },
-"corps-05": {
-"photographe": "Nothing Ahead",
-"page": "https://www.pexels.com/photo/relaxing-back-massage-therapy-session-37719647/",
-"alt": "A soothing massage therapy session focused on relaxation and wellness.",
-"requete": "back massage oil spa dim light",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 37719647
-},
-"corps-06": {
-"photographe": "Ekaterina Mitkina",
-"page": "https://www.pexels.com/photo/massage-of-naked-body-10976267/",
-"alt": "Close-up image of a soothing body massage session with exfoliating scrub.",
-"requete": "body scrub spa treatment",
+"maquillage-06": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/woman-in-pink-dress-having-her-makeup-7035117/",
+"alt": "A makeup artist applies lipstick to a young woman sitting on a pink armchair in a colorful room.",
+"requete": "makeup artist applying makeup",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 10976267
+"pexels_id": 7035117
 },
-"corps-07": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/woman-washing-back-5241039/",
-"alt": "Close-up of a person's back being scrubbed with a loofah for hygiene.",
-"requete": "body scrub spa treatment",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 5241039
-},
-"corps-08": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/woman-having-a-massage-with-massage-stones-6629521/",
-"alt": "A soothing hot stone massage therapy session for relaxation and wellness.",
-"requete": "hot stone massage",
+"maquillage-07": {
+"photographe": "Michael Adeleye",
+"page": "https://www.pexels.com/photo/close-up-shot-of-makeup-brushes-on-a-blue-surface-7545504/",
+"alt": "Pink and purple makeup brushes with crystal handles on blue surface. Ideal for beauty-themed content.",
+"requete": "makeup brushes colorful",
 "portrait": false,
 "l": 1600,
-"h": 1067,
-"pexels_id": 6629521
-},
-"corps-09": {
-"photographe": "Tima Miroshnichenko",
-"page": "https://www.pexels.com/photo/black-stones-in-close-up-photography-6187648/",
-"alt": "Close-up of smooth black stones arranged on a soft textured fabric, perfect for spa and relaxation themes.",
-"requete": "hot stone massage",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6187648
+"h": 1184,
+"pexels_id": 7545504
 },
 "epil-01": {
-"photographe": "Andrea Mosti",
-"page": "https://www.pexels.com/photo/applying-cream-with-wooden-stick-18127468/",
-"alt": "Detailed close-up of a hand applying skincare cream with a wooden stick on skin.",
-"requete": "waxing legs beauty salon",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 18127468
-},
-"epil-02": {
 "photographe": "Tima Miroshnichenko",
 "page": "https://www.pexels.com/photo/person-holding-pink-and-white-textile-6763570/",
 "alt": "Close-up of a woman's hand holding a hair removal wax strip. Perfect for beauty and skincare content.",
@@ -199,7 +329,7 @@
 "h": 1067,
 "pexels_id": 6763570
 },
-"epil-03": {
+"epil-02": {
 "photographe": "Tima Miroshnichenko",
 "page": "https://www.pexels.com/photo/person-with-white-and-pink-socks-6763116/",
 "alt": "Close-up of a woman using a wax strip for leg hair removal on a sofa.",
@@ -209,254 +339,234 @@
 "h": 1067,
 "pexels_id": 6763116
 },
+"epil-03": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/close-up-of-woman-putting-cream-on-her-leg-9775219/",
+"alt": "Close-up of a woman applying moisturizer for soft, smooth skin against a pink background.",
+"requete": "smooth legs woman pink background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9775219
+},
 "epil-04": {
 "photographe": "Andrea Mosti",
-"page": "https://www.pexels.com/photo/hands-of-a-masseur-wrapping-a-leg-18127464/",
-"alt": "A person receiving a relaxing body wrap treatment as part of a spa therapy session.",
+"page": "https://www.pexels.com/photo/applying-cream-with-wooden-stick-18127468/",
+"alt": "Detailed close-up of a hand applying skincare cream with a wooden stick on skin.",
 "requete": "waxing legs beauty salon",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 18127464
+"pexels_id": 18127468
+},
+"epil-05": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/two-women-sitting-on-floor-in-bathrobes-preparing-wrapping-masks-for-use-9774968/",
+"alt": "Two women in robes sit with face masks, enjoying a relaxing spa day ambiance.",
+"requete": "wax strip",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9774968
+},
+"corps-01": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/woman-resting-bottle-of-cream-on-her-shoulder-9774868/",
+"alt": "Close-up of a woman applying cosmetic cream to shoulder. Ideal for skincare and beauty themes.",
+"requete": "body lotion woman colorful",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9774868
+},
+"corps-02": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/woman-using-cream-9774854/",
+"alt": "Close-up of a woman applying white cream from a jar against a pink background.",
+"requete": "body lotion woman colorful",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9774854
+},
+"corps-03": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/close-up-of-woman-elbow-and-hand-9774853/",
+"alt": "Close-up of a woman's hand resting on her shoulder against a pink backdrop, highlighting skin and nails.",
+"requete": "body care woman pink background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9774853
+},
+"corps-04": {
+"photographe": "Nectar Bath Treats",
+"page": "https://www.pexels.com/photo/a-woman-applying-body-scrub-while-taking-bath-10336046/",
+"alt": "Smiling woman applying pink body scrub in shower, enjoying self-care routine.",
+"requete": "body scrub woman",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10336046
+},
+"corps-05": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/relaxing-back-massage-in-natural-setting-37719542/",
+"alt": "A soothing back massage being performed outdoors, highlighting relaxation and wellness.",
+"requete": "back massage oil",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37719542
+},
+"corps-06": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/woman-in-white-off-shoulder-top-touching-her-shoulder-8183903/",
+"alt": "Close-up of a woman's hand and shoulder wearing an off-shoulder white top against a pink background.",
+"requete": "body care woman pink background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8183903
 },
 "mains-01": {
-"photographe": "Leeloo The First",
-"page": "https://www.pexels.com/photo/nail-stylist-removing-cuticles-4677846/",
-"alt": "Close-up of a manicurist applying nail polish during a professional salon treatment.",
-"requete": "manicure hands close up salon",
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-with-red-nail-polish-3997381/",
+"alt": "Close-up of red manicured nails during a salon session with nail tools.",
+"requete": "manicure colorful nails",
 "portrait": true,
-"l": 1068,
+"l": 1067,
 "h": 1600,
-"pexels_id": 4677846
+"pexels_id": 3997381
 },
 "mains-02": {
-"photographe": "Leeloo The First",
-"page": "https://www.pexels.com/photo/a-person-getting-a-nail-polish-4677845/",
-"alt": "Close-up of a manicurist applying nail polish during a professional manicure session.",
-"requete": "manicure hands close up salon",
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/person-holding-a-blush-on-8128692/",
+"alt": "Minimalist photo of hands with pink nails holding a blush jar against a blue background.",
+"requete": "nail polish hands pastel background",
 "portrait": true,
-"l": 1068,
+"l": 1067,
 "h": 1600,
-"pexels_id": 4677845
+"pexels_id": 8128692
 },
 "mains-03": {
-"photographe": "Leeloo The First",
-"page": "https://www.pexels.com/photo/a-person-getting-a-nail-treatment-4677851/",
-"alt": "Close-up of a manicure procedure with an electric nail file, showcasing precision and care.",
-"requete": "manicure hands close up salon",
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/a-person-holding-a-leaf-11124895/",
+"alt": "A vibrant hand with colorful nails holds a large green monstera leaf, set against a pink background.",
+"requete": "nail polish hands pastel background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11124895
+},
+"mains-04": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/hands-with-manicured-nails-9775261/",
+"alt": "Close-up of elegant manicured hands with a pink background, showcasing nail care and beauty.",
+"requete": "nail polish hands pastel background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9775261
+},
+"mains-05": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/person-applying-hand-cream-8140918/",
+"alt": "Close-up of a woman applying moisturizer to her hand against a pink background.",
+"requete": "hand cream hands colorful",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8140918
+},
+"mains-06": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/person-applying-hand-cream-3762875/",
+"alt": "Close-up of hands applying moisturizer, promoting skincare and softness.",
+"requete": "hand cream hands colorful",
 "portrait": true,
 "l": 1068,
 "h": 1600,
-"pexels_id": 4677851
-},
-"mains-04": {
-"photographe": "cottonbro studio",
-"page": "https://www.pexels.com/photo/person-with-red-manicure-on-white-textile-3997388/",
-"alt": "A close-up of a hand with one red painted nail, showcasing a minimalistic manicure style.",
-"requete": "manicure hands close up salon",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 3997388
-},
-"mains-05": {
-"photographe": "Andrea Mosti",
-"page": "https://www.pexels.com/photo/woman-getting-pedicure-done-17056220/",
-"alt": "Detailed view of a pedicure session with pink nail polish applied by a beautician wearing gloves.",
-"requete": "pedicure spa feet treatment",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 17056220
-},
-"mains-06": {
-"photographe": "Andrea Mosti",
-"page": "https://www.pexels.com/photo/close-up-of-woman-getting-her-pedicure-done-17056218/",
-"alt": "Close-up of a pedicure session with rubber gloves, showing tattooed feet and nail filing.",
-"requete": "pedicure spa feet treatment",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 17056218
+"pexels_id": 3762875
 },
 "mains-07": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/a-woman-washing-her-feet-5240710/",
-"alt": "Close-up of hands washing feet with loofah, promoting hygiene and wellness.",
-"requete": "pedicure spa feet treatment",
+"photographe": "MiM Fathi",
+"page": "https://www.pexels.com/photo/a-close-up-shot-of-a-woman-wearing-a-gold-ring-10944916/",
+"alt": "Close-up of woman's hands with vibrant purple nails and a gold ring, set against a dark background.",
+"requete": "manicure colorful nails",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 5240710
-},
-"mains-08": {
-"photographe": "cottonbro studio",
-"page": "https://www.pexels.com/photo/topless-woman-lying-in-bed-having-a-back-massage-3998003/",
-"alt": "Enjoy a therapeutic back massage session with soothing cream application for ultimate relaxation.",
-"requete": "hand care cream massage",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 3998003
-},
-"mains-09": {
-"photographe": "Tima Miroshnichenko",
-"page": "https://www.pexels.com/photo/person-massaging-the-palm-of-a-hand-6187840/",
-"alt": "A soothing hand massage captured during a calming spa treatment session.",
-"requete": "hand care cream massage",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 6187840
-},
-"regard-01": {
-"photographe": "Nataliya Vaitkevich",
-"page": "https://www.pexels.com/photo/a-hand-plucking-the-eyebrow-hair-of-the-client-8558247/",
-"alt": "Close-up of a woman having her eyebrows groomed with a brush and tweezers.",
-"requete": "eyebrow shaping beautician",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 8558247
-},
-"regard-02": {
-"photographe": "Antoni Shkraba",
-"page": "https://www.pexels.com/photo/person-plucking-woman-s-eyebrow-5178009/",
-"alt": "A detailed close-up of a woman having her eyebrow shaped with tweezers, highlighting professional beauty care.",
-"requete": "eyebrow shaping beautician",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 5178009
-},
-"regard-03": {
-"photographe": "Nataliya Vaitkevich",
-"page": "https://www.pexels.com/photo/a-side-view-of-a-woman-having-a-threading-procedure-8558244/",
-"alt": "Side view of a woman receiving eyebrow threading at a salon.",
-"requete": "eyebrow shaping beautician",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 8558244
-},
-"regard-04": {
-"photographe": "George Milton",
-"page": "https://www.pexels.com/photo/young-black-visagiste-applying-eyeshadow-on-eyelids-of-female-customer-6954005/",
-"alt": "Crop young ethnic female makeup artist using brush while applying eyeshadow on eyelid of client with closed eyes in light beauty salon",
-"requete": "makeup artist applying makeup brush",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6954005
-},
-"regard-05": {
-"photographe": "Екатерина Мясоед",
-"page": "https://www.pexels.com/photo/close-up-of-woman-at-beautician-8554941/",
-"alt": "Detailed view of a beautician applying eyelash extensions to a woman's eyes.",
-"requete": "eyelash lift treatment",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 8554941
-},
-"regard-06": {
-"photographe": "Maria Camila Castaño",
-"page": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-applying-a-mascara-makeup-7712436/",
-"alt": "Detailed close-up of an eye applying mascara for makeup enhancement.",
-"requete": "eyelash lift treatment",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 7712436
-},
-"regard-07": {
-"photographe": "Gabriel Puyén",
-"page": "https://www.pexels.com/photo/photo-of-a-woman-getting-her-eyebrows-plucked-6135624/",
-"alt": "Close-up of a woman receiving an eyebrow tweezing treatment at a spa, enhancing facial beauty care.",
-"requete": "eyebrow shaping beautician",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6135624
+"pexels_id": 10944916
 },
 "lieu-01": {
-"photographe": "KoolShooters",
-"page": "https://www.pexels.com/photo/settee-by-the-window-6628520/",
-"alt": "Tranquil massage room setup with natural light from large windows, perfect for relaxation.",
-"requete": "spa treatment room interior",
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/woman-getting-her-toenails-done-7755549/",
+"alt": "Woman enjoys a relaxing pedicure at a stylish beauty salon with vibrant decor.",
+"requete": "colorful beauty salon interior",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 6628520
+"pexels_id": 7755549
 },
 "lieu-02": {
-"photographe": "aiseleer",
-"page": "https://www.pexels.com/photo/serene-spa-room-with-towel-and-greenery-36837602/",
-"alt": "Calm spa setting showcasing a neatly folded towel and indoor plant, ideal for relaxation and wellness themes.",
-"requete": "spa treatment room interior",
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/interior-of-a-beauty-salon-7755155/",
+"alt": "Cozy salon interior with armchairs and colorful hanging decorations.",
+"requete": "pink beauty salon interior",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 36837602
+"pexels_id": 7755155
 },
 "lieu-03": {
-"photographe": "KoolShooters",
-"page": "https://www.pexels.com/photo/massage-table-in-the-room-6628473/",
-"alt": "Cozy massage room featuring a comfortable table and natural light. Perfect for relaxation.",
-"requete": "spa treatment room interior",
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/white-table-lamp-on-white-round-side-table-7755144/",
+"alt": "Modern salon waiting area featuring stylish armchairs and a decorative side table with a lamp.",
+"requete": "colorful beauty salon interior",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 6628473
+"pexels_id": 7755144
 },
 "lieu-04": {
-"photographe": "Aan Amrin",
-"page": "https://www.pexels.com/photo/lighted-candles-on-white-candle-holder-1926811/",
-"alt": "Relaxing spa scene featuring flickering candles, soft towels, and fresh flowers.",
-"requete": "spa interior candles stone",
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/woman-in-white-button-up-shirt-sitting-on-chair-7755224/",
+"alt": "A skilled beautician performs a manicure in a stylish salon, offering relaxation and care.",
+"requete": "pink beauty salon interior",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 1926811
+"pexels_id": 7755224
 },
 "lieu-05": {
-"photographe": "RDNE Stock project",
-"page": "https://www.pexels.com/photo/brown-glass-with-white-candle-8903647/",
-"alt": "Stylish brown candle set against a marble backdrop, creating a serene and elegant atmosphere.",
-"requete": "spa interior candles stone",
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/contemporary-foyer-interior-with-furniture-and-natural-decoration-6899536/",
+"alt": "Modern lounge interior with sofa between closet and glass cabinet against table with flowers in vase",
+"requete": "beauty studio interior pastel",
 "portrait": false,
 "l": 1600,
-"h": 1067,
-"pexels_id": 8903647
+"h": 1100,
+"pexels_id": 6899536
 },
 "lieu-06": {
-"photographe": "Tima Miroshnichenko",
-"page": "https://www.pexels.com/photo/white-candle-holder-on-wooden-surface-6186740/",
-"alt": "Serene spa setting with a lit candle, ceramic holder, and plush towels for relaxation.",
-"requete": "spa interior candles stone",
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-woman-in-blue-and-white-floral-shirt-7755545/",
+"alt": "A woman with dreadlocks browsing cosmetics at an upscale salon.",
+"requete": "pink beauty salon interior",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 6186740
+"pexels_id": 7755545
 },
 "lieu-07": {
-"photographe": "KoolShooters",
-"page": "https://www.pexels.com/photo/round-mirror-on-the-table-6628482/",
-"alt": "A serene arrangement of home spa items by a window, creating a peaceful atmosphere.",
-"requete": "spa interior candles stone",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 6628482
-},
-"lieu-08": {
-"photographe": "RDNE Stock project",
-"page": "https://www.pexels.com/photo/candles-in-ceramic-and-glass-jars-6724505/",
-"alt": "A serene aromatherapy arrangement with candles, glass jars, and essential oil on marble.",
-"requete": "spa interior candles stone",
+"photographe": "Christian V",
+"page": "https://www.pexels.com/photo/contemporary-pink-salon-interior-with-heart-mirror-30226754/",
+"alt": "Modern pink indoor space with heart-shaped neon mirror and lounge chair.",
+"requete": "pink beauty salon interior",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 6724505
+"pexels_id": 30226754
 }
 }
