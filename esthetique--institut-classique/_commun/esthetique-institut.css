@@ -647,3 +647,78 @@ html.fixe .ph img { transform: none !important; transition: none !important; }
 .ph.vu .ph-i::after { opacity: .9; transform: none; }
 .fr .ph-i::after, .gal .ph-i::after, .hb .ph-i::after { display: none; }
 html.calme .ph-i::after, html.fixe .ph-i::after { opacity: .9; transform: none; transition: none; }
+
+/* ================= 10/12 soir (retours de Mathéo) : « le salon à la française » =================
+   Ce qui rend L'institut singulier parmi les esthétiques : un papier peint à rayures Directoire dans la couleur profonde
+   (aplats de la saison, panneau de l'accueil b, menu, intercalaire, pied), une photo accrochée dans un cadre à baguette dorée
+   sur ces rayures, et le nom de la maison traité comme une enseigne (capitales espacées). Plus de monogramme ni de petit rond. */
+:root { --raie: color-mix(in srgb, var(--profond2) 78%, var(--profond)); --raie-f: color-mix(in srgb, var(--laiton) 26%, var(--profond));
+  --rayures: repeating-linear-gradient(90deg, var(--profond) 0 44px, var(--raie-f) 44px 45px, var(--raie) 45px 61px, var(--raie-f) 61px 62px); }
+.saison, .pied, .inter, .menu, .hb-panneau { background-color: var(--profond); background-image: var(--rayures); }
+@media (max-width: 640px) { :root { --rayures: repeating-linear-gradient(90deg, var(--profond) 0 30px, var(--raie-f) 30px 31px, var(--raie) 31px 42px, var(--raie-f) 42px 43px); } }
+
+/* l'enseigne : le nom en capitales espacées, le métier entre deux filets de laiton */
+.marque { flex-direction: column; gap: 0; }
+.mq-t { align-items: center; text-align: center; }
+.mq-t b { text-transform: uppercase; letter-spacing: .17em; font-size: 22px; line-height: 1.1; margin-right: -.17em; }
+.mq-t small { display: flex; align-items: center; gap: 10px; margin-top: 7px; font-size: 9.5px; }
+.mq-t small::before, .mq-t small::after { content: ''; width: 22px; height: 1px; background: var(--laiton); flex: none; }
+.mq-logo { display: block; max-height: 58px; width: auto; max-width: 240px; }
+.menu-nom { margin: 0; color: var(--sur); text-transform: uppercase; letter-spacing: .16em; font-size: 19px; line-height: 1.2; }
+.pied-nom { margin-top: 0; }
+.etat i { display: none; }
+
+/* la photo accrochée sur les rayures : passe-partout crème et baguette dorée */
+.saison .sa-ph { padding: clamp(10px, 1.2vw, 18px); background: var(--papier); border: 7px solid #b8955c; border-image: linear-gradient(135deg, #d9bf86, #9c7841 30%, #e2cb97 52%, #8a6633 78%, #c7a66b) 1;
+  box-shadow: 0 34px 60px -26px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(0, 0, 0, .06); }
+.saison .sa-ph .ph-i::after { display: none; }
+.sa-bon .bon { transform: none; }
+
+/* le bon cadeau d'institut, imprimé */
+.bon-f { padding: 6% 9%; }
+.bon-maison { font-family: var(--fs); font-size: 2.2cqw; letter-spacing: .34em; text-transform: uppercase; font-weight: 550; color: var(--encre2); margin: 0 0 1.6cqw; margin-right: -.34em; }
+.bon-titre { font-family: var(--fi); font-style: italic; font-size: 9.4cqw; line-height: 1; color: var(--profond); margin: 0 0 2cqw; }
+.bon-t { font-family: var(--ft); font-style: normal; font-weight: var(--tw); font-size: 3.7cqw; line-height: 1.2; color: var(--encre); margin: 0 0 3.2cqw; max-width: 84%; display: flex; flex-direction: column; align-items: center; }
+.bon-t::before { content: ''; width: 12cqw; height: 1px; background: var(--laiton); margin-bottom: 2.2cqw; }
+.bon-lignes { width: 80%; display: grid; gap: 1.6cqw; }
+.bon-p { display: flex; align-items: baseline; gap: 2cqw; margin: 0; font-size: 2.6cqw; line-height: 1.3; text-align: left; }
+.bon-p span { flex: none; font-size: 1.95cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--encre2); }
+.bon-p b { flex: 1; min-width: 0; font-family: var(--fi); font-style: italic; font-weight: 400; font-size: 4.2cqw; line-height: 1.15; color: var(--encre); padding: 0 0 .4cqw 1cqw; border-bottom: 1px dotted var(--laiton); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bon-n { font-family: var(--fs); font-size: 1.9cqw; letter-spacing: .24em; text-transform: uppercase; color: var(--encre2); margin: 3.4cqw 0 0; line-height: 1.4; }
+.bon-ar .bon-maison { margin-bottom: 2.4cqw; }
+.bon-mot { font-size: 5.4cqw; margin: 0 0 3cqw; }
+.bon-occ { font-size: 2.2cqw; letter-spacing: .3em; color: var(--encre2); }
+.bon.fonce .bon-av .bon-maison, .bon.fonce .bon-av .bon-p span, .bon.fonce .bon-av .bon-n { color: color-mix(in srgb, var(--sur) 70%, transparent); }
+.bon.fonce .bon-av .bon-titre { color: color-mix(in srgb, var(--laiton) 62%, var(--sur)); }
+.bon.fonce .bon-av .bon-t, .bon.fonce .bon-av .bon-p b { color: var(--sur); }
+
+@media (max-width: 980px) { .mq-t b { font-size: 19px; } .mq-logo { max-height: 46px; } }
+@media (max-width: 640px) {
+  .marque { align-items: flex-start; }
+  .mq-t { align-items: flex-start; text-align: left; }
+  .mq-t b { font-size: 16px; letter-spacing: .13em; }
+  .mq-t small { display: none; }
+  .saison .sa-ph { border-width: 5px; padding: 8px; }
+}
+
+/* au téléphone, des mouvements nettement plus courts (Mathéo : « animations trop longues, fondus très longs ») */
+@media (max-width: 900px) {
+  .mots .m > span { transition: transform .6s var(--ease) calc(var(--d, 0s) * .5 + var(--i, 0) * .035s); }
+  .rv:not(.mots) { transform: translate3d(0, 14px, 0); transition: opacity .45s ease calc(var(--d, 0s) * .5), transform .55s var(--ease) calc(var(--d, 0s) * .5); }
+  .ph-i { transition: clip-path .7s var(--ease2) calc(var(--d, 0s) * .5); }
+  .ph img { transform: scale(1.06); transition: transform 1s var(--ease) calc(var(--d, 0s) * .5); }
+  .ph-i::after { transition: opacity .5s ease calc(var(--d, 0s) * .5 + .35s), transform .7s var(--ease) calc(var(--d, 0s) * .5 + .35s); }
+  .page.arrive { animation-duration: .45s; }
+  @keyframes arrive { from { opacity: .4; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: none; } }
+  .inter.entre { transition: transform .42s var(--ease2); }
+  .inter.sort { transition: transform .46s var(--ease2); }
+  .inter.entre .inter-p { transition-delay: .1s; transition-duration: .3s, .35s; }
+  .inter.entre .inter-t { transition-delay: .14s; transition-duration: .3s, .4s; }
+  .inter.sort .inter-p, .inter.sort .inter-t { transition-duration: .2s; }
+  .menu { transition: clip-path .36s var(--ease2), visibility 0s linear .36s; }
+  .menu.ouvert { transition: clip-path .36s var(--ease2), visibility 0s; }
+  .menu li { transition: opacity .3s, transform .38s var(--ease); transition-delay: calc(.08s + var(--i) * .035s); }
+  .bon-in { transition-duration: .7s; }
+  .sel { transition-duration: .45s; }
+  .lien, .bt, .bt::before { transition-duration: .3s; }
+}

@@ -8,6 +8,8 @@
   var H = document.documentElement;
   var calme = H.classList.contains('calme');
   var fixe = H.classList.contains('fixe');
+  /* 10/12 soir : au téléphone, tous les mouvements sont nettement plus courts (Mathéo : fondus trop longs). */
+  var court = window.matchMedia('(max-width: 900px)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -59,16 +61,10 @@
   var PH = F.ph || {};
   var VOS = F.vos || [];
 
-  /* Le monogramme de la maison : les initiales des deux premiers mots qui comptent, dans un cartouche. */
-  var PETITS = ['l', 'd', 'le', 'la', 'les', 'de', 'du', 'des', 'et', 'au', 'aux', 'un', 'une', 'en', 'chez', 'a', 'à', 'by', 'par', 'institut', 'salon'];
-  var initiales = (function () {
-    var m = nom.replace(/[’']/g, ' ').split(/[\s\-&+,.]+/).filter(function (w) { return w && PETITS.indexOf(w.toLowerCase()) < 0 && /[A-Za-zÀ-ÿ]/.test(w); });
-    if (!m.length) m = [nom];
-    return m.slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
-  })();
-  function monogramme(cls) {
-    return '<span class="mono ' + (cls || '') + '" aria-hidden="true"><svg viewBox="0 0 120 120"><path class="mono-c" d="M18 6h84a12 12 0 0 0 12 12v84a12 12 0 0 0-12 12H18a12 12 0 0 0-12-12V18A12 12 0 0 0 18 6z"/><path class="mono-c2" d="M22 12h76a10 10 0 0 0 10 10v76a10 10 0 0 0-10 10H22a10 10 0 0 0-10-10V22a10 10 0 0 0 10-10z"/></svg><b>' + e(initiales) + '</b></span>';
-  }
+  /* 10/12 soir : plus de monogramme (Mathéo : « très IA »). La marque est le nom de la maison en typo, ou son vrai logo
+     si la fiche en donne un (champ « logo », copié par generer.py à côté de la page). */
+  function monogramme() { return ''; }
+  var LOGO = F.logo ? '<img class="mq-logo" src="' + e(F.logo) + '" alt="' + e(nom) + '">' : '';
 
   /* Le sceau Kazura (repris de la famille artisans). */
   var SCEAU = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M50 2a48 48 0 1 0 0 96 48 48 0 1 0 0-96zm0 6a42 42 0 1 1 0 84 42 42 0 1 1 0-84z"/>' +
@@ -79,20 +75,20 @@
   /* ================= la carte des soins ================= */
   function dur(m) { if (m < 60) return m + ' min'; var h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + (r < 10 ? '0' : '') + r : ''); }
   var FAM = {
-    visage: { t: 'Soins du visage', c: 'Visage', court: 'Nettoyer, nourrir, détendre les traits', intro: 'Chaque soin commence par un regard sur votre peau et quelques questions. Viennent ensuite le nettoyage, le gommage, le masque, et un modelage qui détend les traits.', l: [
+    visage: { t: 'Soins du visage', c: 'Visage', court: 'Nettoyer, nourrir, détendre les traits', intro: 'Chaque soin commence par un regard sur votre peau et quelques questions. Viennent ensuite le nettoyage, le gommage, le masque, et un modelage du visage.', l: [
       { k: 'v-decouverte', t: 'Soin découverte', d: 'Un premier soin pour faire connaissance avec votre peau : nettoyage, gommage doux, masque adapté et modelage.', m: 45, a: 'un soin découverte' },
       { k: 'v-hydra', t: 'Soin hydratant', d: 'Pour les peaux qui tiraillent : des textures riches, un masque crème et un modelage lent. La peau redevient souple.', m: 60, a: 'un soin hydratant' },
       { k: 'v-purif', t: 'Soin purifiant', d: 'Pour les peaux mixtes à grasses : nettoyage en profondeur, vapeur, extraction douce des points noirs, masque à l’argile.', m: 60, a: 'un soin purifiant' },
       { k: 'v-eclat', t: 'Soin éclat', d: 'Pour un teint fatigué, avant une fête ou au changement de saison : la peau paraît reposée en sortant.', m: 50, a: 'un soin éclat' },
-      { k: 'v-ferm', t: 'Soin fermeté', d: 'Pour les peaux mûres : des textures choisies, un modelage plus tonique du visage et du cou, et du temps pour soi.', m: 75, a: 'un soin fermeté' },
-      { k: 'v-modelage', t: 'Modelage du visage et de la nuque', d: 'Des gestes lents sur le visage, la nuque et les épaules, pour relâcher les traits et souffler.', m: 30, a: 'un modelage du visage' }] },
-    corps: { t: 'Soins du corps', c: 'Corps', court: 'Gommer, envelopper, détendre', intro: 'Gommer, nourrir, détendre : des soins du corps dans le calme de la cabine, qui laissent la peau douce et l’esprit léger.', l: [
+      { k: 'v-ferm', t: 'Soin fermeté', d: 'Pour les peaux mûres : des textures choisies, un modelage plus tonique du visage et du cou.', m: 75, a: 'un soin fermeté' },
+      { k: 'v-modelage', t: 'Modelage du visage et de la nuque', d: 'Des gestes lents sur le visage, la nuque et les épaules, pour détendre les traits.', m: 30, a: 'un modelage du visage' }] },
+    corps: { t: 'Soins du corps', c: 'Corps', court: 'Gommer, envelopper, détendre', intro: 'Gommage, enveloppement, modelage : à prendre seuls ou à la suite, pour une peau douce et nourrie.', l: [
       { k: 'k-gommage', t: 'Gommage du corps', d: 'Un grain fin retire les peaux mortes, puis une huile nourrit : la peau est lisse et douce.', m: 30, a: 'un gommage du corps' },
       { k: 'k-envel', t: 'Enveloppement', d: 'Un masque crème ou argile sur tout le corps, et un temps de pause au chaud, sous une couverture.', m: 45, a: 'un enveloppement' },
       { k: 'k-modelage', t: 'Modelage relaxant', d: 'Des gestes lents et enveloppants à l’huile tiède, du dos aux pieds, pour relâcher les tensions.', m: 60, a: 'un modelage relaxant' },
       { k: 'k-dos', t: 'Soin du dos', d: 'Nettoyage, gommage et masque sur la zone qu’on ne soigne jamais soi-même.', m: 45, a: 'un soin du dos' },
       { k: 'k-jambes', t: 'Jambes légères', d: 'Un modelage qui remonte des chevilles aux cuisses, et une crème fraîche. Idéal en été.', m: 30, a: 'un soin jambes légères' }] },
-    epilation: { t: 'Épilations', c: 'Épilations', court: 'À la cire tiède ou chaude', tableau: true, intro: 'À la cire, tiède ou chaude selon la zone et votre peau. Des gestes sûrs et rapides, et toujours un soin apaisant pour finir.', l: [
+    epilation: { t: 'Épilations', c: 'Épilations', court: 'À la cire tiède ou chaude', tableau: true, intro: 'À la cire, tiède ou chaude selon la zone et votre peau. Une crème apaisante est posée à la fin.', l: [
       { k: 'e-sourcils', t: 'Sourcils', m: 15, a: 'une épilation des sourcils' },
       { k: 'e-levre', t: 'Lèvre ou menton', m: 10, a: 'une épilation de la lèvre ou du menton' },
       { k: 'e-aisselles', t: 'Aisselles', m: 10, a: 'une épilation des aisselles' },
@@ -109,13 +105,13 @@
       { k: 'p-paraf', t: 'Soin des mains à la paraffine', d: 'Les mains enveloppées de paraffine tiède : la peau ressort souple et douce.', m: 20, a: 'un soin à la paraffine' },
       { k: 'p-vernis', t: 'Pose de vernis', d: 'Une couleur nette, posée avec soin, sur des ongles préparés.', m: 15, a: 'une pose de vernis' },
       { k: 'p-semi', t: 'Vernis semi-permanent', d: 'Un vernis qui sèche sous lampe et garde son brillant plusieurs semaines.', m: 45, a: 'un vernis semi-permanent' }] },
-    cils: { t: 'Cils et sourcils', c: 'Cils et sourcils', court: 'Une forme, une couleur, une courbe', intro: 'Le regard se travaille au millimètre : une forme de sourcil qui va à votre visage, une couleur naturelle, une courbe qui tient.', l: [
+    cils: { t: 'Cils et sourcils', c: 'Cils et sourcils', court: 'Une forme, une couleur, une courbe', intro: 'Une forme de sourcil dessinée pour votre visage, une couleur naturelle, des cils recourbés pour plusieurs semaines.', l: [
       { k: 'c-restruct', t: 'Restructuration des sourcils', d: 'On dessine ensemble la forme qui vous va, puis on épile à la pince et à la cire.', m: 20, a: 'une restructuration des sourcils' },
       { k: 'c-teinture', t: 'Teinture des cils ou des sourcils', d: 'Une couleur qui densifie le regard, sans mascara.', m: 20, a: 'une teinture des cils ou des sourcils' },
       { k: 'c-rehauss', t: 'Rehaussement de cils', d: 'Vos cils naturels sont recourbés et teintés : le regard s’ouvre pour plusieurs semaines.', m: 60, a: 'un rehaussement de cils' },
       { k: 'c-ext', t: 'Extensions de cils, pose complète', d: 'Une pose cil à cil, effet naturel ou plus intense, selon vos envies.', m: 120, a: 'une pose d’extensions de cils' },
       { k: 'c-rempl', t: 'Remplissage des extensions', d: 'Toutes les trois semaines environ, pour garder un regard fourni.', m: 60, a: 'un remplissage des extensions' }] },
-    mariee: { t: 'Mariée et maquillage', c: 'Mariée', court: 'Essai, jour J, et vos proches', intro: 'Pour le plus beau jour, on prépare la peau, le regard et les mains en amont, et l’on fait un essai pour choisir ensemble.', l: [
+    mariee: { t: 'Mariée et maquillage', c: 'Mariée', court: 'Essai, jour J, et vos proches', intro: 'Un essai quelques mois avant, pour choisir le maquillage ensemble, puis la peau, le regard et les mains préparés les semaines qui précèdent.', l: [
       { k: 'm-essai', t: 'Essai maquillage de mariée', d: 'Le teint, le regard, la bouche : on cherche ensemble, photos de la robe et de la coiffure à l’appui.', m: 60, a: 'un essai maquillage de mariée' },
       { k: 'm-mariee', t: 'Maquillage de la mariée, le jour J', d: 'Le maquillage choisi à l’essai, posé pour tenir toute la journée et toute la soirée.', m: 60, a: 'le maquillage de mariée du jour J' },
       { k: 'm-proches', t: 'Maquillage des proches', d: 'Mère, témoins, demoiselles d’honneur : chacune à son tour, le même jour.', m: 40, a: 'un maquillage pour des proches' },
@@ -125,7 +121,7 @@
         ['Trois semaines avant', 'Un rehaussement de cils ou une restructuration des sourcils : le regard sera prêt sans retouche.'],
         ['La semaine du mariage', 'Un soin éclat et les épilations, pour une peau calme et lumineuse.'],
         ['La veille', 'La beauté des mains et le vernis.'],
-        ['Le jour J', 'Le maquillage, le matin même, avec le temps qu’il faut.']] }
+        ['Le jour J', 'Le maquillage, le matin même.']] }
   };
   var ORDRE = ['visage', 'corps', 'epilation', 'mains', 'cils', 'mariee'];
   var ALIAS = { maquillage: 'mariee', makeup: 'mariee', sourcils: 'cils', regard: 'cils', extensions: 'cils', epil: 'epilation', cire: 'epilation', pieds: 'mains', manucure: 'mains', ongles: 'mains' };
@@ -207,9 +203,9 @@
   }
   function etatHtml(cls) {
     var x = etat();
-    if (x) return '<p class="etat ' + (x.ouvert ? 'ouvert ' : '') + (cls || '') + '" data-etat><i aria-hidden="true"></i><span>' + x.txt + '</span></p>';
-    if (domicile) return '<p class="etat ' + (cls || '') + '"><i aria-hidden="true"></i><span>Sur rendez-vous, à ' + e(ville) + (communes.length ? ' et dans ' + (communes.length <= 10 ? NOMBRES[communes.length] : communes.length) + ' commune' + (communes.length > 1 ? 's' : '') + ' autour' : ' et autour') + '</span></p>';
-    return '<p class="etat ' + (cls || '') + '"><i aria-hidden="true"></i><span>Sur rendez-vous, ' + e(aLieu) + ', ' + e(ville) + '</span></p>';
+    if (x) return '<p class="etat ' + (x.ouvert ? 'ouvert ' : '') + (cls || '') + '" data-etat><span>' + x.txt + '</span></p>';
+    if (domicile) return '<p class="etat ' + (cls || '') + '"><span>Sur rendez-vous, à ' + e(ville) + (communes.length ? ' et dans ' + (communes.length <= 10 ? NOMBRES[communes.length] : communes.length) + ' commune' + (communes.length > 1 ? 's' : '') + ' autour' : ' et autour') + '</span></p>';
+    return '<p class="etat ' + (cls || '') + '"><span>Sur rendez-vous, ' + e(aLieu) + ', ' + e(ville) + '</span></p>';
   }
   function tableHoraires() {
     if (!horaires.length) {
@@ -238,39 +234,41 @@
     var m = auj.getMonth(), d = auj.getDate();
     if ((m === 10 && d >= 10) || (m === 11 && d <= 24)) {
       var noel = new Date(auj.getFullYear(), 11, 25), n = Math.ceil((noel - new Date(auj.getFullYear(), m, d)) / 864e5);
-      return { mois: m === 11 ? 'Décembre' : 'Avant Noël', t: 'Offrez un <em>moment</em> pour Noël.', c: n === 1 ? 'Noël, c’est demain : le bon cadeau se prépare en quelques minutes.' : 'Noël dans ' + n + ' jours : il est encore temps.', occ: 'Noël' };
+      return { mois: m === 11 ? 'Décembre' : 'Avant Noël', t: 'Offrez un <em>soin</em> pour Noël.', c: n === 1 ? 'Noël, c’est demain : le bon cadeau se prépare en quelques minutes.' : 'Noël dans ' + n + ' jours : il est encore temps.', occ: 'Noël' };
     }
-    if (m === 11 || (m === 0 && d <= 10)) return { mois: 'Pour la nouvelle année', t: 'Commencez l’année <em>en douceur</em>.', c: 'Un soin à offrir, ou à vous offrir, pour bien commencer.', occ: 'La nouvelle année' };
+    if (m === 11 || (m === 0 && d <= 10)) return { mois: 'Pour la nouvelle année', t: 'Commencez l’année <em>en douceur</em>.', c: 'Un soin à offrir, ou à vous offrir, en janvier.', occ: 'La nouvelle année' };
     if (m === 1 && d <= 14) return { mois: 'Février', t: 'Pour la <em>Saint-Valentin</em>.', c: 'Un soin à deux, ou un bon cadeau glissé dans une enveloppe.', occ: 'La Saint-Valentin' };
-    if (m === 4 || (m === 5 && d <= 5)) return { mois: 'Mai', t: 'Pour la <em>fête des mères</em>.', c: 'Le cadeau qu’elle ne s’offre jamais : une heure rien que pour elle.', occ: 'La fête des mères' };
-    return { mois: 'Toute l’année', t: 'Offrez un <em>moment</em>.', c: 'Un anniversaire, un merci, un « pour rien » : un bon cadeau se prépare en quelques minutes.', occ: 'Un anniversaire' };
+    if (m === 4 || (m === 5 && d <= 5)) return { mois: 'Mai', t: 'Pour la <em>fête des mères</em>.', c: 'Un soin du visage, une beauté des mains : le cadeau qu’elle ne s’offre pas.', occ: 'La fête des mères' };
+    return { mois: 'Toute l’année', t: 'Offrez un <em>soin</em>.', c: 'Un anniversaire, un merci, un « pour rien » : un bon cadeau se prépare en quelques minutes.', occ: 'Un anniversaire' };
   }
   var S = saison();
 
-  /* La carte cadeau (accueil et page Bons cadeaux). */
+  /* La carte cadeau (accueil et page Bons cadeaux). 10/12 soir : un vrai bon d'institut imprimé, sans monogramme ni gadget :
+     le nom de la maison en capitales espacées, « Bon cadeau » en grande italique, le soin, puis deux lignes à remplir. */
+  var MOT_DEF = 'Avec toute mon affection.';
   function carteBon(id) {
     return '<div class="bon' + (id ? ' fonce" id="' + id + '"' : '"') + '><div class="bon-in">' +
-      '<div class="bon-f bon-av"><span class="bon-cadre" aria-hidden="true"></span>' + monogramme('bon-mono') +
-      '<p class="bon-l">Bon cadeau</p><p class="bon-t" data-bon="quoi">Un soin de votre choix</p>' +
-      '<p class="bon-p"><span>Pour</span> <b data-bon="pour">vous</b></p><p class="bon-p"><span>De la part de</span> <b data-bon="de">quelqu’un qui vous aime</b></p>' +
-      '<p class="bon-n">' + e(nom) + '<small>' + e(metierLigne) + ' ' + e(ouLigne) + '</small></p></div>' +
-      '<div class="bon-f bon-ar"><span class="bon-cadre" aria-hidden="true"></span><p class="bon-l">Un mot pour vous</p><p class="bon-mot" data-bon="mot">Prenez ce temps pour vous. Vous le méritez.</p>' +
+      '<div class="bon-f bon-av"><span class="bon-cadre" aria-hidden="true"></span>' +
+      '<p class="bon-maison">' + e(nom) + '</p><p class="bon-titre">Bon cadeau</p><p class="bon-t" data-bon="quoi">Un soin de votre choix</p>' +
+      '<div class="bon-lignes"><p class="bon-p"><span>Pour</span> <b data-bon="pour">Marie</b></p><p class="bon-p"><span>De la part de</span> <b data-bon="de">Paul et les enfants</b></p></div>' +
+      '<p class="bon-n">' + e(metierLigne) + ' ' + e(ouLigne) + '</p></div>' +
+      '<div class="bon-f bon-ar"><span class="bon-cadre" aria-hidden="true"></span><p class="bon-maison">Un mot pour vous</p><p class="bon-mot" data-bon="mot">' + MOT_DEF + '</p>' +
       '<p class="bon-occ" data-bon="occ">' + e(S.occ) + '</p><p class="bon-v">' + ici('Ici, la durée de validité du bon') + '</p></div></div></div>';
   }
 
   /* ---------- l'accueil ---------- */
   var labH = '<p class="lab rv lab-h"><span>' + e(metierLigne) + '</span><span class="sep" aria-hidden="true"></span><span>' + e(domicile ? 'autour de ' + ville : ville) + '</span></p>';
   var nomH = '<h1 class="t mots rv nom">' + mots(e(nom)) + '</h1>';
-  var ACC = F.accroche || (specCils ? 'Restructuration des sourcils, rehaussement et extensions de cils : un regard travaillé avec précision, et qui vous ressemble.'
-    : domicile ? 'Soins du visage, épilations, mains et regard, chez vous : la table de soin, le linge et les produits arrivent avec moi.'
-    : 'Soins du visage et du corps, épilations, beauté des mains et du regard. Une maison où l’on prend le temps.');
+  var ACC = F.accroche || (specCils ? 'Restructuration des sourcils, teinture, rehaussement et extensions de cils, à ' + ville + '. Sur rendez-vous.'
+    : domicile ? 'Soins du visage, épilations, mains et regard, chez vous, à ' + ville + ' et autour. J’apporte la table et les produits.'
+    : 'Soins du visage et du corps, épilations, beauté des mains et du regard, à ' + ville + '. Sur rendez-vous.');
   var accH = '<p class="acc rv" style="--d:.35s">' + e(ACC) + '</p>';
   var btsH = '<div class="bts rv" style="--d:.5s">' + bt('Découvrir la carte' + fl, 'carte', 'plein') + bt('Prendre rendez-vous', 'rdv', 'trait') + '</div>';
   var disp = H.classList.contains('disp-b') ? 'b' : H.classList.contains('disp-c') ? 'c' : 'a';
   var leg1 = AUX_VOS.h1 ? '' : 'Photo d’illustration';
   var heros;
   if (disp === 'b') {
-    heros = '<section class="heros heros-b"><div class="hb-panneau"><div class="hb-in">' + monogramme('rv hb-mono') + labH + nomH + accH + btsH + etatHtml('rv') + '</div></div>' +
+    heros = '<section class="heros heros-b"><div class="hb-panneau"><div class="hb-in">' + labH + nomH + accH + btsH + etatHtml('rv') + '</div></div>' +
       cadre('h1', 'hb-ph px', 'Un soin du visage en cabine', { vite: true, sizes: '(max-width: 900px) 100vw, 50vw', leg: leg1 }) + '</section>';
   } else if (disp === 'c') {
     heros = '<section class="heros heros-c cadre-l"><div class="hc-txt">' + labH + nomH + accH + btsH + etatHtml('rv') + '</div>' +
@@ -286,11 +284,12 @@
   var cite = F.description ? '<blockquote class="cite rv"><p>« ' + e(F.description) + ' »</p>' + (prenom ? '<footer>' + e(prenom) + '</footer>' : '') + '</blockquote>' : '';
   var depuis = F.creation ? ' depuis ' + e(F.creation) : '';
   var MOT = domicile
-    ? 'Recevoir un soin chez soi, c’est s’accorder une heure sans trajet ni salle d’attente. Je viens avec la table, le linge et les produits ; vous n’avez qu’à prévoir une pièce calme. Chaque rendez-vous commence par quelques mots : ce que vous aimez, ce que votre peau supporte mal, le temps dont vous disposez. Puis viennent les gestes, précis et calmes. Je ne propose que ce qui vous fait du bien, et je range tout en partant.'
-    : 'Entrer ' + (estInstitut ? 'dans un institut' : 'dans un salon') + ', c’est s’accorder une heure à soi. Ici, chaque rendez-vous commence par quelques mots : ce que vous aimez, ce que votre peau supporte mal, le temps dont vous disposez. Viennent ensuite les gestes, précis et calmes, dans une cabine propre et silencieuse. On ne vous propose que ce qui vous fait du bien, et l’on vous laisse repartir sans hâte.';
-  var motH = '<section class="mot cadre-l"><div class="mot-txt">' + lab('Le mot de la maison') + titre('h2', 'Une heure <em>à soi</em>.', 'grand') + cite +
+    ? 'Le soin est le même qu’en institut, sans trajet ni salle d’attente. C’est pratique avec de jeunes enfants, quand on se déplace mal, ou pour un après-midi entre amies. Le premier rendez-vous commence par quelques questions sur votre peau et ce qui l’irrite, puis on choisit le soin ensemble.'
+    : specCils ? 'Le premier rendez-vous commence par le dessin : on mesure votre visage, on trace la forme du sourcil avec vous, et l’on ne travaille qu’une fois qu’elle vous plaît. On vous dit aussi combien de temps le résultat tient, et quand revenir.'
+    : 'Le premier rendez-vous commence par quelques questions : votre peau, ce qui l’irrite, ce que vous attendez du soin. On choisit ensuite les produits et les gestes avec vous. Si un soin ne vous apporte rien, on vous le dit, et l’on vous propose autre chose.';
+  var motH = '<section class="mot cadre-l"><div class="mot-txt">' + lab(domicile ? 'À domicile' : 'La maison') + titre('h2', domicile ? 'Le soin, <em>chez vous</em>.' : 'Entrez, <em>installez-vous</em>.', 'grand') + cite +
     '<p class="lettrine rv">' + MOT + '</p><p class="signe rv">' + (prenom ? '<em>' + e(prenom) + '</em>, ' : '') + '<span class="lab">' + e(nom) + depuis + '</span></p></div>' +
-    cadre('mot', 'mot-ph px', domicile ? 'Le linge et les produits' : 'L’accueil de l’institut', { sizes: '(max-width: 900px) 94vw, 40vw', leg: AUX_VOS.mot ? '' : 'Photo d’illustration' }) + '</section>';
+    cadre('mot', 'mot-ph px', domicile ? 'Les produits de soin' : 'L’accueil de l’institut', { sizes: '(max-width: 900px) 94vw, 40vw', leg: AUX_VOS.mot ? '' : 'Photo d’illustration' }) + '</section>';
 
   /* La frise des soins de la maison. */
   var friseH = '<section class="frise cadre-l"><div class="frise-tete">' + lab('La carte, en un coup d’œil') + titre('h2', 'Les soins de <em>la maison</em>.', 'grand') +
@@ -302,15 +301,21 @@
 
   /* Décembre : les bons cadeaux mis en avant. */
   var saisonH = '<section class="saison"><div class="saison-in cadre-l"><div class="sa-txt">' + lab(e(S.mois), 'clair') + titre('h2', S.t, 'grand') +
-    '<p class="sa-c rv">' + S.c + '</p><p class="rv sa-p">Un soin de la carte ou un montant, un mot de votre main : le bon se compose ici, puis ' + (domicile ? 'je vous le remets ou je vous l’envoie' : 'on le prépare pour vous') + '.</p>' +
+    '<p class="sa-c rv">' + S.c + '</p><p class="rv sa-p">Choisissez un soin ou un montant, ajoutez un mot : ' + (domicile ? 'je prépare le bon et je vous le remets ou vous l’envoie' : 'on prépare le bon, à retirer ' + aLieu + ' ou envoyé') + '.</p>' +
     '<div class="bts rv">' + bt('Composer un bon cadeau' + fl, 'cadeaux', 'clair') + '</div></div>' +
-    '<div class="sa-vis">' + cadre('cadeau', 'sa-ph px', 'Un cadeau emballé', { sizes: '(max-width: 900px) 70vw, 30vw' }) + '<div class="sa-bon rv" style="--d:.3s">' + carteBon('') + '</div></div></div></section>';
+    '<div class="sa-vis">' + cadre('cadeau', 'sa-ph px', 'Un soin du visage en cabine', { sizes: '(max-width: 900px) 70vw, 30vw' }) + '<div class="sa-bon rv" style="--d:.3s">' + carteBon('') + '</div></div></div></section>';
 
-  /* Les engagements, en une phrase qui se compose ligne à ligne. */
-  var engH = '<section class="eng cadre-l"><div class="eng-txt">' + lab('Nos engagements') +
-    '<p class="eng-l t rv">On prend le <em>temps</em>,</p><p class="eng-l t rv" style="--d:.12s">on vous <em>écoute</em>,</p><p class="eng-l t rv" style="--d:.24s">tout est <em>propre</em>,</p><p class="eng-l t rv" style="--d:.36s">et rien ne presse.</p>' +
-    '<p class="eng-p rv" style="--d:.45s">Du linge propre pour chaque cliente, un matériel désinfecté, des produits choisis pour leur qualité et leur douceur, et jamais de soin proposé « pour vendre ». Si un soin ne vous convient pas, on vous le dit.</p></div>' +
-    '<div class="eng-ph">' + cadre('eng1', 'eng-1 px', 'Les produits de soin', { sizes: '(max-width: 900px) 60vw, 24vw' }) + cadre('eng2', 'eng-2', 'Le soin des mains', { sizes: '(max-width: 900px) 60vw, 24vw', d: 0.2 }) + '</div></section>';
+  /* 10/12 soir : à la place des « engagements » creux, ce qui se passe concrètement pendant un rendez-vous. */
+  var LIGNES = specCils ? ['On regarde <em>votre visage</em>,', 'on dessine la forme avec vous,', 'on la réalise <em>au millimètre</em>,', 'et l’on vous dit comment l’entretenir.']
+    : domicile ? ['J’arrive <em>avec tout</em>,', 'on s’installe où vous voulez,', 'le soin se fait <em>au calme</em>,', 'et je range tout en partant.']
+    : ['On regarde <em>votre peau</em>,', 'on choisit le soin avec vous,', 'on vous explique <em>chaque étape</em>,', 'et ce qu’il faut faire chez vous.'];
+  var PRATIQUE = specCils ? 'Venez sans mascara si possible. Pour une teinture ou un rehaussement, un test de tolérance peut être fait 48 h avant.'
+    : domicile ? 'Prévoyez une pièce au calme, deux mètres sur un pour la table et une prise électrique. J’apporte la table, les produits et les serviettes.'
+    : 'Comptez la durée du soin, plus cinq minutes la première fois. Inutile de venir démaquillée : le soin commence par là.';
+  var engH = '<section class="eng cadre-l"><div class="eng-txt">' + lab('Comment se passe un rendez-vous') +
+    LIGNES.map(function (l, i) { return '<p class="eng-l t rv"' + (i ? ' style="--d:' + (i * 0.12).toFixed(2) + 's"' : '') + '>' + l + '</p>'; }).join('') +
+    '<p class="eng-p rv" style="--d:.45s">' + PRATIQUE + '</p></div>' +
+    '<div class="eng-ph">' + cadre('eng1', 'eng-1 px', 'Les produits de soin', { sizes: '(max-width: 900px) 60vw, 24vw' }) + cadre('eng2', 'eng-2', 'Les produits de soin', { sizes: '(max-width: 900px) 60vw, 24vw', d: 0.2 }) + '</div></section>';
 
   /* Venir, appeler, les horaires. */
   function pratique(cls) {
@@ -336,8 +341,8 @@
       '<span class="so-m">' + dur(s.m) + '</span><span class="so-p">' + ici('votre tarif') + '</span>' +
       '<button type="button" class="so-b" data-ajout="' + s.k + '" aria-pressed="false"><span class="so-b1">Ajouter</span><span class="so-b2">Ajouté</span></button></li>';
   }
-  var carteH = '<header class="p-tete cadre-l"><div>' + lab(fams.length === 1 ? nbSoins + ' soins' : e(maj(NOMBRES[fams.length] || String(fams.length))) + ' familles, ' + nbSoins + ' soins') + titre('h1', 'Prenez le temps <em>de choisir</em>.', 'enorme') + '</div>' +
-    '<p class="p-intro rv">Chaque soin avec sa durée. Ajoutez ceux qui vous tentent, puis demandez votre rendez-vous.</p></header>' +
+  var carteH = '<header class="p-tete cadre-l"><div>' + lab(fams.length === 1 ? nbSoins + ' soins' : e(maj(NOMBRES[fams.length] || String(fams.length))) + ' familles, ' + nbSoins + ' soins') + titre('h1', 'Tous les soins, <em>avec leur durée</em>.', 'enorme') + '</div>' +
+    '<p class="p-intro rv">Ajoutez les soins qui vous intéressent : la durée totale se calcule, puis vous demandez votre rendez-vous.</p></header>' +
     '<div class="carte cadre-l"><nav class="sommaire" aria-label="Familles de soins"><p class="lab">Sommaire</p><ol>' + fams.map(function (f) {
       return '<li><a href="#carte" data-fam-ancre="' + f + '"><span class="t">' + FAM[f].t + '</span><small>' + FAM[f].l.length + '</small></a></li>';
     }).join('') + '</ol><p class="som-n">Durées indicatives. ' + ici('Vos tarifs') + ' prendront place en face de chaque soin.</p></nav>' +
@@ -353,21 +358,21 @@
   /* ---------- la maison (ou à domicile) ---------- */
   var QR = domicile ? [
     ['De quoi avez-vous besoin chez moi ?', 'D’une pièce calme, d’un peu de place pour la table de soin (deux mètres sur un), et d’une prise électrique à proximité. J’apporte tout le reste.'],
-    ['Combien de temps prévoir ?', 'La durée du soin, plus une dizaine de minutes pour installer et ranger. Pour un premier rendez-vous, on prend quelques minutes de plus pour faire connaissance.'],
-    ['Et si ma peau est sensible ?', 'Dites-le simplement au moment de prendre rendez-vous : je choisis les produits en conséquence, et l’on commence toujours par en parler.'],
+    ['Combien de temps prévoir ?', 'La durée du soin, plus une dizaine de minutes pour installer et ranger.'],
+    ['Et si ma peau est sensible ?', 'Dites-le en prenant rendez-vous : je choisis les produits en conséquence.'],
     ['Peut-on prendre rendez-vous à plusieurs ?', 'Oui, entre amies ou en famille, les soins s’enchaînent le même jour, au même endroit.']]
     : [
-    ['Combien de temps prévoir pour la première fois ?', 'La durée du soin, et cinq minutes de plus : on fait connaissance, on parle de votre peau, de vos habitudes, de ce que vous aimez ou non.'],
+    ['Combien de temps prévoir la première fois ?', 'La durée du soin, plus cinq minutes pour parler de votre peau et de vos habitudes.'],
     ['Faut-il venir démaquillée ?', 'Ce n’est pas nécessaire : le soin commence toujours par un démaquillage doux.'],
-    ['Et si ma peau est sensible, ou réagit vite ?', 'Dites-le au moment de prendre rendez-vous. Les produits sont choisis en conséquence, et l’on vous demande votre avis à chaque étape.'],
-    ['Peut-on venir à deux ?', 'Oui, il suffit de le préciser : les rendez-vous sont organisés pour que vous soyez prises au même moment, ou l’une après l’autre.']];
+    ['Et si ma peau est sensible, ou réagit vite ?', 'Dites-le en prenant rendez-vous : les produits sont choisis en conséquence.'],
+    ['Peut-on venir à deux ?', 'Oui, précisez-le en prenant rendez-vous : vos soins sont prévus en même temps, ou l’un après l’autre.']];
   var maisonH = '<header class="p-tete p-tete-m cadre-l"><div>' + lab(e(metierLigne) + ' ' + e(ouLigne)) + titre('h1', domicile ? 'L’institut <em>vient à vous</em>.' : 'La maison, <em>de l’intérieur</em>.', 'enorme') + '</div></header>' +
-    cadre(domicile ? 'dom1' : 'maison1', 'm-bande px cadre-l', domicile ? 'Le linge et les produits du soin' : 'La cabine de soin', { sizes: '100vw', leg: 'Photo d’illustration' }) +
-    '<section class="m-texte cadre-l"><div class="m-col">' + titre('h2', domicile ? 'Tout arrive <em>avec moi</em>.' : 'Un lieu <em>calme</em>, tenu avec soin.', 'moyen') +
+    cadre(domicile ? 'dom1' : 'maison1', 'm-bande px cadre-l', domicile ? 'Les produits de soin' : 'La cabine de soin', { sizes: '100vw', leg: 'Photo d’illustration' }) +
+    '<section class="m-texte cadre-l"><div class="m-col">' + titre('h2', domicile ? 'Tout arrive <em>avec moi</em>.' : 'Où se passent <em>les soins</em>.', 'moyen') +
     '<p class="lettrine rv">' + (domicile
-      ? 'La table de soin, le linge propre, les produits, les serviettes chaudes : tout arrive avec moi, et tout repart avec moi. Vous n’avez qu’à prévoir une pièce tranquille et une prise électrique. Les gestes et les produits sont ceux de l’institut ; seul le trajet a disparu.'
-      : 'Une cabine lumineuse et silencieuse, du linge propre pour chaque cliente, un matériel désinfecté entre chaque soin, des produits choisis pour leur douceur. Ce sont des choses qu’on ne voit pas toujours, et qui font pourtant toute la différence entre un soin pressé et un vrai moment pour soi.') + '</p>' +
-    '<p class="rv">' + (domicile ? 'Je me déplace à ' + e(ville) + (communes.length ? ' et à ' + e(liste(communes)) : ' et dans les communes autour') + '. ' + ici('Ici, vos conditions de déplacement') + '.' : 'Les produits utilisés en cabine sont ceux que l’on vous conseillera pour chez vous, si vous le souhaitez, sans jamais insister. ' + ici('Ici, les marques de l’institut') + '.') + '</p></div>' +
+      ? 'La table de soin pliante, les produits et les serviettes : j’arrive avec tout et je repars avec tout. Les soins et les produits sont les mêmes qu’en institut.'
+      : 'Les soins se font en cabine, porte fermée. On vous dit ce que l’on va faire avant de le faire, et vous pouvez demander une pause à tout moment. Le matériel est désinfecté après chaque cliente.') + '</p>' +
+    '<p class="rv">' + (domicile ? 'Je me déplace à ' + e(ville) + (communes.length ? ' et à ' + e(liste(communes)) : ' et dans les communes autour') + '. ' + ici('Ici, vos conditions de déplacement') + '.' : 'Les produits de la cabine sont aussi en vente, pour continuer le soin chez vous. ' + ici('Ici, les marques de l’institut') + '.') + '</p></div>' +
     '<div class="m-ph">' + cadre(domicile ? 'dom2' : 'maison2', 'm-ph1', 'Un détail de la maison', { sizes: '(max-width: 900px) 60vw, 26vw' }) + cadre(domicile ? 'mot' : 'maison3', 'm-ph2', 'Les produits', { sizes: '(max-width: 900px) 60vw, 26vw', d: 0.2 }) + '</div></section>' +
     '<section class="visite cadre-l"><div class="vi-tete">' + lab('Votre première visite') + titre('h2', domicile ? 'Les questions <em>qu’on me pose</em>.' : 'Les questions <em>qu’on nous pose</em>.', 'moyen') + '</div><dl class="qr">' +
     QR.map(function (q, i) { return '<div class="qr-i rv" style="--d:' + (i * 0.06) + 's"><dt class="t">' + q[0] + '</dt><dd>' + q[1] + '</dd></div>'; }).join('') + '</dl></section>' + pratique('pr-m');
@@ -375,7 +380,7 @@
 
   /* ---------- les bons cadeaux ---------- */
   var optSoins = fams.map(function (f) { return '<optgroup label="' + FAM[f].t + '">' + FAM[f].l.map(function (s) { return '<option value="' + s.k + '">' + s.t + ' (' + dur(s.m) + ')</option>'; }).join('') + '</optgroup>'; }).join('');
-  var cadeauxH = '<header class="p-tete cadre-l"><div>' + lab(e(S.mois)) + titre('h1', 'Offrir <em>un moment</em>.', 'enorme') + '</div>' +
+  var cadeauxH = '<header class="p-tete cadre-l"><div>' + lab(e(S.mois)) + titre('h1', 'Offrir <em>un soin</em>.', 'enorme') + '</div>' +
     '<p class="p-intro rv">' + S.c + ' Un soin ou un montant, un mot de votre main : ' + (domicile ? 'je prépare' : 'on prépare') + ' le bon pour vous.</p></header>' +
     '<section class="bc cadre-l"><div class="bc-vis"><div class="bc-colle">' + carteBon('bon-p') + '<button type="button" class="bt trait bc-tourne" id="bc-tourne"><span>Retourner la carte</span></button></div></div>' +
     '<form class="bc-f form" id="bc-f" autocomplete="off" novalidate>' +
@@ -390,9 +395,9 @@
     '<fieldset><legend class="lab">Comment le recevoir</legend><div class="choix">' + (domicile ? ['En main propre', 'Par e-mail', 'Par courrier'] : ['À retirer ' + aLieu, 'Par e-mail', 'Par courrier']).map(function (o, i) {
       return '<label class="opt"><input type="radio" name="rec" value="' + e(o) + '"' + (i === 0 ? ' checked' : '') + '><span>' + e(o) + '</span></label>';
     }).join('') + '</div></fieldset>' +
-    '<label class="champ"><span>Un mot, écrit au dos du bon</span><textarea name="mot" rows="3" maxlength="160" placeholder="Prenez ce temps pour vous. Vous le méritez."></textarea></label>' +
+    '<label class="champ"><span>Un mot, écrit au dos du bon</span><textarea name="mot" rows="3" maxlength="160" placeholder="' + MOT_DEF + '"></textarea></label>' +
     '<div class="envoi"><p class="lab">Votre demande</p><p class="msg" id="bc-msg"></p><div class="bts" id="bc-bts"></div><p class="note">Le message s’ouvre sur votre téléphone, prêt à être envoyé. ' + ici('Ici, vos moyens de règlement') + '.</p></div></form></section>' +
-    '<section class="bc-bas cadre-l">' + cadre('cadeau2', 'bc-ph px', 'Des cadeaux emballés', { sizes: '100vw', leg: 'Photo d’illustration' }) + '</section>';
+    '<section class="bc-bas cadre-l">' + cadre('cadeau2', 'bc-ph px', 'Un soin en cabine', { sizes: '100vw', leg: 'Photo d’illustration' }) + '</section>';
   C.cadeaux = cadeauxH;
 
   /* ---------- le rendez-vous : la carte de rendez-vous s'écrit en direct ---------- */
@@ -407,7 +412,7 @@
     return out;
   }
   var JP = prochainsJours();
-  var rdvH = '<header class="p-tete cadre-l"><div>' + lab(e(nom)) + titre('h1', 'Choisir <em>son moment</em>.', 'enorme') + '</div>' +
+  var rdvH = '<header class="p-tete cadre-l"><div>' + lab(e(nom)) + titre('h1', 'Choisir <em>son créneau</em>.', 'enorme') + '</div>' +
     '<p class="p-intro rv">Vos soins, deux ou trois jours qui vous arrangent, un moment de la journée : ' + (domicile ? 'je vous réponds' : 'on vous répond') + ' pour fixer l’heure.</p></header>' +
     '<section class="rdv cadre-l"><form class="rdv-f form" id="rdv-f" autocomplete="off" novalidate>' +
     '<fieldset><legend class="lab">Vos soins</legend><div class="rdv-soins" id="rdv-soins"></div><p class="rdv-vide note" id="rdv-vide">Aucun soin choisi pour l’instant. <a class="lien" href="#carte" data-page-lien="carte">Choisir dans la carte</a>, ou en ajouter un ici :</p>' +
@@ -420,7 +425,7 @@
     '<div class="champ"><span>Première visite ?</span><div class="choix"><label class="opt"><input type="radio" name="prem" value="oui"><span>Oui</span></label><label class="opt"><input type="radio" name="prem" value="non" checked><span>Non, je suis cliente</span></label></div></div></div>' +
     (domicile ? '<label class="champ"><span>Votre commune</span><input name="commune" maxlength="40" placeholder="' + e(communes[0] || ville) + '"></label>' : '') +
     '<label class="champ"><span>Un mot (facultatif)</span><textarea name="mot" rows="2" maxlength="200" placeholder="Une peau qui réagit vite, une question…"></textarea></label></fieldset></form>' +
-    '<aside class="rdv-vis"><div class="rdv-colle"><div class="carton" id="carton"><span class="bon-cadre" aria-hidden="true"></span><div class="ca-tete">' + monogramme('ca-mono') + '<p><b class="t">' + e(nom) + '</b><small>' + e(metierLigne) + ' ' + e(ouLigne) + '</small></p></div>' +
+    '<aside class="rdv-vis"><div class="rdv-colle"><div class="carton" id="carton"><span class="bon-cadre" aria-hidden="true"></span><div class="ca-tete"><p><b class="t">' + e(nom) + '</b><small>' + e(metierLigne) + ' ' + e(ouLigne) + '</small></p></div>' +
     '<p class="lab">Carte de rendez-vous</p><dl class="ca-l"><div><dt>Pour</dt><dd data-ca="qui">' + ici('votre nom') + '</dd></div><div><dt>Soins</dt><dd data-ca="soins">' + ici('à choisir') + '</dd></div>' +
     '<div><dt>Le</dt><dd data-ca="jours">' + ici('les jours qui vous arrangent') + '</dd></div><div><dt>À</dt><dd data-ca="moment">le matin</dd></div></dl><p class="ca-dur" data-ca="duree"></p></div>' +
     '<div class="envoi"><p class="lab">Le message</p><p class="msg" id="rdv-msg"></p><div class="bts" id="rdv-bts"></div><p class="note">Le message s’ouvre sur votre téléphone, prêt à être envoyé.</p></div></div></aside></section>' +
@@ -428,7 +433,7 @@
     [['Je suis en retard, ou je ne peux plus venir.', 'Prévenez simplement par SMS ou par téléphone, le plus tôt possible : le créneau pourra être proposé à quelqu’un d’autre. ' + ici('Ici, vos conditions d’annulation')],
       ['Peut-on offrir un rendez-vous ?', 'Oui, avec un bon cadeau : un soin de la carte ou un montant, et un mot de votre main. <a class="lien" href="#cadeaux" data-page-lien="cadeaux">Composer un bon cadeau</a>.'],
       ['Comment régler ?', ici('Ici, les moyens de règlement acceptés') + '.'],
-      ['Puis-je venir avec une question, sans soin ?', 'Bien sûr. Un conseil sur votre peau, un produit, une épilation qui irrite : posez la question, on prend le temps d’y répondre.']].map(function (q) {
+      ['Puis-je venir avec une question, sans soin ?', 'Bien sûr. Un conseil sur votre peau, un produit, une épilation qui irrite : posez la question, on vous répond volontiers.']].map(function (q) {
       return '<details class="faq-i rv"><summary class="t">' + q[0] + '<span class="plus" aria-hidden="true"></span></summary><p>' + q[1] + '</p></details>';
     }).join('') + '</div></section>';
   C.rdv = rdvH;
@@ -443,14 +448,14 @@
   document.body.insertAdjacentHTML('afterbegin', fines(
     '<div class="apercu"><a class="ap-kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>' +
     '<header class="tete" id="tete"><div class="tete-in"><nav class="nav nav-g" aria-label="Pages">' + navG.map(lienNav).join('') + '</nav>' +
-    '<a class="marque" href="#accueil" data-page-lien="accueil" aria-label="' + e(nom) + ', accueil">' + monogramme('mq-mono') + '<span class="mq-t"><b class="t">' + e(nom) + '</b><small>' + e(metierLigne) + ' ' + e(ouLigne) + '</small></span></a>' +
+    '<a class="marque' + (LOGO ? ' a-logo' : '') + '" href="#accueil" data-page-lien="accueil" aria-label="' + e(nom) + ', accueil">' + (LOGO || '<span class="mq-t"><b class="t">' + e(nom) + '</b><small>' + e(metierLigne) + ' ' + e(ouLigne) + '</small></span>') + '</a>' +
     '<nav class="nav nav-d" aria-label="Pages, suite">' + navD.slice(0, 1).map(lienNav).join('') + bt('Prendre rendez-vous', 'rdv', 'plein petit') + '</nav>' +
     '<button class="bt-menu" id="bt-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="bm-l" aria-hidden="true"><i></i><i></i></span><span>Menu</span></button></div></header>' +
-    '<nav class="menu" id="menu" hidden aria-label="Menu"><div class="menu-in"><div class="menu-h">' + monogramme('menu-mono') + '<button type="button" class="menu-f" id="menu-f">Fermer</button></div><ol>' +
+    '<nav class="menu" id="menu" hidden aria-label="Menu"><div class="menu-in"><div class="menu-h"><p class="t menu-nom">' + e(nom) + '</p><button type="button" class="menu-f" id="menu-f">Fermer</button></div><ol>' +
     PAGES.map(function (p, i) { return '<li style="--i:' + i + '"><a href="#' + p[0] + '" data-page-lien="' + p[0] + '"><small class="lab">' + e(p[2]) + '</small><span class="t">' + e(p[1]) + '</span></a></li>'; }).join('') + '</ol>' +
     '<div class="menu-b">' + (tel ? '<a class="bt clair" href="tel:' + tel + '"><span>' + telFr(tel) + '</span></a>' : '') + '<p class="lab">' + e(metierLigne) + ' ' + e(ouLigne) + '</p></div></div></nav>' +
     '<main id="pages">' + PAGES.map(function (p) { return '<div class="page" data-page="' + p[0] + '" id="page-' + p[0] + '">' + C[p[0]] + '</div>'; }).join('') + '</main>' +
-    '<footer class="pied"><div class="pied-in cadre-l">' + monogramme('pied-mono rv') + '<p class="pied-nom t rv">' + e(nom) + '</p><p class="lab rv">' + e(metierLigne) + ' ' + e(ouLigne) + '</p>' +
+    '<footer class="pied"><div class="pied-in cadre-l"><p class="pied-nom t rv">' + e(nom) + '</p><p class="lab rv">' + e(metierLigne) + ' ' + e(ouLigne) + '</p>' +
     '<div class="pied-cols"><div><p class="lab">Les pages</p><ul>' + PAGES.map(function (p) { return '<li>' + lienNav(p) + '</li>'; }).join('') + '</ul></div>' +
     '<div><p class="lab">Votre site peut avoir autant de pages que vous le souhaitez</p><ul class="sugg">' + SUGG.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div>' +
     '<div><p class="lab">Nous joindre</p><ul>' + (tel ? '<li><a href="tel:' + tel + '">' + telFr(tel) + '</a></li>' : '<li>' + ici('Ici, votre numéro') + '</li>') + (mail ? '<li><a href="mailto:' + e(mail) + '">' + e(mail) + '</a></li>' : '') +
@@ -556,8 +561,8 @@
       activer(id);
       var pg = $('.page.active'); pg.classList.remove('arrive'); void pg.offsetWidth; pg.classList.add('arrive');
       inter.classList.add('sort'); inter.classList.remove('entre');
-      setTimeout(function () { inter.classList.remove('sort'); pg.classList.remove('arrive'); enCours = false; }, 1000);
-    }, 900);
+      setTimeout(function () { inter.classList.remove('sort'); pg.classList.remove('arrive'); enCours = false; }, court ? 480 : 1000);
+    }, court ? 430 : 900);
   }
   function versFam(f) {
     var s = document.getElementById('fam-' + f); if (!s) return;
@@ -582,7 +587,7 @@
 
   /* ---------------- le menu du téléphone ---------------- */
   var menu = $('#menu'), btMenu = $('#bt-menu');
-  function fermerMenu() { if (menu.hidden) return; menu.classList.remove('ouvert'); btMenu.setAttribute('aria-expanded', 'false'); setTimeout(function () { menu.hidden = true; }, 650); if (lenis) lenis.start(); }
+  function fermerMenu() { if (menu.hidden) return; menu.classList.remove('ouvert'); btMenu.setAttribute('aria-expanded', 'false'); setTimeout(function () { menu.hidden = true; }, court ? 360 : 650); if (lenis) lenis.start(); }
   btMenu.addEventListener('click', function () {
     if (!menu.hidden) { fermerMenu(); return; }
     menu.hidden = false; btMenu.setAttribute('aria-expanded', 'true'); if (lenis) lenis.stop();
@@ -667,7 +672,7 @@
     var pour = fB.pour.value.trim(), de = fB.de.value.trim(), mot = fB.mot.value.trim();
     var occ = ($('input[name="occ"]:checked', fB) || {}).value || '', rec = ($('input[name="rec"]:checked', fB) || {}).value || '';
     var set = function (k, v) { $$('[data-bon="' + k + '"]').forEach(function (el) { if (el.closest('#bon-p') || !el.closest('.bon')) el.textContent = v; }); };
-    set('quoi', quoi); set('pour', pour || 'vous'); set('de', de || 'quelqu’un qui vous aime'); set('mot', mot || 'Prenez ce temps pour vous. Vous le méritez.'); set('occ', occ);
+    set('quoi', quoi); set('pour', pour || 'Marie'); set('de', de || 'Paul et les enfants'); set('mot', mot || MOT_DEF); set('occ', occ);
     var t = 'Bonjour, je souhaite offrir un bon cadeau : ' + (type === 'soin' && s ? s.a : type === 'montant' ? (mt ? 'un montant de ' + mt + ' euros' : 'un montant') : 'un soin au choix de la personne') +
       (pour ? ', pour ' + pour : '') + (de ? ', de la part de ' + de : '') + ' (' + (/^(Noël|Saint)/.test(occ) ? occ : minus(occ)) + '). Réception : ' + minus(rec) + '.' + (mot ? ' Le mot à écrire au dos : « ' + mot + ' ».' : '') + ' Comment puis-je le régler ? (demande préparée sur votre site)';
     $('#bc-msg').textContent = t;
@@ -720,7 +725,7 @@
     return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
   }
   function ouvrir() {
-    var T_MIN = 1250, T_MAX = 2500, T_TR = 1100;
+    var T_MIN = court ? 650 : 1250, T_MAX = court ? 1800 : 2500, T_TR = court ? 600 : 1100;
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? Math.min(1, parseFloat(m[1])) : null;
     if (lenis) lenis.stop();
     var heros = $('.page.active .heros'), h1 = $('.nom', heros);
@@ -887,9 +892,9 @@
         var ferme = hs + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
         var ouvert = d.getBoundingClientRect().height;
         d._ouvre = ouvrir; d.classList.toggle('se-ferme', !ouvrir);
-        var a = d.animate({ height: [h0 + 'px', (ouvrir ? ouvert : ferme) + 'px'] }, { duration: ouvrir ? 560 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        var a = d.animate({ height: [h0 + 'px', (ouvrir ? ouvert : ferme) + 'px'] }, { duration: (innerWidth <= 900 ? (ouvrir ? 320 : 240) : (ouvrir ? 560 : 420)), easing: 'cubic-bezier(.25,.8,.25,1)' });
         d._anim = a;
-        Array.prototype.forEach.call(d.children, function (c) { if (c !== s) c.animate({ opacity: ouvrir ? [0, 1] : [1, 0], transform: ouvrir ? ['translateY(-6px)', 'none'] : ['none', 'translateY(-4px)'] }, { duration: ouvrir ? 560 : 300, easing: 'ease', fill: 'none' }); });
+        Array.prototype.forEach.call(d.children, function (c) { if (c !== s) c.animate({ opacity: ouvrir ? [0, 1] : [1, 0], transform: ouvrir ? ['translateY(-6px)', 'none'] : ['none', 'translateY(-4px)'] }, { duration: (innerWidth <= 900 ? (ouvrir ? 320 : 200) : (ouvrir ? 560 : 300)), easing: 'ease', fill: 'none' }); });
         a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.classList.remove('se-ferme'); };
       });
     });
