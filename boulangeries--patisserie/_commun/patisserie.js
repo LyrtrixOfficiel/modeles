@@ -115,7 +115,7 @@
     var s = statut();
     if (!s) return { cls: 'inconnu', mot: 'Vos horaires', court: 'Ici, vos horaires', long: 'Ouvert ou fermé : le site le dira tout seul, à la minute près.' };
     if (s.ouvert) return { cls: s.reste <= 45 ? 'bientot' : 'ouvert', mot: 'Ouvert', court: 'Ouvert, ferme dans ' + duree(s.reste), long: 'Jusqu’à ' + hm(s.fin) + ' aujourd’hui' };
-    return { cls: 'ferme', mot: 'Fermé', court: s.pause ? 'Fermé, rouvre ' + s.quand : 'Fermé, rouvre ' + s.quand, long: s.dans != null && s.dans <= 90 ? 'Rouvre dans ' + duree(s.dans) : 'On rouvre ' + s.quand };
+    return { cls: 'ferme', mot: 'Fermé', court: s.pause ? 'Fermé, rouvre ' + s.quand : 'Fermé, rouvre ' + s.quand, long: s.dans != null && s.dans <= 90 ? 'Rouvre dans ' + duree(s.dans) : '' }; // 10/12 passe de fond : plus de « On rouvre demain » répété sous « Fermé, rouvre demain »
   }
   function fermetures() {
     if (!HOR) return '';
@@ -142,7 +142,7 @@
     var p = paques(y), noel = new Date(y, 11, 25), epi = epiphanie(y), meres = dernierDimanche(y, 4);
     var compte = function (cible, quoi) { var n = jours(j, cible); return n <= 0 ? { n: 0, mot: quoi + ', c’est aujourd’hui' } : { n: n, mot: (n === 1 ? 'jour avant ' : 'jours avant ') + quoi }; };
     if (m === 11 && d.getDate() <= 24) return CHOCO ?
-      { k: 'buche', s: 'chocolat', mois: 'Décembre', t: 'Les chocolats de Noël', p: 'Ballotins, truffes, mendiants et orangettes : la boîte qu’on offre et celle qu’on garde pour soi. Les plus beaux coffrets partent les premiers.', c: compte(noel, 'Noël'), bt: 'Réserver mes chocolats', occ: 'noel' } :
+      { k: P['saison-chocolats'] ? 'chocolats' : 'buche', s: 'chocolat', mois: 'Décembre', t: 'Les chocolats de Noël', p: 'Ballotins, truffes, mendiants et orangettes : la boîte qu’on offre et celle qu’on garde pour soi. Les plus beaux coffrets partent les premiers.', c: compte(noel, 'Noël'), bt: 'Réserver mes chocolats', occ: 'noel' } :
       { k: 'buche', s: 'chocolat', mois: 'Décembre', t: 'La bûche de Noël', p: 'Pâtissière, glacée ou tout chocolat : la bûche se commande quelques jours avant, pour être sûr de l’avoir le soir du réveillon.', c: compte(noel, 'Noël'), bt: 'Commander ma bûche', occ: 'noel' };
     if (m === 11 || (m === 0 && d.getDate() <= 31)) {
       var ep = m === 11 ? epiphanie(y + 1) : epi;
@@ -278,9 +278,9 @@
   ];
 
   var st = statutTexte();
-  var HERO_TXT = F.description || (CHOCO ? 'Des chocolats travaillés comme des bijoux, à offrir ou à garder pour soi' :
+  var HERO_TXT = F.description || (CHOCO ? 'Des chocolats faits à l’atelier, à offrir ou à garder pour soi' :
     SALON ? 'Des pâtisseries de créateur, à emporter ou à savourer au salon, avec un thé' :
-    PAIN ? 'Le pain du jour et des pâtisseries de créateur, pensées comme des bijoux' : 'Des pâtisseries de créateur, pensées comme des bijoux, et vos gâteaux sur commande') + (VILLE && !F.description ? ', à ' + VILLE + '.' : (F.description ? '' : '.'));
+    PAIN ? 'Le pain du jour, des pâtisseries fines et vos gâteaux sur commande' : 'Des pâtisseries fines, faites chaque matin, et vos gâteaux sur commande') + (VILLE && !F.description ? ', à ' + VILLE + '.' : (F.description ? '' : '.'));
   var LIGNE_METIER = METIER_C + (VILLE ? ', ' + VILLE : '');
 
   function entete() {
@@ -326,13 +326,13 @@
 
     var coll = '<section class="collection" data-sav="' + COLL[0].s + '">' +
       '<div class="coll-tete">' + petit('La collection') + titre(CHOCO ? 'Chaque chocolat, <em>une pièce</em>' : 'Chaque gâteau, <em>une pièce</em>', 'h2', 'grand') +
-      '<p class="corps">Comme chez un joaillier : une création, sa couleur, ses notes. Faites défiler, la vitrine change de teinte.</p></div>' +
+      '<p class="corps">Une création, sa couleur, ses saveurs.</p></div>' +
       COLL.map(function (c, i) {
         return '<article class="piece' + (i % 2 ? ' inverse' : '') + '" data-s="' + c.s + '">' +
           '<div class="piece-visuel">' + (P[c.ph] && CAD[P[c.ph]] ? rond(c.ph, '', c.nom, true) : '<div class="piece-cadre"><div class="zoom" data-zoom="0.2">' + img(c.ph, '', c.nom, true) + '</div></div>') + '</div>' +
           '<div class="piece-texte"><p class="ref">N° ' + (i < 9 ? '0' : '') + (i + 1) + ', ' + e(SAV[c.s] || '') + '</p>' + titre(c.nom, 'h3', 'moyen') + '<p class="piece-sous">' + e(c.sous) + '</p>' +
           '<dl class="notes"><div><dt>En tête</dt><dd>' + e(c.n[0]) + '</dd></div><div><dt>Au cœur</dt><dd>' + e(c.n[1]) + '</dd></div><div><dt>En fond</dt><dd>' + e(c.n[2]) + '</dd></div></dl>' +
-          '<p class="piece-pied"><span class="prix attente">Ici, votre prix</span><a class="lien" href="#commande" data-page="commande" data-sav-choix="' + c.s + '">En grand format, sur commande</a></p></div></article>';
+          '<p class="piece-pied"><span class="prix attente">Ici, votre prix</span><a class="lien" href="#commande" data-page="commande" data-sav-choix="' + c.s + '">' + (CHOCO ? 'En coffret, sur commande' : 'En grand format, sur commande') + '</a></p></div></article>';
       }).join('') + '<p class="coll-suite"><a class="lien" href="#creations" data-page="creations">Toute la carte</a></p><p class="coll-note">Créations et photos d’illustration : la collection se remplit de vos pièces, de vos noms et de vos prix.</p></section>';
 
     var MAT = [['macro-glacage', 'Le glaçage miroir', 'Coulé à la bonne température, pour qu’il reflète la lumière.'],
@@ -340,6 +340,8 @@
       ['macro-creme', 'La crème pochée', 'À la douille, d’un seul geste, chaque pointe à sa place.'],
       ['macro-chocolat', 'Le chocolat', 'Tempéré pour briller et casser net.'],
       ['macro-sucre', 'Le sucre glace', 'La dernière touche, juste avant la vitrine.']].filter(function (m) { return P[m[0]]; });
+    /* 10/12 passe de fond : chez un chocolatier, le chocolat d'abord et pas de feuilletage */
+    if (CHOCO) MAT = MAT.filter(function (m) { return m[0] === 'macro-chocolat'; }).concat(MAT.filter(function (m) { return m[0] !== 'macro-chocolat' && m[0] !== 'macro-feuilletage'; }));
     var MATV = innerWidth < 761 ? MAT.slice(0, 3) : MAT; /* 10/12 : trois matières au téléphone */
     var matiere = '<section class="matiere" style="--n:' + MATV.length + '"><div class="mat-colle">' +
       MATV.map(function (m, i) { return '<div class="mat-img" data-i="' + i + '">' + img(m[0], '', m[1], true) + '</div>'; }).join('') +
@@ -361,7 +363,7 @@
     var j = n.getDay();
     if (s && s.ouvert) return (HOR[j].length ? 'De ' + e(plages(j)) + '. ' : '') + '<em>Ferme dans ' + duree(s.reste) + '.</em>';
     if (s && s.dans != null) return 'Fermé pour l’instant. <em>Rouvre ' + e(s.quand) + '.</em>';
-    if (s) return 'Fermé aujourd’hui. <em>On rouvre ' + e(s.quand) + '.</em>';
+    if (s) return (HOR[j].length ? 'Fermé pour aujourd’hui.' : 'Fermé aujourd’hui.') + ' <em>On rouvre ' + e(s.quand) + '.</em>';
     return 'Fermé.';
   }
 
@@ -377,7 +379,7 @@
       '<p class="illus">photo d’illustration</p></div></div>' +
       '<div class="carte-liste">' + petit(CHOCO ? 'La carte de l’atelier' : 'La carte de la maison') +
       titre('Pièce <em>par pièce</em>', 'h1', 'grand') +
-      '<p class="corps">' + (CARTE_FICHE ? 'Touchez une pièce : elle prend la vitrine.' : 'Touchez une pièce : elle prend la vitrine. La carte et les prix seront les vôtres.') + '</p>' +
+      '<p class="corps">' + (CARTE_FICHE ? 'Touchez une pièce pour la voir en grand.' : 'Touchez une pièce pour la voir en grand. La carte et les prix seront les vôtres.') + '</p>' +
       '<div class="rayons" role="tablist">' + RAYONS.map(function (r, i) { return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-r="' + i + '">' + e(r.titre) + '</button>'; }).join('') + '</div>' +
       RAYONS.map(function (r, i) {
         return '<ol class="liste' + (i ? '' : ' active') + '" data-r="' + i + '">' + r.l.map(function (x, j) {
@@ -409,7 +411,7 @@
       '<p class="compo-legende"><span class="js-diam">20 cm de diamètre</span><span class="js-parts">8 parts</span><span class="js-savs">Framboise</span></p>' +
       '</div></div>' +
       '<form class="compo-form" novalidate>' + petit('Sur commande') + titre('Composer <em>votre gâteau</em>', 'h1', 'grand') +
-      '<p class="corps">Choisissez, le gâteau se compose à côté, puis envoyez la commande par SMS ou par mail.</p>' +
+      '<p class="corps">Choisissez l’occasion, les parts et les saveurs, puis envoyez la demande par SMS ou par mail.</p>' +
       '<fieldset><legend>L’occasion</legend><div class="choix" data-champ="occ">' + OCC.map(function (o, i) { return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" data-v="' + o[0] + '">' + e(o[1]) + '</button>'; }).join('') + '</div>' +
       '<p class="aide js-occ-aide"></p></fieldset>' +
       '<fieldset><legend>Combien de parts ?</legend><div class="parts"><output class="parts-n">8</output><input type="range" min="4" max="40" step="2" value="8" aria-label="Nombre de parts"></div></fieldset>' +
@@ -448,12 +450,12 @@
       '<ol class="semaine">' + semaine + '</ol></div>' +
       '<div class="venir" data-sav="pistache"><div class="venir-txt">' + petit('Venir') + '<p class="adr">' + adr + '<br>' + e((F.cp ? F.cp + ' ' : '') + VILLE) + '</p>' +
       (carte ? '<a class="lien" href="' + carte + '" target="_blank" rel="noopener">Voir le plan</a>' : '') +
-      (F.communes && F.communes.length ? '<p class="communes">On vient aussi de ' + e(F.communes.slice(0, 6).join(', ')) + '.</p>' : '') + '</div>' +
+      (F.communes && F.communes.length ? '<p class="communes">On vient aussi ' + (/^[aeiouyéèêâîôûh]/i.test(F.communes[0]) ? 'd’' : 'de ') + e(F.communes.slice(0, 6).join(', ')) + '.</p>' : '') + '</div>' +
       '<div class="venir-txt">' + petit('Appeler, écrire') +
       (MOBILE ? '<a class="gros-tel" href="tel:' + intl(MOBILE) + '">' + e(MOBILE) + '</a>' : '') + (FIXE_T ? '<a class="gros-tel" href="tel:' + intl(FIXE_T) + '">' + e(FIXE_T) + '</a>' : '') +
       (!TEL ? '<p class="gros-tel attente">Ici, votre numéro</p>' : '') + (MAIL ? '<a class="lien" href="mailto:' + e(MAIL) + '">' + e(MAIL) + '</a>' : '') +
       (F.instagram || F.facebook ? '<p class="reseaux">' + (F.instagram ? '<a class="lien" href="' + e(F.instagram) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (F.facebook ? '<a class="lien" href="' + e(F.facebook) + '" target="_blank" rel="noopener">Facebook</a>' : '') + '</p>' : '') + '</div></div>' +
-      '<div class="mots" data-sav="framboise"><div class="mots-in">' + petit(F.prenom ? 'Les mots de ' + e(F.prenom) : 'Ses mots') +
+      '<div class="mots" data-sav="framboise"><div class="mots-in">' + petit(F.prenom ? 'Les mots ' + (/^[aeiouyéèêâîôûh]/i.test(F.prenom) ? 'd’' : 'de ') + e(F.prenom) : 'Ses mots') +
       (F.description ? '<blockquote class="citation">' + e(F.description) + '</blockquote>' : '<blockquote class="citation attente-cit">Ici, votre histoire en quelques lignes : depuis quand, pourquoi la pâtisserie, ce qui vous rend fier.</blockquote>') +
       (F.creation ? '<p class="depuis">Depuis ' + e(F.creation) + '</p>' : '') + '</div></div>' +
       '<div class="lieu">' + petit(PRO.length ? 'La boutique' : 'La boutique, en photos') + gal + (PRO.length ? '' : '<p class="illus">Photos d’illustration, à remplacer par les vôtres</p>') + '</div></section>';
@@ -582,20 +584,21 @@
     if (id === pageCourante) { if (lenis) lenis.scrollTo(0); else window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (CALME || enCours || !voile.animate) { montrer(id); return; }
     enCours = true;
+    var TELV = innerWidth <= 700; /* 10/12 passe de fond : changement de page deux fois plus court au téléphone */
     var pg = PAGES.filter(function (p) { return p.id === id; })[0];
     voile.setAttribute('data-sav', pg ? pg.s : 'vanille');
     voileNom.textContent = pg ? pg.nom : '';
     x = x == null ? innerWidth / 2 : x; y = y == null ? innerHeight / 2 : y;
     var R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     voile.style.visibility = 'visible';
-    var ouvre = voile.animate([{ clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 620, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
-    voileNom.animate([{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 200, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+    var ouvre = voile.animate([{ clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)' }], { duration: TELV ? 340 : 620, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+    voileNom.animate([{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: TELV ? 280 : 520, delay: TELV ? 80 : 200, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
     ouvre.onfinish = function () {
       montrer(id);
       setTimeout(function () {
-        var ferme = voile.animate([{ clipPath: 'circle(' + R + 'px at 50% 50%)', opacity: 1 }, { clipPath: 'circle(0px at 50% 50%)', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
+        var ferme = voile.animate([{ clipPath: 'circle(' + R + 'px at 50% 50%)', opacity: 1 }, { clipPath: 'circle(0px at 50% 50%)', opacity: 1 }], { duration: TELV ? 300 : 560, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
         ferme.onfinish = function () { voile.style.visibility = 'hidden'; ouvre.cancel(); ferme.cancel(); enCours = false; };
-      }, 180);
+      }, TELV ? 80 : 180);
     };
   }
   D.addEventListener('click', function (ev) {
@@ -729,10 +732,10 @@
       else aide = 'Parfait, pour le ' + joliJour(choisie) + '.';
     }
     $('.js-date-aide').textContent = aide;
-    var quand = choisie ? 'pour le ' + joliJour(choisie) : 'au plus tôt le ' + joliJour(MIN) + ' si c’est possible';
+    var quand = choisie ? 'pour le ' + joliJour(choisie) : 'dès le ' + joliJour(MIN) + ' si vous pouvez';
     var txt = 'Bonjour, je voudrais commander un gâteau pour ' + MOTS_OCC[C.occ] + ' : ' + C.parts + ' parts, ' + C.sav.map(function (s) { return SAV[s].toLowerCase(); }).join(' et ') +
       (C.plaque ? ', avec « ' + C.plaque + ' » écrit sur la plaque en chocolat' : '') + ', ' + quand + '.' + (C.mot ? ' ' + C.mot.replace(/^\s+/, '') + '.' : '') +
-      ' Est-ce possible ? Merci !' + (C.prenom ? ' ' + C.prenom : '');
+      ' Merci !' + (C.prenom ? ' ' + C.prenom : '');
     $('.js-bon').textContent = txt;
     $('.js-bon-actions').innerHTML = liens(txt, 'Commande de gâteau');
   }
@@ -772,6 +775,7 @@
     H.style.setProperty('--fond-hero', getComputedStyle(hero).backgroundColor);
     var anims = [];
     var T_IRIS = 1250, T_LIBRE = 1400, T_PLACE = 1000;
+    if (innerWidth <= 700) { T_IRIS = 750; T_LIBRE = 850; T_PLACE = 600; } /* 10/12 passe de fond : ouverture plus courte au téléphone */
     var cadre = function () {
       var rr = heroRond.getBoundingClientRect(), rn = heroNom.getBoundingClientRect();
       var cx = innerWidth / 2, petitEcran = innerWidth < 700;
@@ -794,7 +798,7 @@
     var lettres = $$('.ll', heroNom), nL = lettres.length;
     lettres.forEach(function (l, i) {
       anims.push(l.animate([{ opacity: 0, transform: 'translateY(0.35em)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-        { duration: 520, delay: 150 + i * Math.min(55, 800 / Math.max(1, nL)), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }));
+        { duration: innerWidth <= 700 ? 360 : 520, delay: (innerWidth <= 700 ? 80 : 150) + i * Math.min(innerWidth <= 700 ? 30 : 55, (innerWidth <= 700 ? 450 : 800) / Math.max(1, nL)), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }));
     });
     // le fil de progression, sous le nom
     var fil = D.createElement('div'); fil.className = 'fil'; fil.innerHTML = '<i></i>'; hero.appendChild(fil);

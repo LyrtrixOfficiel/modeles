@@ -648,5 +648,25 @@
 "l": 1067,
 "h": 1600,
 "pexels_id": 41253567
+},
+"carrosserie-07": {
+"photographe": "Anastasia  Shuraeva",
+"page": "https://www.pexels.com/photo/man-repairing-broken-car-8470881/",
+"alt": "Mechanic wearing a mask spray painting a car in a garage workshop.",
+"requete": "car body repair dent mechanic",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8470881
+},
+"carrosserie-09": {
+"photographe": "Vladan Rajkovic",
+"page": "https://www.pexels.com/photo/car-livery-model-18136808/",
+"alt": "A vintage car frame being painted white in an industrial automotive paint booth.",
+"requete": "car painter spray booth car",
+"portrait": false,
+"l": 1600,
+"h": 825,
+"pexels_id": 18136808
 }
 }

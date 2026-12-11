@@ -309,7 +309,7 @@
   var mariages =
     '<section class="bloc mariages tetep" data-sans-massif><div class="ma-pluie" id="maPluie" aria-hidden="true"></div><div class="bloc-l ma-g">' +
       '<div class="ma-txt"><p class="kicker">Mariages</p><h1 class="h-page monte">Le grand <em>jour.</em></h1>' +
-        '<p class="chapo monte">Le bouquet de la mariée, les boutonnières, l’église ou la mairie, la salle et les tables. Des fleurs qui ressemblent à votre mariage.</p>' +
+        '<p class="chapo monte">Le bouquet de la mariée, les boutonnières, l’église ou la mairie, la salle et les tables. On en parle à la boutique, avec vos couleurs et vos photos.</p>' +
         '<div class="actions"><button class="bt sombre" id="maLancer" type="button">Lancer les pétales</button><a class="bt" ' + telLien + '>Prendre rendez-vous</a></div></div>' +
       '<div class="ma-arche" id="maArche">' + cadre(phMa[0], 'arche', '', '(max-width: 900px) 70vw, 30vw') + '</div>' +
     '</div></section>' +
@@ -336,7 +336,7 @@
         (tel ? '<p class="monte de-appel">Un appel suffit&nbsp;: <a ' + telLien + '>' + e(tel) + '</a></p>' : '') + '</div>' +
     '</div></section>' +
     '<section class="bloc de-liste" data-massif="deuil"><div class="bloc-l dl-g">' +
-      '<div><p class="kicker">Ce que l’on prépare</p><h2 class="monte">Avec <em>délicatesse.</em></h2>' +
+      '<div><p class="kicker">Ce que l’on prépare</p><h2 class="monte">Pour la <em>cérémonie.</em></h2>' +
         '<ul class="liste"><li class="monte">Couronnes<small>rondes, ouvertes ou fermées</small></li><li class="monte">Gerbes et raquettes</li><li class="monte">Cœurs et coussins</li><li class="monte">Dessus de cercueil</li><li class="monte">Bouquets de condoléances<small>à faire porter à la famille</small></li><li class="monte">Fleurs pour la Toussaint</li></ul></div>' +
       '<div class="dl-pratique"><p class="kicker">Livraison</p><p class="dl-grand monte">Au funérarium, à l’église ou au cimetière.</p>' +
         '<p class="monte">Les lieux où nous livrons&nbsp;: ' + EX + '</p><p class="monte">Le ruban avec votre message&nbsp;: ' + EX + '</p>' +
@@ -380,7 +380,7 @@
     '</div></section>' +
     '<section class="bloc demande" data-massif="pays"><div class="bloc-l dm-g">' +
       '<div class="dm-form"><p class="kicker">Votre demande</p><h2 class="monte">Dites-nous, <em>on compose.</em></h2>' +
-        '<p class="chapo monte">Choisissez, le message s’écrit tout seul. Il part depuis votre téléphone&nbsp;: rien n’est envoyé sans vous.</p>' +
+        '<p class="chapo monte">Choisissez&nbsp;: le message se remplit, puis part de votre téléphone.</p>' +
         '<fieldset><legend>C’est pour</legend><div class="puces" data-cle="pour"><button type="button" data-v="moi">Moi</button><button type="button" data-v="offrir">Offrir</button><button type="button" data-v="deuil">Un deuil</button><button type="button" data-v="mariage">Un mariage</button><button type="button" data-v="pro">Une entreprise</button></div></fieldset>' +
         '<fieldset><legend>Pour quand</legend><div class="puces" data-cle="quand"><button type="button" data-v="aujourd’hui">Aujourd’hui</button><button type="button" data-v="demain">Demain</button><button type="button" data-v="cette semaine">Cette semaine</button><button type="button" data-v="date">Une date</button></div><input class="dm-date" type="date" id="dmDate" hidden></fieldset>' +
         '<fieldset><legend>Les couleurs</legend><div class="puces" data-cle="couleurs" data-multi="1"><button type="button" data-v="rouge"><i style="background:#e53b42"></i>Rouge</button><button type="button" data-v="rose"><i style="background:#f2669c"></i>Rose</button><button type="button" data-v="blanc"><i style="background:#fff6e8"></i>Blanc</button><button type="button" data-v="jaune"><i style="background:#f9c842"></i>Jaune</button><button type="button" data-v="orange"><i style="background:#f57b4e"></i>Orange</button><button type="button" data-v="violet"><i style="background:#8a64cb"></i>Violet</button><button type="button" data-v="champêtre"><i class="multi"></i>Champêtre</button></div></fieldset>' +
@@ -427,7 +427,7 @@
     '<footer class="pied" id="pied"><div class="pied-l">' +
       '<p class="grand">Votre site peut avoir <em>autant de pages</em> que vous voulez.</p>' +
       '<ul class="pages-liste">' + PAGES.map(function (p) { return '<li><a href="#' + p.id + '">' + e(p.nom) + '</a></li>'; }).join('') + plus.map(function (t) { return '<li class="plus">+ ' + e(t) + '</li>'; }).join('') + '</ul>' +
-      '<p>Une page par saison, une pour les ateliers, une pour les entreprises&nbsp;: c’est vous qui voyez. Rien n’est en ligne, rien n’est figé&nbsp;: textes, photos et couleurs se modifient.</p>' +
+      '<p>Une page par saison, une pour les ateliers, une pour les entreprises&nbsp;: c’est vous qui voyez. Textes, photos et couleurs se modifient.</p>' +
       '<p class="ex-note">En pointillés&nbsp;: ce qui reste à remplir avec vos mots.</p>' +
       '<p class="pied-nom"><b>' + e(nom) + '</b>, fleuriste ' + e(aVille) + (F.cp ? ' (' + e(F.cp) + ')' : '') + (tel ? ' · ' + e(tel) : '') + (F.siret ? ' · SIRET ' + e(F.siret) : '') + '</p>' +
       '<p class="credits">' + (PERSO.length ? 'Les photos de la boutique sont celles de ' + e(nom) + '. ' : '') + 'Photos d’illustration, en attendant les vôtres&nbsp;: Pexels' + (photographes ? ' (' + e(photographes) + ')' : '') + '. Fleurs et papillons dessinés pour le site.</p>' +
@@ -570,6 +570,7 @@
   }
   function ouvrir() {
     var T_MIN = 1000, T_MAX = 2500, T_TR = 950;
+    if (window.matchMedia && matchMedia('(max-width: 700px)').matches) { T_MIN = 600; T_TR = 650; }   /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     jardin.parti = true; jardin.t0 = performance.now() + 1e8;
@@ -993,14 +994,15 @@
     $('.pa-mot b', passage).textContent = p.nom; $('.pa-k', passage).textContent = p.dit || nom;
     passage.classList.add('actif');
     var vh = innerHeight, D = 140;
-    var entree = paVolet.animate([{ transform: 'translate3d(0,' + (vh + D) + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 700, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
-    $$('.fl', paCrete).forEach(function (f, i) { f.animate([{ transform: f.style.transform + ' scale(.2)' }, { transform: f.style.transform + ' scale(1)' }], { duration: 760, delay: (i % 5) * 40, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' }); });
+    var VK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.6 : 1;   /* 10/12 : volet de changement de page plus court au téléphone */
+    var entree = paVolet.animate([{ transform: 'translate3d(0,' + (vh + D) + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 700 * VK, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+    $$('.fl', paCrete).forEach(function (f, i) { f.animate([{ transform: f.style.transform + ' scale(.2)' }, { transform: f.style.transform + ' scale(1)' }], { duration: 760 * VK, delay: (i % 5) * 40 * VK, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' }); });
     entree.onfinish = function () {
       faire();
       setTimeout(function () {
-        var sortieA = paVolet.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,' + (-vh - D - 40) + 'px,0)' }], { duration: 720, easing: 'cubic-bezier(.6,0,.35,1)', fill: 'forwards' });
+        var sortieA = paVolet.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,' + (-vh - D - 40) + 'px,0)' }], { duration: 720 * VK, easing: 'cubic-bezier(.6,0,.35,1)', fill: 'forwards' });
         sortieA.onfinish = function () { passage.classList.remove('actif'); paVolet.getAnimations().forEach(function (a) { a.cancel(); }); enPassage = false; if (lenis) lenis.start(); };
-      }, 300);
+      }, 300 * VK);
     };
   }
   window.addEventListener('hashchange', function () { fermerMenu(); montrer(lirePage(), true); });

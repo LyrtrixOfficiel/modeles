@@ -97,7 +97,7 @@
   var hTxt = '<div class="h-txt"><span class="kick ap">' + e(metier) + (ville ? ' ' + e(aVille) : '') + '</span>' +
     '<h1 class="h-nom ' + clsNom + ' mots">' + T(e(nom)) + '</h1>' +
     '<span class="main h-main ap" style="--d:500ms">pendant l’attente, le jour venu, et après</span>' +
-    '<p class="h-sous ap" style="--d:650ms">Une présence douce et fidèle, de la grossesse aux premières semaines avec bébé' + (ville ? ', chez vous ' + e(aVille) + (communes.length ? ' et alentour' : '') : '') + '.</p>' +
+    '<p class="h-sous ap" style="--d:650ms">Je vous accompagne de la grossesse aux premières semaines avec bébé' + (ville ? ', chez vous ' + e(aVille) + (communes.length ? ' et alentour' : '') : '') + '.</p>' +
     '<div class="actions ap" style="--d:780ms"><a class="bt" href="#ou">Où en êtes-vous ?</a>' + (telLien ? '<a class="lien" href="' + telLien + '">' + (prenom ? 'Appeler ' + e(prenom) : telFr(tel)) + '</a>' : '') + '</div>' + saisonsL + '</div>';
   var hVis;
   if (disp === 'b') hVis = '<div class="h-vis"><div class="h-plein">' + fig(ph('hero'), 'respire', '(max-width: 980px) 100vw, 60vw', { vite: true, jour: true }) +
@@ -160,7 +160,7 @@
 
   /* qui vient chez vous */
   accueil += '<section class="sec p2 qui"><div class="large"><div class="portrait ap"><div class="portrait-c">' + ici('Ici,<br>votre portrait') + '</div><p class="legende">Une vraie photo de vous, dans la lumière du jour : c’est elle qui donne confiance.</p></div>' +
-    '<div><span class="kick ap">Qui vient chez vous</span><h2 class="mots">' + (prenom ? T('Je m’appelle <em>' + e(prenom) + '.</em>') : T('Derrière ce site, <em>une présence.</em>')) + '</h2>' +
+    '<div><span class="kick ap">Qui vient chez vous</span><h2 class="mots">' + (prenom ? T('Je m’appelle <em>' + e(prenom) + '.</em>') : T('Celle qui vient <em>chez vous.</em>')) + '</h2>' +
     (F.description ? '<p class="vos-mots ap">' + e(F.description) + '</p><p class="legende ap" style="margin-top:12px">Vos mots, repris tels quels. On les retravaille ensemble si vous le souhaitez.</p>' :
       '<p class="chapo ap" style="margin-top:28px">' + ici('Ici, votre présentation : votre chemin, pourquoi vous accompagnez, ce qui compte pour vous.') + '</p>') +
     '<ul class="faits ap">' +
@@ -196,7 +196,7 @@
     '<ul class="sujets ap">' + ['Qui sera présent', 'L’ambiance que vous aimeriez', 'Bouger, se poser, respirer', 'Ce qui vous rassure', 'Les premières heures avec bébé', 'Si les choses changent en route', 'Nourrir bébé', 'Le retour à la maison'].map(function (s) { return '<li>' + s + '</li>'; }).join('') +
     '</ul>' + illus(P.projet) + '</div></div></section>';
   grossesse += '<section class="sec apres-g"><div class="large"><div><span class="kick ap">Préparer l’après</span><h2 class="mots">' + T('Qui fera quoi, <em>quand bébé sera là ?</em>') + '</h2>' +
-    '<p class="txt ap" style="margin-top:26px">Les semaines qui suivent la naissance se préparent pendant la grossesse. On fait la liste ensemble, tranquillement, et chacun trouve sa place.</p>' +
+    '<p class="txt ap" style="margin-top:26px">Les semaines qui suivent la naissance se préparent pendant la grossesse. On fait la liste ensemble : qui fait quoi, et quand.</p>' +
     '<ul class="qui-fait ap">' + [['Les repas des premières semaines', 'les voisins ?'], ['Les courses', 'en ligne, peut-être'], ['Les aînés, l’école', 'les grands-parents ?'], ['Les nuits', 'chacun son tour'], ['Les visites', 'on en reparle'], ['Le linge, un matin', 'moi']].map(function (q) {
       return '<li><span>' + q[0] + '</span><b>' + q[1] + '</b></li>';
     }).join('') + '</ul></div>' + fig(P.apres_g, '', '(max-width: 980px) 90vw, 44vw', { para: true }) + '</div></section>';
@@ -241,7 +241,7 @@
     '<p class="chapo ap" style="--d:400ms">Bébé est là. La maison change de rythme, et vous aussi. C’est souvent là qu’on a le plus besoin de bras, et le moins le temps de les demander.</p></div>' +
     '<div><div class="trio">' + trio.map(function (k, n) { return fig(k, '', '(max-width: 980px) 30vw, 15vw', { d: 200 + n * 180 }); }).join('') + '</div>' + illus(trio[0], trio[1]) + '</div></div></section>';
   var MATIN = [['9 h 30', 'J’arrive avec du pain frais. Vous me racontez la nuit.', 'm0'], ['10 h', 'Vous dormez. Je veille sur bébé, tout près.', 'm1'],
-    ['11 h', 'Un thé, une douche, du temps pour parler de vous.', 'm2'], ['12 h 15', 'Le linge est plié, le repas est prêt. Je m’en vais doucement.', 'm3']];
+    ['11 h', 'Un thé, une douche, du temps pour parler de vous.', 'm2'], ['12 h 15', 'Le linge est plié, le repas est prêt, je repars.', 'm3']];
   semaines += '<section class="sec serre" id="retour"><div class="large"><span class="kick ap">Le retour à la maison</span><h2 class="mots">' + T('Une matinée <em>ensemble.</em>') + '</h2>' +
     '<p class="txt ap" style="margin-top:24px">Une visite ressemble souvent à ça. Elle dure environ deux heures et s’adapte à vos semaines.</p>' +
     '<div class="matinee-l">' + MATIN.map(function (m, n) {
@@ -274,7 +274,7 @@
     '<p class="chapo ap" style="--d:400ms">Vous me racontez où vous en êtes, je vous dis comment je travaille, et l’on voit ensemble si l’on s’accorde. Rien ne vous engage.</p>' +
     (F.echange_offert ? '<p class="offert ap" style="--d:600ms"><span class="main">offert</span>Le premier échange est gratuit.</p>' : '') + '</div>' +
     fig(ph('arche_c'), 'arche', '(max-width: 980px) 80vw, 28vw', { d: 300 }) + '</div></section>';
-  contact += '<section class="sec p2 demande" id="demande"><div class="large"><div><span class="kick ap">Votre message</span><h2 class="mots">' + T('Quelques mots, <em>et c’est écrit.</em>') + '</h2>' +
+  contact += '<section class="sec p2 demande" id="demande"><div class="large"><div><span class="kick ap">Votre message</span><h2 class="mots">' + T('Écrivez-moi <em>en quelques mots.</em>') + '</h2>' +
     '<p class="txt ap" style="margin:24px 0 40px">Dites-moi où vous en êtes et ce qui vous aiderait : je vous réponds pour un premier échange.</p>' +
     '<div class="champs">' +
     '<label class="champ ap"><span>Votre prénom</span><input id="d-prenom" autocomplete="given-name" placeholder="Camille"></label>' +
@@ -409,6 +409,8 @@
     observer($('#' + id)); observer($('.pied'));
     mesurer(); setTimeout(mesurer, 500);
   }
+  /* 10/12 nuit, passe de fond : au téléphone les fondus CSS sont déjà deux fois plus courts (fin de ce fichier), les minuteurs suivent */
+  var KP = innerWidth <= 700 ? 0.5 : 1;
   function montrer(id, cible, anime) {
     if (!anime || calme || !pageActive) { activer(id); if (cible) setTimeout(function () { versEl(cible, true); }, 60); return; }
     if (enCours) return;
@@ -424,9 +426,9 @@
       setTimeout(function () {
         feuilleEl.className = 'sort';
         if (lenis) lenis.start();
-        setTimeout(function () { feuilleEl.className = ''; enCours = false; }, 1100);
-      }, 380);
-    }, 1050);
+        setTimeout(function () { feuilleEl.className = ''; enCours = false; }, 1100 * KP);
+      }, 380 * KP);
+    }, 1050 * KP);
   }
   function aller(hash, anime) {
     var id = (hash || '').replace(/^#/, '') || 'accueil';
@@ -639,6 +641,7 @@
   }
   function ouvrir() {
     var T_MIN = 1300, T_MAX = 2500, T_TR = 1250;
+    if (innerWidth <= 700) { T_MIN = 750; T_MAX = 1700; T_TR = 750; } /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? Math.min(1, parseFloat(m[1])) : null;
     if (lenis) lenis.stop();
     var heros = $('#accueil .heros'), h1 = $('.h-nom', heros), hMain = $('.h-main', heros);

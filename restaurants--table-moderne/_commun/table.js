@@ -142,7 +142,7 @@
     [['Céleri, carotte et panais en rubans, vinaigrette noisette', 'assiette-01'], ['Volaille fermière, champignons, jus corsé', 'dessus-01'], ['Brioche roulée, chocolat noir, orange', 'assiette-05']],
     [['Truite crue, crème fumée, poireau', 'dessus-11'], ['Canard, chou-fleur, orange sanguine', 'dessus-05'], ['Meringue, crème vanille, pamplemousse', 'dessus-07']],
     [['Langoustines, épinards, écume de radis', 'dessus-02'], ['Bœuf, carottes fanes, chou-fleur rôti', 'dessus-03'], ['Panna cotta, rhubarbe pochée', 'dessert-04']],
-    [['Coques, petits pois, oignons nouveaux', 'dessus-08'], ['Maquereau, velouté d’asperge, ail des ours', 'dessus-09'], ['Première fraise, rhubarbe, verveine', 'assiette-04']],
+    [['Coques, petits pois, oignons nouveaux', 'dessus-08'], ['Maquereau, velouté d’asperge, ail des ours', 'dessus-09'], ['Première fraise, rhubarbe, verveine', 'dessert-03']],
     [['Fromage frais, fèves, menthe, huile d’olive', 'dessus-04'], ['Bœuf, asperges vertes, jus corsé', 'dessus-03'], ['Fraises rôties, cerises, sorbet', 'dessert-02']],
     [['Thon cru, concombre, sésame noir', 'dessus-10'], ['Bœuf grillé, haricots verts, courgette', 'dessus-03'], ['Fraises, framboises, crème légère', 'dessert-03']],
     [['Tomates anciennes, feta, pain grillé', 'dessus-06'], ['Sardine, velouté de courgette, basilic', 'dessus-09'], ['Sorbet citron, abricot rôti', 'dessert-01']],
@@ -224,7 +224,9 @@
   var PAGES = [['accueil', 'Accueil'], ['menu', 'Le menu'], ['maison', 'La maison'], ['reserver', 'Réserver'], ['venir', 'Venir']];
   var PHRASES = ['La carte change avec le marché.', 'Une carte courte, changée chaque semaine.', 'La saison décide de la carte.'];
   var PHRASE = PHRASES[SEMENCE % PHRASES.length];
-  var DESCR = F.description || 'Une cuisine d’aujourd’hui, construite autour du produit et de la saison : une carte courte, qui bouge avec le marché, et des assiettes nettes où chaque élément a sa raison d’être.';
+  /* 10/12 nuit, passe de fond : « Chez Brasserie du Grand Cadran » devient « À la Brasserie du Grand Cadran » */
+  function chezNom(n) { if (/^(brasserie|auberge|taverne|cantine|maison|bastide) /i.test(n)) return 'À la ' + n; if (/^(bistrot|restaurant|café|comptoir|relais) /i.test(n)) return 'Au ' + n; return 'Chez ' + n.replace(/^(Le|La|Les) /, function (x) { return x.toLowerCase(); }); }
+  var DESCR = F.description || 'Une cuisine d’aujourd’hui, construite autour du produit et de la saison : une carte courte, qui bouge avec le marché, et des assiettes simples, trois ou quatre produits, pas plus.';
   var PRESTA = { terrasse: 'Terrasse', emporter: 'À emporter', groupes: 'Groupes', privatisation: 'Privatisation', 'fait-maison': 'Fait maison' };
   var MOIS_ACT = NOW.mois;
 
@@ -261,7 +263,7 @@
 
   function murPro() {
     if (PRO.length < 3) return '';
-    return '<section class="bloc mur-pro"><div class="bloc-tete"><p class="etiq">En photos</p>' + compo('Chez ' + NOM, 'h2', 'grand') + '</div>' +
+    return '<section class="bloc mur-pro"><div class="bloc-tete"><p class="etiq">En photos</p>' + compo(chezNom(NOM), 'h2', 'grand') + '</div>' +
       '<div class="mur" data-mur>' + PRO.map(function (p, i) { return '<figure data-r="' + (p.l / p.h).toFixed(3) + '" data-rv>' + img(p, 'Photo de ' + NOM + ' ' + (i + 1), '40vw') + '</figure>'; }).join('') + '</div></section>';
   }
 
@@ -296,7 +298,7 @@
     s += '<section class="saison">' + bandes(SAISON_PH[SAISON], 'Des produits de saison', { cls: 'pleine', n: 8, tailles: '100vw' }) +
       '<div class="sa-leg"><p class="etiq">La saison</p>' + compo('La saison décide.', 'h2', 'grand') + '<p data-rv>' + e(SAISON_TXT[SAISON]) + '</p></div></section>';
     s += '<section class="bloc salle">' + bandes(PH.salle, 'La salle', { cls: 'sa-photo', n: 5, tailles: '55vw', leg: legIllu(PH.salle) }) +
-      '<div class="sa-txt"><p class="etiq">La salle</p>' + compo('Une table, et le temps qu’il faut.', 'h2', 'grand') +
+      '<div class="sa-txt"><p class="etiq">La salle</p>' + compo('Une salle où l’on s’entend parler.', 'h2', 'grand') +
       '<p data-rv>Une salle claire, des tables bien espacées, un service attentif sans cérémonie. On vient à deux, entre amis, ou pour un repas d’affaires qui ne traîne pas.</p>' +
       (PREST.length ? '<ul class="presta" data-rv>' + PREST.map(function (p) { return '<li>' + PRESTA[p] + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
       bandes(PH.detail, 'Sur la table', { cls: 'sa-detail', n: 4, tailles: '30vw' }) + '</section>';
@@ -388,7 +390,7 @@
       '<ul class="presta" data-rv>' + (PREST.length ? PREST.map(function (p) { return '<li>' + PRESTA[p] + '</li>'; }).join('') : '<li class="vide">Terrasse ?</li><li class="vide">Groupes ?</li><li class="vide">Privatisation ?</li>') + '</ul></div></section>';
     var mur = PRO.length >= 3 ? [] : (F.mur || []).map(function (k) { return { k: k, r: F.dim && F.dim[k] ? F.dim[k][0] / F.dim[k][1] : 1.5 }; });
     if (mur.length) {
-      s += '<section class="bloc mur-maison"><div class="bloc-tete"><p class="etiq">En images</p>' + compo(PRO.length ? 'Chez ' + NOM : 'Quelques assiettes.', 'h2', 'grand') + '</div>' +
+      s += '<section class="bloc mur-maison"><div class="bloc-tete"><p class="etiq">En images</p>' + compo(PRO.length ? chezNom(NOM) : 'Quelques assiettes.', 'h2', 'grand') + '</div>' +
         '<div class="mur" data-mur>' + mur.map(function (x, i) { return '<figure data-r="' + x.r.toFixed(3) + '" data-rv>' + img(x.k, 'Photo ' + (i + 1), '35vw') + '</figure>'; }).join('') + '</div>' +
         (PRO.length ? '' : '<p class="note">Photos d’illustration, à remplacer par les vôtres.</p>') + '</section>';
     }
@@ -716,10 +718,11 @@
     /* 10/12 : le rideau compose le nom de la maison, plus le mot de l'onglet qu'on vient de toucher (il se répétait) */
     recomposer($('.ri-mot', rideau), NOM);
     rideau.classList.remove('ouvre'); rideau.classList.add('ferme');
+    var KR = innerWidth <= 700 ? 0.5 : 1; /* 10/12 nuit, passe de fond : au téléphone les minuteurs suivent le CSS déjà deux fois plus court (fin de ce fichier) */
     setTimeout(function () {
       montrer(nom);
-      setTimeout(function () { rideau.classList.remove('ferme'); rideau.classList.add('ouvre'); enCours = false; setTimeout(function () { rideau.classList.remove('ouvre'); }, 900); }, 260);
-    }, 620);
+      setTimeout(function () { rideau.classList.remove('ferme'); rideau.classList.add('ouvre'); enCours = false; setTimeout(function () { rideau.classList.remove('ouvre'); }, 900 * KR); }, 260 * KR);
+    }, 620 * KR);
   }
   D.addEventListener('click', function (ev) {
     var c = ev.target.closest('.cours'), mb = ev.target.closest('.mois-bt');
@@ -819,7 +822,7 @@
       if (lenis) lenis.start();
       ajuster();
     }
-    ouvrir({ attendre: [D.fonts && D.fonts.ready, im && im.decode ? im.decode() : null], duree: 1000, tr: 1250, rendu: rendu, fin: fin });
+    ouvrir({ attendre: [D.fonts && D.fonts.ready, im && im.decode ? im.decode() : null], duree: 1000, tr: innerWidth <= 700 ? 800 : 1250, rendu: rendu, fin: fin }); /* 10/12 nuit, passe de fond : transition plus courte au téléphone */
   }
   // le chargement : p (0 à 1) avance avec ce qu'on attend (au moins 0,9 s, au plus 2 s), puis q (0 à 1) joue la transition
   function ouvrir(o) {

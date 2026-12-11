@@ -154,7 +154,7 @@
     var gal = [['g1', 'cadre r-paysage', 'La table, le soir'], ['g2', 'assiette', 'Le plat, nappé au dernier moment'], ['g3', 'cadre r-portrait', 'Le buffet'],
       ['g4', 'cadre r-portrait', 'Les pièces cocktail'], ['g5', 'cadre r-paysage', 'Le dressage'], ['g6', 'assiette', 'Le dessert'], ['g7', 'cadre r-portrait', 'Les verres levés']];
     var galerie = '<section class="bloc service">' + titre('Une réception se regarde *avant de se goûter.*') +
-      '<p class="sous">Les photos arrivent comme un service : une à une, posées sur la table.</p>' +
+      '<p class="sous">Le buffet, le dressage, les bouchées, le service : ce que vos invités verront.</p>' +
       '<div class="galerie" data-service>' + gal.map(function (g, i) { return fig(g[0], g[1] + ' gal' + (i + 1), 'auto', 'Photo de réception'); }).join('') + '</div>' +
       illus(gal.map(function (g) { return g[0]; })) + '</section>';
 
@@ -413,13 +413,14 @@
     enCours = true;
     $('.voile-nom', voile).textContent = nom; // 10/12 : le nom de la maison, plus le mot de l'onglet qu'on vient de lire
     voile.classList.add('passe');
-    var a = voile.animate([{ transform: 'translate3d(104%,0,0) skewX(-7deg)' }, { transform: 'translate3d(0,0,0) skewX(0deg)' }], { duration: 620, easing: 'cubic-bezier(.65,.05,.36,1)', fill: 'forwards' });
+    var kV = innerWidth <= 700 ? 0.55 : 1; /* 10/12 passe de fond : voile plus rapide au téléphone */
+    var a = voile.animate([{ transform: 'translate3d(104%,0,0) skewX(-7deg)' }, { transform: 'translate3d(0,0,0) skewX(0deg)' }], { duration: 620 * kV, easing: 'cubic-bezier(.65,.05,.36,1)', fill: 'forwards' });
     a.onfinish = function () {
       montrer(id, ancre);
       setTimeout(function () {
-        var b = voile.animate([{ transform: 'translate3d(0,0,0) skewX(0deg)' }, { transform: 'translate3d(-104%,0,0) skewX(7deg)' }], { duration: 680, easing: 'cubic-bezier(.65,.05,.36,1)', fill: 'forwards' });
+        var b = voile.animate([{ transform: 'translate3d(0,0,0) skewX(0deg)' }, { transform: 'translate3d(-104%,0,0) skewX(7deg)' }], { duration: 680 * kV, easing: 'cubic-bezier(.65,.05,.36,1)', fill: 'forwards' });
         b.onfinish = function () { voile.classList.remove('passe'); a.cancel(); b.cancel(); enCours = false; };
-      }, 220);
+      }, 220 * kV);
     };
   }
   function montrerAncre(ancre) { var c = $('#' + ancre); if (!c) return; var y = c.getBoundingClientRect().top + scrollY - 90; if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo(0, y); }
@@ -575,6 +576,7 @@
     cible.classList.add('ouv-cible');
     var epi = epingle(cible.closest('.hero-assiettes') || cible, $('.hero-table', hero));
     var TL = 1300, TT = 1100, MAX = 2500;
+    var VT = innerWidth <= 700 ? 1.6 : 1; /* 10/12 passe de fond : au téléphone, la cloche se lève 1,6 fois plus vite (CSS de fin d'ouverture en fin de reception.css) */
     var ov = document.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
     ov.innerHTML = '<div class="ouv-lueur"></div><div class="ouv-assiette"><span class="porcelaine"><img src="' + cImg.getAttribute('src') + '" alt=""></span></div>' +
       '<div class="ouv-table">' + cloche() + '</div><i class="ouv-filet"></i>';
@@ -636,7 +638,8 @@
       if (fin || fige) return;
       var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
       // la cloche reste posée tant que la photo et les polices ne sont pas prêtes (2,5 s au plus)
-      if (!pret && now - debut < MAX - TT && t + dt > TL * .76) t = TL * .76; else t += dt;
+      dt *= VT;
+      if (!pret && (now - debut) * VT < MAX - TT && t + dt > TL * .76) t = TL * .76; else t += dt;
       if (t >= TL) ouvrir();
       if (t >= TL + TT) { finir(); return; }
       dessine(t);

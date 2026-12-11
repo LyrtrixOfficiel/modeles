@@ -701,3 +701,9 @@ h1,h2,h3{margin:0;font-weight:inherit}
 .etq li span{transition-duration:.2s,.25s;transition-delay:.08s,.08s}
 }
 @media (max-width:700px){.ap{transition-delay:calc(var(--d,0)*55ms)}}
+/* 10/12 nuit, passe de fond : au téléphone, le rideau du changement de page au rythme du JS (0,55 fois la durée) */
+@media (max-width:700px){
+.rideau.descend{transition-duration:.28s}
+.rideau.pose{animation-duration:.18s}
+.rideau.remonte{transition-duration:.38s}
+}

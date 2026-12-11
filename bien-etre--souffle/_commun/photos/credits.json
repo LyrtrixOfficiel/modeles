@@ -139,16 +139,6 @@
 "h": 1200,
 "pexels_id": 36346266
 },
-"galets-07": {
-"photographe": "Milada Vigerova",
-"page": "https://www.pexels.com/photo/photo-of-stacked-pebbles-13032613/",
-"alt": "Artistic rock stacks on a tranquil Sardínia beach, capturing balance and serenity.",
-"requete": "stacked stones beach",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 13032613
-},
 "feuilles-01": {
 "photographe": "Michael Obstoj",
 "page": "https://www.pexels.com/photo/close-up-of-vibrant-green-leaf-with-intricate-veining-37852697/",
@@ -369,16 +359,6 @@
 "h": 1600,
 "pexels_id": 39042695
 },
-"respire-03": {
-"photographe": "Tony Smith",
-"page": "https://www.pexels.com/photo/woman-sitting-on-rock-3480792/",
-"alt": "A person sitting on a rock enjoying the scenic desert view in Joshua Tree, CA.",
-"requete": "woman breathing relaxing nature from behind",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 3480792
-},
 "respire-04": {
 "photographe": "Alejandro Muñoz",
 "page": "https://www.pexels.com/photo/woman-meditating-in-peaceful-green-landscape-41327125/",
@@ -388,16 +368,6 @@
 "l": 1600,
 "h": 1067,
 "pexels_id": 41327125
-},
-"respire-05": {
-"photographe": "Gülşah Aydoğan",
-"page": "https://www.pexels.com/photo/back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating-20367722/",
-"alt": "A woman in red meditates by a tranquil blue lake, reflecting calm and serenity.",
-"requete": "meditation outdoors back view",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 20367722
 },
 "respire-06": {
 "photographe": "Elona Agug",
@@ -429,16 +399,6 @@
 "h": 1600,
 "pexels_id": 6874199
 },
-"the-02": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/close-up-of-woman-hands-holding-tea-cup-5421506/",
-"alt": "Hands holding a warm cup with spices and orange slices, surrounded by autumn decorations.",
-"requete": "herbal tea cup hands",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 5421506
-},
 "the-03": {
 "photographe": "Yan Krukau",
 "page": "https://www.pexels.com/photo/purple-flowers-on-brown-wooden-table-5480238/",
@@ -459,36 +419,6 @@
 "h": 1600,
 "pexels_id": 10584523
 },
-"the-05": {
-"photographe": "azra melek",
-"page": "https://www.pexels.com/photo/chamomile-tea-in-glass-cup-on-open-book-40425499/",
-"alt": "Top view of chamomile tea in a transparent cup placed on an open book, highlighting relaxation.",
-"requete": "herbal tea dried flowers",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 40425499
-},
-"the-06": {
-"photographe": "hello aesthe",
-"page": "https://www.pexels.com/photo/overhead-view-of-a-coffee-with-crown-daisies-in-a-vintage-cup-23913799/",
-"alt": "Enjoy a tranquil moment with chamomile tea, daisies, and rustic charm in a cozy setting.",
-"requete": "tea cup linen calm",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 23913799
-},
-"the-07": {
-"photographe": "hello aesthe",
-"page": "https://www.pexels.com/photo/overhead-view-of-a-coffee-with-crown-daisies-in-a-vintage-cup-23913784/",
-"alt": "A rustic cup of herbal tea with daisies on a white bedspread for a cozy morning vibe.",
-"requete": "tea cup linen calm",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 23913784
-},
 "energie-01": {
 "photographe": "Sherin",
 "page": "https://www.pexels.com/photo/a-person-holding-a-crystal-11187413/",
@@ -508,26 +438,6 @@
 "l": 1600,
 "h": 1067,
 "pexels_id": 8313217
-},
-"energie-04": {
-"photographe": "Kevin  Malik",
-"page": "https://www.pexels.com/photo/person-holding-mineral-rocks-9032632/",
-"alt": "Woman sitting cross-legged holding various healing crystals on a granite surface.",
-"requete": "hands above body energy healing",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 9032632
-},
-"energie-05": {
-"photographe": "Kevin  Malik",
-"page": "https://www.pexels.com/photo/a-person-holding-a-gemstone-9031622/",
-"alt": "Close-up of hands gently holding a healing gemstone during meditation.",
-"requete": "hands above body energy healing",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 9031622
 },
 "energie-06": {
 "photographe": "Nataliya Vaitkevich",

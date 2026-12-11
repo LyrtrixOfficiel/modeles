@@ -100,11 +100,11 @@
   function tire(l, i) { return l[(GRAINE + (i || 0)) % l.length]; }
   /* où sont les mains sur chaque photo (fractions de l'image) : le halo s'y pose */
   var MAINS = { 'seance-01': [.45, .42], 'seance-02': [.46, .46], 'seance-03': [.33, .6], 'seance-04': [.62, .54], 'seance-05': [.45, .5],
-    'seance-09': [.55, .4], 'seance-12': [.62, .38], 'seance-13': [.52, .66] };
-  var POS = { 'seance-01': [.5, .45], 'seance-02': [.5, .45], 'seance-03': [.4, .55], 'seance-04': [.5, .5], 'seance-05': [.5, .5], 'seance-09': [.5, .4], 'seance-12': [.5, .4], 'seance-13': [.5, .6] };
+    'seance-09': [.55, .4], 'seance-12': [.62, .38], 'seance-13': [.52, .66], 'seance-14': [.68, .6], 'seance-15': [.52, .42] };
+  var POS = { 'seance-01': [.5, .45], 'seance-02': [.5, .45], 'seance-03': [.4, .55], 'seance-04': [.5, .5], 'seance-05': [.5, .5], 'seance-09': [.5, .4], 'seance-12': [.5, .4], 'seance-13': [.5, .6], 'seance-14': [.55, .7], 'seance-15': [.6, .5] };
   function cle(k) { return String(k || '').replace(/^.*\//, '').replace(/\.(webp|jpe?g|png)$/i, ''); }
   function pos(k) { var p = POS[cle(k)] || [.5, .5]; return (p[0] * 100) + '% ' + (p[1] * 100) + '%'; }
-  var HEROS = PAROLE ? (DISPO === 'c' ? ['seance-09', 'seance-09'] : ['seance-09', 'seance-09']) : (DISPO === 'c' ? ['seance-05', 'seance-02', 'seance-12', 'seance-05'] : ['seance-04', 'seance-03', 'seance-01', 'seance-04']);
+  var HEROS = PAROLE ? (DISPO === 'c' ? ['seance-09', 'seance-09'] : ['seance-09', 'seance-09']) : (DISPO === 'c' ? ['seance-14', 'seance-12', 'seance-14', 'seance-12'] : ['seance-15', 'seance-14', 'seance-15', 'seance-14'])   /* 10/12 passe de fond : plus la séance aux guirlandes (seance-01 à 05) */;
   var heroPerso = sienne();
   var HERO = heroPerso || tire(HEROS, 0);
   function halo(k) { var m = MAINS[cle(k)]; return m ? '<span class="halo" data-hx="' + m[0] + '" data-hy="' + m[1] + '" aria-hidden="true"><i></i></span>' : ''; }
@@ -113,6 +113,8 @@
   }
 
   /* ---------------- les pages ---------------- */
+  /* 10/12 nuit, passe de fond : au téléphone, l'éclat de changement de page et l'ouverture durent 0,6 fois moins */
+  var TK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.6 : 1;
   var PAGES = [
     { id: 'accueil', nom: 'Accueil' },
     { id: 'seance', nom: 'La séance' },
@@ -134,7 +136,7 @@
   function allume(t) { return String(t).split(/\s+/).map(function (m) { return '<span class="mot">' + fr(e(m)) + '</span>'; }).join(' '); }
   var lent = '<section class="bloc lent" id="lent"><div class="l"><p class="kick ap">' + e(PR.court) + ', en vrai</p><p class="lent-t" id="lentT">' + allume(PR.lent) + '</p></div></section>';
 
-  var TEMPS_PH = PAROLE ? ['praticien-06', 'seance-09', 'visage-02', 'chezsoi-01'] : ['seance-11', 'allonge-04', 'seance-05', 'chezsoi-01'];
+  var TEMPS_PH = PAROLE ? ['praticien-06', 'seance-09', 'visage-02', 'chezsoi-01'] : ['seance-11', 'allonge-04', 'seance-14', 'chezsoi-01'];
   if (PK === 'reflexologie') TEMPS_PH[2] = 'seance-13';
   var temps = '<section class="temps" id="temps"><div class="tp-coll"><div class="tp-tete l"><p class="kick">Une séance</p><p class="gros">En quatre <em>temps.</em></p></div>' +
     '<div class="tp-rail" id="rail">' + PR.temps.map(function (t, i) {
@@ -188,7 +190,7 @@
       (!smsNum && !mail ? '<button type="button" class="bt plein" data-envoi="copie">Copier le message</button>' : '') + (tel ? '<a class="bt" href="' + telLien + '">Appeler</a>' : '') + '</div>' +
       '<p class="envoi-n">' + fr('Le message s’ouvre sur votre téléphone : vous le relisez, vous l’envoyez.') + '</p>';
   };
-  C['rendez-vous'] = teteP('Écrire à ' + e(qui), 'Un premier <em>message.</em>', fr('Touchez ce qui vous ressemble : il s’écrit tout seul.')) +
+  C['rendez-vous'] = teteP('Écrire à ' + e(qui), 'Un premier <em>message.</em>', fr('Touchez ce qui vous correspond, le message se remplit.')) +
     '<section class="bloc rdv"><div class="l r-g"><div class="r-choix">' +
     groupe('gAmene', 'Ce qui vous amène', T.amene.map(function (a) { return [a[0], a[1]]; }), true) +
     groupe('gOu', 'Où', MODES.map(function (m) { return [m, m === 'distance' && PK === 'eft' ? 'En visio' : T.modes[m].t]; })) +
@@ -392,12 +394,12 @@
     var R = Math.hypot(Math.max(clicX, 1 - clicX) * vw, Math.max(clicY, 1 - clicY) * vh) * 1.15;
     eclat.style.setProperty('--x', (clicX * 100) + '%'); eclat.style.setProperty('--y', (clicY * 100) + '%');
     eclat.style.opacity = 1; eclat.classList.add('on');
-    tween(900, function (t) { var k = t * t * (3 - 2 * t); eclat.style.setProperty('--r', (k * R) + 'px'); }, function () {
+    tween(900 * TK, function (t) { var k = t * t * (3 - 2 * t); eclat.style.setProperty('--r', (k * R) + 'px'); }, function () {
       montrer(id);
       setTimeout(function () {
-        tween(900, function (t) { eclat.style.opacity = (1 - t * t * (3 - 2 * t)).toFixed(3); }, function () { eclat.classList.remove('on'); eclat.style.setProperty('--r', '0px'); enPassage = false; if (lenis) lenis.start();
+        tween(900 * TK, function (t) { eclat.style.opacity = (1 - t * t * (3 - 2 * t)).toFixed(3); }, function () { eclat.classList.remove('on'); eclat.style.setProperty('--r', '0px'); enPassage = false; if (lenis) lenis.start();
           if (attente && attente !== active) { var a = attente; attente = null; aller(a); } else attente = null; });
-      }, 120);
+      }, 120 * TK);
     });
   }
   document.addEventListener('pointerdown', function (ev) { clicX = ev.clientX / vw; clicY = ev.clientY / vh; }, true);
@@ -475,10 +477,10 @@
       ajusterNom(); placerHalos($('#hero'));
       var R = Math.hypot(vw, vh) * .75;
       voile.classList.add('part');
-      tween(1700, function (t) { var k = 1 - Math.pow(1 - t, 3); voile.style.setProperty('--r', (k * R) + 'px'); if (t > .25) H.classList.add('ouvert'); }, function () { voile.classList.add('fini'); H.classList.remove('ouverture'); if (lenis) lenis.start(); });
+      tween(1700 * TK, function (t) { var k = 1 - Math.pow(1 - t, 3); voile.style.setProperty('--r', (k * R) + 'px'); if (t > .25) H.classList.add('ouvert'); }, function () { voile.classList.add('fini'); H.classList.remove('ouverture'); if (lenis) lenis.start(); });
     }
     if (lenis) lenis.stop();
-    Promise.all(attendre).then(function () { setTimeout(go, Math.max(300, 900 - (performance.now() - t0))); });
+    Promise.all(attendre).then(function () { setTimeout(go, Math.max(300, 900 * TK - (performance.now() - t0))); });
     setTimeout(go, 2600);
   }
 

@@ -3,10 +3,10 @@
 window.YOGA_TEXTES = {
   styles: {
     hatha: { nom: 'Hatha', anim: 'tenir', niveau: 'Tous niveaux, idéal pour commencer',
-      texte: 'Le yoga des postures tenues et posées sur le souffle. On entre dans une posture, on y reste quelques respirations, on en ressort doucement.',
+      texte: 'Le yoga des postures tenues et posées sur le souffle. On entre dans une posture, on y reste quelques respirations, puis on en ressort.',
       pour: 'Pour découvrir le yoga, retrouver de la mobilité et apprendre à respirer.' },
     vinyasa: { nom: 'Vinyasa', anim: 'vague', niveau: 'Dès que l’on connaît les bases',
-      texte: 'Les postures s’enchaînent au rythme de la respiration, sans pause, comme une danse lente. Le corps chauffe et la tête se vide.',
+      texte: 'Les postures s’enchaînent au rythme de la respiration, sans pause, comme une danse lente. Le corps chauffe vite.',
       pour: 'Pour bouger, se renforcer et se défouler sans brusquer.' },
     yin: { nom: 'Yin', anim: 'lent', niveau: 'Tous niveaux',
       texte: 'Peu de postures, au sol, tenues longtemps (souvent plusieurs minutes), avec des coussins et des briques. On ne pousse pas : on relâche.',
@@ -24,13 +24,13 @@ window.YOGA_TEXTES = {
       texte: 'Des postures en histoires et en jeux, un peu de respiration, un moment de calme à la fin. On bouge, on se concentre, on apprend à se poser.',
       pour: 'Pour les enfants qui ont besoin de bouger, et de se poser.' },
     nidra: { nom: 'Nidra', anim: 'leger', niveau: 'Tous niveaux, aucune posture',
-      texte: 'Allongé, immobile, guidé par la voix : une relaxation profonde, entre la veille et le sommeil. Il n’y a rien à réussir, seulement à se laisser faire.',
+      texte: 'Allongé, immobile, guidé par la voix : une relaxation profonde, entre la veille et le sommeil. Il suffit d’écouter et de suivre.',
       pour: 'Pour ceux qui dorment mal ou n’arrivent pas à décrocher.' }
   },
   lieux: {
     salle: { nom: 'En salle', mot: 'Salle', texte: 'Des cours collectifs en petit groupe, chaque semaine, à heure fixe.' },
     'plein-air': { nom: 'En plein air', mot: 'Dehors', texte: 'Aux beaux jours, le tapis dans l’herbe : un parc, un jardin, le bord de l’eau.' },
-    domicile: { nom: 'Chez vous', mot: 'Chez vous', texte: 'Un cours particulier à la maison, à votre rythme, pour vous seul ou entre proches.' },
+    domicile: { nom: 'Chez vous', mot: 'Chez vous', texte: 'Un cours particulier à la maison, pour vous seul ou entre proches.' },
     entreprise: { nom: 'En entreprise', mot: 'Au bureau', texte: 'Une pause yoga pour une équipe, dans une salle de réunion, sans tenue spéciale.' },
     'en-ligne': { nom: 'En ligne', mot: 'En ligne', texte: 'Le cours en direct depuis votre salon : un tapis, un écran, et c’est parti.' }
   },

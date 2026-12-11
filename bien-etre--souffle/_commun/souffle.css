@@ -597,6 +597,11 @@ html.js .ou-communes li.vu { opacity: 1; transform: none; }
   .zb[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
   .de-message { position: static; }
   .suite { grid-template-columns: auto 1fr; gap: 5vw; }
+  /* 10/12 : « La sophrologie » sortait de l’écran à 375 px */
+  .su-txt { min-width: 0; }
+  /* 10/12 : une forme décorative élargissait la page de 17 px (La réflexologie, Le massage) */
+  .page { overflow-x: clip; }
+  .su-txt b { font-size: clamp(30px, 9vw, 54px); overflow-wrap: break-word; hyphens: auto; }
   .su-fleche { display: none; }
   .su-forme { width: 26vw; }
   .tp { padding-top: 6vh; }

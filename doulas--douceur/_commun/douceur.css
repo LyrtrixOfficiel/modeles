@@ -600,3 +600,5 @@ fieldset.champ legend{margin-bottom:10px}
 
 /* 10/12 : frise au téléphone, un peu plus d air pour les saisons courtes (« La naissance » touchait le filet) */
 @media (max-width:700px){.frise-l{grid-template-columns:4.2fr 2fr 1.7fr 2.6fr}}
+/* 10/12 nuit, passe de fond : au téléphone, la frise des saisons (Votre saison) respire mieux : texte plus petit, marges réduites */
+@media (max-width:520px){.frise-l span{font-size:11.5px;padding:10px 4px 0 7px;hyphens:auto}}

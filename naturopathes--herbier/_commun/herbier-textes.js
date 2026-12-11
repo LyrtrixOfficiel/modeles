@@ -66,7 +66,7 @@ window.HERBIER_TEXTES = {
     ['Le sommeil', 'Des heures régulières, la lumière le matin.'],
     ['Le mouvement', 'Un peu chaque jour plutôt que beaucoup parfois.'],
     ['Le souffle', 'Quelques respirations lentes pour redescendre.'],
-    ['Les plantes', 'Choisies avec prudence, jamais au hasard.']
+    ['Les plantes', 'Choisies en rendez-vous, selon votre santé.']
   ],
 
   /* les plantes et leurs usages de tradition (jamais une promesse) */

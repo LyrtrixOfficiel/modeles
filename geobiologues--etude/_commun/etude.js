@@ -333,7 +333,7 @@
     var intro = GEO && FS ? 'La géobiologie regarde le lieu lui-même : son sol, l’eau qui passe dessous, ses matériaux, ce qui l’entoure. Le feng shui, art traditionnel venu de Chine, regarde la façon dont il est orienté, traversé et habité : l’entrée, la circulation, la place des meubles, la lumière.'
       : GEO ? 'La géobiologie est une pratique traditionnelle qui s’intéresse au lieu lui-même : son sol, l’eau qui passe dessous, son orientation, ses matériaux, ce qui l’entoure.'
         : 'Le feng shui est un art traditionnel venu de Chine. Il regarde la façon dont un lieu est orienté, traversé et habité : l’entrée, la circulation, la place des meubles, la lumière.';
-    var s2 = '<section class="bloc ce-que"><p class="rubrique"><span>§ 1</span> Ce que c’est</p>' + titre('Un regard posé sur un lieu, pièce par pièce.', 'grand') +
+    var s2 = '<section class="bloc ce-que"><p class="rubrique"><span>§ 1</span> Ce que c’est</p>' + titre('Une visite chez vous, pièce par pièce.', 'grand') +
       '<div class="colonnes"><p class="lettrine">' + intro + '</p><p>Je viens chez vous, je regarde, je note. Puis je vous laisse un compte rendu écrit, avec le plan annoté et des conseils d’aménagement simples, du plus facile au plus engageant. Vous restez libre de les suivre.</p>' +
       '<p class="exergue">« On se sent bien dans une pièce, ou pas. L’étude cherche à comprendre pourquoi. »</p></div></section>';
     var ordre = PROJETS.slice();
@@ -344,7 +344,7 @@
         return '<li class="rev"><a href="#projet" data-projet="' + p[0] + '"><span class="no">' + ['I', 'II', 'III', 'IV', 'V'][j] + '</span><span class="mot">' + p[1] + '</span><span class="txt">' + p[3] + '<span class="go">Préparer ma demande ' + FL + '</span></span>' +
           '<span class="vignette">' + photo(p[4], p[1], '(max-width: 900px) 90vw, 26vw') + '</span></a></li>';
       }).join('') + '</ol></section>';
-    var s4 = '<section class="bloc pleine">' + fig('fig', 'La lumière d’un après-midi : ce qu’une étude apprend à voir.', 'fig-pleine para', '100vw') + '</section>';
+    var s4 = '<section class="bloc pleine">' + fig('fig', 'La lumière d’un après-midi, notée pièce par pièce.', 'fig-pleine para', '100vw') + '</section>';
     var galerie;
     if (vos.length) {
       galerie = '<section class="bloc galerie"><p class="rubrique"><span>§ 3</span> En images</p>' + titre('Des lieux que j’ai regardés.', 'grand') + '<div class="mosaique m' + Math.min(vos.length, 6) + '">' +
@@ -422,7 +422,7 @@
     var rel = [
       ['Orientation', 'Où se lève et se couche le soleil, été comme hiver.', 'Pour savoir quelles pièces auront la lumière, et à quelle heure.'],
       ['Pente', 'Le relief, le sens de l’écoulement, la nature du sol.', 'Pour savoir où l’eau de pluie va, et où poser la maison.'],
-      ['Eau', 'Ruisseaux, sources, zones humides, puits.', GEO ? 'La géobiologie y attache une attention particulière, depuis toujours.' : 'Le feng shui la regarde comme un élément du paysage.'],
+      ['Eau', 'Ruisseaux, sources, zones humides, puits.', GEO ? 'En géobiologie, c’est l’un des premiers points regardés.' : 'Le feng shui la regarde comme un élément du paysage.'],
       ['Alentours', 'Voisins, route, lignes électriques, ce qui se voit et s’entend.', 'Ce qu’on ne voit pas toujours le jour de la visite.'],
       ['Végétation', 'Les arbres en place, les haies, l’ombre qu’ils donnent.', 'Pour les garder, et s’en servir.'],
       ['Accès', 'Le chemin, l’arrivée, la première vue sur la maison.', 'Parce qu’on arrive chez soi tous les jours.']
@@ -432,7 +432,7 @@
       rel.map(function (r, j) { return '<tr class="rev"><th><span class="fn">T.' + (j + 1) + '</span> ' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</tbody></table></section>';
     var trio = '<section class="bloc trio">' + fig('t-pente', 'La pente, lue avant de construire.', '', '(max-width: 900px) 90vw, 30vw') + fig('t-eau', 'L’eau qui passe, en surface ou non.', 'decale', '(max-width: 900px) 90vw, 30vw') + fig('t-arbres', 'Les arbres déjà là.', '', '(max-width: 900px) 90vw, 30vw') + '</section>';
     var avant = '<section class="bloc avant">' + fig('t-une', 'Le terrain vu d’en haut : tout commence là.', 'fig-haute', '(max-width: 900px) 90vw, 44vw') + '<div><p class="rubrique"><span>§</span> Avant de construire</p>' + titre('Le meilleur moment, c’est avant le plan.', 'grand') +
-      '<p class="rev">Une étude de terrain se fait idéalement avant de dessiner la maison : on regarde ensemble où la poser, comment l’orienter, ce qu’il faut garder. Le compte rendu se lit ensuite plan en main, avec votre architecte ou votre constructeur.</p>' +
+      '<p class="rev">Le mieux est de venir avant le dessin de la maison : on regarde ensemble où la poser, comment l’orienter, ce qu’il faut garder. Vous lisez ensuite le compte rendu avec votre architecte ou votre constructeur.</p>' +
       '<p>' + lienProjet('construction', 'Préparer une étude de terrain', 'bt plein') + '</p></div></section>';
     return o + masse + tableau + trio + avant;
   }
@@ -615,13 +615,14 @@
     $('.c-num', calqueEl).textContent = p[2];
     $('.c-titre', calqueEl).textContent = p[1];
     calqueEl.classList.remove('retire'); calqueEl.classList.add('pose');
+    var CK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.6 : 1;   /* 10/12 nuit, passe de fond : calque plus court au téléphone (CSS assorties) */
     setTimeout(function () {
       montrer(d.page); enHaut();
       setTimeout(function () {
         calqueEl.classList.add('retire');
-        setTimeout(function () { calqueEl.classList.remove('pose', 'retire'); enCours = false; if (d.cible) allerA(d.cible); }, 700);
-      }, 260);
-    }, 620);
+        setTimeout(function () { calqueEl.classList.remove('pose', 'retire'); enCours = false; if (d.cible) allerA(d.cible); }, 700 * CK);
+      }, 260 * CK);
+    }, 620 * CK);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href^="#"]');
@@ -807,6 +808,7 @@
   }
   function ouvrir() {
     var T_MIN = 1400, T_MAX = 2500, T_TR = 1200;
+    if (window.matchMedia && matchMedia('(max-width: 700px)').matches) { T_MIN = 850; T_TR = 750; }   /* 10/12 nuit : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? Math.min(1, parseFloat(m[1])) : null;
     if (lenis) lenis.stop();
     var une = $('.page.active .une'), geant = $('.geant', une), nomR = $('.nom-revue', une);

@@ -52,11 +52,11 @@
       l: ['Coupe enfant', 'Coupe junior'] },
     couleur: { t: 'Couleur', titre: 'Couleur', p: 'Couvrir les cheveux blancs, raviver une teinte, changer franchement : la couleur se choisit à la lumière du jour, sur vos cheveux.',
       l: ['Couleur racines', 'Couleur complète', 'Patine (gloss)'] },
-    balayage: { t: 'Balayage', titre: 'Balayage', p: 'Des reflets peints à main levée, qui éclairent sans démarcation et repoussent en douceur.',
+    balayage: { t: 'Balayage', titre: 'Balayage', p: 'Des reflets peints à main levée, qui éclairent sans démarcation et repoussent sans ligne visible.',
       l: ['Balayage', 'Ombré', 'Patine après éclaircissement'] },
     meches: { t: 'Mèches', titre: 'Mèches', p: 'Des mèches fines ou plus marquées, posées au papier, pour de la lumière là où vous la voulez.',
       l: ['Mèches, cheveux courts', 'Mèches, cheveux longs', 'Quelques mèches autour du visage'] },
-    lissage: { t: 'Lissage', titre: 'Lissage et soin', p: 'Des cheveux disciplinés pour plusieurs semaines, et un soin qui nourrit la fibre en profondeur.',
+    lissage: { t: 'Lissage', titre: 'Lissage et soin', p: 'Des cheveux lisses pendant plusieurs semaines, et un soin pour les cheveux secs ou abîmés.',
       l: ['Lissage', 'Soin profond', 'Brushing lissé'] },
     chignon: { t: 'Chignon', titre: 'Chignon et mariage', p: 'Le chignon de la mariée, celui des invitées, une attache pour un soir : essayé avant, tenu toute la journée.',
       l: ['Chignon ou attache', 'Coiffure de mariée, avec essai', 'Coiffure d’invitée'] },
@@ -202,7 +202,7 @@
     mecheSection + sommaire + pratique + rdvTeaser;
 
   /* ---------------- la carte ---------------- */
-  var CARTE = '<section class="p-tete dom"><div class="pt-g">' + lab('N° ' + num('carte') + ', les prestations') + titre('Sur mesure', 'geant', 1) +
+  var CARTE = '<section class="p-tete dom"><div class="pt-g">' + lab('N° ' + num('carte') + ', les prestations') + titre('Prestations et tarifs', 'geant', 1) +
     '<p class="pt-intro rv">' + (domicile ? 'Tout ce que je fais chez vous.' : 'Tout ce que le salon propose.') + ' Les tarifs dépendent de la longueur et de l’épaisseur des cheveux : ils s’afficheront ici, ligne par ligne.</p></div>' +
     '<nav class="ct-nav rv" aria-label="Les rubriques">' + presta.map(function (k) { return '<a href="#carte" data-cible="c-' + k + '">' + P[k].t + '</a>'; }).join('') + '</nav></section>' +
     '<section class="ct dom"><div class="ct-g"><div class="ct-l">' + presta.map(function (k, i) {
@@ -269,7 +269,7 @@
       '<div class="dm-txt">' + titre('J’apporte <em>tout le salon.</em>') + '<ul class="dm-l">' +
       ['Ciseaux, peignes et tondeuse', 'Sèche-cheveux et brosses', 'Cape, serviettes et protection pour le sol', 'Les couleurs et les soins'].map(function (t) { return '<li class="rv">' + t + '</li>'; }).join('') + '</ul></div></div></section>' +
       '<section class="dm dom dm-2"><div class="dm-g">' +
-      '<div class="dm-txt">' + titre('Il me faut <em>presque rien.</em>') + '<ul class="dm-l">' +
+      '<div class="dm-txt">' + titre('Il ne me faut <em>presque rien.</em>') + '<ul class="dm-l">' +
       ['Une chaise, près d’une fenêtre si possible', 'Une prise électrique', 'Un point d’eau pas trop loin, pour une couleur'].map(function (t) { return '<li class="rv">' + t + '</li>'; }).join('') + '</ul>' +
       '<p class="rv">Pour vous seule, pour toute la famille le même jour, pour une personne âgée ou alitée, pour une mariée et ses invitées.</p></div>' + photo('dom2', 'dm-ph', '(max-width: 760px) 100vw, 44vw', '', 'd') + '</div></section>' +
       '<section class="hor inv"><div class="hor-g">' + titre('Mes jours <em>de passage.</em>') + horairesBloc + '</div></section>' + gal + instaBloc
@@ -278,7 +278,7 @@
       '<div class="bts rv">' + (adresse ? '<a class="bt ligne" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(adresse + ' ' + ville) + '" target="_blank" rel="noopener">Ouvrir l’itinéraire</a>' : '') + telLien + '</div></div>' +
       photo('sal1', 'sl-ph', '(max-width: 760px) 100vw, 50vw', '', 'd', false) + '</div></section>' +
       '<section class="hor inv"><div class="hor-g">' + titre('Les horaires <em>du salon.</em>') + horairesBloc + '</div></section>' +
-      '<section class="amb dom"><div class="amb-g">' + titre('Un fauteuil, un miroir, <em>et le temps qu’il faut.</em>') +
+      '<section class="amb dom"><div class="amb-g">' + titre('À quoi ressemble <em>le salon.</em>') +
       photo('sal2', 'amb-1', '(max-width: 760px) 100vw, 40vw', '', 'b') + photo('sal3', 'amb-2', '(max-width: 760px) 100vw, 26vw', '', 'h') + photo('sal4', 'amb-3', '(max-width: 760px) 100vw, 26vw', '', 'g') +
       '<p class="amb-p rv">' + ici('Ici, l’ambiance du salon') + ' : la musique, le café, le bac où l’on ferme les yeux. Quelques mots à vous, et vos propres photos.</p></div></section>' + gal + instaBloc;
 
@@ -291,7 +291,7 @@
     if (dt.getDay() === 0 && !domicile) continue;
     jours.push(dt);
   }
-  var RDV = '<section class="rv-tete dom"><div class="pt-g">' + lab('N° ' + num('rendez-vous') + ', votre demande') + titre('Votre heure', 'geant', 1) +
+  var RDV = '<section class="rv-tete dom"><div class="pt-g">' + lab('N° ' + num('rendez-vous') + ', votre demande') + titre(domicile ? 'Demander un passage' : 'Demander un créneau', 'geant', 1) +
     '<p class="pt-intro rv">Quatre choix, et le message part de votre téléphone. ' + (domicile ? 'Je vous réponds' : 'Le salon vous répond') + ' pour fixer l’heure exacte.</p></div></section>' +
     '<section class="rdv inv"><div class="rdv-g"><form class="rdv-f" id="rdv" novalidate onsubmit="return false">' +
     '<fieldset class="q"><legend>La prestation <small>une ou plusieurs</small></legend><div class="puces">' + presta.map(function (k) { return '<button type="button" class="pu" data-presta="' + k + '" aria-pressed="false">' + P[k].titre + '</button>'; }).join('') + '</div></fieldset>' +
@@ -527,12 +527,13 @@
     enCours = true;
     var p = PAGES[ids.indexOf(id)];
     /* 10/12 : le volet porte le nom du salon (plus le mot de l'onglet qu'on vient de cliquer), réduit s'il dépasse */ voletN.textContent = 'N° ' + num(id) + ', ' + p[2].charAt(0).toLowerCase() + p[2].slice(1); voletT.textContent = nom; voletS.textContent = ''; voletT.style.fontSize = ''; var lv = voletT.scrollWidth, dispo = window.innerWidth * 0.88; if (lv > dispo) voletT.style.fontSize = (parseFloat(getComputedStyle(voletT).fontSize) * dispo / lv) + 'px';
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.55 : 1; // 10/12 fond : suit le volet CSS raccourci au téléphone
     volet.classList.remove('sort'); volet.classList.add('entre');
     setTimeout(function () {
       activer(id, cible);
       volet.classList.add('sort');
-      setTimeout(function () { volet.classList.remove('entre', 'sort'); enCours = false; }, 900);
-    }, 820);
+      setTimeout(function () { volet.classList.remove('entre', 'sort'); enCours = false; }, 900 * kp);
+    }, 820 * kp);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-page-lien], a[data-cible]');
@@ -685,7 +686,8 @@
   function lancerOuverture(o) {
     var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
-    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var kt = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.55 : 1; // 10/12 fond : ouverture plus courte au téléphone (les animations CSS y sont déjà divisées par deux)
+    var MIN = 800 * lent * kt, MAX = 2500 * lent * kt, DB = o.duree * lent * kt, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (img) {
       return new Promise(function (ok) {
         function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }

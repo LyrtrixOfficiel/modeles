@@ -535,3 +535,25 @@ html.ouv-b .apercu, html.ouv-b .tete { animation: o-tete .7s cubic-bezier(.22,1,
   .js .ph-rv.vu { transition-duration: .55s, .55s; }
   .ob.gigue img { animation-duration: .4s; }
 }
+
+/* 10/12 passe de fond : au téléphone, le récit d'une séance reste un texte qu'on lit, pas une affiche */
+@media (max-width: 700px) {
+  .recit-t { font-size: 26px; line-height: 1.2; }
+}
+
+/* 10/12 passe de fond : au téléphone, ouverture et changement de page deux fois plus courts (le JS attend d'autant moins) */
+@media (max-width: 700px) {
+  html.ouv-a .couv-ph .forme { animation-duration: .45s, 1.6s; }
+  html.ouv-a .couv-ph .ob { animation-duration: .4s; animation-delay: calc(.12s + var(--k, 0) * .08s); }
+  html.ouv-b .couv-ph .forme { animation-duration: .3s; }
+  html.ouv-b .couv-ph .forme img { animation-duration: .5s; }
+  html.ouv-b .couv-ph .ob { animation-duration: .3s; }
+  html.ouv-a .couv-nom .le, html.ouv-b .couv-nom .le { animation-duration: .4s; animation-delay: calc(.06s + var(--i) * 18ms); }
+  html.ouv-a .couv-kick, html.ouv-b .couv-kick { animation-duration: .35s; }
+  html.ouv-b .couv-txt { animation-duration: .4s; animation-delay: .18s; }
+  html.ouv-b .couv .btns { animation-duration: .4s; animation-delay: .22s; }
+  html.ouv-b .couv-titres li { animation-duration: .4s; animation-delay: calc(.15s + var(--k, 0) * .05s); }
+  html.ouv-b .apercu, html.ouv-b .tete { animation-duration: .4s; animation-delay: .2s; }
+  .tourne.entre .tourne-f, .tourne.sort .tourne-f { transition-duration: .34s; }
+  .tourne.entre .tourne-f .ob { animation-duration: .45s; animation-delay: .1s; }
+}

@@ -204,13 +204,13 @@
   function pageChambres() {
     var intro = moment('ch-intro', 0.38, 'g', panneau('<div class="txt"><p class="kick">' + (CH ? 'Les chambres' : 'Le gîte') + '</p>' +
       '<h2>' + (CH ? 'À la nuit tombée, chaque fenêtre est une chambre.' : 'À la nuit tombée, la maison s’allume pour vous seuls.') + '</h2>' +
-      '<p>' + (CH ? 'Touchez une fenêtre de la maison, ou un nom ci-dessous : la chambre s’allume.' : 'Touchez une fenêtre de la maison, ou une chambre ci-dessous.') + (M.capa ? ' Jusqu’à ' + M.capa + ' personnes.' : '') + '</p>' +
+      '<p>' + (CH ? '<span class="si-3d">Touchez une fenêtre de la maison, ou un nom ci-dessous : la chambre s’allume.</span><span class="si-repli">Touchez un nom ci-dessous pour voir la chambre.</span>' : '<span class="si-3d">Touchez une fenêtre de la maison, ou une chambre ci-dessous.</span><span class="si-repli">Touchez une chambre ci-dessous pour la voir.</span>') + (M.capa ? ' Jusqu’à ' + M.capa + ' personnes.' : '') + '</p>' +
       '<div class="noms">' + LOGS.map(function (n, i) { return '<button type="button" class="nom-ch" data-ch="' + i + '"><i></i>' + e(n) + '</button>'; }).join('') + '</div></div>', 'cote etroit'));
     var ch = LOGS.map(function (n, i) {
       return moment('ch-' + i, 0.4 + i * 0.018, i % 2 ? 'g' : 'd', panneau(
         fig(P_CHAMBRES[i], 'large chambre-ph', n, '', '(max-width: 700px) 100vw, 640px') +
         '<div class="txt"><p class="kick">' + (CH ? 'Chambre ' + (i + 1) + ' sur ' + NBLOG : 'À l’étage') + '</p><h2>' + e(n) + '</h2>' +
-        '<p>' + (CH ? ['Une chambre au calme, le petit-déjeuner compris.', 'Une nuit au calme, et le petit-déjeuner le lendemain matin.', 'Une chambre pour se reposer, le petit-déjeuner compris.'][i % 3] : 'Une chambre au calme, prête pour la nuit.') + '</p>' +
+        '<p>' + (CH ? 'Ici, le lit, la vue et la salle d’eau de la chambre. Petit-déjeuner compris.' : 'Ici, le lit, la vue et la salle d’eau de la chambre.') + '</p>' +
         '<div class="actions"><a class="bt plein" href="#reserver" data-aller="reserver" data-choisir="' + i + '">Demander cette chambre ' + FLECHE + '</a></div></div>', 'cote'), 'm-chambre');
     }).join('');
     var confort = EQ.length ? '<ul class="confort">' + EQ.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>'
@@ -256,7 +256,7 @@
       moment('autour-1', 0.97, 'd', panneau('<div class="txt"><p class="kick">À voir</p><h2>Du plus proche au plus loin</h2>' + liste +
         (villes.length ? '<p class="villes">' + villes.map(function (v) { return '<span><b>' + e(v[0]) + '</b> à ' + v[1] + ' km</span>'; }).join('') + '</p>' : '') + '</div>', 'cote etroit liste')) +
       moment('autour-2', 0.99, 'g', panneau('<div class="duo">' + fig(illus(PH.paysage[1]), '', 'Le paysage', '', '(max-width: 700px) 50vw, 320px') + fig(illus(PH.paysage[2]), '', 'Le paysage', '', '(max-width: 700px) 50vw, 320px') + '</div>' +
-        '<div class="txt"><p class="kick">Les adresses</p><h2>' + (PRENOM ? 'Les adresses de ' + e(PRENOM) : 'Nos adresses') + '</h2><p>Le marché, la boulangerie, une table pour dîner, une balade : demandez conseil à ' + e(HOTE) + ' en arrivant.</p></div>', 'cote'));
+        '<div class="txt"><p class="kick">Les adresses</p><h2>' + (PRENOM ? 'Les adresses ' + (/^[aeiouyéèêâîôûh]/i.test(PRENOM) ? 'd’' : 'de ') + e(PRENOM) : 'Nos adresses') + '</h2><p>Le marché, la boulangerie, une table pour dîner, une balade : demandez conseil à ' + e(HOTE) + ' en arrivant.</p></div>', 'cote'));
   }
 
   /* ---------- Infos pratiques ---------- */
@@ -512,6 +512,7 @@
     if (history.replaceState) history.replaceState(null, '', '#' + id);
     if (CALME) { montrer(id, ancre); return; }
     enCours = true;
+    var kTel = W.innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : changement de page deux fois plus court au téléphone */
     $('.pa-h', PASSAGE).textContent = hm(heureDe(p.h));
     $('.pa-n', PASSAGE).textContent = p.nom;
     PASSAGE.classList.add('on');
@@ -519,9 +520,9 @@
     S.vitesse = 2.0;
     setTimeout(function () {
       montrer(id, ancre);
-      setTimeout(function () { PASSAGE.classList.remove('on'); H.classList.remove('passe'); }, 900);
-      setTimeout(function () { S.vitesse = 2.6; enCours = false; }, 1500);
-    }, 420);
+      setTimeout(function () { PASSAGE.classList.remove('on'); H.classList.remove('passe'); }, 900 * kTel);
+      setTimeout(function () { S.vitesse = 2.6; enCours = false; }, 1500 * kTel);
+    }, 420 * kTel);
   }
   D.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-aller]');
@@ -764,7 +765,7 @@
   // l'ouverture : au moins 0,8 s, le temps que la scène donne sa première image (ou la photo de repli) ; au plus 2,5 s
   var ouvert = false, t0Ouv = performance.now();
   // ?lent=5 : l'ouverture au ralenti (captures image par image seulement)
-  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1; S.lent = LENT;
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || (W.innerWidth <= 700 ? 0.6 : 1); S.lent = LENT; /* 10/12 passe de fond : ouverture plus courte au téléphone */
   if (LENT > 1 && D.getAnimations) (function ralentir() { D.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (D.querySelector('.ouv')) requestAnimationFrame(ralentir); })();
   // le nom tient sur une ligne par mot, même long, même au téléphone
   function ajusterNom() {

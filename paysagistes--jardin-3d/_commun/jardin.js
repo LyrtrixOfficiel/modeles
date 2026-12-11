@@ -163,7 +163,7 @@
   // ce que fait le professionnel, en une phrase (pour l'accueil)
   var RESUME = (function () {
     if (F.libelles && F.libelles.length) { var l = F.libelles.map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }); return cap(l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l[0]); }
-    var mots = { debroussaillage: 'débroussaillage', abattage: 'abattage', dessouchage: 'dessouchage', elagage: 'élagage', haies: 'taille de haies', cloture: 'clôtures', terrasse: 'terrasses', massifs: 'massifs et plantations', tonte: 'tonte et entretien', arrosage: 'arrosage automatique' };
+    var mots = { debroussaillage: 'débroussaillage', abattage: 'abattage', dessouchage: 'dessouchage', elagage: 'élagage', haies: 'taille de haies', cloture: 'clôtures', terrasse: 'terrasses', massifs: 'massifs et plantations', tonte: 'tonte, entretien', arrosage: 'arrosage automatique' };
     var l2 = OFFRES.map(function (k) { return mots[k]; });
     return cap((ELAGUEUR ? '' : JARDINIER ? 'entretien de jardins, ' : 'création et entretien de jardins, ') + l2.slice(0, -1).join(', ') + ' et ' + l2[l2.length - 1]);
   })();
@@ -188,7 +188,7 @@
   var nbEt = OFFRES.length;
   var heros =
     '<section class="heros" data-t="0"><div class="heros-in">' + panneau(
-      '<p class="etiq ap">' + e(metier) + (aVille ? ' ' + e(aVille) : '') + (F.dans ? ', ' + e(F.dans) : '') + '</p>' +
+      '<p class="etiq ap">' + e(metier) + (aVille ? ' ' + e(aVille) : '') + (F.dans ? ', <span style="white-space: nowrap">' + e(F.dans) + '</span>' : '') + '</p>' +
       '<h1 class="nom" id="nom" aria-label="' + e(nom) + '">' + MOTS_NOM.map(function (m, i) { return '<span class="mot" style="--i:' + i + '"><span>' + e(m) + '</span></span>'; }).join(' ') + '</h1>' +
       '<p class="h-dit ap d2">' + e(RESUME) + (ville ? ', ' + e(aVille) + ' et autour.' : '.') + '</p>' +
       '<div class="cta ap d3"><a class="btn" href="#demande">Décrire mon jardin</a>' + BTN_TEL + '</div>' +
@@ -211,7 +211,7 @@
   var fin =
     '<section class="etape fin" data-t="' + (nbEt + 1) + '"><div class="etape-av" aria-hidden="true"></div><div class="etape-in">' + panneau(
       etiq('Et ensuite') + titre('Le jardin, <em>tenu toute l’année</em>') +
-      '<p class="p ap">Un jardin ne se fait pas en un jour, il se garde. Des passages réguliers, calés sur les saisons : on tond, on taille, on ramasse, on surveille, et vous profitez.</p>' +
+      '<p class="p ap">Des passages réguliers, calés sur les saisons : on tond, on taille, on ramasse les feuilles, on surveille les arbres.</p>' +
       '<div class="cta ap"><a class="btn" href="#annee">Voir l’année au jardin</a><a class="btn creux" href="#demande">Décrire mon jardin</a></div>', 'p-fin') + '</div><div class="etape-ap" aria-hidden="true"></div></section>';
   // ce mois-ci au jardin
   var phS = tire(['printemps', 'ete', 'automne', 'hiver'][SAISON_ICI]);
@@ -249,7 +249,7 @@
   /* ---------- l'année ---------- */
   var SAISONS = [
     { s: 0, nom: 'Le printemps', mois: 'mars, avril, mai', t: 'Le jardin se réveille. La première tonte, haute ; les massifs qui se plantent ; l’arrosage remis en route ; le gazon qu’on regarnit là où l’hiver l’a fatigué.', l: [2, 3, 4], ph: 'printemps' },
-    { s: 1, nom: 'L’été', mois: 'juin, juillet, août', t: 'On tond plus haut pour que l’herbe tienne la chaleur, on arrose tôt le matin, on taille les lavandes après la fleur. Le jardin se vit : la terrasse sert tous les soirs.', l: [5, 6, 7], ph: 'ete' },
+    { s: 1, nom: 'L’été', mois: 'juin, juillet, août', t: 'On tond plus haut pour que l’herbe tienne la chaleur, on arrose tôt le matin, on taille les lavandes après la fleur. La terrasse sert tous les soirs.', l: [5, 6, 7], ph: 'ete' },
     { s: 2, nom: 'L’automne', mois: 'septembre, octobre, novembre', t: 'La saison des plantations : arbres, arbustes, vivaces prennent racine avant l’hiver. On ramasse les feuilles, on regarnit la pelouse, on vidange l’arrosage avant le gel.', l: [8, 9, 10], ph: 'automne' },
     { s: 3, nom: 'L’hiver', mois: 'décembre, janvier, février', t: 'Le jardin dort, les arbres se lisent : c’est le moment de l’élagage et des grandes tailles, des abattages et des plantations à racines nues, hors gel.', l: [11, 0, 1], ph: 'hiver' }
   ];
@@ -308,7 +308,7 @@
     '<section class="bloc"><div class="bloc-in">' + panneau(
       '<div class="deroule">' +
       '<div class="dr ap"><h3>La visite</h3><p>On fait le tour du jardin ensemble : ce qui vous plaît, ce qui vous gêne, ce dont vous rêvez. On regarde le sol, la lumière, l’accès.</p></div>' +
-      '<div class="dr ap d1"><h3>Le devis</h3><p>Écrit, détaillé, ligne par ligne : ce qui sera fait, avec quoi, et ce qui sera emporté. Vous prenez le temps de le lire.</p></div>' +
+      '<div class="dr ap d1"><h3>Le devis</h3><p>Écrit, détaillé, ligne par ligne : ce qui sera fait, avec quoi, et ce qui sera emporté. Rien ne commence sans votre accord.</p></div>' +
       '<div class="dr ap d2"><h3>Le chantier</h3><p>Au jour dit, propre et rangé en partant. Les déchets verts emportés ou broyés, comme convenu.</p></div>' +
       '<div class="dr ap d3"><h3>Et après</h3><p>Quelques conseils pour la suite, et si vous le souhaitez, des passages réguliers pour que le jardin reste beau.</p></div>' +
       '</div>', 'large') + '</div></section>' +
@@ -339,7 +339,7 @@
   ];
   var demande =
     '<section class="demande"><div class="bloc-in">' + panneau(
-      etiq('Votre demande') + '<h1 class="titre mots">Décrivez <em>votre jardin</em></h1>' +
+      etiq('Votre demande') + '<h1 class="titre mots">Demander <em>une visite</em></h1>' +
       '<p class="p doux ap">Ce qu’il y a chez vous, ce qu’il faudrait reprendre : le jardin ci-dessus se compose pareil, et votre demande s’écrit toute seule. Elle part de votre téléphone, vous la relisez avant.</p>' +
       '<div class="elems">' + ELEMS.map(function (x) {
         return '<fieldset class="el" data-el="' + x.k + '"><legend>' + x.n + '</legend><div class="segs">' + x.o.map(function (o) { return '<button type="button" class="seg" data-v="' + o[0] + '" aria-pressed="' + (o[0] === x.d) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
@@ -525,6 +525,7 @@
     var O = $('#ouv'), C = O && $('canvas', O), N = $('#nom');
     if (!O || !C || !N) { if (O) O.remove(); H.classList.remove('ouverture'); fini(); if (N) N.classList.add('vu'); return; }
     var X = C.getContext('2d'), T_MIN = 1000, T_MAX = 2500, T_TR = 1900;
+    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) { T_MIN = 650; T_MAX = 1700; T_TR = 1100; } // 10/12 fond : ouverture plus courte au téléphone
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     H.classList.add('ouv-tient');
@@ -706,13 +707,14 @@
     H.classList.add('en-passage');
     $('.passage-t', PASSAGE).textContent = pageDe(id).nom;
     PASSAGE.classList.add('on');
-    var t1 = calme ? 260 : 620, t2 = calme ? 700 : 1900;
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.55 : 1; // 10/12 fond : suit les fondus CSS déjà raccourcis au téléphone
+    var t1 = (calme ? 260 : 620) * kp, t2 = (calme ? 700 : 1900) * kp;
     setTimeout(function () {
       montrer(); enCours = false; auDefilement(); enCours = true;
       if (scene) scene.lent();
       PASSAGE.classList.add('t-on');
     }, t1);
-    setTimeout(function () { PASSAGE.classList.remove('t-on'); }, t2 - 500);
+    setTimeout(function () { PASSAGE.classList.remove('t-on'); }, t2 - 500 * kp);
     setTimeout(function () { PASSAGE.classList.remove('on'); H.classList.remove('en-passage'); enCours = false; auDefilement(); }, t2);
   }
   document.addEventListener('click', function (ev) {

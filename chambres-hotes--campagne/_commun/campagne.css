@@ -890,3 +890,17 @@ html.ov-charge .ov-plat { transform: scale(1); }
 @media (max-width: 700px) {
   .marque b { white-space: normal; font-size: 18px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
+/* 10/12 nuit, passe de fond : au téléphone, l'ouverture du livre et le rideau des changements de page suivent les délais raccourcis de campagne.js */
+@media (max-width: 700px) {
+  .ov-ombre { transition-duration: .7s; transition-delay: .1s; }
+  .ov-couv { transition: transform .8s cubic-bezier(.62, 0, .22, 1), opacity .3s ease .5s; }
+  .ov-reflet { transition-duration: .8s, .8s; }
+  .ov-nom span { transition-duration: .45s, .5s, .6s; transition-delay: calc(.1s + var(--i) * .06s); }
+  .ov-filet { transition: transform .6s var(--sortie) .3s; }
+  .ov-sous { transition-duration: .5s; transition-delay: .4s; }
+  .ov-plat { transition-duration: 1.9s; }
+  .rideau.entre { transition-duration: .38s; }
+  .rideau.sort { transition-duration: .37s; }
+  .rid-ph { transition-duration: .42s; transition-delay: .07s; }
+  .rid-ph img { transition-duration: .7s; transition-delay: .07s; }
+}

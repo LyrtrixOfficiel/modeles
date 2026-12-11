@@ -50,14 +50,15 @@
 "pexels_id": 33713075
 },
 "rappel-06": {
-"photographe": "K",
-"page": "https://www.pexels.com/photo/white-dog-on-grass-19201717/",
-"alt": "A happy golden retriever enjoying a walk in a sunny rural setting in autumn.",
-"requete": "dog running towards camera grass",
+"photographe": "Bethany Ferr",
+"page": "https://www.pexels.com/photo/a-dog-running-towards-a-toy-5482569/",
+"alt": "Dalmatian dog happily playing fetch with its owner on a sunny day outdoors.",
+"requete": "dog running towards owner",
 "portrait": false,
 "l": 1600,
-"h": 1068,
-"pexels_id": 19201717
+"h": 1067,
+"pexels_id": 5482569,
+"remplace_le": "2026-12-10"
 },
 "rappel-07": {
 "photographe": "Michal Petráš",
@@ -870,14 +871,15 @@
 "pexels_id": 38432570
 },
 "jeu-09": {
-"photographe": "Leonardo Merlo",
-"page": "https://www.pexels.com/photo/dog-with-stick-on-sea-shore-17631305/",
-"alt": "A dog enjoys a sunny day at the beach, happily fetching a stick by the shoreline.",
-"requete": "dog fetching stick beach",
+"photographe": "Jose Rodriguez Ortega",
+"page": "https://www.pexels.com/photo/dog-pulling-a-toy-held-by-his-owner-10509897/",
+"alt": "Energetic dog playing tug of war with a person, outdoors in a sunny setting.",
+"requete": "dog playing tug toy with owner",
 "portrait": false,
 "l": 1600,
-"h": 876,
-"pexels_id": 17631305
+"h": 1067,
+"pexels_id": 10509897,
+"remplace_le": "2026-12-10"
 },
 "proprio-01": {
 "photographe": "Harry Tucker",

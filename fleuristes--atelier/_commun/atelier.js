@@ -212,13 +212,13 @@
   var faits = [];
   if (F.creation) faits.push('<div><b>' + e(F.creation) + '</b><span>l’année d’ouverture</span></div>');
   if (NB_JOURS) faits.push('<div><b>' + NB_JOURS + ' jours</b><span>sur 7, ouverts</span></div>');
-  if (F.communes && F.communes.length) faits.push('<div><b>' + F.communes.length + ' communes</b><span>livrées autour ' + (ville ? 'de ' + e(ville) : '') + '</span></div>');
+  if (F.communes && F.communes.length) faits.push('<div><b>' + F.communes.length + ' communes</b><span>livrées autour ' + (ville ? (/^[aeiouyâàéèêîïôûœh]/i.test(ville) ? 'd’' : 'de ') + e(ville) : '') + '</span></div>');
 
   var accueil =
     '<section class="heros" id="heros"><div class="l">' + (DISPO === 'b' || DISPO === 'c' ? hPhotos + hTexte : hTexte + hPhotos) + '</div></section>' +
     '<section class="bloc atelier"><div class="l atelier-g"><div>' +
       '<p class="kick maj ap"><b>L’atelier</b></p>' +
-      '<p class="t at-phrase ap">Ici, les fleurs arrivent fraîches, se choisissent une à une et repartent <em>en bouquet</em>, emballées avec soin.</p>' +
+      '<p class="t at-phrase ap">Ici, les fleurs arrivent fraîches, se choisissent une à une et repartent <em>en bouquet</em>.</p>' +
       '<div class="at-mots ap d1">' + (F.description ? '<p class="at-cite">« ' + e(F.description) + ' »</p><p class="doux">' + e(qui || nom) + '</p>'
         : '<p class="p">Un bouquet pour un anniversaire, une plante pour la maison, les fleurs d’un mariage ou celles d’un dernier au revoir&nbsp;: dites ce que vous imaginez, il se compose avec ce que la saison offre de plus beau.</p>') +
       (faits.length ? '<div class="faits">' + faits.join('') + '</div>' : '') + '</div></div>' +
@@ -376,8 +376,8 @@
       '</div></div></section>' +
     '<section class="bloc"><div class="l"><p class="kick maj ap"><b>Autrement</b></p><h2 class="ap">D’autres façons <em>de commander</em></h2><ul class="autres">' +
       '<li class="ap"><b>Par téléphone</b><span>' + (tel ? '<a ' + telLien + '>' + e(tel) + '</a>, aux heures d’ouverture.' : ici('Ici, votre numéro')) + '</span></li>' +
-      '<li class="ap d1"><b>À la boutique</b><span>' + (adr ? e(adr) + ', ' + e(ville) + '.' : 'À ' + e(ville) + '. ' + ici('Ici, votre adresse')) + ' On choisit ensemble, sur place.</span></li>' +
-      '<li class="ap d2"><b>En livraison</b><span>Dites l’adresse et le jour&nbsp;: la réponse vient avec ce qui est possible. ' + (F.communes && F.communes.length ? 'Communes livrées&nbsp;: ' + e(F.communes.join(', ')) + '.' : ici('Ici, vos communes livrées')) + '</span></li>' +
+      '<li class="ap d1"><b>À la boutique</b><span>' + (adr ? e(adr) + ', ' + e(ville) + '.' : 'À ' + e(ville) + '. ' + ici('Ici, votre adresse') + '.') + ' On choisit ensemble, sur place.</span></li>' +
+      '<li class="ap d2"><b>En livraison</b><span>Dites l’adresse et le jour&nbsp;: on vous répond si c’est possible, et à quel prix. ' + (F.communes && F.communes.length ? 'Communes livrées&nbsp;: ' + e(F.communes.join(', ')) + '.' : ici('Ici, vos communes livrées')) + '</span></li>' +
     '</ul></div></section>';
 
   /* ---------- venir ---------- */
@@ -585,6 +585,8 @@
     if (id === courante) { if (lenis) lenis.scrollTo(0, { duration: 1.4 }); else window.scrollTo(0, 0); return; }
     if (!avecVoile || calme || enCours) { montrer(id); return; }
     enCours = true;
+    /* 10/12 nuit, passe de fond : au téléphone le voile se ferme et s'ouvre en 1 s au lieu de 2 s (CSS assorti en fin d'atelier.css) */
+    var KV = innerWidth <= 700 ? 0.55 : 1;
     var p = PAGES[IDS.indexOf(id)];
     $('.v-nom small', voile).textContent = id === 'accueil' ? 'Fleuriste ' + aVille : nom;
     $('.v-nom b', voile).textContent = p.v;
@@ -592,8 +594,8 @@
     setTimeout(function () {
       montrer(id);
       voile.className = 'voile ferme ouvre';
-      setTimeout(function () { voile.className = 'voile'; enCours = false; }, 1000);
-    }, 980);
+      setTimeout(function () { voile.className = 'voile'; enCours = false; }, 1000 * KV);
+    }, 980 * KV);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href^="#"]');
@@ -751,6 +753,7 @@
   }
   function ouvrir() {
     var T_MIN = 1000, T_MAX = 2500, T_TR = 1000;
+    if (innerWidth <= 700) { T_MIN = 650; T_MAX = 1700; T_TR = 650; } /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     var heros = $('#heros'), pg = $('.pan.g', ouvEl), pd = $('.pan.d', ouvEl), nomEl = $('.ouv-nom', ouvEl), vol = $('.ouv-fl', ouvEl), ec = $('.eclo', vol);

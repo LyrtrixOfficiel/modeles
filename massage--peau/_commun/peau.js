@@ -72,9 +72,9 @@
   var PRA = pratique();
   // les soins : [nom, partie en italique, texte, photo, huile ?]
   var S = {
-    relaxant: ['Massage', 'relaxant', 'De longs gestes lents et enveloppants, à l’huile tiède. Le plus doux de tous : idéal pour un dos et des épaules noués.', 'huile-04', 1],
+    relaxant: ['Massage', 'relaxant', 'De longs gestes lents et enveloppants, à l’huile tiède. Le plus doux de tous : idéal pour un dos et des épaules noués.', 'dos-07', 1],
     suedois: ['Massage', 'suédois', 'Plus tonique : des pressions plus fermes et des pétrissages, pour les muscles qui tirent après l’effort ou après la semaine.', 'dos-04', 1],
-    californien: ['Massage', 'californien', 'Des mouvements longs qui relient tout le corps, de la nuque jusqu’aux pieds, comme une vague qui revient.', 'dos-01', 1],
+    californien: ['Massage', 'californien', 'Des mouvements longs qui relient tout le corps, de la nuque jusqu’aux pieds.', 'dos-01', 1],
     pierres: ['Pierres', 'chaudes', 'La chaleur de pierres lisses posées puis glissées le long du dos : idéal pour les corps qui ont froid tout l’hiver.', 'peau-03', 1],
     ayurvedique: ['Massage', 'ayurvédique', 'Inspiré de l’Inde : beaucoup d’huile tiède, des gestes amples et rythmés, du crâne jusqu’aux pieds.', 'huile-03', 1],
     enceinte: ['Femme', 'enceinte', 'Allongée sur le côté, bien calée par des coussins, un moment doux pendant la grossesse. Parlez-en d’abord à votre sage-femme ou à votre médecin.', 'enceinte-02', 1],
@@ -217,7 +217,7 @@
   var enonce = '<section class="bloc enonce"><div class="l"><p class="gros ap">Une heure où personne ne vous demande <em>rien.</em></p>' +
     '<p class="enonce-p ap">' + fr(e(qui + ' vous reçoit ' + (aVille || '') + ', ' + min1(F.rdv || 'sur rendez-vous') + '.')).replace(/ ,/, ',') + '</p></div></section>';
 
-  var GL = SANS_HUILE ? [['shiatsu-01', 'Les mains,', 'patientes.'], ['draps-04', 'Le corps,', 'habillé.'], ['lumiere-04', 'Le temps,', 'devant soi.']]
+  var GL = SANS_HUILE ? [['shiatsu-01', 'Les mains,', 'patientes.'], ['draps-04', 'Le corps,', 'habillé.'], ['lumiere-04', 'La pièce,', 'calme.']]
     : [['huile-03', 'L’huile,', 'tiède.'], ['mains-06', 'Les mains,', 'lentes.'], ['draps-04', 'Le drap,', 'chaud.']];
   if (PRA === 'reflexologie') GL[0] = ['pieds-05', 'Les pieds,', 'confiés.'];
   if (PRA === 'headspa') GL[0] = ['tete-04', 'La tête,', 'déposée.'];
@@ -228,7 +228,7 @@
 
   var liste = '<section class="bloc liste" id="liste"><div class="l"><p class="kick ap">Au choix</p><ul class="ls">' + SOINS.map(function (s, i) {
     return '<li class="ap"><a href="#soins" data-ancre="soin-' + s.k + '" data-ph="' + s.ph + '"><span class="ls-n">' + e(s.n) + ' <em>' + e(s.i) + '</em></span>' +
-      '<span class="ls-t">' + fr(e(s.t.split(/\. |: /)[0].replace(/\.$/, ''))) + '.</span><span class="ls-ph">' + img(s.ph, '', '120px') + '</span></a></li>';
+      '<span class="ls-t">' + fr(e(s.t.split(/\. |: /)[0].replace(/[\s\u00a0\u202f]+$/, '').replace(/\.$/, ''))) + '.</span><span class="ls-ph">' + img(s.ph, '', '120px') + '</span></a></li>';
   }).join('') + '</ul><a class="lien ap" href="#soins">Tout voir, en détail</a></div>' +
     '<div class="flotte" id="flotte" aria-hidden="true">' + SOINS.map(function (s) { return '<span data-ph="' + s.ph + '">' + img(s.ph, '', '30vw') + '</span>'; }).join('') + '</div></section>';
 
@@ -245,7 +245,7 @@
 
   /* Les soins */
   function teteP(kick, t, chapo) { return '<header class="tp"><div class="l"><p class="kick ap">' + kick + '</p><h1 class="tp-t ap">' + t + '</h1>' + (chapo ? '<p class="chapo ap">' + chapo + '</p>' : '') + '</div></header>'; }
-  C.soins = teteP(e(metier) + (aVille ? ' ' + e(aVille) : ''), e(NOMBRES[SOINS.length] || 'Plusieurs') + ' façons de <em>vous masser.</em>', fr(e(PHRASE))) +
+  C.soins = teteP(e(metier) + (aVille ? ' ' + e(aVille) : ''), e(NOMBRES[SOINS.length] || 'Plusieurs') + (PRA === 'reflexologie' ? ' séances <em>au choix.</em>' : ' façons de <em>vous masser.</em>'), fr(e(PHRASE))) +
     '<section class="bloc soins-l"><div class="l">' + SOINS.map(function (s, i) {
       return '<article class="soin s' + (i % 2) + '" id="soin-' + s.k + '"><div class="s-ph chauffe" data-px="' + (i % 2 ? -.05 : .05) + '">' + img(s.ph, '', '(max-width: 900px) 92vw, 44vw') + '</div>' +
         '<div class="s-txt"><h2 class="s-t ap">' + e(s.n) + ' <em>' + e(s.i) + '</em></h2><p class="ap">' + fr(e(s.t)) + '</p><p class="s-meta ap">' + ici('Ici, sa durée et son prix') + '</p>' +
@@ -550,13 +550,14 @@
     var b = drap.querySelector('.dr-b').getBoundingClientRect().width || innerWidth * .08;
     var x0 = innerWidth, x1 = -b, x2 = -(innerWidth + 2 * b);
     drap.classList.add('on');
-    var a1 = drap.animate([{ transform: 'translate3d(' + x0 + 'px,0,0)' }, { transform: 'translate3d(' + x1 + 'px,0,0)' }], { duration: 800, easing: 'cubic-bezier(.62,0,.3,1)', fill: 'forwards' });
+    var KD = innerWidth <= 700 ? 0.55 : 1; /* 10/12 nuit, passe de fond : au téléphone le drap passe en 1,1 s au lieu de 1,9 s */
+    var a1 = drap.animate([{ transform: 'translate3d(' + x0 + 'px,0,0)' }, { transform: 'translate3d(' + x1 + 'px,0,0)' }], { duration: 800 * KD, easing: 'cubic-bezier(.62,0,.3,1)', fill: 'forwards' });
     a1.onfinish = function () {
       montrer(id);
       setTimeout(function () {
-        var a2 = drap.animate([{ transform: 'translate3d(' + x1 + 'px,0,0)' }, { transform: 'translate3d(' + x2 + 'px,0,0)' }], { duration: 1000, easing: 'cubic-bezier(.6,0,.35,1)', fill: 'forwards' });
+        var a2 = drap.animate([{ transform: 'translate3d(' + x1 + 'px,0,0)' }, { transform: 'translate3d(' + x2 + 'px,0,0)' }], { duration: 1000 * KD, easing: 'cubic-bezier(.6,0,.35,1)', fill: 'forwards' });
         a2.onfinish = function () { drap.classList.remove('on'); a1.cancel(); a2.cancel(); enPassage = false; if (lenis) lenis.start(); fini(); };
-      }, 140);
+      }, 140 * KD);
     };
   }
   window.addEventListener('hashchange', function () {

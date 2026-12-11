@@ -683,3 +683,6 @@ html.calme .ga-barre, .fixe .ga-barre { transform: none; }
 /* 10/12 nuit : plus de pastille ni d'initiales dans un rond */
 .st-cachet { display: none; }
 .cadran .c-nom { display: none; }
+
+/* 10/12 nuit, passe de fond : au téléphone, « Envoyer par SMS » et « Appeler, 06... » l'un sous l'autre, sur une ligne chacun */
+@media (max-width: 520px) { .cm-envoi .bt { flex-basis: 100%; } }

@@ -560,6 +560,8 @@ html.chargement #main,html.chargement .pied,html.chargement .tete,html.chargemen
 
 /* 10/12 nuit : au téléphone, fondus et apparitions environ deux fois plus courts */
 @media (max-width:700px){
+.tourne.a .feuille,.tourne.a .f-ombre,.tourne.a .f-in{animation-duration:.38s}
+.tourne.b .feuille,.tourne.b .f-ombre{animation-duration:.46s}
 .js .ap{transition:opacity .55s cubic-bezier(.2,.6,.2,1) calc(var(--d,0)*65ms),transform .65s cubic-bezier(.2,.6,.2,1) calc(var(--d,0)*65ms)}
 .mo>span{transition:transform .6s cubic-bezier(.2,.75,.1,1) calc(var(--i)*35ms + 60ms)}
 .ph-c{transition:clip-path .75s cubic-bezier(.65,0,.25,1)}

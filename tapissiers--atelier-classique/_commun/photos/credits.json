@@ -868,5 +868,25 @@
 "l": 1600,
 "h": 1068,
 "pexels_id": 8082209
+},
+"tetes-01": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/elegant-wooden-sleeping-bed-6466236/",
+"alt": "Elegant hotel room with plush headboard, decorative pillows, and luxurious curtains.",
+"requete": "velvet headboard",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6466236
+},
+"tetes-03": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/cozy-bedroom-with-pillows-and-lamp-6301179/",
+"alt": "Comfortable bed with soft cushions placed near lamp on bedside table in stylish bedroom with closer and gray wall at home",
+"requete": "tufted headboard bed",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 6301179
 }
 }

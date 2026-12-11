@@ -521,11 +521,12 @@
     enCours = true;
     $('.lame-t', pelleTr).textContent = NOM;
     pelleTr.classList.remove('sort'); pelleTr.classList.add('entre');
+    var KP = innerWidth <= 700 ? 0.6 : 1; /* 10/12 nuit, passe de fond : la pelle passe plus vite au téléphone (CSS en fin de feuille) */
     setTimeout(function () {
       montrer(p, ancre);
       pelleTr.classList.add('sort');
-      setTimeout(function () { pelleTr.classList.remove('entre', 'sort'); enCours = false; }, 760);
-    }, 640);
+      setTimeout(function () { pelleTr.classList.remove('entre', 'sort'); enCours = false; }, 760 * KP);
+    }, 640 * KP);
   }
   B.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-p], a[data-ancre]');
@@ -697,7 +698,7 @@
   function majCv() {
     var m = $('#cv-msg'); if (!m) return;
     var d = ($('#cv-d') || {}).value, dt = d ? new Date(d + 'T12:00') : null;
-    var t = 'Bonjour, je voudrais le camion pizza pour ' + (choixDe('cv-o') || 'une fête').toLowerCase().replace('autre', 'une occasion') + ', ' + choixDe('cv-n').toLowerCase() + ' personnes' +
+    var t = 'Bonjour, je voudrais le camion pizza pour ' + ({ 'Anniversaire': 'un anniversaire', 'Mariage': 'un mariage', 'Fête de village': 'une fête de village', 'Entreprise': 'un événement d’entreprise' }[choixDe('cv-o')] || 'une occasion') + ', ' + choixDe('cv-n').toLowerCase() + ' personnes' +
       (dt && !isNaN(dt) ? ', le ' + dt.getDate() + ' ' + MOIS[dt.getMonth()] + ' ' + dt.getFullYear() : '') + ((($('#cv-c') || {}).value || '').trim() ? ', à ' + $('#cv-c').value.trim() : '') + '. ' +
       'Je m’appelle ' + ((($('#cv-p') || {}).value || '').trim() || '(votre prénom)') + '. Merci !';
     m.textContent = t.replace(/ ([:?!;»])/g, '\u00a0$1'); var s = $('#cv-sms'); if (s) s.href = smsLien(t);
@@ -733,6 +734,7 @@
     if (!a3d || !hero || !tempsP.length) { H.classList.remove('ouverture'); return null; }
     OUV_ACTIF = true;
     var TL = 1400, TT = 1150, MAX = 2500;
+    if (innerWidth <= 700) { TL = 850; TT = 700; MAX = 1800; } /* 10/12 nuit, passe de fond : au téléphone le four 3D en plein écran dure 1,5 s au lieu de 2,5 s (fondus CSS déjà raccourcis) */
     var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true'); B.appendChild(ov);
     var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now();
     var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };

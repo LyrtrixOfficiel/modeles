@@ -521,3 +521,15 @@ html.calme [data-rv] { opacity: 1; transform: none; transition: none; }
   figure[data-rv] img, .cs-a img, .cs-b img, .cs-c img, .cs-d img { transition-duration: .7s; }
   .menu { transition-duration: .4s; }
 }
+
+/* 10/12 passe de fond : au téléphone, le rideau entre les pages se ferme et s'ouvre deux fois plus vite (le JS attend 360 + 80 ms) */
+@media (max-width: 700px) {
+  .rideau.ferme .g, .rideau.ferme .d { animation-duration: .36s; }
+  .rideau.ouvre .g, .rideau.ouvre .d { animation-duration: .48s; }
+}
+/* 10/12 passe de fond : au téléphone, un nom long passe sur deux lignes au lieu d'être coupé (« Brasserie du Grand Cadr... ») */
+@media (max-width: 700px) {
+  .tete { gap: 1rem; }
+  .marque b { white-space: normal; text-overflow: clip; font-size: 1.05rem; line-height: 1.08; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .marque small { font-size: .7rem; letter-spacing: .03em; }
+}

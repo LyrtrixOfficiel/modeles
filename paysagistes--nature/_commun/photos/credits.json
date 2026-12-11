@@ -1218,5 +1218,15 @@
 "l": 1067,
 "h": 1600,
 "pexels_id": 12067501
+},
+"plan2-01": {
+"photographe": "Greta Hoffman",
+"page": "https://www.pexels.com/photo/person-drawing-an-artwork-7859135/",
+"alt": "Adult woman sketching in a notebook while sitting outside. Creative pastime in nature.",
+"requete": "garden layout sketch plants",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7859135
 }
 }

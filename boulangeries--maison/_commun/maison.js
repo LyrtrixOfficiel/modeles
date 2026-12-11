@@ -47,7 +47,7 @@
   function intl(n) { n = String(n).replace(/[^\d+]/g, ''); return n.charAt(0) === '0' ? '+33' + n.slice(1) : n; }
   var PH = F.ph || {}, PR = F.pr || {}, PRO = F.photos || [];
   /* 10/12 nuit : photos clichés écartées (boîtes cadeau, intérieur sans rapport) */
-  var ECARTEES = { 'papier-01': 1, 'papier-02': 1, 'boutique-01': 1 };
+  var ECARTEES = { 'papier-01': 1, 'papier-02': 1, 'boutique-01': 1, 'patisserie-04': 1, 'patisserie-12': 1, 'vienno-05': 1 };
   Object.keys(PH).forEach(function (c) { if (PH[c] && PH[c].filter) PH[c] = PH[c].filter(function (k) { return !ECARTEES[k]; }); });
   var DOSSIER = '../_commun/photos/';
   var INITIALES = NOM.replace(/^(boulangerie|pâtisserie|maison|la|le|les|au|aux|l’|l')\s+/i, '').replace(/^(de|du|des)\s+/i, '');
@@ -170,14 +170,14 @@
     fruits: ['Pain aux fruits', 'Raisins, figues, noix : pour le fromage et le goûter.', 'pains', ['fournee-04'], 5],
     mie: ['Pain de mie', 'Moelleux, à trancher : pour les tartines et les croque-monsieur.', 'pains', ['vienno-10'], 4],
     croissant: ['Croissant', 'Feuilleté, doré, croustillant dehors et tendre dedans.', 'vienno', ['vienno-09', 'vienno-01', 'vienno-02', 'vienno-04', 'vienno-03'], 0],
-    chocolat: ['Pain au chocolat', 'Deux barres de chocolat dans la pâte feuilletée.', 'vienno', ['vienno-07', 'vienno-08', 'vienno-06', 'vienno-05'], 0],
+    chocolat: ['Pain au chocolat', 'Deux barres de chocolat dans la pâte feuilletée.', 'vienno', ['vienno-07', 'vienno-08', 'vienno-06'], 0],
     brioche: ['Brioche tressée', 'Du beurre, des œufs, une mie qui file : pour le dimanche matin.', 'vienno', ['vienno-10'], 0],
     chouquettes: ['Chouquettes', 'Pâte à choux et sucre perlé, au cornet.', 'gouter', ['gouter-02', 'gouter-01'], 0],
     madeleines: ['Madeleines', 'Au beurre, avec leur bosse dorée : pour le goûter.', 'gouter', ['gouter-04', 'gouter-03'], 0],
     eclair: ['Éclair', 'Pâte à choux, crème au chocolat ou au café, glaçage brillant.', 'patis', ['patisserie-02', 'patisserie-01'], 0],
-    tartefruits: ['Tartelette aux fruits', 'Pâte sablée, crème, fruits frais posés un à un.', 'patis', ['patisserie-05', 'patisserie-04', 'patisserie-06'], 0],
+    tartefruits: ['Tartelette aux fruits', 'Pâte sablée, crème, fruits frais posés un à un.', 'patis', ['patisserie-05', 'patisserie-16', 'patisserie-06'], 0],
     millefeuille: ['Mille-feuille', 'Pâte feuilletée, crème pâtissière, glaçage blanc.', 'patis', ['patisserie-10'], 0],
-    citron: ['Tarte au citron meringuée', 'Le citron acidulé sous une meringue dorée au chalumeau.', 'patis', ['patisserie-12'], 0],
+    citron: ['Tarte au citron meringuée', 'Le citron acidulé sous une meringue dorée au chalumeau.', 'patis', ['patisserie-14', 'patisserie-15'], 0],
     fraisier: ['Tarte aux fraises', 'Les fraises du moment sur une crème vanillée.', 'patis', ['patisserie-13', 'patisserie-08'], 0],
     sandwich: ['Sandwich jambon beurre', 'Une demi-baguette, du beurre, du jambon : le classique.', 'midi', ['midi-02', 'midi-01'], 0],
     sandwichfrais: ['Sandwich du moment', 'Crudités, fromage ou poulet, sur le pain de la maison.', 'midi', ['midi-03'], 0],
@@ -418,7 +418,7 @@
     var tete = enTetePage('pain', 'La première fournée', 'Le pain', photoMaison('fournee', 'l'), 'Le pain du jour');
     var premier = L_PAINS[0];
     var miroir = '<section class="miroir-s"><div class="mi-tete">' + surtitre('Au comptoir') + titre('Les pains <em>du jour</em>') +
-      '<p class="mi-aide rv">' + (CARTE_DONNEE ? 'Survolez un pain, ou touchez-le, pour le voir.' : 'Une liste d’exemple : vos pains et vos prix prendront leur place. Touchez un pain pour le voir.') + '</p></div>' +
+      '<p class="mi-aide rv">' + (CARTE_DONNEE ? (matchMedia('(hover: hover)').matches ? 'Survolez un pain pour voir sa photo.' : 'Touchez un pain pour voir sa photo.') : 'Une liste d’exemple : vos pains et vos prix prendront leur place. Touchez un pain pour voir sa photo.') + '</p></div>' +
       '<div class="mi-grille"><div class="miroir rv"><span class="mi-cadre" aria-hidden="true"></span><ul class="mi-l" role="list">' + L_PAINS.map(function (x, i) {
         return '<li><button type="button" class="mi-b' + (i === 0 ? ' on' : '') + '" data-mi="' + i + '"><span class="mi-n">' + e(x.nom) + '</span><span class="mi-pts" aria-hidden="true"></span>' + prix(x) + '</button></li>';
       }).join('') + '</ul></div><div class="mi-vue">' + L_PAINS.map(function (x, i) {
@@ -608,6 +608,8 @@
     observer($('#pg-' + id));
     setTimeout(mesurer, 60);
   }
+  /* 10/12 nuit, passe de fond : au téléphone, les délais du changement de page suivent les fondus deux fois plus courts */
+  var KT = innerWidth <= 700 ? .5 : 1;
   function aller(id, ancre) {
     if (!NOMS[id]) id = 'accueil';
     fermerMenu();
@@ -622,9 +624,9 @@
       tr.className = 'soie-tr entre pose';
       setTimeout(function () {
         tr.className = 'soie-tr sort';
-        setTimeout(function () { tr.className = 'soie-tr'; occupe = false; if (ancre) defiler(ancre); }, 720);
-      }, 380);
-    }, 560);
+        setTimeout(function () { tr.className = 'soie-tr'; occupe = false; if (ancre) defiler(ancre); }, 720 * KT);
+      }, 380 * KT);
+    }, 560 * KT);
   }
   function defiler(sel) { var el = $(sel); if (!el) return; if (lenis) lenis.scrollTo(el, { offset: -90 }); else el.scrollIntoView({ behavior: 'smooth' }); }
   D.addEventListener('click', function (ev) {
@@ -794,6 +796,8 @@
     var heroImg = hero && $('.ph img', hero);
     if (!nom || !plaque) { H.classList.remove('ouverture'); return null; }
     var TL = 1250, TT = 950, MAX = 2500;
+    /* 10/12 nuit, passe de fond : au téléphone, l'ouverture se joue 1,6 fois plus vite (1,4 s au lieu de 2,2 s) */
+    var VIT = innerWidth <= 700 ? 1.6 : 1;
     var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
     var pan = D.createElement('div'); pan.className = 'ouv-pan'; ov.appendChild(pan);
     // le nom : une copie du titre de l'accueil, en plus grand, découpée en lettres
@@ -879,7 +883,7 @@
       var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
       // les lettres attendent leurs polices ; le chargement tient sur le nom posé tant que tout n'est pas prêt (2,5 s au plus)
       if (!pret && now - debut < 900) dt = 0;
-      else if (!pret && now - debut < MAX - TT && t + dt > TL * .96) t = TL * .96; else t += dt;
+      else if (!pret && now - debut < MAX - TT && t + dt * VIT > TL * .96) t = TL * .96; else t += dt * VIT;
       if (t >= TL) ouvrir();
       if (t >= TL + TT) { finir(); return; }
       if (pret || now - debut >= 900) dessine(t);

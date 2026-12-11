@@ -200,14 +200,15 @@
 "pexels_id": 5426948
 },
 "chien-07": {
-"photographe": "FOX ^.ᆽ.^= ∫",
-"page": "https://www.pexels.com/photo/a-hand-holding-the-dog-s-feet-6063251/",
-"alt": "Adorable dog paw held gently by a human hand, showcasing the furry texture in a tender moment.",
-"requete": "elderly hands petting dog",
+"photographe": "MART  PRODUCTION",
+"page": "https://www.pexels.com/photo/happy-girl-touching-a-dog-8434631/",
+"alt": "A cheerful girl playing with her dog indoors, showcasing joy and companionship.",
+"requete": "girl petting dog close up",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 6063251
+"pexels_id": 8434631,
+"remplace_le": "2026-12-10"
 },
 "chien-08": {
 "photographe": "David Yu",
@@ -280,14 +281,15 @@
 "pexels_id": 9428203
 },
 "chien-15": {
-"photographe": "khaled damlakhi",
-"page": "https://www.pexels.com/photo/dog-playing-with-an-elderly-man-in-a-park-17901475/",
-"alt": "Senior man bonding with his fluffy Chow Chow dog during a relaxing walk in a leafy park setting.",
-"requete": "elderly hands petting dog",
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/elderly-woman-reading-book-on-sofa-in-company-of-greyhound-pet-dog-10117270/",
+"alt": "Senior woman reading a book at home with her graceful Saluki dog by her side, creating a serene and intimate atmosphere.",
+"requete": "elderly woman petting dog",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 17901475
+"pexels_id": 10117270,
+"remplace_le": "2026-12-10"
 },
 "petits-01": {
 "photographe": "Yuliia Patrikhalkina",
@@ -410,14 +412,15 @@
 "pexels_id": 5263808
 },
 "ane-01": {
-"photographe": "Vlad Chețan",
-"page": "https://www.pexels.com/photo/person-petting-donkey-3082076/",
-"alt": "A close interaction shows a hand gently petting a donkey over a wooden fence.",
-"requete": "donkey petting hand",
+"photographe": "Zeynep Sude  Emek",
+"page": "https://www.pexels.com/photo/donkey-leaning-head-on-rock-18137586/",
+"alt": "A playful donkey resting its head on a rock in a sunny outdoor setting.",
+"requete": "donkey portrait farm",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 3082076
+"pexels_id": 18137586,
+"remplace_le": "2026-12-10"
 },
 "ane-02": {
 "photographe": "Marek Mucha",
@@ -580,14 +583,15 @@
 "pexels_id": 18145827
 },
 "lumiere-04": {
-"photographe": "Elina Volkova",
-"page": "https://www.pexels.com/photo/border-collie-in-a-sunlit-spring-meadow-32054563/",
-"alt": "Adorable Border Collie enjoying a vibrant spring day in a sunlit meadow.",
-"requete": "dog meadow sunlight",
+"photographe": "Lilly Grace",
+"page": "https://www.pexels.com/photo/golden-retriever-in-sunlit-field-portrait-34777037/",
+"alt": "Golden Retriever sitting in lush grass during a sunlit day outdoors, showcasing its golden fur.",
+"requete": "dog portrait golden light",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 32054563
+"pexels_id": 34777037,
+"remplace_le": "2026-12-10"
 },
 "lumiere-05": {
 "photographe": "Elina Volkova",

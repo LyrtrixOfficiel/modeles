@@ -114,6 +114,9 @@
   function img(k, alt, sizes, prio) {
     if (!k) return '';
     var d = DIM[k] || [1600, 1067];
+    /* 10/12 fond : au téléphone, une photo en largeur posée dans un cadre haut (couverture, grandes photos) est recadrée et agrandie :
+       on annonce 150vw pour que l'écran 2x prenne la version 1600 au lieu de la 800 (photo d'accueil pixelisée) */
+    if (d[0] > d[1] && (prio || /100vw/.test(sizes || ''))) sizes = '(max-width: 760px) 150vw, ' + sizes;
     return '<img src="' + src(k) + '"' + srcset(k) + ' sizes="' + (sizes || '50vw') + '" width="' + d[0] + '" height="' + d[1] + '" alt="' + e(alt || '') + '"' +
       (POS[k] ? ' style="object-position:' + POS[k] + '"' : '') + (prio || FIXE ? '' : ' loading="lazy"') + ' decoding="async">';
   }
@@ -210,7 +213,7 @@
     ['Mon chien est très emmêlé. Pouvez-vous démêler ?', 'Si les nœuds sont légers, oui. Si le poil est feutré contre la peau, démêler ferait mal : on coupe court et on repart sur un poil sain. On vous le dit avant de commencer.'],
     ['Tous les combien faut-il venir ?', 'Toutes les 4 à 6 semaines pour un poil qui pousse (caniche, bichon, yorkshire), toutes les 8 à 12 semaines pour un poil ras ou double.']
   ];
-  if (chat) FAQ.splice(2, 0, ['Vous toilettez aussi les chats ?', 'Oui. Un chat à poil long qui ne se lave plus bien, un poil qui feutre : on démêle, on lave si le chat le supporte, et on va à son rythme.']);
+  if (chat) FAQ.splice(2, 0, ['Vous toilettez aussi les chats ?', 'Oui. Un chat à poil long qui ne se lave plus bien, un poil qui feutre : on démêle, on lave si le chat le supporte, et on s’arrête s’il en a assez.']);
   if (chatsSeuls) FAQ = FAQ.filter(function (q) { return !/chien/i.test(q[0]); });
 
   /* ---------- l'en-tête ---------- */
@@ -259,7 +262,7 @@
   var edPh = photo(pro(1) || PH.edito, 'ed-ph', '', '(max-width: 760px) 100vw, 40vw', { px: true });
   var edito = '<section class="edito sec' + (F.description ? '' : ' sans') + '"><div class="ed-g">' + (F.description ? '<p class="sur">Édito</p>' + edT + edPh : edPh) + '</div>' +
     '<div class="ed-d">' + (F.description ? '' : '<p class="sur">Édito</p>' + edT) + (F.description ? '<blockquote class="cit r"><p>« ' + t(F.description) + ' »</p><cite>' + t(signature) + '</cite></blockquote>' : '') +
-    '<p class="lettrine r">' + t('Un ' + (chatsSeuls ? 'chat' : 'chien') + ' qui sort du toilettage ne marche plus tout à fait pareil. Il a le poil léger, les griffes courtes, les oreilles propres, et il le sait. Ce numéro raconte ce qui se passe entre le moment où vous nous le confiez et celui où vous le retrouvez : le bain, le séchage, le brossage, la coupe, et le temps qu’on prend pour qu’il soit bien.') + '</p>' +
+    '<p class="lettrine r">' + t('Un ' + (chatsSeuls ? 'chat' : 'chien') + ' qui sort du toilettage ne marche plus tout à fait pareil. Il a le poil léger, les griffes courtes, les oreilles propres, et il le sait. Ce numéro raconte ce qui se passe entre le moment où vous nous le confiez et celui où vous le retrouvez : le bain, le séchage, le brossage et la coupe.') + '</p>' +
     '<p class="r">' + t(je ? 'Chaque rubrique est une page du site. Tournez-les dans l’ordre, ou allez droit au rendez-vous.' : 'Chaque rubrique est une page du site : tournez-les dans l’ordre, ou allez droit au rendez-vous.') + '</p>' +
     (F.description ? '' : '<p class="sign r">' + t(signature) + '</p>') + '</div></section>';
 
@@ -289,7 +292,8 @@
 
   /* ================= LE REPORTAGE ================= */
   function ouverture(id, sur, titre, chap, extra) {
-    return '<section class="ouv"><p class="kick"><b>' + e(sur) + '</b><span>' + folio(id) + '</span><span>' + e(nom) + '</span></p>' +
+    // 10/12 fond : la section s'appelait « ouv », comme le rideau de l'ouverture (07/12), qui la cachait (display: none) : elle devient « ouv-p »
+    return '<section class="ouv-p"><p class="kick"><b>' + e(sur) + '</b><span>' + folio(id) + '</span><span>' + e(nom) + '</span></p>' +
       '<h1 class="ouv-t fit" data-maxh="0.3"><span class="fit-i lettres">' + lettres(titre) + '</span></h1>' +
       '<div class="ouv-b"><p class="chapo r">' + t(chap) + '</p>' + (extra || '') + '</div></section>';
   }
@@ -316,7 +320,7 @@
     '<div class="co-ph">' + photo(cs('r-coupe'), 'co-a', 'La coupe', '(max-width: 760px) 100vw, 36vw', { px: true }) + photo(cs('r-coupe2'), 'co-b', '', '(max-width: 760px) 60vw, 22vw', { ill: false }) + '</div></section>' +
     // les finitions
     '<section class="ch ch-fin"><h2 class="ch-mot"><span class="lettres">' + lettres('Les finitions') + '</span></h2><div class="fi-g"><ul class="fi-liste">' +
-    [['Les griffes', 'coupées puis limées'], ['Les oreilles', 'nettoyées en douceur'], ['Les coussinets', 'dégagés entre les doigts'], ['Les yeux', 'propres, le poil dégagé'], ['Le nœud', 'ou le bandana, s’il veut bien']].map(function (x, i) {
+    [['Les griffes', 'coupées puis limées'], ['Les oreilles', 'nettoyées, le poil dégagé'], ['Les coussinets', 'dégagés entre les doigts'], ['Les yeux', 'propres, le poil dégagé'], ['Le nœud', 'ou le bandana, s’il veut bien']].map(function (x, i) {
       return '<li class="r" style="--d:' + (i * 70) + 'ms"><b>' + t(x[0]) + '</b><span>' + t(x[1]) + '</span></li>';
     }).join('') + '</ul>' + photo(cs('r-finition'), 'fi-ph', 'Les finitions', '(max-width: 760px) 100vw, 40vw', { px: true }) + '</div></section>' +
     // la planche contact
@@ -343,7 +347,7 @@
   if (chatsSeuls) petits = petits.filter(function (x) { return !/coussinets|chiot/.test(x[0]); });
 
   var p0 = PELAGES[0];
-  var pCollection = ouverture('collection', 'La collection', 'La collection', saisonMode + '. Chaque pelage a sa coupe, son rythme et ses gestes. Choisissez le sien : la double page se réécrit.') +
+  var pCollection = ouverture('collection', 'La collection', 'Les pelages', saisonMode + '. Chaque pelage a sa coupe, son rythme et ses gestes. Choisissez le sien : la double page se réécrit.') +
     '<section class="look sec"><div class="lk-index" role="tablist" aria-label="Les pelages">' +
     PELAGES.map(function (p, i) { return '<button class="lk-nom' + (i === 0 ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '"><span>' + e(p.nom) + '</span></button>'; }).join('') +
     '</div><div class="lk-page" role="tabpanel"><figure class="lk-ph"><span class="lk-cadre"><span class="lk-im">' + img(PH[p0.ph], p0.nom, '(max-width: 760px) 100vw, 36vw') + '</span></span><figcaption class="ill">Photo d’illustration</figcaption></figure>' +
@@ -553,9 +557,11 @@
     $('.fe-t', feuille).innerHTML = lettres(pg[1]);
     $('.fe-s', feuille).textContent = pg[2];
     tourne.className = 'tourne entre';
-    setTimeout(function () { montre(id); tourne.className = 'tourne pose'; }, 560);
-    setTimeout(function () { tourne.className = 'tourne part'; }, 1050);
-    setTimeout(function () { tourne.className = 'tourne'; enCours = false; }, 1850);
+    // 10/12 fond : au téléphone les transitions CSS sont deux fois plus courtes (en tête du fichier), les délais suivent
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.5 : 1;
+    setTimeout(function () { montre(id); tourne.className = 'tourne pose'; }, 560 * kp);
+    setTimeout(function () { tourne.className = 'tourne part'; }, 1050 * kp);
+    setTimeout(function () { tourne.className = 'tourne'; enCours = false; }, 1850 * kp);
   }
   window.addEventListener('hashchange', function () { va(location.hash.slice(1)); });
   document.addEventListener('click', function (ev) {
@@ -789,7 +795,8 @@
   function lancerOuverture(o) {
     var Qo = location.search, m = Qo.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
-    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var tel0 = window.matchMedia && window.matchMedia('(max-width: 700px)').matches; // 10/12 fond : ouverture plus courte au téléphone
+    var MIN = 800 * lent, MAX = (tel0 ? 1700 : 2500) * lent, DB = (tel0 ? Math.round(o.duree * 0.65) : o.duree) * lent, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (im) {
       return new Promise(function (ok) {
         function dec() { if (im.decode) im.decode().then(ok, ok); else ok(); }

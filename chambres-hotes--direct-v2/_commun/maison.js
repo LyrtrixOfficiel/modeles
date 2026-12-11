@@ -48,6 +48,8 @@
   var SURTITRE = GENERIQUE ? GENREC + ' à' : GENREC + ' à ' + M.ville;
   var PRENOM = nettoie(M.prenom);
   var HOTE = PRENOM || (CH ? 'vos hôtes' : 'le propriétaire');
+  var PLU = !PRENOM && CH;
+  var DEH = (/^[aeiouyhâéèêîôAEIOUYHÂÉÈÊÎÔ]/.test(HOTE) ? 'd’' : 'de ') + HOTE;   /* « le prix d’Anne » */   /* 10/12 : « vos hôtes répondent », pas « répond » */
   var HOTEC = PRENOM || (CH ? 'Vos hôtes' : 'Le propriétaire');
   var DANS = nettoie(M.dans);
   var TEL = (M.mobile || M.tel || '').replace(/\D/g, '');
@@ -425,20 +427,20 @@
     var tarifs = CH ? [['La nuit pour deux', 'petit-déjeuner compris'], ['Une personne seule', 'la nuit'], ['Personne en plus', 'lit d’appoint, enfant'], ['Table d’hôtes', 'le dîner, sur réservation']] :
       [['La nuit', 'hors saison'], ['La semaine', 'en été'], ['Le week-end', 'deux nuits'], ['Le ménage', 'en fin de séjour']];
     var h = ouvPhoto('pratique-ouv', prendre([px(PH.petitdej, ''), SOIR].concat(DETAILS)) || COUV, '', 'Tout savoir avant de venir.',
-      'Les prix, les heures, les réponses. Pour le reste, ' + e(HOTE) + ' répond.');    h += '<section class="tarifs"><div class="tarifs-tete"><p class="rub">Les tarifs</p>' +
+      'Les prix, les heures, les réponses. Pour le reste, ' + e(HOTE) + (PLU ? ' répondent.' : ' répond.'));    h += '<section class="tarifs"><div class="tarifs-tete"><p class="rub">Les tarifs</p>' +
       (M.prix ? '<p class="des">dès <b>' + euros(M.prix) + '</b> la nuit</p>' : '<p class="des a-ecrire-grand">Vos tarifs ici</p>') +
-      '<p class="petit">En direct : le prix de ' + e(HOTE) + ', sans frais de réservation ajoutés.</p>' + fig(prendre(PROPRES.concat([px(PH.petitdej, '')], DETAILS)), { c: 'tarifs-ph', tailles: '(max-width: 760px) 100vw, 40vw' }) + '</div>' +
+      '<p class="petit">En direct : le prix ' + e(DEH) + ', sans frais de réservation ajoutés.</p>' + fig(prendre(PROPRES.concat([px(PH.petitdej, '')], DETAILS)), { c: 'tarifs-ph', tailles: '(max-width: 760px) 100vw, 40vw' }) + '</div>' +
       '<dl>' + tarifs.map(function (t) { return '<div class="rv"><dt>' + e(t[0]) + '<small>' + e(t[1]) + '</small></dt><dd class="vide">' + (M.prix && /nuit pour deux|^La nuit$/.test(t[0]) ? euros(M.prix) : 'votre prix') + '</dd></div>'; }).join('') +
       '<div class="rv"><dt>Taxe de séjour<small>par personne et par nuit</small></dt><dd>selon la commune</dd></div></dl></section>';
     h += '<section class="heures"><div class="heure rv"><p class="rub">Arrivée</p><p class="h-grand">' + e(M.arrivee ? 'dès ' + M.arrivee : 'en fin d’après-midi') + '</p></div><div class="heure rv"><p class="rub">Départ</p><p class="h-grand">' + e(M.depart ? 'avant ' + M.depart : 'en fin de matinée') + '</p></div>' +
       '<div class="heure rv"><p class="rub">Compris</p><p class="h-moyen">' + (CH ? 'Petit-déjeuner, linge de maison' : '<span class="vide">draps, serviettes, ménage : à préciser</span>') + '</p></div></section>';
     var faq = [
-      ['Comment réserver\u00a0?', 'Sur la page Réserver : choisissez vos dates et envoyez la demande. ' + HOTEC + ' vous confirme.'],
+      ['Comment réserver\u00a0?', 'Sur la page Réserver : choisissez vos dates et envoyez la demande. ' + HOTEC + (PLU ? ' vous confirment.' : ' vous confirme.')],
       ['Faut-il payer en ligne\u00a0?', 'Non. Rien n’est payé sur ce site : le règlement se convient directement avec ' + HOTE + '.'],
-      ['Les animaux sont-ils acceptés\u00a0?', EQ.some(function (x) { return /animau/i.test(x); }) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre message, ' + HOTE + ' vous dira.'],
-      [CH ? 'Le petit-déjeuner est-il compris\u00a0?' : 'Le linge est-il fourni\u00a0?', CH ? 'Oui, comme dans toute chambre d’hôtes, il est compris dans la nuit et servi à la maison.' : 'Dites-le dans votre demande : ' + HOTE + ' vous précisera ce qui est fourni.'],
+      ['Les animaux sont-ils acceptés\u00a0?', EQ.some(function (x) { return /animau/i.test(x); }) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre message, ' + HOTE + (PLU ? ' vous diront.' : ' vous dira.')],
+      [CH ? 'Le petit-déjeuner est-il compris\u00a0?' : 'Le linge est-il fourni\u00a0?', CH ? 'Oui, comme dans toute chambre d’hôtes, il est compris dans la nuit et servi à la maison.' : 'Dites-le dans votre demande : ' + HOTE + (PLU ? ' vous préciseront' : ' vous précisera') + ' ce qui est fourni.'],
       ['Peut-on arriver tard\u00a0?', 'Prévenez simplement de votre heure d’arrivée dans votre message.'],
-      ['Et si je dois annuler\u00a0?', 'Les conditions sont celles de ' + HOTE + ' : demandez-les en réservant.']
+      ['Et si je dois annuler\u00a0?', 'Les conditions sont celles ' + DEH + ' : demandez-les en réservant.']
     ];
     h += '<section class="faq"><div class="faq-tete"><p class="rub">Les questions des voyageurs</p>' + fig(prendre(PROPRES.concat(DETAILS, pxs(PH.chambres, ''))), { c: 'faq-ph', tailles: '(max-width: 760px) 100vw, 30vw' }) + '</div><div class="faq-l">' + faq.map(function (q, i) {
       return '<details class="rv"' + (i === 0 ? ' open' : '') + '><summary><span>' + e(q[0]) + '</span><i aria-hidden="true"></i></summary><p>' + e(q[1]) + '</p></details>';
@@ -487,7 +489,7 @@
             (MAIL ? '<a class="bt env-mail" href="#">Envoyer par mail</a>' : '') +
             (TEL ? '<a class="bt env-tel" href="tel:' + TEL + '">Appeler ' + e(TELTXT) + '</a>' : '') +
           '</div>' +
-          '<p class="petit">Aucun paiement en ligne. ' + e(HOTEC) + ' vous confirme la réservation.</p>' +
+          '<p class="petit">Aucun paiement en ligne. ' + e(HOTEC) + (PLU ? ' vous confirment' : ' vous confirme') + ' la réservation.</p>' +
         '</div>' +
       '</form>' +
     '</section>';
@@ -653,17 +655,19 @@
 
   /* ---------- volets : changements de page ---------- */
   var VO = $('.volets'), P1 = $('.vl-p1'), P2 = $('.vl-p2');
+  /* 10/12 nuit, passe de fond : au téléphone, les CSS jouent deux fois plus vite (fin du fichier), les minuteries suivent */
+  var VT = W.matchMedia && W.matchMedia('(max-width: 700px)').matches ? 0.5 : 1;
   function fermerVolets(t1, t2, fin) {
     P1.textContent = t1 || ''; P2.textContent = t2 || '';
     VO.classList.remove('ouverts', 'ouvre'); VO.classList.add('actif');
     void VO.offsetWidth;
     VO.classList.add('ferme');
-    setTimeout(fin, CALME ? 10 : 620);
+    setTimeout(fin, CALME ? 10 : 620 * VT);
   }
   function ouvrirVolets(apres) {
     VO.classList.add('ouvre');
     VO.classList.remove('ferme');
-    setTimeout(function () { VO.classList.remove('actif', 'ouvre'); VO.classList.add('ouverts'); if (apres) apres(); }, CALME ? 10 : 1050);
+    setTimeout(function () { VO.classList.remove('actif', 'ouvre'); VO.classList.add('ouverts'); if (apres) apres(); }, CALME ? 10 : 1050 * VT);
   }
 
   /* ---------- pages ---------- */
@@ -688,7 +692,7 @@
     /* 10/12 : le volet montre le numéro et la rubrique, jamais le mot de l'onglet qu'on vient de toucher */
     fermerVolets((PAGES.indexOf(p) + 1) + ' / ' + NPAGES, p.rub, function () {
       montrer(id);
-      setTimeout(function () { ouvrirVolets(function () { enCours = false; }); }, 320);
+      setTimeout(function () { ouvrirVolets(function () { enCours = false; }); }, 320 * VT);
     });
   }
   D.addEventListener('click', function (ev) {
@@ -707,7 +711,7 @@
   function fermerMenu() {
     if (MT.hidden) return;
     MT.classList.remove('ouvert'); BM.setAttribute('aria-expanded', 'false'); BM.textContent = 'Menu';
-    setTimeout(function () { MT.hidden = true; }, CALME ? 0 : 420);
+    setTimeout(function () { MT.hidden = true; }, CALME ? 0 : 420 * VT);
     if (lenis) lenis.start();
   }
   BM.addEventListener('click', function () {
@@ -936,6 +940,8 @@
   setTimeout(lancer, 900);
   var OUV = $('.ouv');
   var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1;
+  /* 10/12 nuit : au téléphone l'ouverture dure moitié moins (CSS accélérées en fin de fichier) */
+  if (LENT === 1 && window.matchMedia && matchMedia('(max-width: 700px)').matches) LENT = 0.5;
   VO.classList.add('ouverts');
   if (H.classList.contains('ouv-cours') && depart === 'accueil') {
     if (lenis) lenis.stop();
@@ -961,7 +967,7 @@
     W.ouvrirUne = ouvrir;
     if (!/[?&]tenir/.test(Q)) (function guette() {   /* ?tenir garde la une composée, W.ouvrirUne() la tranche */
       var t = performance.now() - t0;
-      if ((t > 850 * LENT && photoPrete && policesPretes) || t > 2500 * LENT) ouvrir(); else setTimeout(guette, 50);
+      if ((t > 850 * LENT && photoPrete && policesPretes) || t > 2500 * Math.max(LENT, 1)) ouvrir(); else setTimeout(guette, 50);
     })();
   } else {
     H.classList.remove('ouv-cours'); OUV.parentNode.removeChild(OUV); H.classList.add('entree');

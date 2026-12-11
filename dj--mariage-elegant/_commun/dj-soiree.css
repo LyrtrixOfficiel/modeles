@@ -601,4 +601,8 @@ img.pro { filter: saturate(.92) !important; }
 }
 @media (max-width: 700px) {
   .voile::before { transition: top .65s cubic-bezier(.65, 0, .25, 1), opacity .3s ease; transition-delay: calc(var(--d, 0s) / 2), calc(var(--d, 0s) / 2 + .52s); }
+  /* 10/12 fond : le rideau du changement de page, 1,1 s au lieu de 1,8 s (le JS suit) */
+  .rideau.tombe { transition-duration: .5s; }
+  .rideau.tombe .rideau-txt { transition-delay: .25s; }
+  .rideau.leve { transition-duration: .6s; }
 }

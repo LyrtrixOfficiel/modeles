@@ -292,7 +292,7 @@
     } else {
       var h = horaireDu(JOUR);
       gauche = surtitre('Aujourd’hui, ' + JOURS[JOUR]) + titre(TYPE === 'emporter' ? 'On prépare, vous passez.' : 'À table, ou à emporter.') +
-        '<p class="txt">' + (h === null ? ici('Ici, vos horaires du jour') : h ? 'Ouvert ' + e(h) + '.' : 'Fermé aujourd’hui.') + ' ' +
+        '<p class="txt">' + (h === null ? ici('Ici, vos horaires du jour') : h ? 'Ouvert ' + e(/^\d[^,]* à /.test(h) ? 'de ' + h.split(/\s*,\s*/).join(' et de ') : h) + '.' : 'Fermé aujourd’hui.') + ' ' +
         (TYPE === 'emporter' ? 'Appelez ou envoyez votre commande par SMS : elle cuit pendant que vous arrivez.' : 'Pour emporter, appelez ou envoyez la commande par SMS : elle vous attend au comptoir.') + '</p>' +
         etatJour() + '<div class="cta">' + lienP('carte', 'Composer ma commande', 'bt bt-p') + appeler() + '</div>';
     }
@@ -527,7 +527,7 @@
       (!TEL_N ? '<div><dt>Téléphone</dt><dd>' + ici('Ici, votre numéro') + '</dd></div>' : '') +
       (F.mail ? '<div><dt>Courriel</dt><dd><a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a></dd></div>' : '') +
       (res.length ? '<div><dt>Ailleurs</dt><dd>' + res.map(function (r) { return '<a href="' + e(r[1]) + '" target="_blank" rel="noopener">' + r[0] + '</a>'; }).join(', ') + '</dd></div>' : '') +
-      '</dl>' + (com.length ? '<p class="txt voisins">On vient aussi de ' + com.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.</p>' : '') + '</div>' +
+      '</dl>' + (com.length ? '<p class="txt voisins">On vient aussi ' + (/^[aeiouyéèêâîôûh]/i.test(com[0]) ? 'd’' : 'de ') + com.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.</p>' : '') + '</div>' +
       '<div class="vn-d">' + surtitre(TYPE === 'camion' ? 'La semaine' : 'Les horaires') + horaires() + ph(TYPE === 'camion' ? 'camion-2' : 'venir', 'vn-ph', 'La devanture', '(min-width: 900px) 40vw, 100vw') + '</div></div></section>' + appel();
   }
 
@@ -678,9 +678,10 @@
     ptT.textContent = '';
     paton.style.setProperty('--trou', '0px');
     paton.className = 'paton etale';
-    setTimeout(function () { montrer(id, cible); paton.className = 'paton etale tient'; }, 620);
-    setTimeout(function () { paton.style.setProperty('--trou', Math.ceil(Math.hypot(w, h) / 2 + 40) + 'px'); paton.className = 'paton ouvre'; }, 960);
-    setTimeout(function () { paton.className = 'paton'; paton.style.setProperty('--trou', '0px'); enCours = false; }, 1900);
+    var k = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : le JS suit les CSS déjà divisées par deux au téléphone */
+    setTimeout(function () { montrer(id, cible); paton.className = 'paton etale tient'; }, 620 * k);
+    setTimeout(function () { paton.style.setProperty('--trou', Math.ceil(Math.hypot(w, h) / 2 + 40) + 'px'); paton.className = 'paton ouvre'; }, 960 * k);
+    setTimeout(function () { paton.className = 'paton'; paton.style.setProperty('--trou', '0px'); enCours = false; }, 1900 * k);
   }
   function lireAncre() { var h = location.hash.replace('#', ''); return NOMS[h] ? h : null; }
   D.addEventListener('click', function (ev) {
@@ -875,7 +876,8 @@
     var pg = $('.page:not([hidden])'), hero = pg && $('.heros', pg), nom = hero && $('.nom', hero);
     if (!nom) { H.classList.remove('ouverture'); return null; }
     var sur = $('.sur', hero), sig = $('.h-signe', hero), dbl = $('.double', hero), img = $('.ph-i', hero);
-    var TL = 1300, TT = 1050, MAX = 2500;
+    var KO = innerWidth <= 700 ? 0.6 : 1; /* 10/12 passe de fond : ouverture plus courte au téléphone */
+    var TL = 1300 * KO, TT = 1050 * KO, MAX = 2500 * (innerWidth <= 700 ? 0.72 : 1);
     var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
     var cSur = sur ? sur.cloneNode(true) : D.createElement('p'); cSur.className = 'sur vu ouv-sur';
     var copie = nom.cloneNode(true); copie.removeAttribute('aria-label'); copie.className = 'nom vu ouv-nom';
@@ -924,7 +926,7 @@
       var bx = lerp(x0, R.l, o), by = lerp(y0, R.t, o);
       copie.style.transform = 'translate(' + (bx - G.ox * s).toFixed(1) + 'px,' + (by - G.oy * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
       // les mots montent un à un, comme les titres du site
-      mots.forEach(function (m, i) { var x = doux(dans(120 + i * 120, 120 + i * 120 + 720, t)); m.style.transform = 'translateY(' + (108 * (1 - x)).toFixed(2) + '%)'; });
+      mots.forEach(function (m, i) { var x = doux(dans((120 + i * 120) * KO, (120 + i * 120 + 720) * KO, t)); m.style.transform = 'translateY(' + (108 * (1 - x)).toFixed(2) + '%)'; });
       // le métier et la ville, au-dessus du nom ; ils rejoignent leur ligne de l'accueil
       var sx = Math.max(16, Math.min(x0, vw - G.sw - 16)), sy = y0 - G.sh - Math.max(14, G.h * .08), S = sur && sur.getBoundingClientRect();
       if (S) place(cSur, lerp(sx, S.left, o), lerp(sy, S.top, o), 1);

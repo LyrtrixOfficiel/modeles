@@ -370,14 +370,15 @@
 "pexels_id": 12884567
 },
 "saison-01": {
-"photographe": "Busenur Demirkan",
-"page": "https://www.pexels.com/photo/delicious-strawberry-topped-dessert-on-plate-31724311/",
-"alt": "Tempting dessert log with strawberries and cream on a red background.",
+"photographe": "bynamnamnam",
+"page": "https://www.pexels.com/photo/festive-chocolate-yule-log-with-holiday-decor-34802142/",
+"alt": "Chocolate yule log cake with powdered sugar and festive decorations on a plate.",
 "requete": "yule log cake",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 31724311
+"pexels_id": 34802142,
+"remplace_le": "2026-12-10"
 },
 "saison-02": {
 "photographe": "kaboompics",
@@ -400,14 +401,15 @@
 "pexels_id": 1626667
 },
 "saison-04": {
-"photographe": "Flurin Amacher",
-"page": "https://www.pexels.com/photo/easter-chocolate-bunny-with-decorated-eggs-36886232/",
-"alt": "Festive setup featuring a chocolate bunny and colorful Easter eggs on a pastel background.",
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/brown-eggs-on-table-6495865/",
+"alt": "Chocolate Easter eggs with mimosa flowers create a festive spring decoration.",
 "requete": "easter chocolate eggs",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 36886232
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 6495865,
+"remplace_le": "2026-12-10"
 },
 "saison-05": {
 "photographe": "alleksana",
@@ -588,5 +590,15 @@
 "l": 1067,
 "h": 1600,
 "pexels_id": 33898995
+},
+"coffret-01": {
+"photographe": "Egor Komarov",
+"page": "https://www.pexels.com/photo/a-box-of-chocolate-pralines-13278153/",
+"alt": "A delightful assortment of gourmet pralines and chocolates in a stylish box, perfect for gifting.",
+"requete": "box of chocolates pralines",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 13278153
 }
 }

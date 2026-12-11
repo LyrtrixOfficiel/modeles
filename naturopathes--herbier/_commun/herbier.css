@@ -631,3 +631,8 @@ html.calme .tt.monte .m > span { transform: none; }
   html.ouverture.pret .pancarte { transition: opacity .5s .85s; }
   html.ouverture.pret .tete, html.ouverture.pret .apercu, html.ouverture.pret .dev-met, html.ouverture.pret .dev-act, html.ouverture.pret .entrez { transition: opacity .5s .95s, transform .6s .95s; }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, le rideau entre pages descend aussi plus vite (minuteries JS à 0,55) */
+@media (max-width: 699px) {
+  .rideau.descend { transition-duration: .48s; }
+}

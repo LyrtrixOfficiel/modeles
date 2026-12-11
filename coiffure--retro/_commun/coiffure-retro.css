@@ -617,3 +617,9 @@ html.ouverture-active body { overflow: hidden; }
   .rb { transition-duration: .9s; }
   .une-logo .lc { transition-duration: .45s, .25s; }
 }
+/* 10/12 nuit, passe de fond : au téléphone, le rideau du changement de page va au rythme du JS (0,6 fois la durée) */
+@media (max-width:700px){
+.trans.monte svg{transition-duration:.37s}
+.trans.monte.sort svg{transition-duration:.42s}
+.trans.monte .trans-t{transition:opacity .2s .15s,transform .3s .15s cubic-bezier(.3,1.5,.5,1)}
+}

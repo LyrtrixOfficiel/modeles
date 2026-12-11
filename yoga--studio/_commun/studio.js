@@ -57,6 +57,7 @@
   var apropos = (F.apropos || []).filter(Boolean).slice(0, 3);
   var communes = (F.communes || []).filter(Boolean).slice(0, 12);
   var qui = prenom || (nom.length < 22 ? nom : (fem ? 'votre professeure' : 'votre professeur'));
+  var deQui = (/^[aeiouyéèâîôhAEIOUYÉÈÂÎÔH]/.test(qui) ? 'd’' : 'de ') + e(qui); // 10/12 fond : « les horaires d’Inès », pas « de Inès »
   var quiDe = prenom ? (/^[aeiouyéèâîôhAEIOUYÉÈÂÎÔH]/.test(prenom) ? 'd’' : 'de ') + prenom : (fem ? 'de votre professeure' : 'de votre professeur');
 
   // styles et lieux : la fiche, sinon ce que disent le métier, le nom, la description et les spécialités
@@ -263,7 +264,7 @@
       return '<button type="button" class="cr vide" data-j="' + i + '" data-m="' + x.moment + '"><b>' + (x.moment === 'soir' ? 'Le soir' : x.moment === 'midi' ? 'Le midi' : 'Le matin') + '</b><span class="cr-s">Vos horaires ici</span><small>l’heure, le style, la salle</small></button>';
     }));
     return '<div class="se-col' + (i === JI ? ' auj' : '') + '" data-j="' + i + '"><p class="se-t">' + j + (i === JI ? ' <em>aujourd’hui</em>' : '') + '</p>' + (cases.length ? cases.join('') : '<p class="se-rien">' + (planSien ? 'Pas de cours' : 'Libre') + '</p>') + '</div>';
-  }).join('') + '</div><p class="se-aide" id="seAide">' + (planSien ? 'Touchez un cours pour le demander.' : 'Les horaires de ' + e(qui) + ' s’afficheront ici, jour par jour. Touchez un jour pour dire quand vous êtes libre.') + '</p></section>';
+  }).join('') + '</div><p class="se-aide" id="seAide">' + (planSien ? 'Touchez un cours pour le demander.' : 'Les horaires ' + deQui + ' s’afficheront ici, jour par jour. Touchez un jour pour dire quand vous êtes libre.') + '</p></section>';
 
   var avant = '<section class="sec avant" id="avant"><p class="sur">Avant de venir</p><ul class="av-l">' + T.avant.map(function (a, i) {
     return '<li class="rv"><span class="av-mot">' + e(a[0]) + '</span><span class="av-q">' + e(a[1]) + '</span><span class="av-tx">' + e(a[2]) + '</span></li>';
@@ -540,12 +541,13 @@
     var p = PAGES[IDS.indexOf(id)];
     // plus de mot dans le passage (il répétait le titre de la page) : une lune qui se lève sur l'aplat
     voileEl.className = 'voile monte';
-    setTimeout(function () { voileEl.className = 'voile monte etire'; }, 380);
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.55 : 1; // 10/12 fond : passage plus court au téléphone (voir studio.css)
+    setTimeout(function () { voileEl.className = 'voile monte etire'; }, 380 * kp);
     setTimeout(function () {
       montrer(id, ancre);
       voileEl.className = 'voile monte etire part';
-      setTimeout(function () { voileEl.className = 'voile'; enCours = false; }, 700);
-    }, 1050);
+      setTimeout(function () { voileEl.className = 'voile'; enCours = false; }, 700 * kp);
+    }, 1050 * kp);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href^="#"]');
@@ -663,7 +665,7 @@
     if (!QZ.envie && QZ.pour === 'moi') { r.innerHTML = '<p class="qz-att">' + (QZ.niveau ? 'Encore une réponse.' : 'Deux réponses, et le cours s’affiche ici.') + '</p>'; return; }
     var c = conseil(), s = T.styles[c.k];
     r.innerHTML = '<p class="qz-pour">Pour vous :</p><p class="qz-mot"><span>' + e(s.nom) + '</span></p><p class="qz-tx">' + e(pourquoi(c.k)) +
-      (c.exact ? '' : stylesSiens ? ' C’est le cours de ' + e(qui) + ' le plus proche de votre envie.' : ' ' + cap(qui) + ' vous dira si ce cours est proposé.') + '</p>' +
+      (c.exact ? '' : stylesSiens ? ' C’est le cours ' + deQui + ' le plus proche de votre envie.' : ' ' + cap(qui) + ' vous dira si ce cours est proposé.') + '</p>' +
       '<a class="bt plein-bt inverse" href="#premier" id="qzGo">Demander ce premier cours</a>';
     var mot = $('.qz-mot span', r), W = r.clientWidth;
     mot.style.fontSize = Math.min(W * 100 / largeurA(s.nom, AX.max, AX.g, 'qz-m2'), innerHeight * .22).toFixed(1) + 'px';
@@ -797,14 +799,15 @@
     if (lenis) lenis.stop();
     if (figeO != null) { etatOuverture(figeO); return; }
     var t0 = performance.now(), fini = false, tCharge = null;
+    var ko = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.65 : 1; // 10/12 fond : ouverture plus courte au téléphone
     attendre(1400).then(function () { fini = true; });
     (function pas(now) {
       var dt = now - t0;
-      if (tCharge == null && fini && dt > 800) tCharge = now;
-      var x = tCharge == null ? Math.min(.96, dt / 1100) : 1 + (now - tCharge) / 900;
+      if (tCharge == null && fini && dt > 800 * ko) tCharge = now;
+      var x = tCharge == null ? Math.min(.96, dt / (1100 * ko)) : 1 + (now - tCharge) / (900 * ko);
       if (tCharge != null && x < 1) x = 1;
       // pendant le chargement, x avance vers 0.96 ; une fois tout chargé, il file à 1 puis fait la transition
-      if (tCharge != null) { var y = Math.min(1, dt / 1100); x = (now - tCharge) < 180 ? y + (1 - y) * ((now - tCharge) / 180) : 1 + (now - tCharge - 180) / 900; }
+      if (tCharge != null) { var y = Math.min(1, dt / (1100 * ko)); x = (now - tCharge) < 180 ? y + (1 - y) * ((now - tCharge) / 180) : 1 + (now - tCharge - 180) / (900 * ko); }
       etatOuverture(x);
       if (x < 2) requestAnimationFrame(pas); else finOuverture();
     })(t0);

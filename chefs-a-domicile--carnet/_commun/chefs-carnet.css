@@ -584,3 +584,14 @@ html.ouverture .heros :is(.h-metier,.h-mots,.h-cuisine,.boutons,.h-marche,.h-jou
 .pli-ombre.go{animation-duration:.6s}
 .am-feuille.feuillette{animation-duration:.3s}
 }
+/* 10/12 nuit, passe de fond : au téléphone, l'heure de chaque étape passe au-dessus de son texte (les lignes faisaient deux ou trois mots) */
+@media (max-width:520px){
+.prepa li{grid-template-columns:1fr;gap:2px;padding:12px 0}
+.prepa li .heure{text-align:left}
+.prepa p{font-size:18px}
+}
+/* 10/12 nuit, passe de fond : au téléphone, les légendes des trois photos du marché (page Votre menu) passent à la ligne au lieu d'être coupées par « ... » */
+@media (max-width:760px){
+.cp-photos{margin-bottom:56px}
+.cp-photos .collee figcaption{white-space:normal;overflow:visible;text-overflow:clip;bottom:auto;top:calc(100% + 4px);left:-6px;right:-6px;font-size:calc(var(--mk) * 12.5px);line-height:1.1}
+}

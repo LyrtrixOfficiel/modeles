@@ -524,4 +524,7 @@ html.calme *, html.calme *::before, html.calme *::after { transition: none !impo
   .fen > i { transition-duration: 1s, 1s; }
   .g-ph img { transition-duration: .6s; }
   .barre-km i { transition-duration: .8s; }
+  /* 10/12 fond : les battants du changement de page, 0,8 s au lieu de 1,3 s (le JS suit) */
+  .passage.ferme i { transition-duration: .33s; }
+  .passage.ouvre i { transition-duration: .45s; }
 }

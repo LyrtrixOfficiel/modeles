@@ -516,3 +516,16 @@ html.js .machine .imp .imp-b { opacity: 1; }
   html.imprime .heros .enc.j, html.imprime .heros .forme[data-encre="j"], html.imprime .heros .imp-b, html.imprime .heros .enc.m, html.imprime .heros .forme[data-encre="m"], html.imprime .heros .forme[data-encre="a"], html.imprime .heros .enc.c, html.imprime .heros .imp-a { animation-duration: 1.05s; }
   html.imprime .page > :not(.heros), html.imprime .pied { animation-duration: 1.05s; }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, la machine entre les pages suit les minuteries JS (0,6 fois) */
+@media (max-width: 699px) {
+  .machine.entre .mb { animation-duration: .3s; }
+  .machine.entre .mb-m { animation-delay: .04s; }
+  .machine.entre .mb-p { animation-delay: .08s; }
+  .machine.entre .mb-imp .imp-b { animation-duration: .36s; animation-delay: .2s; }
+  .machine.sort .mb { animation-duration: .33s; }
+  .machine.sort .mb-j { animation-delay: .08s; }
+  .machine.sort .mb-m { animation-delay: .04s; }
+  .feuille { transition-duration: .55s; }
+  .feuille.tournee { transition: transform .5s cubic-bezier(.6, .05, .25, 1), opacity .2s .3s; }
+}

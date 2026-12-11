@@ -103,7 +103,7 @@
   function listeFr(l) { return l.length < 2 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]; }
   var trois = presta.filter(function (k) { return !PRESTA[k].sans && k !== 'remplissage' && k !== 'manucure'; }).slice(0, 3).map(function (k) { return PRESTA[k].n.toLowerCase(); });
   trois[0] = trois[0] ? trois[0][0].toUpperCase() + trois[0].slice(1) : 'Semi-permanent';
-  var accroche = F.accroche || (listeFr(trois) + ' : des ongles nets, une couleur juste, ' + (domicile ? 'posés chez vous, sans bouger.' : 'et une heure rien que pour vous.'));
+  var accroche = F.accroche || (listeFr(trois) + ' : des ongles nets, une couleur juste, ' + (domicile ? 'posés chez vous, sans bouger.' : 'qui tiennent des semaines.'));
 
   var PAGES = [
     { id: 'accueil', menu: 'Accueil', titre: nom },
@@ -511,10 +511,11 @@
     var fe = $('.feuille'), p = page(id);
     $('.fe-t', fe).innerHTML = '<span class="fe-pt"></span>';
     fe.classList.remove('sort'); fe.classList.add('entre');
+    var FK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.55 : 1;   /* 10/12 nuit, passe de fond : au téléphone les fondus CSS sont déjà divisés par deux (bloc en tête), les minuteries suivent */
     setTimeout(function () {
       montrer(id);
-      setTimeout(function () { fe.classList.add('sort'); fe.classList.remove('entre'); setTimeout(function () { fe.classList.remove('sort'); enCours = false; }, 720); }, 380);
-    }, 620);
+      setTimeout(function () { fe.classList.add('sort'); fe.classList.remove('entre'); setTimeout(function () { fe.classList.remove('sort'); enCours = false; }, 720 * FK); }, 380 * FK);
+    }, 620 * FK);
   }
   function hashPage() { return (location.hash || '#accueil').slice(1).split('/')[0]; }
   window.addEventListener('hashchange', function () { aller(hashPage()); });
@@ -765,7 +766,8 @@
   function lancerOuverture(o) {
     var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
-    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var PK = (fige == null && window.matchMedia && matchMedia('(max-width: 700px)').matches) ? 0.6 : 1;   /* 10/12 nuit : ouverture plus courte au téléphone */
+    var MIN = 800 * lent * PK, MAX = 2500 * lent, DB = o.duree * lent * PK, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (img) {
       return new Promise(function (ok) {
         function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }

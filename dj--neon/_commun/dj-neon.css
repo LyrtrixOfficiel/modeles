@@ -725,3 +725,13 @@ html.ouverture { overflow: hidden; }
   .js .mur-ph.vu::before { animation-duration: .6s; }
   .js .t2.vu em { animation-duration: .65s; animation-delay: .2s; }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, le mur s'ouvre et la coupe de changement de page passent plus vite (minuteries JS à 0,6) */
+@media (max-width: 699px) {
+  .mur-ph img { transition: clip-path .5s cubic-bezier(.7, 0, .2, 1) .15s, transform .7s cubic-bezier(.2, .7, .2, 1), filter .6s ease .25s; }
+  .mur-ph:nth-child(3n+2) img { transition-delay: .22s, 0s, .32s; } .mur-ph:nth-child(3n+2)::before { animation-delay: .06s; }
+  .mur-ph:nth-child(3n) img { transition-delay: .28s, 0s, .38s; } .mur-ph:nth-child(3n)::before { animation-delay: .12s; }
+  .entre .cp-p { transition-duration: .28s; }
+  .sort .cp-p { transition-duration: .3s; }
+  .cp-t { transition-duration: .15s, .25s; }
+}

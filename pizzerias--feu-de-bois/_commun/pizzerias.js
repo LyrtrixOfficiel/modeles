@@ -552,9 +552,10 @@
     enCours = true;
     irisT.textContent = NOM;
     iris.className = 'iris ferme';
-    setTimeout(function () { montrer(id); iris.className = 'iris ferme tient'; }, 640);
-    setTimeout(function () { iris.className = 'iris rouvre'; }, 900);
-    setTimeout(function () { iris.className = 'iris'; enCours = false; }, 1700);
+    var IK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.6 : 1;   /* 10/12 nuit, passe de fond : iris plus court au téléphone (CSS assortie en fin de pizzerias.css) */
+    setTimeout(function () { montrer(id); iris.className = 'iris ferme tient'; }, 640 * IK);
+    setTimeout(function () { iris.className = 'iris rouvre'; }, 900 * IK);
+    setTimeout(function () { iris.className = 'iris'; enCours = false; }, 1700 * IK);
   }
   function lireAncre() { var h = location.hash.replace('#', ''); return NOMS[h] ? h : null; }
   D.addEventListener('click', function (ev) {
@@ -748,6 +749,7 @@
     var hero = $('.page:not([hidden]) .heros');
     if (!hero) { H.classList.remove('ouverture'); return null; }
     var TL = 1250, TT = 900, MAX = 2350;
+    if (window.matchMedia && matchMedia('(max-width: 700px)').matches) { TL = 800; TT = 600; MAX = 1900; }   /* 10/12 nuit : ouverture plus courte au téléphone */
     var vrai = $('.h-ph .ph-i', hero), fourPh = $('.h-four-ph', hero), url = '';
     if (vrai) url = vrai.currentSrc || vrai.src;
     else if (fourPh) { var mu = (fourPh.getAttribute('style') || '').match(/url\(([^)]+)\)/); if (mu) url = mu[1].replace(/["']/g, ''); }

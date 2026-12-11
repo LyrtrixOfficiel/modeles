@@ -1,0 +1,34 @@
+[
+{
+"slug": "aura-originelle-roquefort",
+"palette": "miel",
+"polices": "ample",
+"disposition": "b",
+"pratique": "massage",
+"photos_praticien": 0
+},
+{
+"slug": "guillaume-winisdorffer-la-chapelle-bouexic",
+"palette": "argile",
+"polices": "doux",
+"disposition": "c",
+"pratique": "bienetre",
+"photos_praticien": 0
+},
+{
+"slug": "reflex-alex-colombelles",
+"palette": "iris",
+"polices": "rond",
+"disposition": "a",
+"pratique": "reflexologie",
+"photos_praticien": 0
+},
+{
+"slug": "exemple-maree-lente-lorient",
+"palette": "nuit",
+"polices": "rond",
+"disposition": "a",
+"pratique": "sophrologie",
+"photos_praticien": 6
+}
+]

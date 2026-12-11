@@ -286,7 +286,7 @@
   var COULEURS = [['couleur', 'Couleur', 'La même teinte de la racine aux pointes, pour couvrir les cheveux blancs ou changer de couleur. On la choisit ensemble, à la lumière du jour, sur vos cheveux.', 'rond'],
     ['balayage', 'Balayage', 'La couleur est peinte à main levée sur la surface des mèches. L’effet est naturel, comme éclairci par le soleil, et la repousse se voit peu.', 'arche'],
     ['meches', 'Mèches', 'Des mèches fines ou plus marquées, enveloppées dans du papier pour un éclaircissement plus net et plus régulier, de la racine aux pointes.', 'doux']];
-  var couleurBloc = !aCouleur ? '' : '<section class="couleurs" id="couleur"><div class="co-tete">' + sur('Couleur, balayage, mèches') + titre('Trois façons <em>d’apporter la lumière.</em>', 'grand') + '</div>' +
+  var couleurBloc = !aCouleur ? '' : '<section class="couleurs" id="couleur"><div class="co-tete">' + sur('Couleur, balayage, mèches') + titre('Trois techniques, <em>trois résultats.</em>', 'grand') + '</div>' +
     '<div class="co-l">' + COULEURS.map(function (c, i) {
       return '<div class="co co-' + i + '">' + photo(['p-couleur', 'p-balayage', 'p-meches'][i], c[3], 'co-ph', '(max-width: 760px) 80vw, 28vw', '') + '<div class="co-t"><h3 class="t3 rv">' + c[1] + '</h3><p class="txt rv">' + c[2] + '</p>' +
         (presta.indexOf(c[0]) < 0 ? '<p class="petit rv">' + ici('Sur demande, à préciser') + '</p>' : '') + '</div></div>';
@@ -313,7 +313,7 @@
     ['m-coupe', 'La coupe', 'Ciseaux, peigne, tondeuse : on coupe à votre rythme, et l’on vous montre le résultat dans le miroir, de face et de dos.'],
     ['m-coiffage', 'Le coup de brosse', 'Le brushing, un peu de produit, et un conseil pour refaire la même chose chez vous le lendemain matin.']
   ];
-  var momentsBloc = '<section class="moments" id="moments"><div class="mo-tete">' + sur(domicile ? 'Comment ça se passe' : 'Le moment au salon') + titre(domicile ? 'Une coupe, <em>sans quitter la maison.</em>' : 'Une heure <em>rien que pour vous.</em>', 'grand') + '</div>' +
+  var momentsBloc = '<section class="moments" id="moments"><div class="mo-tete">' + sur(domicile ? 'Comment ça se passe' : 'Le moment au salon') + titre(domicile ? 'Une coupe, <em>sans quitter la maison.</em>' : 'Votre rendez-vous, <em>étape par étape.</em>', 'grand') + '</div>' +
     MOMENTS.map(function (m, i) {
       return '<div class="mo mo-' + (i % 2 ? 'd' : 'g') + '">' + photo(m[0], ['arche', 'rond', 'doux', 'arche'][i], 'mo-ph', '(max-width: 760px) 86vw, 36vw', '') +
         '<div class="mo-t"><p class="mo-l lettrage rv">' + (domicile ? ['D’abord', 'Puis', 'Ensuite', 'Enfin'][i] : ['En arrivant', 'Au bac', 'Au fauteuil', 'Pour finir'][i]) + '</p><h3 class="t3 rv">' + m[1] + '</h3><p class="txt rv">' + m[2] + '</p></div></div>';
@@ -381,7 +381,7 @@
   var porteVinyle = '<div class="porte-fixe"><div class="pf-store" aria-hidden="true"></div><div class="pf-cadre"><div class="pf-vitre">' + img('trouver', '(max-width: 760px) 80vw, 30vw', '') +
     '<div class="pf-vinyle"><p class="pf-nom">' + e(nom) + '</p><p class="pf-m">' + e(metier) + '</p>' + (horairesTxt.length ? '<ul>' + horairesTxt.map(function (l) { return '<li>' + e(l) + '</li>'; }).join('') + '</ul>' : '<p class="pf-ici">' + ici('Ici, vos horaires') + '</p>') + '</div></div><i class="pf-poignee" aria-hidden="true"></i></div>' + pancarte('pc-porte') + '</div>';
   if (domicile) porteVinyle = '<div class="dom-miroir">' + miroir('trouver', 'dm-mi', '(max-width: 760px) 70vw, 30vw', '') + pancarte('pc-dom') + '</div>';
-  var INFOS = '<section class="p-tete i-tete"><div class="it-g"><div class="it-t">' + sur(domicile ? 'Horaires et contact' : 'Adresse et horaires') + titre(domicile ? 'Un appel, <em>et j’arrive.</em>' : 'La porte <em>est ouverte.</em>', 'geant', 1) +
+  var INFOS = '<section class="p-tete i-tete"><div class="it-g"><div class="it-t">' + sur(domicile ? 'Horaires et contact' : 'Adresse et horaires') + titre(domicile ? 'Un appel, <em>et j’arrive.</em>' : 'Venir <em>au salon.</em>', 'geant', 1) +
     (domicile ? '<p class="it-ad">' + (communes.length ? e(communes.slice(0, 6).join(', ')) : (ville ? e(ville) + ' et ' : '') + ici('les communes autour')) + '</p>'
       : '<p class="it-ad">' + (adresse ? e(adresse) : ici('Ici, votre adresse')) + (ville ? '<br>' + e((F.cp ? F.cp + ' ' : '') + ville) : '') + '</p>') +
     '<div class="bts rv">' + (itin ? '<a class="bt plein" href="' + e(itin) + '" target="_blank" rel="noopener">Ouvrir l’itinéraire</a>' : bt(CTA, 'rendez-vous', 'plein')) + telLien + '</div>' +
@@ -419,7 +419,7 @@
     '<div class="menu-bas">' + (tel ? '<a class="bt plein" href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a>' : '') + '<button class="bt ligne" id="fermer-menu" type="button">Fermer</button></div></nav>' +
     '<div class="pivot" id="pivot" aria-hidden="true"><div class="pv-mur"></div><div class="pv-pied"></div><div class="pv-miroir"><div class="pv-face"><p class="pv-s" id="pv-s"></p><p class="pv-t" id="pv-t"></p><i class="pv-eclat"></i></div></div></div>' +
     '<main id="contenu" tabindex="-1">' + ids.map(function (id) { return '<div class="page" data-page="' + id + '">' + CONTENUS[id] + '</div>'; }).join('') + '</main>' +
-    '<footer class="pied"><div class="pied-haut"><p class="pied-bientot lettrage">À bientôt' + (domicile ? ' chez vous' : ' au salon') + '<span class="pt-ex">!</span></p></div>' +
+    '<footer class="pied"><div class="pied-haut"><p class="pied-bientot lettrage">À bientôt' + (domicile ? ' chez vous' : ' au salon') + ' <span class="pt-ex">!</span></p></div>' +
     '<div class="pied-g"><div class="pied-a"><p class="pied-nom">' + e(nom) + '</p><p class="pied-m">' + e(metier) + (ville ? ' ' + e(aVille) : '') + '</p>' +
     (tel ? '<p><a href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a></p>' : '') + (insta ? '<p><a href="https://www.instagram.com/' + e(insta) + '/" target="_blank" rel="noopener">@' + e(insta) + '</a></p>' : '') + '</div>' +
     '<div class="pied-pages"><p class="lab">Les pages</p><ul>' + PAGES.map(function (p) { return '<li><a href="#' + p[0] + '" data-page-lien="' + p[0] + '">' + p[1] + '</a></li>'; }).join('') + '</ul></div>' +
@@ -569,8 +569,8 @@
     setTimeout(function () {
       activer(id, cible);
       pivot.classList.add('sort');
-      setTimeout(function () { pivot.classList.remove('entre', 'sort'); enCours = false; }, 700);
-    }, 820);
+      setTimeout(function () { pivot.classList.remove('entre', 'sort'); enCours = false; }, innerWidth <= 700 ? 350 : 700);
+    }, innerWidth <= 700 ? 410 : 820); /* 10/12 passe de fond : deux fois plus court au téléphone */
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-page-lien]');
@@ -745,7 +745,8 @@
   function lancerOuverture(o) {
     var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
-    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var tel = innerWidth <= 700; /* 10/12 passe de fond : ouverture plus courte au téléphone */
+    var MIN = (tel ? 500 : 800) * lent, MAX = (tel ? 1800 : 2500) * lent, DB = o.duree * (tel ? 0.65 : 1) * lent, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (img) {
       return new Promise(function (ok) {
         function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }

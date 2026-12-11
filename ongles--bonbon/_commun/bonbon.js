@@ -97,10 +97,10 @@
     capsules: { t: 'Capsules', d: 'Une capsule fixée au bout de l’ongle donne tout de suite la longueur, puis le gel la rend solide et invisible. Des ongles longs, même quand les vôtres sont courts.', tenue: '3 à 4 semaines', seance: 'environ 2 h', l: ['Capsules et gel', 'Capsules avec couleur', 'Réparation d’un ongle'] },
     semi: { t: 'Semi-permanent', d: 'Un vernis qui sèche sous lampe : pas d’attente, pas de trace, et un brillant qui ne s’écaille pas. Posé sur vos ongles naturels, sans rallongement.', tenue: '2 à 3 semaines', seance: '45 min à 1 h', l: ['Semi-permanent mains', 'Semi-permanent pieds', 'French ou effet en plus'] },
     remplissage: { t: 'Remplissage', d: 'L’ongle pousse et laisse un espace à la base. On le comble, on reprend la longueur et la forme, on change de couleur si l’envie vous prend, sans tout refaire.', tenue: 'toutes les 3 à 4 semaines', seance: '1 h à 1 h 30', l: ['Remplissage gel', 'Remplissage et nouvelle couleur', 'Remplissage et nail art'] },
-    nailart: { t: 'Nail art', d: 'Dessins, french colorée, chrome, baby boomer, paillettes : vos ongles deviennent un petit tableau. Venez avec une photo, elle est adaptée à vos ongles et à votre quotidien.', tenue: 'celle de la pose', seance: 'selon le motif', l: ['Déco sur un ou deux ongles', 'Déco sur tous les ongles', 'Chrome ou baby boomer'] },
+    nailart: { t: 'Nail art', d: 'Dessins, french colorée, chrome, baby boomer, paillettes : vos ongles deviennent un petit tableau. Venez avec une photo, elle est adaptée à vos ongles et à votre quotidien.', tenue: 'autant que la pose', seance: 'selon le motif', l: ['Déco sur un ou deux ongles', 'Déco sur tous les ongles', 'Chrome ou baby boomer'] },
     manucure: { t: 'Manucure', d: 'Le soin des mains : limage, cuticules repoussées en douceur, polissage, crème. Avec un vernis classique, ou simplement des ongles nets.', tenue: 'vernis classique : une semaine environ', seance: '30 à 45 min', l: ['Manucure simple', 'Manucure avec vernis', 'Soin des mains complet'] },
     pedicure: { t: 'Beauté des pieds', d: 'Bain, limage, cuticules, pieds adoucis, et la couleur qui va avec les sandales. Un soin esthétique, à ne pas confondre avec les soins d’un pédicure-podologue.', tenue: 'souvent un mois aux pieds', seance: '45 min à 1 h', l: ['Beauté des pieds', 'Pieds et semi-permanent', 'Semi-permanent seul'] },
-    depose: { t: 'Dépose', d: 'Le gel ou le semi-permanent se retire en douceur, sans arracher ni abîmer l’ongle. Pour faire une pause, ou repartir sur une nouvelle pose.', tenue: 'vos ongles respirent', seance: '20 à 30 min', l: ['Dépose semi-permanent', 'Dépose gel ou capsules', 'Dépose et soin'] }
+    depose: { t: 'Dépose', d: 'Le gel ou le semi-permanent se retire en douceur, sans arracher ni abîmer l’ongle. Pour faire une pause, ou repartir sur une nouvelle pose.', tenue: 'avant une pause ou une nouvelle pose', seance: '20 à 30 min', l: ['Dépose semi-permanent', 'Dépose gel ou capsules', 'Dépose et soin'] }
   };
   var presta = (F.prestations || []).filter(function (k) { return P[k]; });
   if (!presta.length) presta = domicile ? ['semi', 'gel', 'remplissage', 'manucure', 'depose'] : ['gel', 'semi', 'remplissage', 'nailart', 'manucure', 'depose'];
@@ -240,7 +240,7 @@
   var JL = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   var auj = new Date(); auj.setHours(12, 0, 0, 0);
   function plus(d, n) { return new Date(d.getTime() + n * 864e5); }
-  function dateL(d) { return JL[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; }
+  function dateL(d) { return JL[d.getDay()] + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + MOIS[d.getMonth()]; }
   var jours = [];
   for (var dj = 1; jours.length < 12 && dj < 20; dj++) { var dd = plus(auj, dj); if (dd.getDay() !== 0) jours.push(dd); }
   var MOMENTS = ['Le matin', 'Le midi', 'L’après-midi', 'En fin de journée'];
@@ -339,8 +339,9 @@
     ps.style.setProperty('--c', 'var(--' + COUL[(i + 1) % 4] + ')');
     /* 10/12 : le bonbon qui tombe porte le nom de l'onglerie (plus le mot de l'onglet qu'on vient de cliquer), réduit s'il dépasse */ var pst = $('.ps-t', ps); pst.innerHTML = mots(nom); pst.style.fontSize = ''; for (var k = 0; k < 10 && (pst.scrollWidth > innerWidth * 0.9 || pst.offsetHeight > innerHeight * 0.55); k++) pst.style.fontSize = (parseFloat(getComputedStyle(pst).fontSize) * 0.88) + 'px';
     ps.classList.remove('sort'); ps.classList.add('entre');
-    setTimeout(function () { montre(id); history.replaceState(null, '', '#' + id); ps.classList.add('sort'); }, 620);
-    setTimeout(function () { ps.classList.remove('entre', 'sort'); enPassage = false; }, 1350);
+    var k = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : les CSS sont déjà deux fois plus courtes au téléphone, le JS suit */
+    setTimeout(function () { montre(id); history.replaceState(null, '', '#' + id); ps.classList.add('sort'); }, 620 * k);
+    setTimeout(function () { ps.classList.remove('entre', 'sort'); enPassage = false; }, 1350 * k);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-page-lien]');
@@ -470,7 +471,7 @@
 
   /* ---------------- l'ouverture ---------------- */
   var ouvT = (Q.match(/[?&]ouverture=([\d.]+)/) || [])[1];
-  var lent = +((Q.match(/[?&]lent=([\d.]+)/) || [])[1] || 1);
+  var lent = +((Q.match(/[?&]lent=([\d.]+)/) || [])[1] || (innerWidth <= 700 ? 0.6 : 1)); /* 10/12 passe de fond : ouverture plus courte au téléphone */
   function finOuverture() { H.classList.remove('ouverture-active', 'ouvre'); var o = $('#ouv'); if (o) o.remove(); var n = $('#nom-h'); n.style.transform = ''; $('#h-cadre').style.opacity = ''; H.classList.add('pose', 'colle'); $$('.l', n).forEach(function (l) { l.style.transform = ''; l.style.opacity = ''; }); if (lenis) lenis.start(); }
   function ouverture() {
     var o = $('#ouv'), n = $('#nom-h'), cadre = $('#h-cadre');

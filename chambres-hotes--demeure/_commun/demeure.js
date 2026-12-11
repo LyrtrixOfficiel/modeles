@@ -89,6 +89,10 @@
   var SURTITRE = GENERIQUE ? GENREC + ' à' : GENREC + ' à ' + M.ville;
   var PRENOM = nettoie(M.prenom);
   var HOTE = PRENOM || (CH ? 'vos hôtes' : 'le propriétaire');
+  // 10/12 : « d’Hélène », « du propriétaire », « qu’Anne » (élision)
+  var VOY = /^[aeiouyhàâéèêîïôûAEIOUYHÀÂÉÈÊÎÏÔÛ]/;
+  function deN(x) { return /^le /.test(x) ? 'du ' + x.slice(3) : (VOY.test(x) ? 'd’' : 'de ') + x; }
+  function queN(x) { return (VOY.test(x) ? 'qu’' : 'que ') + x; }
   var HOTEC = PRENOM || (CH ? 'Vos hôtes' : 'Le propriétaire');
   var REPOND = !PRENOM && CH ? 'vous répondent' : 'vous répond';   /* « vos hôtes vous répondent », « Anne vous répond » */
   var ACCUEILLE = !PRENOM && CH ? 'vous accueillent et vous montrent' : 'vous accueille et vous montre';
@@ -255,7 +259,7 @@
   function pageAccueil() {
     var h = frontispice();
     /* le mot de la maison */
-    var titreMot = CITATION && CITATION.length < 110 ? CITATION.replace(/[.!]$/, '.') : (CH ? 'Une maison où l’on est reçu, pas seulement logé.' : 'Une maison pour vous, le temps d’un séjour.');
+    var titreMot = CITATION && CITATION.length < 110 ? CITATION.replace(/[.!]$/, '.') : (CH ? 'Reçu chez l’habitant, petit-déjeuner compris.' : 'Toute la maison pour vous, à réserver en direct.');
     var corps;
     var enGarde = CITATION || '';   /* la phrase citée (en titre ou sur la page de garde) n'est pas répétée dans le texte */
     var paras = DESC.map(function (p) { return enGarde ? p.replace(enGarde, '').replace(/^\s+/, '') : p; }).filter(function (p) { return p.length > 2; });
@@ -379,7 +383,7 @@
     }
     h += '</section>';
     if (PAYSAGE.length > 2) h += '<section class="duo cadre">' + fig(PAYSAGE[1], { c: 'duo-1', leg: 'Le pays', tailles: '(max-width: 760px) 100vw, 50vw' }) + fig(PAYSAGE[2], { c: 'duo-2', leg: 'Les chemins', tailles: '(max-width: 760px) 100vw, 50vw' }) + '</section>';
-    h += '<section class="adresses cadre">' + '<div class="ad-g">' + rub('Les adresses de la maison') + '<h2 class="rv-mots">' + mots(PRENOM ? 'Ce que ' + PRENOM + ' conseille.' : 'Ce que l’on vous conseille.') + '</h2></div>' +
+    h += '<section class="adresses cadre">' + '<div class="ad-g">' + rub('Les adresses de la maison') + '<h2 class="rv-mots">' + mots(PRENOM ? 'Ce ' + queN(PRENOM) + ' conseille.' : 'Ce que l’on vous conseille.') + '</h2></div>' +
       '<dl class="ad-liste">' + [['Le pain du matin', 'la boulangerie du village'], ['Une table pour dîner', 'à deux pas, ou un peu plus loin'], ['Le marché', 'le jour et le lieu'], ['La promenade', 'celle que l’on fait en premier']].map(function (x, i) {
         return '<div class="rv" style="--d:' + i + '"><dt>' + e(x[0]) + '<small>' + e(x[1]) + '</small></dt><dd class="a-ecrire">à vos mots</dd></div>';
       }).join('') + '</dl></section>';
@@ -397,7 +401,7 @@
         (M.prix ? '<p class="ct-des">dès <b>' + euros(M.prix) + '</b> la nuit</p>' : '<p class="ct-des a-ecrire">Vos tarifs ici</p>') +
         '<dl>' + tarifs.map(function (t) { var v = M.prix && /nuit pour deux|^La nuit$/.test(t[0]); return '<div><dt>' + e(t[0]) + '<small>' + e(t[1]) + '</small></dt><dd' + (v ? '' : ' class="a-ecrire"') + '>' + (v ? euros(M.prix) : 'votre prix') + '</dd></div>'; }).join('') +
         '<div><dt>Taxe de séjour<small>par personne et par nuit</small></dt><dd>selon la commune</dd></div></dl>' +
-        '<p class="petit">Le prix de ' + e(HOTE) + ', en direct : aucun frais de réservation ajouté.</p></div>' +
+        '<p class="petit">Le prix ' + e(deN(HOTE)) + ', en direct : aucun frais de réservation ajouté.</p></div>' +
       fig(NP > 1 ? PROPRES[NP - 1 === ICOUV ? NP - 2 : NP - 1] : TABLE, { c: 'ct-ph', plx: true, tailles: '(max-width: 760px) 100vw, 45vw' }) +
       '</section>';
     h += '<section class="heures cadre">' +
@@ -409,8 +413,8 @@
       ['Faut-il payer en ligne ?', 'Non. Rien n’est payé sur ce site : le règlement se convient directement avec ' + HOTE + '.'],
       ['Les animaux sont-ils acceptés ?', a(/animau/i) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre message, ' + HOTE + (!PRENOM && CH ? ' vous diront.' : ' vous dira.')],
       [CH ? 'Le petit-déjeuner est-il compris ?' : 'Le linge est-il fourni ?', CH ? 'Oui, comme dans toute chambre d’hôtes : il est compris dans le prix de la nuit et servi à la maison.' : 'Dites-le dans votre demande : ' + HOTE + ' vous précisera ce qui est fourni.'],
-      ['Peut-on arriver tard ?', 'Prévenez simplement de votre heure d’arrivée dans votre message.'],
-      ['Et si je dois annuler ?', 'Les conditions sont celles de ' + HOTE + ' : demandez-les en réservant.']
+      ['Peut-on arriver tard ?', 'Oui : indiquez votre heure d’arrivée dans votre message.'],
+      ['Et si je dois annuler ?', 'Les conditions sont celles ' + deN(HOTE) + ' : demandez-les en réservant.']
     ];
     h += '<section class="faq cadre"><div class="fq-g">' + rub('Les questions') + '<h2 class="rv-mots">' + mots('Ce que l’on nous demande.') + '</h2></div><div class="fq-l">' + faq.map(function (q, i) {
       return '<details class="rv"' + (i === 0 ? ' open' : '') + '><summary><span>' + e(q[0]) + '</span><i aria-hidden="true"></i></summary><div class="fq-r"><p>' + e(q[1]) + '</p></div></details>';
@@ -633,6 +637,7 @@
     if (id === courante && !sans) { if (lenis) lenis.scrollTo(0); else W.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (sans || CALME) { montrer(id); return; }
     if (enCours) return; enCours = true;
+    var KP = W.matchMedia && W.matchMedia('(max-width: 700px)').matches ? 0.55 : 1; // 10/12 fond : suit les fondus CSS raccourcis au téléphone
     /* 10/12 : un passage sur place, sans va-et-vient. La page s'efface dans le papier, on revient en haut sous le voile,
        la nouvelle page se pose en fondu. Rien ne descend ni ne remonte, aucun mot répété. */
     SP.classList.remove('voile-part', 'voile'); SP.classList.add('actif', 'voile-pre');
@@ -644,9 +649,9 @@
       requestAnimationFrame(function () {
         SP.classList.add('voile-part');
         setTimeout(function () { H.classList.remove('pg-arrive'); }, 60);
-        setTimeout(function () { SP.classList.remove('actif', 'voile-pre', 'voile', 'voile-part'); enCours = false; }, 720);
+        setTimeout(function () { SP.classList.remove('actif', 'voile-pre', 'voile', 'voile-part'); enCours = false; }, 720 * KP);
       });
-    }, 420);
+    }, 420 * KP);
   }
   D.addEventListener('click', function (ev) {
     var x = ev.target.closest('[data-aller]');
@@ -873,11 +878,11 @@
     for (var i = 1; i < n; i++) {
       var x = lieux.shift(), y = lieux.shift();
       if (x && y) jours.push(['La journée', 'Le matin, <b>' + e(x[0]) + '</b>, à ' + x[2] + ' km. L’après-midi, <b>' + e(y[0]) + '</b>, à ' + y[2] + ' km.', true]);
-      else if (x) jours.push(['La journée', '<b>' + e(x[0]) + '</b>, à ' + x[2] + ' km, puis le retour sans se presser.', true]);
+      else if (x) jours.push(['La journée', '<b>' + e(x[0]) + '</b>, à ' + x[2] + ' km, puis le retour.', true]);
       else if (villes.length) { var v = villes.shift(); jours.push(['La journée', 'Une journée à <b>' + e(v[0]) + '</b>, à ' + v[1] + ' km.', true]); }
       else jours.push(['Le repos', 'Rien de prévu : ' + amb + ', un livre, la promenade du soir.']);
     }
-    jours.push(['Le départ', CH ? 'Le petit-déjeuner, sans se presser, puis la route.' : 'Le café du matin, sans se presser, puis la route.']);
+    jours.push(['Le départ', CH ? 'Le petit-déjeuner, puis la route.' : 'Le café du matin, puis la route.']);
     var titre = cap(NOMBRES[n] === 'une' ? 'une nuit' : (NOMBRES[n] || n) + ' nuits') + ' à ' + M.ville;
     var dep = new Date(SJ.arr); dep.setDate(dep.getDate() + n);
     P.innerHTML = '<div class="pg-tete">' + chiffre('pg-chiffre', '') + '<p class="pg-t">' + e(titre).replace(/(\S+-\S+)/g, function (w) { return w.length <= 16 ? '<span class="nw">' + w + '</span>' : w; }) + '</p><p class="pg-d">du ' + e(jourTxt(SJ.arr)) + ' au ' + e(jourTxt(dep)) + '</p></div>' +
@@ -958,7 +963,8 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(lancer); else setTimeout(lancer, 300);
   setTimeout(lancer, 900);
   var OUV = $('.ov');
-  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1;
+  // 10/12 fond : au téléphone, les animations CSS sont deux fois plus courtes (en tête de fichier) ; l'ouverture suit (0,55)
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || (W.matchMedia && W.matchMedia('(max-width: 700px)').matches ? 0.55 : 1);
   if (H.classList.contains('ouverture') && depart === 'accueil') {
     if (lenis) lenis.stop();
     if (LENT > 1 && D.getAnimations) (function ralentir() { D.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (OUV.isConnected) requestAnimationFrame(ralentir); })();

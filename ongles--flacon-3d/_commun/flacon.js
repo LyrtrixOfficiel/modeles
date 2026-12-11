@@ -102,11 +102,11 @@
     return '<dl class="etiq rv">' + lignes.map(function (l) { return '<div><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') + '</dl>';
   }
   var PR = {
-    semi: { lab: 'Semi-permanent', titre: 'La couleur qui tient trois semaines', txt: 'Un vernis gel posé sur l’ongle naturel et durci sous la lampe : il brille en sortant, ne s’écaille pas et n’a pas besoin de sécher. L’ongle est préparé avec soin, puis viennent deux couches de couleur et une de finition.', tenue: '2 à 3 semaines, en général', duree: '45 min à 1 h environ' },
+    semi: { lab: 'Semi-permanent', titre: 'La couleur qui tient trois semaines', txt: 'Un vernis gel posé sur l’ongle naturel et durci sous la lampe : il brille en sortant, ne s’écaille pas et n’a pas besoin de sécher. L’ongle est d’abord préparé (cuticules, forme, surface), puis viennent deux couches de couleur et une de finition.', tenue: '2 à 3 semaines, en général', duree: '45 min à 1 h environ' },
     gel: { lab: 'Gel', titre: 'Plus solide, sans rallonger', txt: 'Le gel gaine l’ongle naturel et le renforce, idéal pour les ongles fins ou qui cassent. Posé en couches fines, il se modèle puis se lime à la forme voulue.', tenue: '3 à 4 semaines avant remplissage', duree: '1 h 30 environ' },
     capsules: { lab: 'Capsules', titre: 'La longueur que vous voulez', txt: 'Une capsule au bout de l’ongle donne la longueur, le gel par-dessus la solidité. Forme et longueur se décident ensemble, selon vos mains et votre quotidien.', tenue: '3 à 4 semaines avant remplissage', duree: '2 h environ' },
     remplissage: { lab: 'Remplissage', titre: 'Combler la repousse', txt: 'L’ongle pousse, la pose avance : toutes les trois à quatre semaines, on comble l’espace près de la cuticule, on rééquilibre, et l’on change de couleur si l’envie vous prend.', duree: '1 h environ' },
-    manucure: { lab: 'Soin des mains', titre: 'Des mains soignées, même sans couleur', txt: 'Cuticules repoussées en douceur, ongles limés à la forme, polissage, puis un massage à la crème : une manucure complète, avec ou sans vernis.', duree: '45 min environ' },
+    manucure: { lab: 'Soin des mains', titre: 'Des mains soignées, même sans couleur', txt: 'Cuticules repoussées, ongles limés à la forme, polissage, puis un massage à la crème : une manucure complète, avec ou sans vernis.', duree: '45 min environ' },
     pedicure: { lab: 'Beauté des pieds', titre: 'Les pieds aussi', txt: 'Bain tiède, ongles coupés et limés, cuticules soignées, peaux sèches adoucies, massage, puis la couleur si vous le souhaitez.', duree: '1 h environ' },
     depose: { lab: 'Dépose', titre: 'Une dépose qui respecte l’ongle', txt: 'Le produit est retiré doucement, sans arracher ni gratter l’ongle naturel, qui est ensuite nourri.' }
   };
@@ -169,13 +169,13 @@
     t4 = '<p class="lab rv">' + k4.map(function (k) { return PR[k].lab; }).join(' et ') + '</p><h2 class="rv">' + (k4.length > 1 ? 'Les mains, puis les pieds' : PR[k4[0]].titre) + '</h2>' +
       '<div class="sous-grille">' + k4.map(function (k) { return '<div class="sous rv">' + (k4.length > 1 ? '<h3>' + PR[k].lab + '</h3>' : '') + '<p>' + PR[k].txt + '</p><p class="duree">' + PR[k].duree + ' · ' + TARIF + '</p></div>'; }).join('') + '</div>';
   } else {
-    t4 = '<p class="lab rv">La préparation</p><h2 class="rv">Avant la couleur, le soin</h2><p class="rv">Cuticules repoussées en douceur, forme limée, surface de l’ongle préparée : c’est le temps que l’on ne voit pas, et c’est lui qui fait tenir la couleur.</p>';
+    t4 = '<p class="lab rv">La préparation</p><h2 class="rv">Avant la couleur, le soin</h2><p class="rv">Cuticules repoussées, forme limée, surface de l’ongle préparée : c’est le temps que l’on ne voit pas, et c’est lui qui fait tenir la couleur.</p>';
   }
   CH.push(['mains', a('pedicure') ? 'Mains et pieds' : 'Les mains', '<div class="contenu"><div class="texte">' + t4 + '</div><div class="photos">' + photo('c4', 'grand', 'Soin des mains') + photo(a('pedicure') ? 'c4p' : 'c4b', 'petit', a('pedicure') ? 'Beauté des pieds' : 'Mains') + '</div></div>', 'g']);
 
   // 5. Hygiène
   CH.push(['hygiene', 'L’hygiène', '<div class="contenu"><div class="texte">' +
-    '<p class="lab rv">Hygiène et matériel</p><h2 class="rv">Propre, et cela se voit</h2>' +
+    '<p class="lab rv">Hygiène et matériel</p><h2 class="rv">Ce qui est fait à chaque rendez-vous</h2>' +
     '<ul class="regles rv"><li><b>Limes et bâtonnets neufs</b> pour chaque cliente</li><li><b>Instruments nettoyés</b> puis stérilisés</li><li><b>Table et lampe désinfectées</b> entre deux rendez-vous</li><li><b>Mains lavées</b>, et des gants quand il le faut</li></ul>' +
     '<p class="rv petit-txt">Ce sont les règles du métier. Elles comptent autant que la couleur.</p></div>' +
     '<div class="photos">' + photo('c5', 'grand', 'Matériel stérilisé') + photo('c5b', 'petit', 'Gants et matériel') + '</div></div>', 'd']);
@@ -202,7 +202,7 @@
     t7 = '<p class="lab rv">Le salon</p><h2 class="rv">Venir au salon</h2>' +
       '<p class="adresse rv">' + (D.adresse ? e(D.adresse) + '<br>' : '<span class="vide">Ici, votre adresse</span><br>') + e((D.cp ? D.cp + ' ' : '') + ville) + '</p>' +
       '<div class="rv">' + horaires + '</div>' +
-      (D.communes && D.communes.length ? '<p class="rv petit-txt">On vient aussi de ' + D.communes.map(e).join(', ') + '.</p>' : '') +
+      (D.communes && D.communes.length ? '<p class="rv petit-txt">On vient aussi ' + (/^[AEIOUYÉÈÊaeiouyéèê]/.test(D.communes[0]) ? 'd’' : 'de ') + D.communes.map(e).join(', ') + '.</p>' : '') +
       '<p class="plan rv">Le plan d’accès s’affichera ici</p>';
   }
   CH.push(['lieu', domicile ? 'À domicile' : 'Le salon', '<div class="contenu"><div class="texte">' + t7 + (mobile ? '<p class="rv"><a class="bt plein" href="' + telLien + '">Appeler le ' + e(mobile) + '</a></p>' : '') + '</div>' +
@@ -214,8 +214,8 @@
   for (var j = 1; jours.length < 12 && j < 30; j++) { var dj = new Date(d0.getTime() + j * 86400000); if (dj.getDay() !== 0) jours.push([joursN[dj.getDay()], dj.getDate(), moisN[dj.getMonth()], joursL[dj.getDay()]]); }
   var nomsPresta = { semi: 'Semi-permanent', gel: 'Pose gel', capsules: 'Capsules', remplissage: 'Remplissage', nailart: 'Nail art', manucure: 'Manucure', pedicure: 'Beauté des pieds', depose: 'Dépose' };
   var rdv = '<div class="contenu rdv"><div class="texte">' +
-    '<p class="lab rv">Rendez-vous</p><h2 class="rv">Choisissez votre teinte</h2>' +
-    '<p class="rv">Touchez une teinte : la laque change dans le flacon. Puis choisissez la prestation et le jour.</p>' +
+    '<p class="lab rv">Rendez-vous</p><h2 class="rv">Demander un créneau</h2>' +
+    '<p class="rv">Touchez une teinte (la laque change dans le flacon), puis la prestation et le jour : votre message est prêt à envoyer.</p>' +
     '<div class="nuancier rv" role="radiogroup" aria-label="Teinte">' + TEINTES.map(function (t) {
       return '<button type="button" class="tn" role="radio" aria-checked="' + (t[0] === maison) + '" data-t="' + t[0] + '" style="--c:' + t[2] + '"><i></i><span>' + t[1] + '</span></button>';
     }).join('') + '</div>' +
@@ -237,7 +237,7 @@
       ['Combien de temps tient la couleur ?', 'Deux à trois semaines en général pour un semi-permanent, trois à quatre avant le remplissage pour un gel. Cela dépend aussi de vos mains et de votre quotidien.'],
       ['Mes ongles sont fins et cassants, est-ce possible ?', 'Oui, c’est même pour cela que le gel existe : il gaine et renforce l’ongle naturel.'],
       ['Puis-je venir avec une photo ?', 'Bien sûr : une photo vue sur Instagram est la meilleure façon de dire ce que l’on veut.'],
-      ['Comment se passe la dépose ?', 'En douceur, sans gratter l’ongle naturel, qui est ensuite nourri.']
+      ['Comment se passe la dépose ?', 'Le produit est retiré sans gratter l’ongle naturel, qui est ensuite nourri.']
     ].map(function (q) { return '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>' +
     '</div></div>';
   CH.push(['rdv', 'Rendez-vous', rdv, 'g']);
@@ -322,12 +322,13 @@
 
   /* ---------- aller à une page : la caméra voyage, le nom de la page passe ---------- */
   var passage = document.querySelector('.passage'), passageTxt = passage.querySelector('span');
+  var TEL_P = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
   function aller(id) {
     var cible = document.getElementById(id); if (!cible) return;
     var i = sections.indexOf(cible);
     var y = id === 'accueil' ? 0 : Math.max(0, mids[i] - vh / 2);
     var dist = Math.abs(y - defile) / vh;
-    var duree = Math.min(2.6, 1 + dist * 0.12);
+    var duree = Math.min(2.6, 1 + dist * 0.12) * (TEL_P ? 0.6 : 1); // 10/12 fond : trajet plus court au téléphone
     var nomPage = (CH[i] || [0, ''])[1];
     if (!CALME && dist > 1.2) {
       passageTxt.textContent = nomPage;
@@ -598,6 +599,7 @@
   function lancerOuverture(o) {
     var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) lent *= 0.6; // 10/12 fond : ouverture plus courte au téléphone
     var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (img) {
       return new Promise(function (ok) {

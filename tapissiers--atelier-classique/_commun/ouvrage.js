@@ -310,7 +310,7 @@
     return '<section class="sec cadre">' + entete('La garniture traditionnelle', 'De la carcasse nue <em>à l’étoffe tendue</em>', 'Sept étapes, et autant de couches que l’on ne voit plus une fois le siège fini. Les voici dans l’ordre où on les pose, avec les mots de l’atelier.') +
       '<div class="garni"><div class="garni-planche"><div class="colle"><div class="planche rv">' + planche() + '<p class="legende"><span><b>Planche</b> Coupe d’une assise garnie à l’ancienne</span><span>A à G : dans l’ordre des gestes</span></p></div></div></div>' +
       '<div class="garni-gestes">' + gestes + '</div></div></section>' +
-      '<section class="sec cadre">' + entete('Traditionnelle ou mousse ?', 'Deux façons <em>de garnir</em>', 'La question que l’on pose le plus souvent à l’atelier. Il n’y a pas de mauvaise réponse : il y a le siège, son époque et l’usage qu’on en fait.') +
+      '<section class="sec cadre">' + entete('Traditionnelle ou mousse ?', 'Deux façons <em>de garnir</em>', 'La question que l’on pose le plus souvent à l’atelier. Tout dépend du siège, de son époque et de l’usage qu’on en fait.') +
       '<div class="compare rv"><div class="ligne tete-l"><span></span><span class="t">À l’ancienne, <em>au crin</em></span><span class="t">Moderne, <em>en mousse</em></span></div>' +
       [['Ce que c’est', 'Sangles, ressorts guindés, crin, toile blanche, étoffe.', 'Une mousse taillée à la forme, sur sangles ou sur une base, sous une ouate.'],
         ['Le confort', 'Souple et vivant : il épouse le corps et garde le galbe de l’époque.', 'Net et régulier, plus ferme ou plus moelleux selon la densité.'],
@@ -532,10 +532,11 @@
     $('.titre-p', v).textContent = p.nom; $('.sous-p', v).textContent = p.sous;
     enCours = true; if (lenis) lenis.stop();
     v.classList.add('ferme');
-    setTimeout(function () { montrer(id); v.classList.add('trace'); }, 600);
-    setTimeout(function () { claquer($('.cordeau', v)); }, 1000);
-    setTimeout(function () { v.classList.remove('ferme'); }, 1180);
-    setTimeout(function () { v.classList.remove('trace'); enCours = false; if (lenis) lenis.start(); }, 2050);
+    var KP = innerWidth <= 700 ? 0.55 : 1; /* 10/12 nuit, passe de fond : au téléphone l'étoffe passe en 1,1 s au lieu de 2 s (CSS en fin de feuille) */
+    setTimeout(function () { montrer(id); v.classList.add('trace'); }, 600 * KP);
+    setTimeout(function () { claquer($('.cordeau', v)); }, 1000 * KP);
+    setTimeout(function () { v.classList.remove('ferme'); }, 1180 * KP);
+    setTimeout(function () { v.classList.remove('trace'); enCours = false; if (lenis) lenis.start(); }, 2050 * KP);
   }
   document.addEventListener('click', function (ev) {
     var lien = ev.target.closest && ev.target.closest('a[href^="#"]');
@@ -694,6 +695,7 @@
     if (!v) return;
     if (CALME) { v.parentNode.removeChild(v); H.classList.remove('ouverture', 'ouv-tient'); return; }
     var T_MIN = 900, T_MAX = 2500, T_TR = 1150;
+    if (innerWidth <= 700) { T_MIN = 700; T_MAX = 1700; T_TR = 700; } /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     var pg = PAGES.filter(function (x) { return x.id === courante; })[0] || PAGES[0];
     $('.titre-p', v).textContent = pg.nom; $('.sous-p', v).textContent = pg.sous;

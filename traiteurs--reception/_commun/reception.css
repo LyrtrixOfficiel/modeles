@@ -557,3 +557,9 @@ html.servir .hero-texte>:nth-child(2){animation-delay:.1s}html.servir .hero-text
   .assiette.mini .ph { transition-duration: .4s; }
   .cl-leg { transition-duration: .3s; }
 }
+
+/* 10/12 passe de fond : au téléphone, la fin de l'ouverture (bandeau, en-tête, voile) suit la cloche, plus rapide */
+@media (max-width: 700px) {
+  html.ouvre .ouv::before { transition-duration: .3s; transition-delay: .08s; }
+  html.ouvre .apercu, html.ouvre .tete { transition-duration: .4s, .55s; transition-delay: .25s, .25s; }
+}

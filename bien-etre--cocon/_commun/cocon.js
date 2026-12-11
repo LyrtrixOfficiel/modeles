@@ -53,33 +53,33 @@
 
   /* ---------------- les rubriques (ce que la spécialité remplit si elle est connue) ---------------- */
   var RUB = {
-    corps: { serv: 'Les massages bien-être', bes: 'Relâcher le corps', kick: 'Le corps', un: 'un massage bien-être', unB: 'un moment pour relâcher le corps',
-      p1: 'Des mains, une huile tiède, du temps : un massage bien-être, c’est une heure où le corps n’a plus rien à porter.',
-      p2: 'On vient pour un dos noué, des jambes lourdes, une fatigue qui s’installe, ou simplement pour le plaisir d’être bien.',
+    corps: { serv: 'Les massages bien-être', bes: 'Relâcher le corps', kick: 'Le corps', un: 'un massage bien-être', unB: 'un massage pour relâcher le corps',
+      p1: 'Un massage à l’huile tiède, d’une heure environ, qui détend le dos, la nuque et les jambes.',
+      p2: 'On vient pour un dos noué, des jambes lourdes, ou juste pour le plaisir.',
       pb: 'Un dos noué, des jambes lourdes, une fatigue qui s’installe : le massage relâche le dos, la nuque et les jambes.',
       pour: ['Le dos et la nuque', 'Les jambes lourdes', 'Le plaisir, tout simplement'], ph: ['massage-02', 'massage-03', 'massage-10', 'massage-04', 'massage-09'], ob: ['flacons', 'main-ouverte'], det: 'vos massages' },
-    energie: { serv: 'Les soins énergétiques', bes: 'Retrouver de l’élan', kick: 'L’énergie', un: 'un soin énergétique', unB: 'un moment pour retrouver de l’élan',
-      p1: 'Un soin énergétique se reçoit allongé, habillé, les yeux fermés. Les mains se posent ou restent juste au-dessus, et l’on se laisse aller.',
+    energie: { serv: 'Les soins énergétiques', bes: 'Retrouver de l’élan', kick: 'L’énergie', un: 'un soin énergétique', unB: 'un soin pour retrouver de l’élan',
+      p1: 'Un soin énergétique se reçoit allongé, habillé, les yeux fermés. Les mains se posent sur vous ou restent juste au-dessus.',
       p2: 'Beaucoup y viennent quand ils se sentent vidés, éparpillés, ou au moment d’un changement de saison ou de vie.',
-      pb: 'Rien de grave, juste plus d’élan. Un temps calme, allongé, les yeux fermés, pour se recentrer et repartir avec un peu de soleil en réserve.',
+      pb: 'Rien de grave, juste moins d’élan. Un soin calme, allongé, les yeux fermés, pour se recentrer.',
       pour: ['Un coup de mou', 'Un changement', 'Le besoin de se recentrer'], ph: ['energie-01', 'energie-06', 'energie-05', 'energie-03'], ob: ['freesia', 'main-levee'], det: 'vos soins énergétiques' },
-    calme: { serv: 'La relaxation', bes: 'Faire le calme', kick: 'Le calme', un: 'une séance de relaxation', unB: 'un moment pour faire le calme',
-      p1: 'Respirer, relâcher, se poser : la relaxation guide pas à pas vers un état plus tranquille, avec des gestes simples à refaire chez soi.',
+    calme: { serv: 'La relaxation', bes: 'Faire le calme', kick: 'Le calme', un: 'une séance de relaxation', unB: 'une séance pour faire le calme',
+      p1: 'Respiration et relâchement guidés, pas à pas, avec des gestes simples à refaire chez soi.',
       p2: 'Pour les nuits agitées, les journées qui débordent, ou un rendez-vous important qui approche.',
-      pb: 'Les listes, les messages, les pensées qui tournent la nuit... Un temps guidé, au calme, pour poser tout ça et retrouver un peu d’espace.',
+      pb: 'Les listes, les messages, les pensées qui tournent la nuit... Une séance guidée, au calme, pour vider la tête.',
       pour: ['Le sommeil', 'Les journées qui débordent', 'Un grand rendez-vous'], ph: ['detente-01', 'cocon-04', 'cocon-11', 'energie-07'], ob: ['tasses-duo', 'plante-verte'], det: 'vos séances' },
-    ecoute: { serv: 'L’accompagnement', bes: 'Déposer ce qui pèse', kick: 'L’écoute', un: 'un accompagnement', unB: 'un temps pour déposer ce qui pèse',
-      p1: 'Parfois, ce qui fait du bien, c’est d’abord d’être écouté. Un temps pour parler, mettre des mots, et repartir avec quelques clés à soi.',
-      p2: 'Une période chargée, une décision à prendre, des émotions qui débordent : on avance à votre rythme, sans jugement.',
-      pb: 'Une période chargée, une décision à prendre, des émotions qui débordent. Parfois, ce qui fait du bien, c’est d’abord d’être écouté.',
+    ecoute: { serv: 'L’accompagnement', bes: 'Déposer ce qui pèse', kick: 'L’écoute', un: 'un accompagnement', unB: 'un temps d’écoute',
+      p1: 'Parfois, ce qui aide d’abord, c’est d’être écouté. On parle, on met des mots, et vous repartez avec des pistes concrètes.',
+      p2: 'Une période chargée, une décision à prendre, des émotions qui débordent : on avance séance après séance, sans jugement.',
+      pb: 'Une période chargée, une décision à prendre, des émotions qui débordent : on en parle, et vous repartez avec des pistes concrètes.',
       pour: ['Une période chargée', 'Un cap à passer', 'Mettre des mots'], ph: ['cocon-03', 'cocon-05', 'cocon-06', 'cocon-08'], ob: ['coussins', 'tasses-duo'], det: 'vos accompagnements' },
-    visage: { serv: 'Les soins du visage', bes: 'Détendre les traits', kick: 'Le visage', un: 'un soin du visage', unB: 'un moment rien qu’à moi',
-      p1: 'Des gestes doux sur le visage, la nuque et le cuir chevelu : les traits se relâchent, le visage se repose.',
-      p2: 'Un soin pour se faire du bien, avant un grand jour ou juste comme ça.',
+    visage: { serv: 'Les soins du visage', bes: 'Détendre les traits', kick: 'Le visage', un: 'un soin du visage', unB: 'un soin pour le visage',
+      p1: 'Un massage du visage, de la nuque et du cuir chevelu : les traits tirés se détendent.',
+      p2: 'Avant un grand jour, après une période chargée, ou juste comme ça.',
       pb: 'Nettoyage, gommage, masque et massage du visage : la peau respire, les traits se détendent.',
       pour: ['Les traits tirés', 'Avant un grand jour', 'Juste comme ça'], ph: ['visage-01', 'visage-04', 'visage-03', 'massage-04'], ob: ['rose-jaune', 'agrumes'], det: 'vos soins du visage' },
     ateliers: { serv: 'Les ateliers', bes: 'Se retrouver à plusieurs', kick: 'À plusieurs', un: 'un atelier', unB: 'un atelier à plusieurs',
-      p1: 'En petit groupe, on apprend des gestes simples à refaire chez soi : respirer, s’étirer, se masser les mains, ralentir.',
+      p1: 'En petit groupe, on apprend des gestes simples à refaire chez soi : respirer, s’étirer, se masser les mains.',
       p2: 'Entre amis, entre collègues ou en famille, c’est aussi une jolie idée de sortie.',
       pb: 'En petit groupe, on apprend des gestes simples à refaire chez soi. Entre amis, entre collègues ou en famille.',
       pour: ['Entre amis', 'En entreprise', 'En famille'], ph: ['atelier-02', 'atelier-04', 'atelier-03'], ob: ['tasses-pile', 'palmier'], det: 'vos ateliers' }
@@ -146,10 +146,10 @@
 
   /* ---------------- le test : six états, une suggestion ---------------- */
   var ETATS = [
-    { id: 'fatigue', l: 'La fatigue', le: 'la fatigue', t: 'Souffler enfin.', p: 'Des semaines à courir, et le corps qui réclame. Une heure au chaud, sans rien à faire : c’est souvent là que la fatigue lâche.', r: ['corps', 'calme', 'energie', 'visage'], ob: 'tasses-pile', c: 'var(--c)' },
-    { id: 'tensions', l: 'Les tensions', le: 'les tensions', t: 'Dénouer.', p: 'Nuque raide, dos noué, mâchoire serrée. Avec des gestes lents et du temps, les nœuds cèdent un à un.', r: ['corps', 'visage', 'calme', 'energie'], ob: 'eucalyptus', c: 'var(--d)' },
-    { id: 'plat', l: 'Le moral à plat', le: 'le moral un peu à plat', t: 'Reprendre de l’élan.', p: 'Pas de drame, juste moins d’entrain qu’avant. Un moment pour se sentir de nouveau bien dans son corps.', r: ['energie', 'corps', 'ateliers', 'ecoute'], ob: 'agrumes-pile', c: 'var(--a)' },
-    { id: 'tete', l: 'La tête trop pleine', le: 'la tête trop pleine', t: 'Faire de la place.', p: 'Les listes, les messages, les pensées qui tournent la nuit. Un temps calme et guidé pour poser tout ça.', r: ['calme', 'ecoute', 'energie', 'corps'], ob: 'plante-verte', c: 'var(--b)' },
+    { id: 'fatigue', l: 'La fatigue', le: 'la fatigue', t: 'Souffler enfin.', p: 'Des semaines à courir, et le corps qui réclame. Une heure allongé, au chaud : c’est souvent là que la fatigue lâche.', r: ['corps', 'calme', 'energie', 'visage'], ob: 'tasses-pile', c: 'var(--c)' },
+    { id: 'tensions', l: 'Les tensions', le: 'les tensions', t: 'Dénouer.', p: 'Nuque raide, dos noué, mâchoire serrée. Un massage lent travaille les nœuds un à un.', r: ['corps', 'visage', 'calme', 'energie'], ob: 'eucalyptus', c: 'var(--d)' },
+    { id: 'plat', l: 'Le moral à plat', le: 'le moral un peu à plat', t: 'Reprendre de l’élan.', p: 'Pas de drame, juste moins d’entrain qu’avant. Un soin pour se sentir de nouveau bien dans son corps.', r: ['energie', 'corps', 'ateliers', 'ecoute'], ob: 'agrumes-pile', c: 'var(--a)' },
+    { id: 'tete', l: 'La tête trop pleine', le: 'la tête trop pleine', t: 'Faire de la place.', p: 'Les listes, les messages, les pensées qui tournent la nuit. Une séance guidée pour vider la tête.', r: ['calme', 'ecoute', 'energie', 'corps'], ob: 'plante-verte', c: 'var(--b)' },
     { id: 'douceur', l: 'Un besoin de douceur', le: 'un besoin de douceur', t: 'Se faire du bien.', p: 'Pas besoin d’avoir mal quelque part pour s’offrir une heure. On peut venir juste parce que ça fait du bien.', r: ['visage', 'corps', 'calme', 'energie'], ob: 'rose-jaune', c: 'var(--d)' },
     { id: 'curiosite', l: 'Simple curiosité', le: 'la curiosité', t: 'Essayer, sans pression.', p: 'Une première séance commence par une discussion. On vous explique tout, et vous décidez de tout.', r: ['corps', 'energie', 'calme', 'ecoute'], ob: 'mandarines', c: 'var(--c)' }
   ];
@@ -197,10 +197,10 @@
   var listeServ = connues.map(function (k) { return RUB[k].serv.replace(/^(Les |La |L’)/, ''); });
   var couvTxt = connues.length
     ? '<b>' + e(cap(listeServ.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' et $1'))) + '</b>, ' + e(rdv.charAt(0).toLowerCase() + rdv.slice(1)) + (ville ? ', ' + e(aVille) : '') + '.'
-    : '<b>Des soins bien-être</b> pour relâcher le corps, faire le calme et repartir plus léger. ' + e(rdv) + (ville ? ', ' + e(aVille) : '') + '.';
+    : '<b>Des soins bien-être</b> pour détendre le corps et calmer la tête. ' + e(rdv) + (ville ? ', ' + e(aVille) : '') + '.';
   var prochaineFete = PROCHAINES[0];
   var TITRES = [
-    { h: '#test', s: 'Le test', b: 'De quoi avez-vous besoin ?', p: 'Six réponses, une suggestion sur mesure.' },
+    { h: '#test', s: 'Le test', b: 'De quoi avez-vous besoin ?', p: 'Une réponse, une idée de soin.' },
     { h: '#pause', s: 'La pause', b: 'Une minute pour souffler', p: 'Six petits gestes, ici, maintenant.' },
     { h: '#offrir', s: 'Offrir', b: 'Un moment à offrir', p: prochaineFete && prochaineFete.j < 60 ? cap(prochaineFete.nom.replace(/^La /, 'la ')) + ' ' + dans(prochaineFete.j) + ' : le bon cadeau.' : 'Le bon cadeau, composé en deux minutes.' }
   ];
@@ -218,7 +218,7 @@
   /* =============================== le test =============================== */
   var test = '<section class="sec test" id="x-test" aria-labelledby="t-test"><div class="sec-in test-in">' +
     '<div><p class="onglet"><i>?</i>Le test du numéro</p><h2 class="t grand rebond" id="t-test">De quoi avez-vous besoin ?</h2>' +
-    '<p class="p rv">Choisissez ce qui vous ressemble aujourd’hui : on vous dit quel moment vous irait.</p>' +
+    '<p class="p rv">Choisissez ce qui vous parle aujourd’hui : on vous dit quel soin vous irait.</p>' +
     '<div class="pils rv" role="group" aria-label="Aujourd’hui, plutôt">' + ETATS.map(function (s) { return '<button class="pil" type="button" data-etat="' + s.id + '" aria-pressed="false">' + e(s.l) + '</button>'; }).join('') + '</div></div>' +
     '<div class="res rv" id="res" aria-live="polite"><div class="res-vide"><p class="kick">Votre résultat</p><p class="t">Votre réponse s’affiche ici.</p><p class="p">Aucune mauvaise réponse, et on peut changer d’avis.</p></div>' +
     '<div class="res-ob">' + objet('mandarines', { r: -6, alt: '' }) + '</div></div>' +
@@ -229,7 +229,7 @@
     { h: '#soins', b: 'Au programme', p: connues.length ? cap(listeServ.join(', ').replace(/, ([^,]*)$/, ' et $1')) + ', racontés simplement.' : 'Ce qu’on vient chercher ici, et comment se passe une séance.', ob: 'flacons', c: 'var(--b)' },
     { h: '#pause', b: 'La pause', p: 'Une minute guidée, à faire là où vous êtes.', ob: 'plante-verte', c: 'var(--c)' },
     { h: '#offrir', b: 'Offrir', p: 'Le bon cadeau, pour quelqu’un qui le mérite.', ob: 'cadeau-bleu', c: 'var(--d)' },
-    { h: '#rendez-vous', b: 'Rendez-vous', p: 'Votre demande s’écrit toute seule, et part de votre téléphone.', ob: 'pavots', c: 'var(--a)' }
+    { h: '#rendez-vous', b: 'Rendez-vous', p: 'Demandez un créneau par SMS, mail ou téléphone.', ob: 'pavots', c: 'var(--a)' }
   ];
   var somm = '<section class="sec" id="x-sommaire" aria-labelledby="t-somm"><div class="sec-in"><p class="onglet"><i>≡</i>Au sommaire</p>' +
     '<h2 class="t moyen rebond" id="t-somm">Dans ce numéro</h2><ul class="somm-l">' +
@@ -252,10 +252,10 @@
 
   /* =============================== la saison =============================== */
   var SAI = {
-    hiver: { m: 'Hiver', t: 'La saison du cocon.', p: 'Les jours raccourcissent, on rentre plus tôt. Le bon moment pour une heure au chaud, rien que pour soi.', ph: 'cocon-02', ob: 'tasses-duo' },
-    printemps: { m: 'Printemps', t: 'On secoue l’hiver.', p: 'Les jours rallongent, l’envie de bouger revient. Un moment pour retrouver de l’élan.', ph: 'detente-02', ob: 'freesia' },
-    ete: { m: 'Été', t: 'Le corps en vacances.', p: 'Chaleur, jambes lourdes, rythme qui change : une heure de fraîcheur et de lenteur.', ph: 'detente-09', ob: 'agrumes' },
-    automne: { m: 'Automne', t: 'La rentrée, en douceur.', p: 'Les agendas se remplissent, les journées raccourcissent. Un rendez-vous rien qu’à soi pour bien démarrer la saison.', ph: 'cocon-07', ob: 'mandarines' }
+    hiver: { m: 'Hiver', t: 'La saison du cocon.', p: 'Les jours raccourcissent, le dos se crispe avec le froid : c’est la saison des massages.', ph: 'cocon-02', ob: 'tasses-duo' },
+    printemps: { m: 'Printemps', t: 'On secoue l’hiver.', p: 'Les jours rallongent, l’envie de bouger revient : un soin pour repartir du bon pied.', ph: 'detente-02', ob: 'freesia' },
+    ete: { m: 'Été', t: 'Le corps en vacances.', p: 'Chaleur, jambes lourdes, nuits courtes : une heure au frais pour souffler.', ph: 'detente-09', ob: 'agrumes' },
+    automne: { m: 'Automne', t: 'La rentrée.', p: 'Les agendas se remplissent, les journées raccourcissent : posez un rendez-vous avant d’être débordé.', ph: 'cocon-07', ob: 'mandarines' }
   }[SAISON];
   var fetePr = PROCHAINES[0];
   var saison = '<section class="sec saison" id="x-saison" aria-labelledby="t-sai"><div class="sec-in sai-in"><div>' +
@@ -294,7 +294,7 @@
       '</div></div></section>';
   }).join('');
   var recit = '<section class="sec recit" id="x-recit" aria-labelledby="t-recit"><div class="sec-in"><p class="onglet"><i>✎</i>Une séance, racontée</p>' +
-    '<p class="recit-t rv" id="t-recit">On arrive, on parle un peu de ce qui vous amène. Puis on s’installe au chaud, et pendant un long moment, il n’y a <span class="ac">rien d’autre à faire</span> que se laisser aller. On revient doucement, et on repart plus léger.</p>' +
+    '<p class="recit-t rv" id="t-recit">D’abord quelques minutes pour parler de ce qui vous amène. Puis le soin, <span class="ac">allongé, au chaud</span>. À la fin, un verre d’eau et un conseil ou deux pour la semaine.</p>' +
     '<small class="rv">Le déroulé exact dépend du soin : ' + e(qui) + ' vous l’explique au premier rendez-vous.</small></div></section>';
   var tar = (F.tarifs || []).filter(function (t) { return t && (t.titre || t.prix); });
   var tarifs = '<section class="sec" id="x-tarifs" aria-labelledby="t-tar"><div class="sec-in"><p class="onglet"><i>€</i>Les tarifs</p><h2 class="t moyen rebond" id="t-tar">Combien ça coûte ?</h2>' +
@@ -313,7 +313,7 @@
     FAQ.map(function (q) { return '<details class="rv"><summary>' + e(q[0]) + '<i aria-hidden="true"></i></summary><p>' + e(q[1]) + '</p></details>'; }).join('') + '</div></div></section>';
 
   var pSoins = tete(PAGES[1], 'Au programme', connues.length ? 'Ce que je vous propose' : 'Ce qu’on vient chercher ici',
-    connues.length ? e(cap(listeServ.join(', ').replace(/, ([^,]*)$/, ' et $1'))) + ' : chaque rubrique raconte un moment, à prendre pour soi ou à offrir.' : 'Relâcher le corps, faire le calme, retrouver de l’élan : chaque rubrique est un moment possible. Les soins de ' + e(qui) + ' s’y rangent, tout simplement.',
+    connues.length ? e(cap(listeServ.join(', ').replace(/, ([^,]*)$/, ' et $1'))) + ' : pour vous, ou à offrir.' : 'Relâcher le corps, faire le calme, retrouver de l’élan : voici ce que propose ' + e(qui) + '.',
     ['lieu-03', 'lieu-01', 'detente-07', 'cocon-11']) + rubs + recit + tarifs + faq;
   if (connues.length) pSoins = pSoins.replace('Ce que je vous propose', 'Ce qui vous attend');
 
@@ -343,7 +343,7 @@
   else if (H.getAttribute('data-palette') === 'pistache') PAPIERS = [['var(--a)', 'Pistache'], ['var(--b)', 'Abricot'], ['var(--c)', 'Citron'], ['var(--d)', 'Ciel']];
   var QUOI = RUBS.map(function (r) { return { k: r.k, l: r.m === 'serv' ? cap(RUB[r.k].un) : RUB[r.k].bes, q: unRub(r) }; })
     .concat([{ k: 'choix', l: 'Une séance, au choix', q: 'une séance, au choix' }]);
-  var pOffrir = tete(PAGES[3], 'Offrir', 'Le bon cadeau', 'Du temps pour quelqu’un qui en manque. La carte se dessine à mesure, la demande part de votre téléphone.', ['massage-01', 'cocon-02', 'detente-07']) +
+  var pOffrir = tete(PAGES[3], 'Offrir', 'Le bon cadeau', 'Du temps pour quelqu’un qui en manque. Composez la carte, puis envoyez la demande.', ['massage-01', 'cocon-02', 'detente-07']) +
     '<section class="sec" aria-labelledby="t-bon"><div class="sec-in bon-in"><div><h2 class="vh" id="t-bon">Composer le bon cadeau</h2>' +
     '<div class="champ"><label for="bPour">Pour qui ?</label><input type="text" id="bPour" maxlength="30" placeholder="Son prénom" autocomplete="off"></div>' +
     '<fieldset class="champ"><legend>Quel moment ?</legend><div class="pils" data-g="quoi">' + QUOI.map(function (q, i) { return '<button class="pil" type="button" data-v="' + q.k + '" aria-pressed="' + (i === 0) + '">' + e(q.l) + '</button>'; }).join('') + '</div></fieldset>' +
@@ -357,7 +357,7 @@
 
   /* =============================== page : rendez-vous =============================== */
   var DISPOS = [['semaine', 'En semaine'], ['weekend', 'Le week-end'], ['soir', 'En soirée'], ['tout', 'Quand vous voulez']];
-  var pRdv = tete(PAGES[4], 'Rendez-vous', 'Le courrier', 'Choisissez, la lettre s’écrit toute seule et part de votre téléphone. ' + e(qui) + ' vous répond pour fixer le moment.', ['lieu-01', 'lieu-04', 'cocon-05']) +
+  var pRdv = tete(PAGES[4], 'Rendez-vous', 'Le courrier', 'Dites ce qui vous amène et quand vous êtes libre. ' + e(qui) + ' vous répond pour fixer l’heure.', ['lieu-01', 'lieu-04', 'cocon-05']) +
     '<section class="sec" aria-labelledby="t-cour"><div class="sec-in cour-in"><div><h2 class="vh" id="t-cour">Composer la demande</h2>' +
     '<fieldset class="champ"><legend>En ce moment, plutôt</legend><div class="pils" data-g="etat">' + ETATS.map(function (s) { return '<button class="pil" type="button" data-v="' + s.id + '" aria-pressed="false">' + e(s.l) + '</button>'; }).join('') + '</div></fieldset>' +
     '<fieldset class="champ"><legend>Ce qui vous ferait envie</legend><div class="pils" data-g="rub">' + RUBS.map(function (r) { return '<button class="pil" type="button" data-v="' + r.k + '" aria-pressed="false">' + e(cap(unRub(r))) + '</button>'; }).join('') + '<button class="pil" type="button" data-v="info" aria-pressed="false">En savoir un peu plus</button></div></fieldset>' +
@@ -562,11 +562,12 @@
     $('#tNom').textContent = p.fo;
     tourne.style.setProperty('--tc2', p.c);
     tourne.className = 'tourne entre';
+    var tel = innerWidth <= 700; // 10/12 passe de fond : le volet passe deux fois plus vite au téléphone (CSS 0,34 s)
     setTimeout(function () {
       montrer(id, cible);
       tourne.className = 'tourne entre sort';
-      setTimeout(function () { tourne.className = 'tourne'; enCours = false; }, 680);
-    }, 760);
+      setTimeout(function () { tourne.className = 'tourne'; enCours = false; }, tel ? 380 : 680);
+    }, tel ? 420 : 760);
   }
   var ANCRES = { test: 'une', pause: 'pause' };
   document.addEventListener('click', function (ev) {
@@ -602,7 +603,7 @@
       var R = RUB[r.k], ph = R.ph[0];
       testSec.style.setProperty('--tc', s.c);
       res.innerHTML = '<div class="res-plein"><p class="kick">Votre résultat : ' + e(s.l) + '</p><p class="t rebond-res">' + e(s.t) + '</p><p class="p">' + e(s.p) + '</p>' +
-        '<a class="res-prop" href="#rub-' + r.k + '"><img src="../_commun/photos/' + ph + '-800.webp" alt=""><div><small>Ce qu’on vous propose</small><b>' + e(titreRub(r)) + '</b><span>' + e((r.m === 'serv' ? R.p1 : R.pb).split(/[.:] /)[0]) + '.</span></div></a>' +
+        '<a class="res-prop" href="#rub-' + r.k + '"><img src="../_commun/photos/' + ph + '-800.webp" alt=""><div><small>Ce qu’on vous propose</small><b>' + e(titreRub(r)) + '</b><span>' + e((r.m === 'serv' ? R.p1 : R.pb).split(/[.:] /)[0].replace(/[\s ]+$/, '').replace(/\.$/, '')) + '.</span></div></a>' +
         '<div class="btns"><a class="btn" href="#rendez-vous" data-etat-cour="' + s.id + '" data-rub="' + r.k + '">Demander ce moment</a><a class="btn clair" href="#pause">En attendant, une minute</a></div></div>' +
         '<div class="res-ob">' + objet(s.ob, { r: -6, alt: '', grand: true }) + '</div>';
       res.classList.remove('change'); void res.offsetWidth; res.classList.add('change');
@@ -659,7 +660,7 @@
     if (mail) h += '<a class="btn' + (smsOk ? ' clair' : '') + '" href="mailto:' + e(mail) + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(msg) + '">Envoyer par mail</a>';
     if (!smsOk && !mail) h += '<button class="btn" type="button" data-copie>Copier le message</button>';
     if (telLien) h += '<a class="btn clair" href="' + e(telLien) + '">Appeler</a>';
-    box.innerHTML = '<div class="btns">' + h + '</div><p class="note">' + e(quoi) + ' part de votre téléphone202f: rien n’est envoyé tout seul, rien n’est payé ici.</p>';
+    box.innerHTML = '<div class="btns">' + h + '</div><p class="note">Le message s’ouvre sur votre téléphone, prêt à partir. Rien n’est payé ici.</p>';
     var c = $('[data-copie]', box);
     if (c) c.addEventListener('click', function () { try { navigator.clipboard.writeText(msg); c.textContent = 'Message copié'; } catch (x) { c.textContent = 'Copie impossible'; } });
   }
@@ -770,10 +771,11 @@
       if (ouvert) return; ouvert = true;
       cache = {}; nomCle = ''; ajusterNom();
       H.classList.add('ouv-b');
-      setTimeout(function () { H.classList.remove('ouverture', 'ouv-a', 'ouv-b'); observer($('.page.on')); }, 1500);
+      setTimeout(function () { H.classList.remove('ouverture', 'ouv-a', 'ouv-b'); observer($('.page.on')); }, innerWidth <= 700 ? 800 : 1500);
     };
-    pret.then(function () { setTimeout(ouvrir, vraie ? Math.max(0, 950 - (performance.now() - t0)) : 0); });
-    setTimeout(ouvrir, vraie ? 2400 : 900);
+    var mini = innerWidth <= 700 ? 500 : 950; // 10/12 passe de fond : ouverture plus courte au téléphone
+    pret.then(function () { setTimeout(ouvrir, vraie ? Math.max(0, mini - (performance.now() - t0)) : 0); });
+    setTimeout(ouvrir, vraie ? (innerWidth <= 700 ? 1600 : 2400) : 900);
   }
   window.addEventListener('load', function () { cache = {}; nomCle = ''; ajusterNom(); ajusterTitres(); });
   polices.then(ajusterTitres);

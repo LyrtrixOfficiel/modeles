@@ -639,3 +639,8 @@ html.ouvre .hc-v { transition: opacity .8s ease calc(.3s + var(--i) * 90ms), tra
   html.ouvre .heros .monte { transition-delay: .18s; }
   html.ouvre .hc-v { transition: opacity .4s ease calc(.15s + var(--i) * 45ms), transform .5s var(--ease) calc(.15s + var(--i) * 45ms); }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, le voile de farine entre deux pages dure 1 s (minuté aussi dans fournil.js) */
+@media (max-width: 699px) {
+  .voile.on .voile-c, .voile.on .voile-f, .voile.on .voile-t { animation-duration: 1s; }
+}

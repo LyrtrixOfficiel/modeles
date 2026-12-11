@@ -240,24 +240,26 @@
 "pexels_id": 5069393
 },
 "visage-03": {
-"photographe": "Marcus Aurelius",
-"page": "https://www.pexels.com/photo/a-smiling-woman-using-a-facial-massager-9788571/",
-"alt": "Smiling woman using a facial massager indoors, promoting a happy and relaxed skincare routine.",
-"requete": "face massage relaxation",
+"photographe": "olia danilevich",
+"page": "https://www.pexels.com/photo/a-masseuse-massaging-a-client-9335959/",
+"alt": "A soothing face massage session in a serene spa with natural light and plants.",
+"requete": "face massage therapist",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 9788571
+"pexels_id": 9335959,
+"remplace_le": "2026-12-10"
 },
 "visage-04": {
-"photographe": "Marcus Aurelius",
-"page": "https://www.pexels.com/photo/a-pretty-woman-massaging-her-face-9788576/",
-"alt": "Happy woman enjoying a skincare routine using a facial massage roller indoors.",
-"requete": "face massage relaxation",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 9788576
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/a-person-massaging-woman-s-face-5659056/",
+"alt": "Calming spa setting featuring a woman enjoying a therapeutic massage, highlighting relaxation and wellness.",
+"requete": "face massage therapist",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5659056,
+"remplace_le": "2026-12-10"
 },
 "visage-05": {
 "photographe": "Shiny Diamond",

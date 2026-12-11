@@ -69,7 +69,7 @@
     traditionnel: {
       mot: 'Restaurant', ligne: 'Restaurant traditionnel', maison: 'le restaurant',
       accroche: 'La cuisine qu’on aime retrouver : des recettes de toujours, des produits de saison, une carte courte.',
-      midi: 'Le menu du jour, une nappe, un service attentionné : la pause qui fait du bien.',
+      midi: 'Le menu du jour, une nappe, et le temps de déjeuner vraiment.',
       soir: 'La carte, un bon vin, des plats mijotés : le soir, on reste à table.',
       salle: 'Des nappes, de la place entre les tables, et une salle où l’on s’entend parler.',
       pages: ['Le menu du dimanche', 'Les menus de groupe', 'Les fêtes de fin d’année', 'La carte des vins', 'Bons cadeaux']
@@ -427,11 +427,11 @@
     var bandes = [];
     bandes.push(['La salle', DESCR || T.salle, ph('salle'), !DESCR, 'Entrez, installez-vous']);
     if (TYPE === 'bistrot' || TYPE === 'brasserie') bandes.push(['Le comptoir', 'Un café debout le matin, un verre en attendant sa table, l’addition qu’on règle en bavardant.', ph('comptoir'), false, 'Un café ?']);
-    bandes.push(['En cuisine', 'Les casseroles, la poêle qui chante, les assiettes dressées au passe : ici, on cuisine pour vous.', ph('mains'), false, 'Ça mijote']);
+    bandes.push(['En cuisine', 'Les casseroles, la poêle qui chante, les assiettes dressées au passe.', ph('mains'), false, 'Ça mijote']);
     if (a('terrasse')) bandes.push(['La terrasse', 'Aux beaux jours, les tables sortent : un plat du jour au soleil, un verre en fin d’après-midi.', ph('terrasse'), false, 'Au soleil']);
     if (a('emporter')) bandes.push(['À emporter', 'Le plat du jour, à emporter : on appelle, on passe le prendre, on le mange chez soi.', ph('emporter'), false, 'Pour ce soir, chez vous']);
     if (a('groupes') || a('privatisation')) bandes.push([a('privatisation') ? 'Groupes et privatisation' : 'Les groupes', 'Un anniversaire, un repas d’équipe, une fête de famille : ' + (a('privatisation') ? 'la salle peut être à vous. ' : 'on vous prépare une grande tablée. ') + 'Parlons-en au téléphone.', ph('groupes'), false, 'Toute la tablée']);
-    var html = '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>' + e(NOM) + '.</h1><p class="p-chapo">' + e(T.salle) + '</p></section>';
+    var html = '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>' + e(NOM) + '.</h1><p class="p-chapo">La salle, la cuisine, et ce qu’on peut faire pour vous.</p></section>'; /* 10/12 passe de fond : ne répète plus la phrase de la salle juste en dessous */
     html += '<section class="bandes">' + bandes.map(function (b, i) {
       return '<article class="bande' + (i % 2 ? ' inv' : '') + '"><figure data-rv>' + img(b[2], b[0], '60vw') + '<figcaption class="etiquette">' + craie(b[4] || 'À table') + '</figcaption></figure><div class="bande-txt" data-rv><h2>' + e(b[0]) + '</h2>' +
         (b[1] === DESCR ? '<blockquote class="mot">' + e(b[1]) + '</blockquote>' : '<p>' + e(b[1]) + '</p>') + (b[3] ? '<p class="a-remplir">Ici, vos mots sur votre salle.</p>' : '') + '</div></article>';
@@ -628,10 +628,11 @@
     if (sansRideau || CALME) { montrer(nom); enHaut(); return; }
     enCours = true; cibleRideau = nom;
     rid.classList.remove('ouvre'); rid.classList.add('ferme');
+    var k = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : rideau deux fois plus rapide au téléphone (CSS en fin de fichier) */
     setTimeout(function () {
       montrer(cibleRideau); enHaut();
-      setTimeout(function () { rid.classList.remove('ferme'); rid.classList.add('ouvre'); enCours = false; setTimeout(function () { rid.classList.remove('ouvre'); }, 900); }, 160);
-    }, 720);
+      setTimeout(function () { rid.classList.remove('ferme'); rid.classList.add('ouvre'); enCours = false; setTimeout(function () { rid.classList.remove('ouvre'); }, 900 * k); }, 160 * k);
+    }, 720 * k);
   }
   D.addEventListener('click', function (ev) {
     var l = ev.target.closest('a[href^="#"]');
@@ -820,11 +821,13 @@
   function ouvrir(o) {
     var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
     Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); })).then(function () { pret = true; });
-    setTimeout(function () { pret = true; }, 2050);
+    var tel = innerWidth <= 700; /* 10/12 passe de fond : ouverture plus courte au téléphone */
+    if (tel) { o.duree = Math.round(o.duree * 0.6); o.tr = Math.round(o.tr * 0.6); }
+    setTimeout(function () { pret = true; }, tel ? 1600 : 2050);
     if (gel) { var g = Math.min(2, +gel[1]); requestAnimationFrame(function fige() { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); requestAnimationFrame(fige); }); return; }
     (function image(t) {
       var dt = Math.min(64, t - avant); avant = t;
-      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= (tel ? 500 : 900)) t1 = t; }
       else q = Math.min(1, (t - t1) / o.tr);
       o.rendu(p, q);
       if (q < 1) requestAnimationFrame(image); else o.fin();

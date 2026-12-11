@@ -632,6 +632,9 @@ html:not(.js) .ph::after { display: none; }
   .ch-l .ph::after, .ga-g .ph::after { transition: transform .68s cubic-bezier(.7,0,.2,1) .1s; }
   .ch-l .ph img, .ga-g .ph img { transition: transform .8s cubic-bezier(.2,.8,.2,1) .12s; }
   .passage.entre .ps-et img { animation-duration: .5s; }
+  /* 10/12 fond : le pan de faïence passe en 0,85 s au lieu de 1,4 s (le JS suit) */
+  .passage.entre { animation-duration: .37s; }
+  .passage.entre.sort, .passage.entre.sort .ps-et img { animation-duration: .43s; }
   html.ouvre .heros .monte, html.ouvre.ouv-a .heros .monte { transition-delay: .28s; }
 }
 /* 10/12 nuit : au téléphone, la ligne « Boulangerie pâtisserie, Saumur » de l'en-tête passe à la ligne au lieu d'être coupée par « … » */

@@ -10,6 +10,8 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var e = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  /* 10/12 nuit, passe de fond : « de Le Sécateur » devient « du Sécateur », « de Les » devient « des » */
+  var deNom = function (n) { n = String(n || ''); var m = n.match(/^(Les|Le) (.+)$/); return m ? (m[1] === 'Le' ? 'du ' : 'des ') + e(m[2]) : 'de ' + e(n); };
   var borne = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
   /* ---------- la date (?date=AAAA-MM-JJ pour essayer) ---------- */
@@ -323,8 +325,8 @@
     /* ses mots, ou le manifeste */
     var mani = F.description
       ? '<section class="mani"><p class="et">Ses mots</p><blockquote class="mani-q monte">« ' + e(F.description) + ' »</blockquote><p class="mani-s">' + e(prenom ? prenom + ', ' + nom : nom) + '</p></section>'
-      : '<section class="mani"><p class="et">La méthode</p><p class="mani-q mots">' + mots(elagueur ? 'Un arbre se lit avant de se tailler.' : jardinier ? 'Un jardin tenu, c’est un jardin que l’on regarde.' : 'Un jardin se dessine avant de se planter.') + '</p>' +
-        '<p class="mani-s monte">' + (elagueur ? 'On regarde sa forme, son état, ce qui l’entoure. Puis on coupe juste ce qu’il faut, au bon endroit.' : jardinier ? 'Les bonnes tailles au bon moment, des bordures nettes, des massifs propres : le jardin garde ses lignes toute l’année.' : 'On mesure, on dessine, on cote. Le chantier suit le plan, et le jardin tient ses promesses saison après saison.') + '</p></section>';
+      : '<section class="mani"><p class="et">La méthode</p><p class="mani-q mots">' + mots(elagueur ? 'Un arbre se lit avant de se tailler.' : jardinier ? 'Un jardin tenu, ça se voit de la rue.' : 'Un jardin se dessine avant de se planter.') + '</p>' +
+        '<p class="mani-s monte">' + (elagueur ? 'On regarde sa forme, son état, ce qui l’entoure. Puis on coupe juste ce qu’il faut, au bon endroit.' : jardinier ? 'Les bonnes tailles au bon moment, des bordures nettes, des massifs propres : le jardin garde ses lignes toute l’année.' : 'On mesure, on dessine, on cote. Le chantier suit le plan, et le jardin pousse comme il a été dessiné.') + '</p></section>';
 
     /* ses jardins (photos du prospect) */
     var vrais = PROS.length ? '<section class="vrais"><div class="vr-t"><p class="et">Ses jardins, en vrai</p><h2 class="t2 mots">' + mots('Sur le terrain') + '</h2>' +
@@ -535,7 +537,7 @@
 
   /* ---------------- LES JARDINS (photos du prospect) ---------------- */
   if (ids.indexOf('jardins') >= 0) {
-    CONTENU.jardins = teteDePage('jardins', mots('Des jardins, en vrai'), 'Les photos de ' + e(nom) + ', comme sur une planche de rendu. Chacune pourra recevoir son lieu, sa saison, ce qui a été fait.', null) +
+    CONTENU.jardins = teteDePage('jardins', mots('Des jardins, en vrai'), 'Les photos ' + deNom(nom) + ', comme sur une planche de rendu. Chacune pourra recevoir son lieu, sa saison, ce qui a été fait.', null) +
       '<section class="planche-ph"><div class="pp-g">' + PROS.map(function (p, i) {
         var r = (p.l / p.h).toFixed(3);
         return '<figure class="pp-i monte" style="--r:' + r + '"><div class="cadre"><div class="ph">' + img(p, 'Photo de ' + nom, '(max-width: 800px) 100vw, 45vw') + '</div></div>' +
@@ -601,7 +603,7 @@
     '<nav class="pc pc-nav" aria-label="Pages"><span>Calques</span>' + nav + '</nav>' +
     '<div class="pc pc-autres"><span>Autant de pages que vous voulez</span><p>Ce site peut en avoir d’autres, par exemple :</p><ul>' + AUTRES.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
     (F.siret ? '<div class="pc"><span>SIRET</span><b>' + e(F.siret) + '</b></div>' : '') + '</div>' +
-    '<div class="pi-bas"><p class="pi-petit">' + (PROS.length ? 'Photos de ' + e(nom) + (F.photos_credit ? ' (' + e(F.photos_credit) + ')' : '') + ' pour l’accueil et « Les jardins ». Autres photos' : 'Photos') + ' d’illustration, à remplacer par les vôtres' + (credits ? ' : ' + e(credits) + ' (Pexels)' : '') + '.</p>' +
+    '<div class="pi-bas"><p class="pi-petit">' + (PROS.length ? 'Photos ' + deNom(nom) + (F.photos_credit ? ' (' + e(F.photos_credit) + ')' : '') + ' pour l’accueil et « Les jardins ». Autres photos' : 'Photos') + ' d’illustration, à remplacer par les vôtres' + (credits ? ' : ' + e(credits) + ' (Pexels)' : '') + '.</p>' +
     '<p class="pi-petit">Les informations de réglementation sont générales : elles se vérifient auprès de votre mairie.</p>' +
     '<p class="pi-petit">Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
     '<div class="pi-kz">' + KZ('kz', 'Site imaginé par Kazura') + '<p class="pi-rep">Cette maquette vous plaît ? Répondez simplement au message.</p></div></div></footer>';
@@ -767,9 +769,10 @@
     void pl.offsetWidth;
     if (calme) { pl.classList.add('trace', 'fenetres', 'photo', 'reduit'); return; }
     pl.classList.add('trace');
-    hT = [setTimeout(function () { pl.classList.add('fenetres'); }, 1500),
-      setTimeout(function () { pl.classList.add('photo'); }, 2700),
-      setTimeout(function () { pl.classList.add('reduit'); }, 3700)];
+    var KH = innerWidth <= 700 ? 0.55 : 1; /* 10/12 nuit, passe de fond : plus court au téléphone */
+    hT = [setTimeout(function () { pl.classList.add('fenetres'); }, 1500 * KH),
+      setTimeout(function () { pl.classList.add('photo'); }, 2700 * KH),
+      setTimeout(function () { pl.classList.add('reduit'); }, 3700 * KH)];
   }
 
   /* ---------- votre projet ---------- */
@@ -928,8 +931,10 @@
     paC.textContent = 'Calque ' + p.n + ' sur ' + nCal;
     paNom.textContent = p.nom;
     passage.classList.remove('va'); void passage.offsetWidth; passage.classList.add('va');
-    setTimeout(function () { afficher(id); }, 700);
-    setTimeout(function () { passage.classList.remove('va'); enPassage = false; if (lenis) lenis.start(); }, 1500);
+    /* 10/12 nuit, passe de fond : au téléphone le calque passe en 0,8 s au lieu de 1,5 s (CSS en fin de feuille) */
+    var KP = innerWidth <= 700 ? 0.55 : 1;
+    setTimeout(function () { afficher(id); }, 700 * KP);
+    setTimeout(function () { passage.classList.remove('va'); enPassage = false; if (lenis) lenis.start(); }, 1500 * KP);
   }
   document.addEventListener('click', function (ev) {
     var l = ev.target.closest('a[href^="#"]');
@@ -969,6 +974,7 @@
   else { if (ouvEl) ouvEl.parentNode.removeChild(ouvEl); H.classList.remove('ouverture'); entrer(); }
   function ouvrir() {
     var T_MIN = 1000, T_MAX = 2500, T_TR = 1000;
+    if (innerWidth <= 700) { T_MIN = 700; T_MAX = 1700; T_TR = 650; } /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     var fond = $('.ouv-fond', ouvEl);
@@ -1013,9 +1019,10 @@
       if (lenis) lenis.start();
       // la suite de l'accueil : la photo apparaît à travers les zones, puis le plan se range dans le coin
       hT.forEach(clearTimeout);
+      var KH = innerWidth <= 700 ? 0.6 : 1; /* 10/12 nuit, passe de fond : plus court au téléphone */
       hT = [setTimeout(function () { plH.classList.add('fenetres'); }, 250),
-        setTimeout(function () { plH.classList.add('photo'); }, 1250),
-        setTimeout(function () { plH.classList.add('reduit'); }, 2250)];
+        setTimeout(function () { plH.classList.add('photo'); }, 1250 * KH),
+        setTimeout(function () { plH.classList.add('reduit'); }, 2250 * KH)];
     }
     mesurer(); dessiner(0, null);
     var im = $('.heros .pl-ph img') || $('.heros img');

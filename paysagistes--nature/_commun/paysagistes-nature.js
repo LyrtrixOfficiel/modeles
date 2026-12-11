@@ -124,7 +124,7 @@
   if (aCre) PAGES.push(pCre);
   if (!arbreSeul && aArb) PAGES.push(pArb);
   PAGES.push({ id: 'annee', nom: 'L’année', menu: 'L’année', dit: 'Ce qui se fait au jardin, mois par mois. Nous sommes en ' + NOMS[mois] + '.' });
-  PAGES.push({ id: 'demande', nom: 'Votre demande', menu: 'Demande', dit: 'Décrivez vos travaux : le message s’écrit pour vous.' });
+  PAGES.push({ id: 'demande', nom: 'Votre demande', menu: 'Demande', dit: 'Décrivez vos travaux : le message se remplit.' });
   var ids = PAGES.map(function (p) { return p.id; });
   function pg(id) { return PAGES[ids.indexOf(id)]; }
   var PH_PAGE = P.pages || {};
@@ -183,10 +183,10 @@
   /* l'entrée : quelques mots, deux matières en gros plan */
   var M2 = P.manifeste || [];
   var mot = F.description ? '<blockquote class="cit monte"><p>« ' + e(F.description) + ' »</p><footer>' + e(prenom || nom) + '</footer></blockquote>' :
-    '<p class="cit-gen monte">Un jardin ne se fabrique pas : il se cultive. De la terre, de l’eau, de la lumière, et quelqu’un qui revient au bon moment.</p>';
+    '<p class="cit-gen monte">Un jardin se tient dans la durée : on revient au bon moment, pour tailler, planter, pailler.</p>';
   var entree = '<section class="bloc entree vigie"><div class="large en-g">' +
-    '<div class="en-t"><p class="sur monte">' + e(nom) + (F.creation ? ', depuis ' + e(F.creation) : '') + '</p>' + titre(2, 'Du vrai jardin, de saison en saison.') + mot +
-    '<p class="en-x monte">' + (elagueur ? 'Des arbres soignés, allégés quand il faut, abattus seulement quand il le faut.' : 'Votre jardin tenu, dessiné, ou repris en main') + ' ' + e(aVille) + (F.dans ? ' et ' + e(F.dans) : '') + '.</p></div>' +
+    '<div class="en-t"><p class="sur monte">' + e(nom) + (F.creation ? ', depuis ' + e(F.creation) : '') + '</p>' + titre(2, 'Le même jardinier, toute l’année.') + mot +
+    '<p class="en-x monte">' + (elagueur ? 'Des arbres soignés, allégés quand il faut, abattus en dernier recours,' : 'Votre jardin tenu, dessiné, ou repris en main') + ' ' + e(aVille) + (F.dans ? ' et ' + e(F.dans) : '') + '.</p></div>' +
     '<div class="en-ph">' + photo(M2[0], 'en-a', 'Gros plan', '(max-width: 760px) 60vw, 26vw') + photo(M2[1], 'en-b', 'Gros plan', '(max-width: 760px) 50vw, 20vw') + '</div></div></section>';
 
   /* tout ce qu'il fait : un index photographique */
@@ -213,7 +213,7 @@
   /* le secteur */
   var communes = (F.communes || []).slice(0, 14);
   var secteur = '<section class="bloc secteur vigie"><div class="large se-g"><div class="se-t"><p class="sur monte">Où je travaille</p>' + titre(2, ville + (communes.length ? ' et autour.' : ' et alentours.')) +
-    '<p class="se-x monte">' + (communes.length ? 'Les jardins de ' + e(ville) + ' et des communes voisines' + (F.dans ? ', ' + e(F.dans) : '') + '.' : 'Votre commune n’est pas loin ? Dites-la dans votre demande : je vous réponds si je viens jusque chez vous.') + '</p></div>' +
+    '<p class="se-x monte">' + (communes.length ? 'Les jardins ' + (/^[aeiouyhâéèêîô]/i.test(ville) ? 'd’' : 'de ') + e(ville) + ' et des communes voisines' + (F.dans ? ', ' + e(F.dans) : '') + '.' : 'Votre commune n’est pas loin ? Dites-la dans votre demande : je vous réponds si je viens jusque chez vous.') + '</p></div>' +
     '<ul class="se-l">' + [ville].concat(communes).map(function (c, i) { return '<li class="monte' + (i ? '' : ' se-v') + '" style="--r:' + (i % 6) + '">' + e(c) + '</li>'; }).join('') +
     (communes.length ? '' : '<li class="monte se-ici" style="--r:1">' + ici('Ici, les communes que vous couvrez') + '</li>') + '</ul></div></section>';
 
@@ -351,8 +351,8 @@
     (F.mobile ? '<a class="bt plein" id="de-sms" href="#">Envoyer par SMS</a>' : '') +
     (F.mail ? '<a class="bt' + (F.mobile ? '' : ' plein') + '" id="de-mail" href="#">Envoyer par mail</a>' : '') +
     (!F.mobile && !F.mail ? (tel ? '<a class="bt plein" ' + telLien + '>Appeler le ' + e(telTxt) + '</a>' : ici('Ici, votre numéro')) : '') +
-    '</div><p class="de-x">Le message part depuis votre téléphone, vers ' + e(nom) + '. Rien n’est envoyé sans vous.</p></div></aside></div></section>';
-  var pageDemande = tete('demande', 'Asseyons-nous un instant', 'Parlez-moi de votre jardin : choisissez, complétez, et le message s’écrit tout seul.' + (tel ? ' Ou appelez le <a ' + telLien + '>' + e(telTxt) + '</a>.' : '')) + demande;
+    '</div><p class="de-x">Le message part de votre téléphone, vers ' + e(nom) + '. Vous le relisez avant de l’envoyer.</p></div></aside></div></section>';
+  var pageDemande = tete('demande', 'Votre jardin, en quelques mots', 'Choisissez, complétez : le message se remplit.' + (tel ? ' Ou appelez le <a ' + telLien + '>' + e(telTxt) + '</a>.' : '')) + demande;
 
   /* ================= la page entière ================= */
   var CONTENU = { jardin: pageJardin, entretien: pageEntretien, creation: pageCreation, arbres: pageArbres, annee: pageAnnee, demande: pageDemande };
@@ -614,13 +614,14 @@
     paNom.textContent = pg(id).nom;
     passage.classList.remove('va'); void passage.offsetWidth; passage.classList.add('va');
     H.classList.add('ombre-va');
+    var PK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.5 : 1;   /* 10/12 nuit, passe de fond : au téléphone l'ombre CSS joue deux fois plus vite (bloc en fin de fichier), les minuteries suivent */
     // la photo d'en-tête de la page suivante se charge pendant que l'ombre passe
     [].slice.call(document.querySelectorAll('#p-' + id + ' img'), 0, 3).forEach(function (im) { try { im.loading = 'eager'; } catch (x) {} });
     setTimeout(function () {
       H.classList.remove('ombre-va'); afficher(id);
-      var np = $('#p-' + id); if (np) { np.classList.remove('arrive'); void np.offsetWidth; np.classList.add('arrive'); setTimeout(function () { np.classList.remove('arrive'); }, 1400); }
-    }, 820);
-    setTimeout(function () { passage.classList.remove('va'); enPassage = false; if (lenis) lenis.start(); }, 1750);
+      var np = $('#p-' + id); if (np) { np.classList.remove('arrive'); void np.offsetWidth; np.classList.add('arrive'); setTimeout(function () { np.classList.remove('arrive'); }, 1400 * PK); }
+    }, 820 * PK);
+    setTimeout(function () { passage.classList.remove('va'); enPassage = false; if (lenis) lenis.start(); }, 1750 * PK);
   }
   document.addEventListener('click', function (ev) {
     var l = ev.target.closest('a[href^="#"]');
@@ -688,6 +689,7 @@
   else { if (ouvEl) ouvEl.remove(); H.classList.remove('ouverture'); H.classList.add('entre'); brise(); }
   function ouvrir() {
     var T_MIN = 950, T_MAX = 2500, T_TR = 1150;
+    if (window.matchMedia && matchMedia('(max-width: 700px)').matches) { T_MIN = 600; T_TR = 700; }   /* 10/12 nuit : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     var feuil = $('.ouv-feuil', ouvEl), fond = $('.ouv-fond', ouvEl);

@@ -402,7 +402,7 @@
             '<ol class="pistes" id="pistes-' + b[0] + '"><li class="vide">La liste est vide pour l’instant.</li></ol></div>';
         }).join('') + '</div>' +
         '<div class="ouv-bal"><label for="ouv">Votre ouverture de bal</label><input id="ouv" type="text" maxlength="80" placeholder="Le morceau, et où le couper" autocomplete="off"></div>' +
-        '<p class="note">Ces listes rejoignent votre demande, page « Réserver ». Rien n’est envoyé sans vous.</p></div></section>';
+        '<p class="note">Ces listes rejoignent votre demande, page « Réserver ».</p></div></section>';
     } else if (GENRE === 'club') {
       bloc = '<section class="bloc mixes"><div class="large"><p class="kicker">Les mixes</p><h2 class="t2">Écoutez <em>avant de booker.</em></h2><div class="mx-g">' +
         [0, 1, 2].map(function (i) {
@@ -471,7 +471,7 @@
       '<div class="tm-ecran"><div class="tm-e-t"><span>Votre demande</span><div class="tm-vu">' + spectre(10, 'sp-vu') + '</div></div><pre class="tm-msg" id="tm-msg" aria-live="polite"></pre>' +
       '<div class="tm-bts">' + (SMS_OK ? '<a class="bt" id="env-sms" href="#">Envoyer par SMS</a>' : '') + (F.mail ? '<a class="bt' + (SMS_OK ? ' ligne' : '') + '" id="env-mail" href="#">Envoyer par mail</a>' : '') +
       (!SMS_OK && !F.mail ? (TEL ? '<a class="bt" href="' + TEL + '">Appeler le ' + e(MOBILE) + '</a>' : ici('Ici, votre numéro de portable')) : '') + '</div>' +
-      '<p class="tm-n">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous le relisez, vous l’envoyez.</p></div></div>';
+      '<p class="tm-n">Le message s’ouvre sur votre téléphone : vous le relisez et l’envoyez.</p></div></div>';
     var contacts = [];
     if (F.mobile) contacts.push('<a href="' + TEL + '"><small>Portable</small><b>' + e(F.mobile) + '</b></a>');
     if (F.fixe) contacts.push('<a href="tel:' + telIntl(F.fixe) + '"><small>Fixe</small><b>' + e(F.fixe) + '</b></a>');
@@ -564,9 +564,10 @@
     var cp = D.querySelector('.coupe'), t = D.getElementById('cp-t');
     t.textContent = NOMS[id]; t.setAttribute('data-t', NOMS[id]);
     cp.className = 'coupe entre';
-    setTimeout(function () { montrer(id); cp.className = 'coupe tient'; }, 460);
-    setTimeout(function () { cp.className = 'coupe sort'; }, 980);
-    setTimeout(function () { cp.className = 'coupe'; enCoupe = false; }, 1500);
+    var CK = window.matchMedia && matchMedia('(max-width: 699px)').matches ? 0.6 : 1;   /* 10/12 : coupe plus courte au téléphone (CSS assorties) */
+    setTimeout(function () { montrer(id); cp.className = 'coupe tient'; }, 460 * CK);
+    setTimeout(function () { cp.className = 'coupe sort'; }, 980 * CK);
+    setTimeout(function () { cp.className = 'coupe'; enCoupe = false; }, 1500 * CK);
   }
   function lireAncre() { var h = location.hash.replace('#', ''); return NOMS[h] ? h : null; }
   D.addEventListener('click', function (ev) {
@@ -862,6 +863,8 @@
      et le reste de l'accueil entre. Rien ne bouge de place. ?ouverture=x fige une image (0 à 1 : chargement, 1 à 2 : drop). */
   function ouvrir() {
     var T_MIN = 1000, T_MAX = 2500, T_TR = 1300;
+    /* 10/12 nuit, passe de fond : au téléphone, ouverture plus courte */
+    if (window.matchMedia && matchMedia('(max-width: 699px)').matches) { T_MIN = 600; T_TR = 800; }
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     var hr = D.querySelector('#p-accueil .heros');
     if (!hr) { H.classList.remove('ouverture'); return; }

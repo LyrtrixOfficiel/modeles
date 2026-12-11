@@ -48,7 +48,7 @@
     gel: { t: 'Pose gel', d: 'Le gel est posé sur l’ongle naturel, ou sur une extension pour gagner en longueur, puis durci sous lampe. La forme est sculptée pour vous : des ongles solides, nets et brillants.', tenue: '3 à 4 semaines, puis remplissage', seance: '1 h 30 à 2 h en général', l: ['Pose gel sur ongles naturels', 'Pose gel avec rallongement', 'Couleur ou french en plus'] },
     capsules: { t: 'Capsules', d: 'Une capsule fixée au bout de l’ongle donne tout de suite la longueur, puis une couche de gel la rend solide et invisible. Des ongles longs, même quand les vôtres sont courts.', tenue: '3 à 4 semaines, puis remplissage', seance: 'environ 2 h', l: ['Pose capsules et gel', 'Capsules avec couleur', 'Réparation d’un ongle'] },
     semi: { t: 'Semi-permanent', d: 'Un vernis qui sèche sous lampe : pas d’attente, pas de trace, et un brillant qui ne s’écaille pas. Posé sur vos ongles naturels, sans rallongement.', tenue: '2 à 3 semaines', seance: '45 min à 1 h', l: ['Semi-permanent mains', 'Semi-permanent pieds', 'French ou effet en plus'] },
-    remplissage: { t: 'Remplissage', d: 'L’ongle pousse et laisse un espace à la base. On le comble, on reprend la longueur et la forme, on change de couleur si l’envie vous prend, sans tout refaire.', tenue: 'toutes les 3 à 4 semaines', seance: '1 h à 1 h 30', l: ['Remplissage gel', 'Remplissage et nouvelle couleur', 'Remplissage et nail art'] },
+    remplissage: { t: 'Remplissage', d: 'L’ongle pousse et laisse un espace à la base. On le comble, on reprend la longueur et la forme, on change de couleur si l’envie vous prend, sans tout refaire.', tenue: 'à refaire toutes les 3 à 4 semaines', seance: '1 h à 1 h 30', l: ['Remplissage gel', 'Remplissage et nouvelle couleur', 'Remplissage et nail art'] },
     nailart: { t: 'Nail art', d: 'Dessins, french colorée, effet chrome, baby boomer, paillettes : vos ongles deviennent un petit tableau. Venez avec une photo, elle est adaptée à vos ongles et à votre quotidien.', tenue: 'aussi longtemps que la pose', seance: 'selon le motif', l: ['Déco sur un ou deux ongles', 'Déco sur tous les ongles', 'Effet chrome ou baby boomer'] },
     manucure: { t: 'Manucure', d: 'Le soin des mains : limage, cuticules repoussées en douceur, polissage, crème. Avec un vernis classique, ou simplement des ongles nets.', tenue: 'vernis classique : une semaine environ', seance: '30 à 45 min', l: ['Manucure simple', 'Manucure avec vernis', 'Soin des mains complet'] },
     pedicure: { t: 'Beauté des pieds', d: 'Bain, limage, cuticules, pieds adoucis, et la couleur qui va avec les sandales. Un soin esthétique, à ne pas confondre avec les soins d’un pédicure-podologue.', tenue: 'aux pieds, souvent un mois', seance: '45 min à 1 h', l: ['Beauté des pieds', 'Beauté des pieds et semi-permanent', 'Semi-permanent seul'] },
@@ -255,7 +255,7 @@
   var lieuAcc = '<section class="li-acc dom"><div class="li-g"><div class="li-t">' + lab(domicile ? 'À domicile' : 'Le salon') +
     '<h2 class="t rv">' + (domicile ? 'Je viens <em>chez vous</em>.' : 'Au salon, <em>' + e(ville) + '</em>.') + '</h2>' +
     (domicile ? '<p class="rv">' + (communes.length ? 'À ' + e(ville) + ' et autour : ' + e(communes.slice(0, 6).join(', ')) + (communes.length > 6 ? '…' : '.') : 'À ' + e(ville) + ' et dans les communes autour. ' + ici('Ici, les communes où vous vous déplacez.')) + '</p>'
-      : '<p class="rv">' + (F.adresse ? e(F.adresse) : ici('Ici, votre adresse')) + '</p><p class="rv">' + (horaires.length ? e(horaires[0]) + (horaires.length > 1 ? '…' : '') : ici('Ici, vos horaires')) + '</p>') +
+      : '<p class="rv">' + (F.adresse ? e(F.adresse) : ici('Ici, votre adresse')) + '</p><p class="rv">' + (horaires.length ? e(horaires[0]) : ici('Ici, vos horaires')) + '</p>') +
     '<p class="rv">' + bt(domicile ? 'Comment ça se passe' : 'Adresse et horaires', 'lieu', 'lien') + '</p></div>' +
     '<a class="ig rv" ' + (instaUrl ? 'href="' + instaUrl + '" target="_blank" rel="noopener"' : 'href="#rdv" data-page-lien="rdv"') + '>' + ongle('insta', 'ballerine', 'ig-ph', 'Ongles vernis') +
     '<span class="ig-t"><small>' + (instaUrl ? 'Les dernières poses, sur Instagram' : 'Votre Instagram ici') + '</small><b>' + (insta ? '@' + e(insta).replace(/([._])/g, '$1<wbr>') : ici('@votre.<wbr>compte')) + '</b></span></a></div></section>';
@@ -318,7 +318,7 @@
   var DUREES = [['Vernis classique', 0.6, 1.2, true]];
   if (presta.indexOf('semi') >= 0 || !presta.length) DUREES.push(['Semi-permanent', 2, 3]);
   if (presta.indexOf('gel') >= 0 || presta.indexOf('capsules') >= 0 || presta.indexOf('remplissage') >= 0) DUREES.push([presta.indexOf('capsules') >= 0 ? 'Gel ou capsules' : 'Gel', 3, 4]);
-  if (presta.indexOf('pedicure') >= 0) DUREES.push(['Semi-permanent aux pieds', 3.5, 5]);
+  if (presta.indexOf('pedicure') >= 0) DUREES.push(['Semi-permanent aux pieds', 4, 6]);
   var CONSEILS = [
     ['Des gants pour la vaisselle et le ménage', 'L’eau chaude et les produits ménagers sont les premiers ennemis de la tenue.'],
     ['Une goutte d’huile sur les cuticules', 'Le soir, en massant : la peau reste souple et l’ongle pousse mieux.'],
@@ -511,11 +511,13 @@
     enCours = true;
     $('.vt', volet).textContent = '';
     volet.classList.remove('sort'); volet.classList.add('entre');
+    /* 10/12 nuit, passe de fond : au téléphone le volet passe en 0,9 s au lieu de 1,7 s (CSS en fin de feuille) */
+    var KV = innerWidth <= 700 ? 0.55 : 1;
     setTimeout(function () {
       activer(id, cible);
       volet.classList.add('sort');
-      setTimeout(function () { volet.classList.remove('entre', 'sort'); enCours = false; }, 900);
-    }, 760);
+      setTimeout(function () { volet.classList.remove('entre', 'sort'); enCours = false; }, 900 * KV);
+    }, 760 * KV);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('[data-page-lien]');
@@ -557,7 +559,7 @@
     poR.addEventListener('input', function () { pousse(poR.value); });
     $$('.po-sems button').forEach(function (b) { b.addEventListener('click', function () { pousse(b.dataset.s); }); });
     var d3 = new Date(auj.getTime() + 21 * 864e5), d4 = new Date(auj.getTime() + 28 * 864e5);
-    $('.po-date').innerHTML = 'Une pose faite aujourd’hui : remplissage entre le <b>' + d3.getDate() + ' ' + MOIS[d3.getMonth()] + '</b> et le <b>' + d4.getDate() + ' ' + MOIS[d4.getMonth()] + '</b>.';
+    $('.po-date').innerHTML = 'Une pose faite aujourd’hui : remplissage entre le <b>' + (d3.getDate() === 1 ? '1er' : d3.getDate()) + ' ' + MOIS[d3.getMonth()] + '</b> et le <b>' + (d4.getDate() === 1 ? '1er' : d4.getDate()) + ' ' + MOIS[d4.getMonth()] + '</b>.';
     pousse(0);
   }
 
@@ -742,6 +744,7 @@
     var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
     var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    if (innerWidth <= 700 && lent === 1) { MAX = 1700; DB = o.duree * 0.65; } /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var attentes = (o.images || []).filter(Boolean).map(function (img) {
       return new Promise(function (ok) {
         function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }

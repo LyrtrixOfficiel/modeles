@@ -176,7 +176,7 @@
   // les cartes par famille : toujours avec les légumes, fruits, poissons et viandes du mois (c, le contexte de menuPour)
   var CARTES = {
     orientale: function (c) {
-      var bouche = 'Mezzés : houmous, ' + (c.L.indexOf('aubergine') >= 0 ? 'moutabal' : 'caviar ' + de(c.l1) + ' au tahini') + ', ' + (c.gluten ? 'taboulé' : 'taboulé au quinoa');
+      var bouche = 'Mezzés : houmous, ' + (c.L.indexOf('aubergine') >= 0 ? 'moutabal' : /bruxelles|endive|salade|radis|concombre|haricot|pois|blette|[ée]pinard/i.test(c.l1) ? 'moutabal' : 'caviar ' + de(c.l1) + ' au tahini') + ', ' + (c.gluten ? 'taboulé' : 'taboulé au quinoa');
       var entree = c.pf2 && (c.a('poisson') || c.r() < .5) ? maj1(c.pf2) + ' au citron et au sumac, ' + c.l2 + ' en salade'
         : (c.gluten ? 'Fattouche : ' : 'Salade : ') + c.l2 + ', ' + c.f1 + ', sumac et menthe';
       var plat = c.vege ? 'Mjaddara, lentilles et riz aux oignons frits, ' + c.l3 + ' au four et zaatar'
@@ -292,13 +292,16 @@
         ? maj1(poissons[poissons.length > 1 ? 1 : 0]) + ', ' + l2 + ' en deux façons'
         : maj1(l2) + ' au four, ' + (lait ? 'fromage frais' : 'vinaigrette aux herbes') + (noix ? ' et noisettes' : ' et graines grillées');
       var plat;
-      if (vege) plat = r() < .5 ? 'Risotto ' + de(l3) + ', ' + (lait ? 'parmesan et ' : '') + herbe + epice : 'Légumes du marché au four, purée ' + de(l3) + ', ' + herbe + epice;
+      /* 10/12 passe de fond : pas de « purée d'endive » ni de « tarte fine de kiwi » */
+      var garn = function (l) { return /endive|bruxelles|salade|radis|concombre|tomate|asperge|haricot|pois|f[èe]ve|blette|[ée]pinard|poivron|courgette|champignon|c[èe]pe|girolle/i.test(l) ? 'poêlée ' + de(l) : 'purée ' + de(l); };
+      var cuit = function (f) { return /pomme|poire|prune|abricot|p[êe]che|figue|rhubarbe|coing|mirabelle|nectarine|cerise|quetsche|reine-claude|myrtille|framboise|fraise|mûre|cassis|groseille/i.test(f); };
+      if (vege) plat = r() < .5 ? 'Risotto ' + de(l3) + ', ' + (lait ? 'parmesan et ' : '') + herbe + epice : 'Légumes du marché au four, ' + garn(l3) + ', ' + herbe + epice;
       else if ((a('poisson') && poissons.length) || (!a('viande') && poissons.length && r() < .4)) plat = maj1(poissons[0]) + ', ' + (lait ? 'beurre blanc' : 'jus d’herbes') + ', poêlée ' + de(l3) + epice;
-      else plat = maj1(V.length ? pioche(V) : l3) + ', jus réduit, purée ' + de(l3) + epice;
+      else plat = maj1(V.length ? pioche(V) : l3) + ', jus réduit, ' + garn(l3) + epice;
       var choco = a('chocolat') && D.indexOf('chocolat') >= 0 || a('chocolat');
       var dessert = choco ? 'Chocolat, ' + f1 + ' et ' + (lait ? 'crème légère' : 'sorbet ' + f2)
         : a('léger') ? 'Sorbet ' + f1 + ', ' + f2 + ' en fines tranches'
-        : (gluten ? 'Tarte fine ' + de(f1) + ', ' : maj1(f1) + ' au four, ') + (lait && D.length ? DESS[D[Math.floor(r() * D.length)]] : 'sorbet ' + f2);
+        : (!cuit(f1) ? 'Salade ' + de(f1) + ', ' : gluten ? 'Tarte fine ' + de(f1) + ', ' : maj1(f1) + ' au four, ') + (lait && D.length ? DESS[D[Math.floor(r() * D.length)]] : 'sorbet ' + f2);
       lignes = [['Mise en bouche', maj1(bouche)], ['Entrée', maj1(entree)], ['Plat', maj1(plat)], ['Dessert', maj1(dessert)]];
     }
     var notes = [];
@@ -504,7 +507,7 @@
       '<p class="cu-intro">Pas besoin d’un piano de chef ni d’une cuisine d’exposition. ' + maj1(leChef) + ' arrive avec son matériel et repart avec. Reportage, en cinq images.</p></section>' +
       '<section class="reportage">' + g.map(function (k, i) { return '<div class="rp rp-' + i + '">' + photo(k, '', '<b>' + (i + 1) + '.</b> ' + leg[i], leg[i], '(max-width: 820px) 92vw, ' + (i ? '24vw' : '44vw')) + '</div>'; }).join('') +
       '<p class="rp-ill">Photos d’illustration, à remplacer par les vôtres.</p></section>' +
-      '<section class="sacs"><div class="sac">' + etiq('Ce que j’apporte') + '<ol>' + ['Les produits, choisis le matin', 'Mes couteaux et mes casseroles', 'Les fonds et les sauces préparés', 'Le tablier, et l’envie'].map(function (x, i) { return '<li style="--n:' + i + '"><b>' + (i + 1) + '</b>' + x + '</li>'; }).join('') + '</ol></div>' +
+      '<section class="sacs"><div class="sac">' + etiq('Ce que j’apporte') + '<ol>' + ['Les produits, choisis le matin', 'Mes couteaux et mes casseroles', 'Les fonds et les sauces préparés', 'Le tablier et les torchons'].map(function (x, i) { return '<li style="--n:' + i + '"><b>' + (i + 1) + '</b>' + x + '</li>'; }).join('') + '</ol></div>' +
       '<div class="sac">' + etiq('Ce que vous prêtez') + '<ol>' + ['Votre cuisine, telle qu’elle est', 'Votre table et votre vaisselle', 'Un coin de réfrigérateur', 'Vos invités, de bonne humeur'].map(function (x, i) { return '<li style="--n:' + (i + 4) + '"><b>' + (i + 1) + '</b>' + x + '</li>'; }).join('') + '</ol></div></section>' +
       '<section class="entretien"><div class="en-tete">' + etiq('L’entretien') + geant('h2', 'Questions *' + (fem ? 'à la cheffe' : 'au chef') + '*', 'en-t') + '</div><div class="en-l">' +
       QR.map(function (q, i) { return '<details class="q"' + (i ? '' : ' open') + '><summary><span class="q-q">Q.</span><span class="q-t">' + q[0] + '</span><i aria-hidden="true"></i></summary><div class="q-r"><span class="q-q">R.</span><p>' + q[1] + '</p></div></details>'; }).join('') +
@@ -654,11 +657,12 @@
     grille.className = 'grille' + (arriere ? ' arriere' : '');
     void grille.offsetWidth;
     grille.classList.add('entre');
+    var kTel = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : changement de page deux fois plus court au téléphone (CSS déjà divisé par deux) */
     setTimeout(function () {
       montrer(id); enHaut();
       grille.classList.add('sort');
-      setTimeout(function () { grille.className = 'grille'; enCours = false; if (cible) defiler(cible); }, 760);
-    }, 820);
+      setTimeout(function () { grille.className = 'grille'; enCours = false; if (cible) defiler(cible); }, 760 * kTel);
+    }, 820 * kTel);
   }
   function defiler(sel) { var el = $(sel); if (!el) return; var t = $('.tete'), h = (t ? t.offsetHeight : 60) + 8; if (lenis) lenis.scrollTo(el, { offset: -h }); else el.scrollIntoView(); }
   document.addEventListener('click', function (ev) {
@@ -890,6 +894,7 @@
 
   function ouvrir() {
     var T_MIN = 1000, T_MAX = 2500, T_TR = 1250;
+    if (innerWidth <= 700) { T_MIN = 600; T_MAX = 1800; T_TR = 700; } /* 10/12 passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     var hr = $('#p-une .une');

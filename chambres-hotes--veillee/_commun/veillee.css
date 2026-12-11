@@ -626,3 +626,16 @@ html.calme body { transition: none; }
   .barre-resa { transition-duration: .45s, .55s; transition-delay: .05s; }
 }
 @media (max-width: 700px) { .marque b { font-size: calc(var(--t-k) * 18px); max-width: 64vw; } }
+
+/* 10/12 nuit, passe de fond : au téléphone, rideau de changement de page et ouverture plus courts (minuteries JS à 0,6) */
+@media (max-width: 700px) {
+  .rideau.entre { transition-duration: .3s; }
+  .rideau.sort { transition-duration: .6s; }
+  .rideau.entre .ri-lueur { transition-duration: .3s, .6s; transition-delay: .05s, 0s; }
+  .rideau.sort .ri-lueur { transition-duration: .5s, .6s; }
+  html.ouv-charge .ouv-halo { transition-duration: 1s, .5s; }
+  html.ouv-part .heros .fond { transition-duration: .9s; }
+  html.ouv-part .heros .fond .ph img { transition-duration: 1s, 1.6s; }
+  html.ouv-part .ouv-halo { transition-duration: .85s, .65s; transition-delay: 0s, .1s; }
+  html.ouv-part .ouv-coeur { transition-duration: .5s, .3s; }
+}

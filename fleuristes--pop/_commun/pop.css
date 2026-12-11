@@ -632,3 +632,10 @@ html.calme .fl.penche img { animation: none; }
   .lum-p { transition-duration: .3s, .4s; }
   .menu { transition-duration: .45s; }
 }
+
+/* 10/12 passe de fond : au téléphone, le voile du changement de page monte et repart deux fois plus vite (le JS attend 520 + 450 ms) */
+@media (max-width: 700px) {
+  .voile.monte { transition: transform .45s cubic-bezier(.75, 0, .2, 1); }
+  .voile.monte.part { transition: transform .45s cubic-bezier(.75, 0, .25, 1); }
+  .voile.sobre .v-fl img { transition: transform .55s ease, opacity .45s ease .05s; }
+}

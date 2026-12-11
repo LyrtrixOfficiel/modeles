@@ -195,7 +195,7 @@
     '<span class="l" data-r>Vos <span class="colle">clés, <span class="pastille">' + img(PH['p-cles'], '', '20vw') + '</span></span></span>' +
     '<span class="l" data-r>votre <span class="colle"><em>animal</em> <span class="pastille">' + img(pasAnimal, '', '20vw') + '</span></span></span>' +
     '<span class="l" data-r>et votre <span class="colle">maison. <span class="pastille">' + img(PH['p-maison'], '', '20vw') + '</span></span></span></h2>' +
-    '<div class="bas"><p class="chapo" data-r>Confier ses clés, c’est confier sa maison. Tout ce qui suit est pensé pour que vous partiez l’esprit libre : on se rencontre d’abord, rien ne se fait sans être noté, et vous avez des nouvelles après chaque passage.</p>' +
+    '<div class="bas"><p class="chapo" data-r>Confier ses clés, c’est confier sa maison. Pour que vous partiez l’esprit libre : on se rencontre d’abord, rien ne se fait sans être noté, et vous avez des nouvelles après chaque passage.</p>' +
     '<ul class="promesses" data-r>' + [['La rencontre d’abord', 'Chez vous, avec lui, avant la première garde.'], ['Le carnet de visite', 'L’heure, le repas, la promenade ou la litière, et ce qui sort de l’ordinaire.'], ['Une photo pour vous', 'Après chaque passage, par message.'], ['Un plan si ça ne va pas', 'Votre vétérinaire et une personne de confiance, notés dès le départ.']].map(function (p) { return '<li><span class="case">' + I.ok + '</span><div><b>' + p[0] + '</b><span>' + p[1] + '</span></div></li>'; }).join('') + '</ul></div></div></div>');
 
   // Les photos du prospect
@@ -390,11 +390,12 @@
     void portes.offsetWidth;
     portes.classList.remove('sans-trans');
     requestAnimationFrame(function () { portes.classList.remove('ouverte'); });
+    var k = innerWidth <= 700 ? 0.55 : 1; /* 10/12 passe de fond : portes plus rapides au téléphone (CSS en fin de fichier) */
     setTimeout(function () {
       montrer(p);
-      setTimeout(function () { portes.classList.add('ouverte'); }, 260);
-      setTimeout(function () { portes.classList.remove('montree', 'transit', 'ouverte'); enCours = false; }, 1050);
-    }, 540);
+      setTimeout(function () { portes.classList.add('ouverte'); }, 260 * k);
+      setTimeout(function () { portes.classList.remove('montree', 'transit', 'ouverte'); enCours = false; }, 1050 * k);
+    }, 540 * k);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-aller]');
@@ -567,11 +568,13 @@
     var gel = /[?&]gel=([\d.]+)/.exec(location.search), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
     var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
     tout.then(function () { pret = true; });
-    setTimeout(function () { pret = true; }, 2300);
+    var tel = innerWidth <= 700; /* 10/12 passe de fond : ouverture plus courte au téléphone */
+    if (tel) { o.duree = Math.round(o.duree * 0.6); o.tr = Math.round(o.tr * 0.6); }
+    setTimeout(function () { pret = true; }, tel ? 1700 : 2300);
     if (gel) { var g = Math.min(2, +gel[1]); tout.then(function () { requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); }); return; }
     (function image(t) {
       var dt = Math.min(64, t - avant); avant = t;
-      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= 850) t1 = t; }
+      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= (tel ? 500 : 850)) t1 = t; }
       else q = Math.min(1, (t - t1) / o.tr);
       o.rendu(p, q);
       if (q < 1) requestAnimationFrame(image); else o.fin();

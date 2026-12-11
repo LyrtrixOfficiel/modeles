@@ -249,13 +249,13 @@
 
     /* la feuille de vélin qui se déplie */
     '<section class="velin-s" aria-label="Un exemple de texte">' +
-    '<div class="velin-g"><div class="velin-t">' + label('Essayez') + titre('Écrivez vos prénoms, <em>la feuille fait le reste.</em>') +
+    '<div class="velin-g"><div class="velin-t">' + label('Essayez') + titre('Écrivez vos prénoms, <em>le texte les reprend.</em>') +
     '<p class="chapo rv">Voici comment pourrait commencer votre cérémonie. Un début d’exemple, rien de plus : le vôtre sera écrit avec vous.</p>' +
     '<div class="noms rv"><label><span>Premier prénom</span><input class="blanc" data-champ="p1" maxlength="24" autocomplete="off" placeholder="Léa"></label>' +
     '<span class="et">&amp;</span><label><span>Second prénom</span><input class="blanc" data-champ="p2" maxlength="24" autocomplete="off" placeholder="Hugo"></label></div></div>' +
     '<div class="velin" id="velin"><div class="pli p1"><div class="face">' +
     '<p class="v-lab">Extrait, pour l’exemple</p><p>Chers amis, chères familles,</p><p>nous sommes réunis aujourd’hui pour <b class="np1">Léa</b> et <b class="np2">Hugo</b>. Avant de vous raconter comment tout a commencé, regardez-les une seconde : c’est la dernière fois que vous les voyez simplement amoureux.</p></div><i class="dos"></i></div>' +
-    '<div class="pli p2"><div class="face"><p>Leur histoire commence <span class="ici">ici, le lieu de votre rencontre</span>. <b class="np1">Léa</b> dira que c’était un hasard. <b class="np2">Hugo</b> dira qu’il avait tout prévu. Nous avons mené l’enquête, et la vérité, comme souvent, se trouve quelque part entre les deux…</p></div></div>' +
+    '<div class="pli p2"><div class="face"><p>Leur histoire commence <span class="ici">ici, le lieu de leur rencontre</span>. <b class="np1">Léa</b> dira que c’était un hasard. <b class="np2">Hugo</b> dira qu’il avait tout prévu. Nous avons mené l’enquête, et la vérité, comme souvent, se trouve quelque part entre les deux…</p></div></div>' +
     '<div class="pli p3"><div class="face"><p>Aujourd’hui, devant vous tous, ils ont choisi de se dire oui. Pas parce qu’une loi le demande, mais parce qu’ils en ont envie.</p><p class="v-sign"><span class="encre">' + e(prenom || 'votre ' + off) + '</span></p></div><i class="dos"></i></div>' +
     '</div></div></section>' +
 
@@ -283,7 +283,7 @@
   var pJour =
     '<section class="ouv ouv-jour">' +
     '<div class="jour-g"><div class="ouv-t">' + label('Le jour J') +
-    '<h1 class="t enorme">Une demi-heure <em>qu’on n’oublie pas.</em></h1>' +
+    '<h1 class="t enorme">Quarante minutes, <em>moment par moment.</em></h1>' +
     '<p class="chapo rv">Chaque cérémonie est différente, mais elle suit souvent le même fil, du premier accord de musique aux applaudissements. Voici le déroulé, moment par moment.</p></div>' +
     '<div class="ruban-z" id="ruban">' + NOEUD + '</div></div></section>' +
 
@@ -513,11 +513,13 @@
     var p = PAGES[ids.indexOf(id)];
     voileN.textContent = p[1]; voileT.textContent = p[2];
     voile.classList.remove('leve'); voile.classList.add('tombe');
+    /* 10/12 nuit, passe de fond : au téléphone les fondus CSS sont déjà deux fois plus courts (fin de ce fichier), les minuteurs suivent */
+    var KP = innerWidth <= 700 ? 0.5 : 1;
     setTimeout(function () {
       activer(id, cible);
       voile.classList.add('leve');
-      setTimeout(function () { voile.classList.remove('tombe', 'leve'); enCours = false; }, 1150);
-    }, 760);
+      setTimeout(function () { voile.classList.remove('tombe', 'leve'); enCours = false; }, 1150 * KP);
+    }, 760 * KP);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-page-lien], a[data-cible]');
@@ -664,6 +666,7 @@
   }
   function ouvrir() {
     var T_MIN = 1300, T_MAX = 2500, T_TR = 1200;
+    if (innerWidth <= 700) { T_MIN = 750; T_MAX = 1700; T_TR = 700; } /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? Math.min(1, parseFloat(m[1])) : null;
     if (lenis) lenis.stop();
     var heros = $('.page.active .heros'), h1 = $('.h-titre', heros), lab = $('.h-lab', heros);

@@ -78,7 +78,7 @@
   var PAGES = [
     ['accueil', 'Accueil', 'Entre de bonnes mains'],
     ['garde', 'La garde', 'Comment se passe une garde'],
-    ['deroule', 'Jour par jour', 'Votre garde, jour par jour'],
+    ['deroule', 'Jour par jour', 'Le déroulé de votre garde'],
     ['dossier', 'Les garanties', 'Le dossier de garde'],
     ['rencontre', 'Rencontre', 'Demander une rencontre']
   ];
@@ -187,7 +187,7 @@
       });
       if (S.garde === 'nuit' && ms.some(function (m) { return m[0] === 'vers 8 h'; })) total++;
       if (mt && !dernier) ms.push(['dans la journée', mt]);
-      if (premier) ms.unshift(['à votre départ', 'Vous partez l’esprit libre : tout est prêt depuis la rencontre.']);
+      if (premier) ms.unshift(['à votre départ', 'Tout est prêt depuis la rencontre : clés, consignes, contrat.']);
       if (!dernier) ms.push(['le soir', 'Vos nouvelles : un message et des photos.']);
       if (dernier) ms.push(['à votre retour', 'La maison est prête, les clés vous sont rendues comme convenu, avec le compte rendu de la garde.']);
       return { type: premier ? 'premier' : (dernier ? 'dernier' : 'milieu'), d: d, i: i, moments: ms, k: i + 1 };
@@ -282,14 +282,14 @@
   // Les quatre garanties
   var GAR = [
     ['g-contrat', 'Un contrat.', 'Les dates, les passages, ce qui est compris : tout est écrit et signé avant la garde, un exemplaire pour chacun. Vous savez exactement ce qui va se passer.', '<b>Signé</b> à la rencontre, avant le départ', 'Le contrat'],
-    ['g-assurance', 'Une assurance.', F.assurance ? 'Garder un animal chez quelqu’un est une responsabilité, et elle est couverte. En cas de pépin pendant la garde, vous n’êtes pas seul face au problème.' : 'Garder un animal chez quelqu’un est une responsabilité : elle doit être couverte, et vous devez pouvoir le vérifier.',
+    ['g-assurance', 'Une assurance.', F.assurance ? 'Une assurance responsabilité civile professionnelle couvre la garde. L’attestation vous est montrée à la rencontre.' : 'Garder un animal chez quelqu’un est une responsabilité : elle doit être couverte, et vous devez pouvoir le vérifier.',
       F.assurance ? '<b>Assurance</b> ' + e(F.assurance) : emp('Ici, votre assurance responsabilité civile professionnelle'), 'L’assurance'],
     ['g-veto', 'Son vétérinaire, noté.', 'Le nom, l’adresse et le téléphone de son vétérinaire, avec votre accord écrit pour l’y emmener si besoin. Et une personne de confiance, joignable si vous ne l’êtes pas.', '<b>Noté</b> dans le dossier de garde', 'Le vétérinaire'],
     ['g-consignes', 'Vos consignes, écrites.', 'Ses repas et leurs quantités, ses médicaments, ses sorties, ses peurs, ce qu’il ne faut surtout pas faire. Rien n’est laissé à la mémoire : la fiche est relue à chaque passage.', '<b>Relues</b> à chaque passage', 'Les consignes']
   ];
   A.push('<section class="garanties" id="garanties"><div class="scene" aria-hidden="true">' + GAR.map(function (g, i) { return '<div class="plan' + (i === 0 ? ' actif' : '') + '">' + cadre(PH[g[0]], { sizes: '60vw' }) + '<b class="gar-n">' + (i + 1) + '<small>/' + GAR.length + '</small></b></div>'; }).join('') +
-    '<span class="legende">' + GAR[0][4] + '</span></div><div class="blocs"><div class="intro"><p class="sur" data-r>Ce qui est prévu</p><h2 class="t2 fondu-mots">' + mots('Partir l’esprit tranquille, ça se prépare.') + '</h2>' +
-    '<p class="chapo" data-r="2">Une garde sérieuse ne repose pas sur la bonne volonté : elle s’écrit. Avant votre départ, quatre choses sont réglées.</p></div>' +
+    '<span class="legende">' + GAR[0][4] + '</span></div><div class="blocs"><div class="intro"><p class="sur" data-r>Ce qui est prévu</p><h2 class="t2 fondu-mots">' + mots('Quatre choses réglées avant votre départ.') + '</h2>' +
+    '<p class="chapo" data-r="2">Le contrat, l’assurance, le vétérinaire et vos consignes : tout est écrit avant la garde.</p></div>' +
     GAR.map(function (g, i) { return '<div class="garantie" data-g="' + i + '"><div class="photo-tel">' + cadre(PH[g[0]], { sizes: '100vw', recadre: true }) + '<b class="gar-n" aria-hidden="true">' + (i + 1) + '<small>/' + GAR.length + '</small></b></div><h3 class="t2" data-r>' + e(g[1]) + '</h3><p data-r="2">' + e(g[2]) + '</p><p class="detail" data-r="3">' + g[3] + '</p></div>'; }).join('') +
     '</div></section>');
   // Qui vous garde
@@ -348,7 +348,7 @@
       [e('Les clés rendues en main propre, ou comme convenu'), e('Le compte rendu de la garde'), e('La maison rangée, la gamelle propre')]]
   ];
   G.push('<section class="bloc premier"><div class="large ouverture-page"><div><p class="sur" data-r>Comment se passe une garde</p><h1 class="t1 fondu-mots">' + mots('Cinq moments,') + ' <em>' + mots('dans l’ordre.') + '</em></h1></div>' +
-    '<p class="chapo" data-r="2">Une garde bien faite se reconnaît à ce qu’elle n’a rien de surprenant : on se rencontre, on écrit, je passe, je vous écris, et je vous rends les clés.</p></div>' +
+    '<p class="chapo" data-r="2">On se rencontre, on écrit les consignes, je passe, je vous donne des nouvelles, puis je vous rends les clés.</p></div>' +
     '<nav class="large fil" aria-label="Les cinq moments" data-r="3">' + SCENES.map(function (s, i) { return '<a href="#scene-' + i + '" data-scene="' + i + '"><span>' + e(s[1]) + '</span><b>' + e(['La rencontre', 'Les clés', 'Les passages', 'Les nouvelles', 'Le retour'][i]) + '</b></a>'; }).join('') + '</nav></section>');
   SCENES.forEach(function (s, i) {
     G.push('<section class="plan-cine" id="scene-' + i + '">' + cadre(PH[s[0]], { recadre: true, sizes: '100vw' }) + '<div class="voile-bas"></div>' +
@@ -362,8 +362,8 @@
   /* ================= 3. JOUR PAR JOUR ================= */
   var R = [];
   function motC(groupe, val, txt, actif) { return '<button class="mot-c" type="button" data-' + groupe + '="' + val + '" aria-pressed="' + (actif ? 'true' : 'false') + '">' + e(txt) + '</button>'; }
-  R.push('<section class="bloc premier deroule-haut fond2"><div class="large grille"><div><p class="sur" data-r>Votre garde, jour par jour</p><h1 class="t1 fondu-mots">' + mots('Dites-moi tout,') + ' <em>' + mots('je vous montre.') + '</em></h1>' +
-    '<p class="chapo" data-r="2">Vos dates et votre animal : voici sa garde, de la rencontre à votre retour. Touchez un jour pour lire ses nouvelles.</p>' +
+  R.push('<section class="bloc premier deroule-haut fond2"><div class="large grille"><div><p class="sur" data-r>Le déroulé</p><h1 class="t1 fondu-mots">' + mots('Vos dates,') + ' <em>' + mots('sa garde.') + '</em></h1>' +
+    '<p class="chapo" data-r="2">Indiquez votre animal et vos dates : le déroulé s’affiche, de la rencontre à votre retour. Touchez un jour pour lire ses nouvelles.</p>' +
     '<div class="bilan" data-r="3"><div><b class="num" id="b-jours">8</b><span id="b-jours-l">jours</span></div><div><b class="num" id="b-pass">14</b><span id="b-pass-l">passages</span></div><div><b class="num" id="b-nouv">7</b><span>jours de nouvelles</span></div></div>' +
     '<p class="saison" id="saison" role="status"></p></div>' +
     '<form class="phrase" id="phrase" data-r="2" onsubmit="return false"><span class="ligne">Je pars le <label class="cache-a11y" for="du">Date de départ</label><input type="date" id="du"> et je rentre le <label class="cache-a11y" for="au">Date de retour</label><input type="date" id="au">.</span>' +
@@ -425,7 +425,7 @@
   /* ================= 5. RENCONTRE ================= */
   var Rv = [];
   var QUAND = ['En semaine', 'Le week-end', 'En soirée'];
-  Rv.push('<section class="rdv premier"><div class="photo-r">' + cadre(P[3] ? P[3].f : PH.rdv, { sizes: '50vw' }) + '<p class="legende-r">La rencontre se fait chez vous, avec lui. Elle dure le temps qu’il faut.</p></div>' +
+  Rv.push('<section class="rdv premier"><div class="photo-r">' + cadre(P[3] ? P[3].f : PH.rdv, { sizes: '50vw' }) + '<p class="legende-r">La rencontre se fait chez vous, avec lui.</p></div>' +
     '<div class="formulaire"><p class="sur" data-r>Demander une rencontre</p><h1 class="t1 fondu-mots">' + mots('Faisons') + ' <em>' + mots('connaissance.') + '</em></h1>' +
     '<p class="chapo" data-r="2">' + (GRATUIT ? 'La rencontre est offerte et ne vous engage à rien.' : 'Avant toute garde, on se rencontre chez vous.') + ' ' + e(PRENOM || F.nom) + ' vous répond pour fixer le jour.</p>' +
     '<div class="recap" data-r="3"><div class="rl"><span>Animal</span><b id="r-animal"></b></div><div class="rl"><span>Dates</span><b id="r-dates"></b></div><div class="rl"><span>Garde</span><b id="r-garde"></b></div><a class="lien" href="#deroule" data-aller="deroule">Modifier le déroulé</a></div>' +
@@ -584,13 +584,14 @@
     $('small', fondu).textContent = (i + 1) + ' sur ' + PAGES.length;
     $('b', fondu).textContent = 'Chapitre ' + ['un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept'][i];
     fondu.classList.add('on');
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.55 : 1; // 10/12 fond : suit le carton déjà raccourci au téléphone
     setTimeout(function () {
-      setTimeout(function () { fondu.classList.remove('on'); }, 380);
-      setTimeout(function () { var pg = $('.page.actif'); if (pg) pg.classList.remove('entree'); enCours = false; if (ancre) versEl($('#' + ancre), -80); }, 1100);
+      setTimeout(function () { fondu.classList.remove('on'); }, 380 * kp);
+      setTimeout(function () { var pg = $('.page.actif'); if (pg) pg.classList.remove('entree'); enCours = false; if (ancre) versEl($('#' + ancre), -80); }, 1100 * kp);
       try { montrer(p); } catch (x) { if (window.console) console.error(x); }
       versHaut(); tete.classList.remove('cachee');
       var pg = $('.page.actif'); if (pg) pg.classList.add('entree');
-    }, 900);
+    }, 900 * kp);
   }
   D.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-aller]');
@@ -779,6 +780,7 @@
   function seg(x, a, b) { return borneO((x - a) / (b - a)); }
   function sortie(x) { return 1 - Math.pow(1 - x, 3); }
   function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  var TEL_O = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
   function ouvrir(o) {
     var gel = /[?&]gel=([\d.]+)/.exec(location.search), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
     var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
@@ -812,7 +814,7 @@
     var tous = mots.concat(suite, haut, [metier, plan, voile, boite]).filter(Boolean);
     tous.forEach(function (x) { x.style.transition = 'none'; });
     ouvrir({
-      duree: 1200, tr: 1500,
+      duree: TEL_O ? 750 : 1200, tr: TEL_O ? 900 : 1500, // 10/12 fond : ouverture plus courte au téléphone
       attendre: [D.fonts ? D.fonts.ready : 0, imP && imP.decode ? imP.decode() : 0],
       rendu: function (p, q) {
         /* les mots du grand titre s'allument un à un : c'est la jauge ; puis il recule et s'efface */

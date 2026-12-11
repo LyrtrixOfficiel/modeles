@@ -139,8 +139,8 @@
     var peres = dimanche(y, 5, 3);
     var noel = new Date(y, 11, 25), epi = epiphanie(y);
     if (m === 11 && d.getDate() <= 24) return LEVAIN && !PATISSERIE ?
-      { mois: 'décembre', t: 'Les pains de fête', p: 'Miches aux noix, aux figues, grandes couronnes à partager : pour la table de Noël, mieux vaut commander.', c: dans(jours(j, noel), 'Noël'), ph: 'sai-noel-pain', g: '' } :
-      { mois: 'décembre', t: 'Les bûches de Noël', p: 'Pâtissière, glacée ou tout chocolat : la bûche se commande, pour être sûr de l’avoir le soir venu.', c: dans(jours(j, noel), 'Noël'), ph: 'sai-buche', g: 'Bûche de Noël' };
+      { mois: 'décembre', t: 'Les pains de fête', p: 'Miches aux noix, aux figues, grandes couronnes à partager : pour Noël, pensez à commander.', c: dans(jours(j, noel), 'Noël'), ph: 'sai-noel-pain', g: '' } :
+      { mois: 'décembre', t: 'Les bûches de Noël', p: 'Pâtissière, glacée ou tout chocolat : commandez-la, elle vous attend le jour dit.', c: dans(jours(j, noel), 'Noël'), ph: 'sai-buche', g: 'Bûche de Noël' };
     if (m === 11) { var e2 = epiphanie(y + 1); return { mois: 'fin décembre', t: 'Bientôt la galette des rois', p: 'Frangipane ou brioche des rois aux fruits confits : l’Épiphanie tombe le dimanche ' + e2.getDate() + ' janvier. On vous la met de côté ?', c: dans(jours(j, e2), 'L’Épiphanie'), ph: 'sai-rois', g: 'Galette des rois' }; }
     if (m === 0) return { mois: 'janvier', t: 'La galette des rois', p: 'Frangipane, pommes, ou brioche des rois aux fruits confits : avec sa fève et sa couronne, tout le mois de janvier.', c: jours(j, epi) >= 0 ? dans(jours(j, epi), 'L’Épiphanie') : 'Tout le mois de janvier', ph: 'sai-rois', g: 'Galette des rois' };
     if (jours(j, mardiGras) >= 0 && m <= 2) return { mois: MOIS[m], t: 'Mardi gras, les beignets', p: 'Beignets, bugnes ou merveilles selon les régions : Mardi gras tombe le ' + mardiGras.getDate() + ' ' + MOIS[mardiGras.getMonth()] + '.', c: dans(jours(j, mardiGras), 'Mardi gras'), ph: 'sai-brioche', g: '' };
@@ -298,7 +298,7 @@
         return '<article class="nuit-p" style="--k:' + (i / (NUIT.length - 1)).toFixed(3) + '"><p class="nuit-h">' + n[0] + '</p><figure class="ph dore nuit-ph">' + img(n[3], n[1], '', { sizes: '(min-width: 900px) 40vw, 92vw' }) + '</figure>' +
           '<div class="nuit-x"><h3>' + n[1] + '</h3><p>' + n[2] + '</p></div></article>';
       }).join('') + '</div></div></section>' +
-      lever('lever', '7 h.', 'La boutique ouvre.', 'Le pain est sur les claies, la vitrine est pleine, la porte s’ouvre.') +
+      lever('lever', '7 h.', 'La boutique ouvre.', 'Le pain est sur les claies, la vitrine est pleine.') +
       '<section class="matin s de-b a-b"><div class="enveloppe">' +
       kicker('Ce matin', 'Sur le comptoir') + titre('Tout ce qui est sorti du four <em>cette nuit.</em>') +
       '<div class="matin-g">' +
@@ -309,7 +309,7 @@
       blocSaison(false) +
       '<section class="demain s de-c a-c"><div class="enveloppe demain-g">' +
       '<div class="demain-t">' + kicker('6 h', 'Commander') + titre('Votre pain de demain, <em>mis de côté.</em>') +
-      '<p class="monte">Vos pains, vos viennoiseries, la cuisson, l’heure de passage : on vous les met de côté.</p>' +
+      '<p class="monte">Choisissez vos pains, la cuisson et l’heure : c’est prêt quand vous passez.</p>' +
       '<div class="h-act monte">' + bouton('commander', 'Composer ma commande', true) + (TEL ? '<a class="bt" ' + TEL_L + '>Appeler, ' + e(TEL) + '</a>' : '') + '</div></div>' +
       '<div class="demain-bon monte" aria-hidden="true"><p class="bon-tt">Bon de commande</p><p class="bon-nom">' + e(NOM) + '</p><p class="bon-q">Pour demain, vers 7 h 30</p>' +
       '<p class="bon-l"><b>2</b>' + e(L_PAINS[0].nom) + (/baguette/i.test(L_PAINS[0].nom) ? ', pas trop cuite' : '') + '</p><p class="bon-l"><b>4</b>' + e(L_VIENN[0].nom) + '</p><p class="bon-l"><b>4</b>' + e(L_VIENN[1].nom) + '</p><p class="bon-a">Au nom de : vous</p></div>' +
@@ -338,7 +338,7 @@
     var mots = LEVAIN ? [['Farine' + (BIO ? ' bio' : ''), 'mot-farine'], ['Eau', ''], ['Sel', 'mot-sel'], ['Levain', 'mot-levain']] : [['Farine', 'mot-farine'], ['Eau', ''], ['Sel', 'mot-sel'], ['Levain', 'mot-levain']];
     var dit = LEVAIN ?
       'Le levain, c’est de la farine et de l’eau qui fermentent toutes seules, nourries chaque jour. Il fait lever la pâte lentement : le pain y gagne du goût, une mie plus dense, et il se garde plusieurs jours.' :
-      'La baguette de tradition française, c’est un décret de 1993 qui la définit : farine de blé, eau, sel, levain ou levure, et rien d’autre. Ni additif, ni congélation à aucun moment. Le reste, c’est le temps et la main.';
+      'Depuis un décret de 1993, la baguette de tradition française n’a droit qu’à la farine de blé, l’eau, le sel et le levain ou la levure. Pas d’additif, et jamais congelée.';
     return '<section class="ptete s de-f a-f"><div class="ptete-g">' +
       '<div class="ptete-t">' + kicker('4 h', 'Le pain') + titre('Cuit cette nuit, <em>vendu ce matin.</em>', 'h1') +
       '<p class="monte">' + (LEVAIN ? 'Des pains au levain naturel, à la croûte épaisse, qui se gardent.' : 'Des baguettes, des pains de campagne, des pains spéciaux : tout sort du four avant l’ouverture.') + '</p>' +
@@ -391,13 +391,13 @@
       '<section class="gateaux s de-b a-c"><div class="enveloppe gat-g">' +
       '<div class="gat-ph"><figure class="ph dore g1">' + img('gateau-1', 'De grands pains ronds', '', { sizes: '40vw' }) + '</figure><figure class="ph dore g2">' + img('gateau-2', 'Des pains sur les claies', '', { sizes: '30vw' }) + '</figure></div>' +
       '<div class="gat-t">' + kicker('Sur commande', 'Les grosses pièces') + titre('Pour vos tablées, <em>de grands pains.</em>') +
-      '<p class="monte">Une grande miche pour un repas de famille, des pains spéciaux pour un buffet, une couronne pour les fêtes : dites-nous combien vous serez, on prépare la fournée.</p>' +
+      '<p class="monte">Une grande miche, une couronne, un pain surprise pour un buffet : dites-nous combien vous serez.</p>' +
       '<div class="h-act monte">' + bouton('commander', 'Passer une commande', true) + '</div></div></div></section>';
     var midi = a('traiteur') || a('snacking') ? '<section class="midi s de-c a-c"><div class="enveloppe midi-g"><p class="midi-h monte">12 h</p><div>' + titre('Et le midi, <em>on mange quoi ?</em>') +
       '<p class="monte">Sandwichs dans la baguette du matin, quiches, salades, une part de tarte : de quoi déjeuner sur le pouce.</p><p class="monte vide-l">Ici, votre formule du midi et son prix.</p></div></div></section>' : '';
     return '<section class="vtete s de-a a-a"><div class="vtete-g">' +
-      '<div class="vtete-t">' + kicker('5 h', 'La vitrine') + titre(PATISSERIE ? 'Viennoiseries <em>et pâtisseries,</em> du matin.' : 'Les viennoiseries <em>du matin.</em>', 'h1') +
-      '<p class="monte">' + (PATISSERIE ? 'Croissants pur beurre, feuilletés de la veille, tartes et choux : la vitrine se remplit avant l’ouverture.' : 'Croissants, pains au chocolat, chaussons : sortis du four juste avant l’ouverture.') + '</p></div>' +
+      '<div class="vtete-t">' + kicker('5 h', 'La vitrine') + titre(PATISSERIE ? 'Croissants <em>et gâteaux</em> du matin.' : 'Les viennoiseries <em>du matin.</em>', 'h1') +
+      '<p class="monte">' + (PATISSERIE ? 'Croissants pur beurre, tartes et choux : la vitrine se remplit avant l’ouverture.' : 'Croissants, pains au chocolat, chaussons : sortis du four juste avant l’ouverture.') + '</p></div>' +
       '<figure class="vitre ph dore">' + img('v-tete', 'La vitrine pleine de viennoiseries', '', { vite: true, sizes: '(min-width: 900px) 60vw, 100vw' }) + '<span class="reflet" aria-hidden="true"></span></figure></div></section>' +
       '<section class="etageres s de-a a-a"><div class="enveloppe">' +
       etagere('Les viennoiseries', L_VIENN, 'e1') +
@@ -406,7 +406,7 @@
       '</div></section>' +
       '<section class="feuil s aube"><div class="feuil-g"><figure class="feuil-ph ph dore">' + img('feuilletage', 'Le feuilletage d’un croissant, coupé', '', { sizes: '(min-width: 900px) 55vw, 100vw' }) + '</figure>' +
       '<div class="feuil-t">' + kicker('La veille au soir', 'Le feuilletage') + titre('Du beurre, de la pâte, <em>et des tours.</em>') +
-      '<p class="monte">La pâte est pliée sur le beurre, étalée, repliée, plusieurs fois. Au four, les couches se séparent et gonflent : c’est ce qui craque sous la dent, et ce qui fait la mie en alvéoles.</p></div></div></section>' +
+      '<p class="monte">La pâte est pliée sur le beurre, étalée, repliée, plusieurs fois. Au four, les couches se séparent et gonflent : c’est ce qui craque sous la dent.</p></div></div></section>' +
       gat + midi;
   }
 
@@ -466,7 +466,7 @@
       '<figure class="bt-ph ph dore">' + img('bt-tete', 'La boutique au petit matin', '', { vite: true, sizes: '(min-width: 900px) 50vw, 100vw' }) + (proPris['bt-tete'] ? '' : '<p class="h-illu">Photo d’illustration</p>') + '</figure></div></section>' +
       '<section class="horaires s de-b a-c"><div class="enveloppe hor-g">' +
       '<div class="hor-t">' + kicker('La semaine', 'Les horaires') + titre('Quand passer <em>chercher son pain.</em>') +
-      '<p class="monte">' + (HOR ? fermetures() + '. Aujourd’hui, c’est ' + JOURS[j] + ' : la ligne est en couleur.' : 'Vos horaires prendront place ici, et la ligne du jour se colore toute seule. En haut de chaque page, le site dira si la boutique est ouverte, à la minute près.') + '</p>' +
+      '<p class="monte">' + (HOR ? fermetures() + '.' : 'Vos horaires s’affichent ici, le jour en cours en couleur. En haut de chaque page : ouvert ou fermé, en direct.') + '</p>' +
       '<p class="monte vide-l">Ici, vos congés annuels et les jours fériés.</p></div>' +
       '<ul class="semaine">' + semaine + '</ul></div></section>' +
       '<section class="chez s de-c a-c"><div class="enveloppe">' + kicker('Chez ' + (gal ? 'nous' : 'vous'), gal ? 'La boutique en images' : 'Vos photos ici') +
@@ -474,7 +474,7 @@
       '<div class="ga-g">' + galerie + '</div>' + (gal ? '' : NOTE_ILLU) + '</div></section>' +
       '<section class="venir s de-c a-c"><div class="enveloppe venir-g">' +
       '<div>' + kicker('Nous trouver', VILLE) + titre(F.adresse ? e(F.adresse) : 'Au cœur de <em>' + e(VILLE) + '.</em>') +
-      (F.communes && F.communes.length ? '<p class="monte">On vient aussi de ' + F.communes.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.</p>' : '') +
+      (F.communes && F.communes.length ? '<p class="monte">On vient aussi ' + (/^[aeiouyhâéèêîôAEIOUYHÂÉÈÊÎÔ]/.test(F.communes[0]) ? 'd’' : 'de ') + F.communes.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.</p>' : '') +
       '<p class="monte vide-l">Ici, où se garer, et l’arrêt de bus le plus proche.</p></div>' +
       '<div class="venir-c monte">' + (MOBILE ? '<p><span>Portable</span><a href="tel:' + intl(MOBILE) + '">' + e(MOBILE) + '</a></p>' : '') +
       (FIXE_T ? '<p><span>Boutique</span><a href="tel:' + intl(FIXE_T) + '">' + e(FIXE_T) + '</a></p>' : '') +
@@ -645,8 +645,10 @@
     enCours = true;
     voileT.innerHTML = '<i>' + HEURES[id].replace(' ', ' ') + '</i>' + NOMS[id];
     voileEl.classList.remove('on'); void voileEl.offsetWidth; voileEl.classList.add('on');
-    setTimeout(function () { montrer(id); }, 560);
-    setTimeout(function () { voileEl.classList.remove('on'); enCours = false; }, 1500);
+    /* 10/12 : au téléphone, le voile de farine dure 1 s (1,5 s à l'ordinateur), durées CSS assorties en fin de fournil.css */
+    var vCourt = window.matchMedia && window.matchMedia('(max-width: 699px)').matches;
+    setTimeout(function () { montrer(id); }, vCourt ? 380 : 560);
+    setTimeout(function () { voileEl.classList.remove('on'); enCours = false; }, vCourt ? 1000 : 1500);
   }
   function lireAncre() { var h = location.hash.replace('#', ''); return NOMS[h] ? h : null; }
   D.addEventListener('click', function (ev) {
@@ -844,7 +846,9 @@
   window.OUVERTURE = (function () {
     var ov = $('#ouv');
     if (!ov) return null;
-    var TL = 1150, TT = 950, MAX = 2500, FIN_NUIT = .74;
+    /* 10/12 nuit, passe de fond : au téléphone, la nuit en 1,5 s au lieu de 2,1 s */
+    var COURT = !!(window.matchMedia && window.matchMedia('(max-width: 699px)').matches);
+    var TL = COURT ? 820 : 1150, TT = COURT ? 680 : 950, MAX = COURT ? 1900 : 2500, FIN_NUIT = .74;
     var cadre = $('.ouv-cadre', ov), ims = $$('.ouv-im', ov), hE = $('#ouv-h'), mE = $('#ouv-m'), heure = $('.ouv-h', ov);
     var pg = $('.page:not([hidden])'), fig = pg && ($('.hc-v', pg) || $('.hb-ph', pg) || $('.ha-ph', pg));
     var heroImg = fig && $('img', fig);

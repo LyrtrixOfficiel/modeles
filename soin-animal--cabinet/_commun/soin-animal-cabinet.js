@@ -184,7 +184,7 @@
     massage: [
       ['L’encolure', 'Des gestes lents pour réchauffer les muscles : l’effleurage d’abord, avec la main entière, pour qu’il s’habitue au contact.', 'Il me sent, il me renifle. Je ne commence que quand il est d’accord.'],
       ['Le dos', 'Le long du dos, des deux côtés, le pétrissage détend ce qui s’est raidi avec l’effort ou l’âge.', 'Souvent, il baisse la tête, soupire, ferme à moitié les yeux.'],
-      ['Les cuisses', 'Les gros muscles de l’arrière-main, ceux qui travaillent le plus et se fatiguent en premier.', 'S’il se dérobe, je n’insiste pas : j’y reviens plus tard, plus doucement.'],
+      ['Les cuisses', 'Les gros muscles des membres arrière, ceux qui travaillent le plus et se fatiguent en premier.', 'S’il se dérobe, je n’insiste pas : j’y reviens plus tard, plus doucement.'],
       ['Les étirements', 'Pour finir, des étirements doux, seulement jusqu’où il le propose, jamais plus loin.', 'Il bâille, il s’étire tout seul : c’est bon signe.']
     ],
     shiatsu: [
@@ -364,7 +364,7 @@
     'D’abord à plat, pour qu’il sente la main. Puis des gestes ' + (PR === 'osteo' ? 'précis et doux, jamais en force' : 'lents, toujours à son rythme') + '. C’est lui qui me dit jusqu’où aller.', kT[0], COM ? 'La présence, d’abord' : 'La main posée à plat'));
   ZONES.forEach(function (z, i) {
     var k = i === 0 ? (PH.vues && PH.vues[un] && PH.vues[un][2]) : kT[i];
-    h.push('<article class="double">' + tirage(k, { leg: ['La main posée à plat', 'Le contact', 'À son rythme', 'Les mains, encore'][i], px: 1, sizes: '(max-width: 960px) 100vw, 55vw' }) +
+    h.push('<article class="double">' + tirage(k, { leg: ['Le premier geste', 'Le contact', 'À son rythme', 'Les mains, encore'][i], px: 1, sizes: '(max-width: 960px) 100vw, 55vw' }) +
       '<div><span class="zone-n">' + ['Premier temps', 'Deuxième temps', 'Troisième temps', 'Pour finir'][i] + '</span><h3 class="titre">' + mots(z[0]) + '</h3><p class="monte" style="--d:200;font-size:1.12rem">' + nb(z[1]) + '</p>' +
       '<div class="pendant monte" style="--d:350"><b class="pc">Pendant ce temps</b>' + nb(z[2]) + '</div></div></article>');
   });
@@ -387,7 +387,7 @@
     ['Le jour même', (cheval ? 'Au pré ou au box, de l’eau à volonté, pas de travail. ' : '') + (petit ? 'Une maison calme, de l’eau, pas de grande balade.' : '')],
     ['Le lendemain', cheval && petit ? 'Quelques pas en main pour le cheval, une promenade tranquille pour le chien.' : cheval ? 'Quelques pas en main, ou une sortie au pré.' : 'Une promenade tranquille, à son rythme.'],
     ['Les jours suivants', 'Une reprise douce, comme je vous l’aurai dit à la fin de la séance. Pas d’effort intense pendant deux ou trois jours.'],
-    ['Et vous', 'Notez ce que vous remarquez : sa façon de marcher, de se coucher, son humeur. Racontez-le moi, même un petit détail.']
+    ['Et vous', 'Notez ce que vous remarquez : sa façon de marcher, de se coucher, son humeur. Racontez-le-moi, même un petit détail.']
   ];
   if (COM) TEMPS = [['Le jour même', 'Laissez-lui du calme : une séance d’écoute peut le fatiguer.'], ['Les jours suivants', 'Observez-le sans attente particulière. Notez ce qui vous frappe.'], ['Et vous', 'Relisez mes notes à tête reposée, gardez ce qui vous parle.']];
   h.push('<div class="bloc serre">' + folio('Les jours qui suivent', 'Conseils') + '<h2 class="h2 titre">' + mots('Les jours <em>qui suivent</em>.') + '</h2><div class="temps">' +
@@ -438,7 +438,7 @@
 
   /* ===== Colophon ===== */
   var polNoms = { caslon: 'Libre Caslon et Archivo', cormorant: 'Cormorant et Jost', spectral: 'Spectral et Archivo', bodoni: 'Bodoni Moda et Archivo' }[H.getAttribute('data-polices')] || 'Libre Caslon et Archivo';
-  var plus = ['Les chevaux de sport', 'Les vieux compagnons', 'Ma tournée, commune par commune', 'Mes formations', 'Questions de propriétaires', 'Après une opération'];
+  var plus = [LISTE.indexOf('cheval') >= 0 ? 'Les chevaux de sport' : LISTE.indexOf('chien') >= 0 ? 'Les chiens sportifs' : 'Les animaux âgés', 'Les vieux compagnons',  /* 10/12 passe de fond : selon les animaux de la fiche */ 'Ma tournée, commune par commune', 'Mes formations', 'Questions de propriétaires', 'Après une opération'];
   h.push('<footer class="colophon"><div class="colo-h"><div><p class="colo-nom titre">' + e(nom) + '</p><p class="gris" style="max-width:40ch">' + nb(e(metier) + ' à ' + e(ou) + '.') + '</p>' +
     (TEL ? '<p><a class="numero" style="font-size:clamp(1.6rem,2.6vw,2.6rem)" href="tel:' + TELN + '">' + e(TEL).replace(/ /g, ' ') + '</a></p>' : '') +
     (F.mail ? '<p><a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a></p>' : '') +
@@ -547,13 +547,14 @@
     $('.bain-t', b).textContent = '';
     $('.pc', b).textContent = nom;
     b.classList.remove('sort'); b.classList.add('on');
+    var k = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : le JS suit les CSS déjà divisées par deux au téléphone */
     setTimeout(function () {
       montrer(id); enHaut(); tete.classList.remove('range');
       setTimeout(function () {
         b.classList.add('sort'); b.classList.remove('on');
-        setTimeout(function () { b.classList.remove('sort'); enCours = false; }, 950);
-      }, 520);
-    }, 460);
+        setTimeout(function () { b.classList.remove('sort'); enCours = false; }, 950 * k);
+      }, 520 * k);
+    }, 460 * k);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-p], a[href^="#"]');
@@ -773,6 +774,7 @@
   function lancerOuverture(o) {
     var Qo = location.search, m = Qo.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    if (innerWidth <= 700 && !/[?&]lent=/.test(Qo)) lent = 0.6; /* 10/12 passe de fond : ouverture plus courte au téléphone */
     var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (im) {
       return new Promise(function (ok) {

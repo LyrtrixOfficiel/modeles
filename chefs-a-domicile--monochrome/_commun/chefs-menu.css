@@ -658,3 +658,10 @@ body:has(#p-menu:not([hidden]) .envoi + .contact) .pied { border-top: 1px solid 
   .ma-cols.vu li { transition: opacity 0.3s ease calc(var(--n) * 0.025s), transform 0.475s var(--doux) calc(var(--n) * 0.025s); }
   .rg-l.vu li { transition: opacity 0.325s ease calc(var(--n) * 0.07s), transform 0.5s var(--doux) calc(var(--n) * 0.07s); }
 }
+
+/* 10/12 passe de fond : au téléphone, la grille du changement de page va deux fois plus vite (le JS attend 410 + 380 ms) */
+@media (max-width: 700px) {
+  .grille.entre > i { transition: transform .3s var(--ease) calc(var(--c) * 20ms); }
+  .grille.entre .gr-txt .l { transition: opacity .18s ease calc(100ms + var(--i) * 15ms), transform .3s var(--doux) calc(100ms + var(--i) * 15ms); }
+  .grille.sort .gr-txt { transition: opacity .18s ease, transform .28s var(--ease); }
+}

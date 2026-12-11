@@ -135,7 +135,8 @@
   PH.revenir = pexels(CATS[1], null);
   PH.fin = pexels('nature', false);
   PH.pratique = pexels(CATS[1], true);
-  PH.moments = [pexels(CATS[2], false), pexels('mains', false), pexels(CATS[1], false), pexels('the', false)];
+  // 10/12 : pas de mains sur un dos nu pour une pratique sans toucher, pas de tasse pour finir (hors sujet)
+  PH.moments = [pexels(CATS[2], false), pexels(T.mains === 'aucune' ? CATS[0] : 'mains', false), pexels(CATS[1], false), pexels('eau', false)];
   PH.ou = pexels(CATS[3], true);
 
   /* ================= les formes ================= */
@@ -187,7 +188,7 @@
     { id: 'arriver', mot: 'Accueil', t: 'clair' },
     { id: 'se-poser', mot: T.nom, t: 'doux', titre: 'Comprendre, puis essayer.' },
     { id: 'relacher', mot: 'Les séances', t: 'profond', titre: 'Comment se passe une séance.' },
-    { id: 'revenir', mot: 'Rendez-vous', t: 'mer', titre: 'Prenons le temps ensemble.' }
+    { id: 'revenir', mot: 'Rendez-vous', t: 'mer', titre: 'Demander une séance.' }
   ];
   /* le haut de page : une phrase à elle, jamais le mot de l'onglet qu'on vient de toucher (10/12) */
   function titrePage(i) {
@@ -266,8 +267,8 @@
   var pArriver = '<section class="hero" id="hero"><div class="large h-grille">' + heroTxt + heroForme + '</div>' +
     HOULE + '</section>' +
     '<section class="cairn" id="cairn"><div class="large cairn-g"><div class="cairn-txt"><p class="sur monte">Ce qui vous amène</p>' +
-    '<h2 class="grand mots">On arrive souvent avec un poids.</h2><p class="monte">Le corps le sait avant la tête. On le pose ici, une pierre après l’autre.</p>' +
-    '<p class="cairn-fin monte">Le reste, on le dépose pendant la séance.</p></div>' +
+    '<h2 class="grand mots">On arrive souvent avec un poids.</h2><p class="monte">Voici ce qui revient le plus souvent.</p>' +
+    '<p class="cairn-fin monte">Le reste, on en parle en séance.</p></div>' +
     '<div class="cairn-tas" id="cairn-tas"><svg class="gl-defs" width="0" height="0" aria-hidden="true"><filter id="gl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="' + (HS % 50) + '"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.05"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="gl-flou" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></svg><span class="cairn-fond" id="cairn-fond"></span><ol class="cairn-pile" aria-label="Ce qui amène souvent les gens">' + cairn + '</ol></div></div></section>' +
     '<section class="gue" id="gue"><div class="large"><p class="sur monte">Pour continuer</p><h2 class="grand mots">Par où commencer ?</h2></div>' +
     '<div class="gue-riviere"><svg class="gue-eau" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 70 380 70 560 110C760 155 960 160 1160 112C1330 72 1470 70 1600 92V230C1450 250 1300 262 1120 236C920 206 760 214 560 244C380 270 190 262 0 230Z"/></svg>' +
@@ -288,7 +289,7 @@
   var lieu = '';
   if (PH.lieu.length) {
     var max = 9, montrees = PH.lieu.slice(0, max);
-    lieu = '<section class="lieu"><div class="large"><p class="sur monte">Le lieu</p><h2 class="grand mots">Là où l’on se pose.</h2></div>' +
+    lieu = '<section class="lieu"><div class="large"><p class="sur monte">Le lieu</p><h2 class="grand mots">Le cabinet.</h2></div>' +
       '<div class="lieu-galets large n' + Math.min(montrees.length, 6) + '">' + montrees.map(function (s, i) {
         return '<figure class="lg lg' + (i % 6) + '"><span class="lg-in">' + img({ src: s }, 'Le lieu, photo ' + (i + 1), '33vw') + '</span></figure>'; }).join('') +
       (PH.lieu.length > max ? '<p class="lieu-plus">et ' + (PH.lieu.length - max) + ' autres photos</p>' : '') + '</div></section>';
@@ -302,7 +303,7 @@
     '<div class="large mn-g"><div class="mn-txt"><p class="sur">Une minute, maintenant</p><h2 class="grand" id="mn-titre">Respirons ensemble.</h2>' +
     '<p>Six souffles : quatre secondes pour inspirer, six pour souffler. Suivez la forme, rien d’autre.</p>' +
     '<p class="mn-actions"><button class="bt plein" id="mn-go" type="button">Commencer la minute</button><button class="bt" id="mn-stop" type="button" hidden>Arrêter</button></p>' +
-    '<p class="mn-fin" id="mn-fin" hidden><b>Une minute, c’est déjà ça.</b> Imaginez une heure. <a class="bt plein" href="#revenir" data-premier="1">Demander un rendez-vous</a></p></div>' +
+    '<p class="mn-fin" id="mn-fin" hidden><b>C’est fini.</b> Une séance, c’est une heure d’exercices comme celui-ci. <a class="bt plein" href="#revenir" data-premier="1">Demander un rendez-vous</a></p></div>' +
     '<div class="mn-scene" id="mn-scene"><svg class="mn-anneau" viewBox="0 0 200 200" aria-hidden="true"><circle class="mn-a0" cx="100" cy="100" r="88"/><circle class="mn-a1" id="mn-a1" cx="100" cy="100" r="88"/></svg>' +
     '<div class="mn-cercle" id="mn-cercle">' + svgForme('mn-f') + '<span class="mn-photo">' + img(PH.minute, '', '(max-width: 900px) 80vw, 40vw') + '</span></div>' +
     '<p class="mn-dit" id="mn-dit" aria-live="polite"><b>Prêt ?</b><span>Appuyez sur « Commencer »</span></p><p class="mn-compte" id="mn-compte"><b>0</b> / 6</p></div></div></section>' +
@@ -313,10 +314,10 @@
 
   /* ---------------- RELÂCHER ---------------- */
   var MOMENTS = [
-    ['Au début', 'On parle.', 'On prend un instant pour se dire comment vous allez, ce que vous attendez, ce qu’il vaut mieux éviter. Rien n’est imposé.'],
+    ['Au début', 'On parle.', 'On fait le point : comment vous allez, ce que vous attendez, ce qu’il vaut mieux éviter.'],
     ['Ensuite', 'On s’installe.', T.installer],
     ['Le cœur de la séance', 'On relâche.', T.coeur],
-    ['À la fin', 'On revient doucement.', 'On s’étire, on boit un verre d’eau, on se relève sans se presser. La journée garde quelque chose de cette lenteur.']
+    ['À la fin', 'On termine.', 'On s’étire, on boit un verre d’eau et on fait le point sur la séance.']
   ];
   var ZONES = [['tete', 'La tête', 1], ['nuque', 'La nuque', 0], ['epaules', 'Les épaules', 1], ['dos', 'Le dos', 0], ['ventre', 'Le ventre', 1], ['jambes', 'Les jambes', 0], ['pieds', 'Les pieds', 1]];
   var questions = T.q.concat((window.SOUFFLE_QUESTIONS || []).map(function (q) { return q[1] ? q : [q[0], null]; }));
@@ -331,7 +332,7 @@
     '<div class="zo-corps"><div class="zo-boutons">' + ZONES.map(function (z) {
       return '<button type="button" class="zb zb-' + z[0] + (z[2] ? ' haut' : '') + '" data-zone="' + z[0] + '" aria-pressed="false"><span class="zb-galet respire" data-amp="1.6">' + svgForme('zb-f') + '</span><span class="zb-mot">' + e(z[1]) + '</span></button>';
     }).join('') + '</div></div></div></section>' +
-    '<section class="tarifs"><div class="large ta-g"><div class="ta-txt"><p class="sur monte">En pratique</p><h2 class="grand mots">Le temps, et ce qu’il coûte.</h2>' +
+    '<section class="tarifs"><div class="large ta-g"><div class="ta-txt"><p class="sur monte">En pratique</p><h2 class="grand mots">Durée et tarifs.</h2>' +
     '<p class="monte">' + e(F.rdv || 'Sur rendez-vous') + (aVille ? ', ' + e(aVille) : '') + '.</p></div><ul class="ta-galets">' +
     (tarifs.length ? tarifs.slice(0, 4).map(function (t, i) { return '<li class="tg tg' + i + '"><b>' + e(t.titre || t.nom || '') + '</b><span>' + e([t.duree, t.prix].filter(Boolean).join(', ')) + '</span></li>'; }).join('') :
       ['<b>' + e(maj(T.un)) + '</b><span>' + ici('Ici, sa durée et son prix') + '</span>', '<b>Premier rendez-vous</b><span>' + ici('Ici, comment il se passe') + '</span>',
@@ -360,7 +361,7 @@
     '<p class="de-texte" id="de-texte" aria-live="polite"></p></div></div>' +
     '<p class="de-boutons">' + (portable ? '<a class="bt plein" id="de-sms" href="#">Envoyer par SMS</a>' : '') + (mail ? '<a class="bt' + (portable ? '' : ' plein') + '" id="de-mail" href="#">Par mail</a>' : '') +
     (chif ? '<a class="bt" ' + telLien + '>Appeler</a>' : '') + (!portable && !mail ? '<button class="bt plein" type="button" id="de-copier">Copier le message</button>' : '') + '</p>' +
-    '<p class="de-note">Rien ne part d’ici : ' + (portable || mail ? 'votre application s’ouvre avec le message, vous l’envoyez si vous voulez.' : 'copiez le message, puis appelez.') + '</p></div></div></section>' +
+    '<p class="de-note">' + (portable || mail ? 'Le bouton ouvre votre messagerie avec le message prêt : il ne reste qu’à l’envoyer.' : 'Copiez le message, puis appelez.') + '</p></div></div></section>' +
     '<section class="ou"><div class="large ou-g"><div class="ou-txt"><p class="sur monte">Où</p><h2 class="grand mots">' + e(ville || 'Ici, votre ville') + '.</h2>' +
     '<p class="monte">' + e(F.rdv || 'Sur rendez-vous') + '.' + (F.cp ? ' ' + e(F.cp) + ' ' + e(ville) + '.' : '') + '</p>' +
     (communes.length ? '<ul class="ou-communes">' + communes.map(function (c, i) { return '<li style="--k:' + i + '">' + e(c) + '</li>'; }).join('') + '</ul>' : '<p class="monte">' + ici('Ici, votre adresse, l’accès, le stationnement') + '</p>') +
@@ -572,6 +573,8 @@
 
   /* ---------------- le passage de page : un souffle (inspirer 0,8 s, souffler 1,2 s : le rapport 4 / 6) ---------------- */
   var passage = $('#passage'), paV = $('#pa-vague'), enPassage = false, dernierClic = null;
+  /* 10/12 : au téléphone, la vague du changement de page passe en 1,1 s au lieu de 1,9 s */
+  function kTel() { return window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.6 : 1; }
   function aller(id, ancre) {
     if (ids.indexOf(id) < 0) id = 'arriver';
     var P = PAGES[ids.indexOf(id)];
@@ -582,11 +585,11 @@
     paV.style.setProperty('--vh', innerHeight + 'px');
     var h = paV.offsetHeight, W = (h - innerHeight) / 2;
     /* elle monte du bas (0,8 s, l'inspiration), couvre tout, la page change dessous, puis elle sort par le haut (1,1 s, l'expiration) */
-    var a1 = paV.animate([{ transform: 'translate3d(0,' + innerHeight + 'px,0)' }, { transform: 'translate3d(0,' + (-W) + 'px,0)' }], { duration: 800, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    var a1 = paV.animate([{ transform: 'translate3d(0,' + innerHeight + 'px,0)' }, { transform: 'translate3d(0,' + (-W) + 'px,0)' }], { duration: 800 * kTel(), easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
     a1.onfinish = function () {
       montrerPage(id);
       setTimeout(function () {
-        var a2 = paV.animate([{ transform: 'translate3d(0,' + (-W) + 'px,0)' }, { transform: 'translate3d(0,' + (-h) + 'px,0)' }], { duration: 1100, easing: 'cubic-bezier(.55,0,.35,1)', fill: 'forwards' });
+        var a2 = paV.animate([{ transform: 'translate3d(0,' + (-W) + 'px,0)' }, { transform: 'translate3d(0,' + (-h) + 'px,0)' }], { duration: 1100 * kTel(), easing: 'cubic-bezier(.55,0,.35,1)', fill: 'forwards' });
         a2.onfinish = function () { passage.className = 'passage'; paV.getAnimations().forEach(function (a) { a.cancel(); }); enPassage = false; if (lenis) lenis.start(); fini(); };
       }, 90);
     };
@@ -738,7 +741,8 @@
     observer();
   }
   function inspiration() {
-    var T_MIN = 1400, T_MAX = 2500, T_TR = 1250;
+    var TEL_O = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+    var T_MIN = TEL_O ? 900 : 1400, T_MAX = TEL_O ? 1800 : 2500, T_TR = TEL_O ? 800 : 1250;
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? Math.min(1, parseFloat(m[1])) : null;
     if (lenis) lenis.stop();
     var h1 = $('#h-nom'), fig = $('.h-pf'), pfS = fig && $('.pf-souffle', fig), pfF2 = pfS && $('.pf-f2', pfS), ind = $('.page.active .h-indice');

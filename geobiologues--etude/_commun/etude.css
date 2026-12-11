@@ -557,3 +557,10 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .rev-photo .cadre img { transition-duration: .9s; }
   .plan .tr { transition-duration: .8s; }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, calque de changement de page plus court (minuteries JS à 0,6) */
+@media (max-width: 700px) {
+  .calque.pose { transition-duration: .38s; }
+  .calque.pose.retire { transition-duration: .42s; }
+  .calque.pose .calque-trait path { animation-duration: .55s; animation-delay: .15s; }
+}

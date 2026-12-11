@@ -1,7 +1,6 @@
 {
 "matiere-isolation": [
 "chantierisol-03",
-"isolation-01",
 "chantierisol-04"
 ],
 "travail-isolation": [
@@ -23,7 +22,7 @@
 ],
 "plancher": [
 "chantierisol-03",
-"interieur-01"
+"plancher-01"
 ],
 "matiere-platrerie": [
 "platre-05",

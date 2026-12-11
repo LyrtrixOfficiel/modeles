@@ -394,3 +394,10 @@ main { transition: opacity .5s, transform .5s; }
 .app-ph img { transition-duration: 1.35s, 1.7s; }
 /* au téléphone, l'étiquette « photo d'illustration » couvrait presque toute la vignette des sièges */
 @media (max-width: 760px) { .liste-sieges .illus { display: none; } }
+
+/* 10/12 passe de fond : au téléphone, la bande du haut passe sur deux lignes au lieu de couper le nom (« Aperçu préparé pour Passepoil & Coutil... ») */
+@media (max-width: 700px) {
+  :root { --bande: 44px; }
+  .bande { font-size: 12px; line-height: 1.3; }
+  .bande p { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}

@@ -162,10 +162,10 @@
   /* ---------------- les mots, selon le type de maison ---------------- */
   var TXT = {
     traditionnel: {
-      mot: 'Une maison où l’on cuisine comme on reçoit : avec soin, sans hâte. Des produits choisis, des sauces qui prennent leur temps, une salle où l’on se sent attendu, du premier service du midi au dernier café du soir.',
+      mot: 'Une cuisine de tradition, du premier service du midi au dernier café du soir : des produits choisis, des sauces faites ici, et une salle où l’on vous accueille.',
       citation: 'On ne vient pas seulement pour manger : on vient pour être reçu.',
       cuisine: 'Une cuisine de tradition : des fonds qui mijotent depuis le matin, des sauces montées au dernier moment, des cuissons surveillées. Les recettes que l’on connaît par cœur, faites comme il faut.',
-      service: 'Le service à l’assiette, la carafe d’eau sans la demander, le pain qui revient. On vous conseille un plat, un verre, et l’on vous laisse le temps.'
+      service: 'Le service à l’assiette, la carafe d’eau sans la demander, le pain qui revient. On vous conseille un plat, un verre.'
     },
     bistrot: {
       mot: 'Un bistrot comme on les aime : une cuisine de marché, des plats qui ont du goût, des assiettes généreuses et une salle où l’on se sent vite chez soi.',
@@ -199,12 +199,12 @@
     printemps: [
       [['Tartare de bœuf', 'au couteau, pain toasté', 'entree-07'], ['Rillettes et pain brioché', 'pickles de légumes', 'entree-03'], ['Salade de saison', 'vinaigrette à la moutarde', 'entree-08']],
       [['Sole meunière', 'beurre noisette, asperges vertes', 'plat-06'], ['Pièce de bœuf, sauce au vin', 'pommes rissolées', 'plat-04'], ['Joue de bœuf braisée', 'carottes fondantes', 'plat-03']],
-      [['Tarte au citron meringuée', 'pâte sablée', 'dessert-08'], ['Île flottante', 'crème anglaise, caramel', 'dessert-05'], ['Crème brûlée', 'à la vanille', 'dessert-04']]
+      [['Tarte au citron meringuée', 'pâte sablée', 'dessert-08'], ['Mousse au chocolat', 'comme à la maison', 'dessert-07'], ['Crème brûlée', 'à la vanille', 'dessert-04']]
     ],
     ete: [
       [['Tartare de bœuf', 'au couteau, condiments', 'entree-07'], ['Huîtres', 'citron, pain de seigle', 'entree-09'], ['Salade de saison', 'herbes fraîches', 'entree-08']],
       [['Filet de poisson rôti', 'légumes du moment, sauce vierge', 'plat-05'], ['Volaille rôtie', 'jus court, pommes grenaille', 'plat-07'], ['Sole meunière', 'beurre noisette', 'plat-06']],
-      [['Tarte aux fruits de saison', 'crème fouettée', 'dessert-03'], ['Profiteroles', 'sauce chocolat chaude', 'dessert-06'], ['Île flottante', 'crème anglaise, caramel', 'dessert-05']]
+      [['Tarte aux fruits de saison', 'crème fouettée', 'dessert-03'], ['Profiteroles', 'sauce chocolat chaude', 'dessert-06'], ['Le plateau de fromages', 'affinés, pain de campagne', 'dessert-09']]
     ],
     automne: [
       [['Velouté de champignons', 'crème fraîche', 'plat-10'], ['Escargots de Bourgogne', 'beurre persillé', 'entree-05'], ['Terrine de campagne', 'cornichons et pain grillé', 'plat-09']],
@@ -345,7 +345,7 @@
   }
   function carte() {
     var c = carteDe(SAISON);
-    var h = '<section class="page" id="carte" data-n="1">' + tete('carte', 1, 'La carte', SAISONNIER ? 'Elle change avec les saisons. Choisissez-en une : la carte se réimprime.' : (TYPE === 'brasserie' ? 'Les classiques de la brasserie, midi et soir.' : 'Les plats de la maison.'));
+    var h = '<section class="page" id="carte" data-n="1">' + tete('carte', 1, 'Entrées, plats, desserts', SAISONNIER ? 'Elle change avec les saisons. Choisissez-en une : la carte se réimprime.' : (TYPE === 'brasserie' ? 'Les classiques de la brasserie, midi et soir.' : 'Les plats de la maison.'));
     if (SAISONNIER) {
       h += '<div class="saisons ap" role="tablist" aria-label="Saisons">' + SAISONS_T.map(function (s, i) {
         return '<button type="button" role="tab" class="saison" data-s="' + i + '" aria-selected="' + (i === SAISON ? 'true' : 'false') + '">' + s + (i === SAISON ? '<small>la saison</small>' : '') + '</button>';
@@ -386,7 +386,7 @@
 
   /* la maison : la salle, la cuisine, le service, l'histoire, les grandes tablées, une journée */
   function maison() {
-    var h = '<section class="page" id="maison" data-n="2">' + tete('maison', 2, 'La maison', 'Une salle, une cuisine, une équipe : ce qui fait qu’on revient.');
+    var h = '<section class="page" id="maison" data-n="2">' + tete('maison', 2, 'La salle, la cuisine, le service', 'Ce qui fait qu’on revient.');
     h += '<div class="salle">' + fig(PH.salle, 'La salle', 'La salle.', 'salle-ph', '100vw', false, 0.12) +
       '<div class="salle-t grille"><h3 class="ap titre-mots">' + mots('La salle et ses tables') + '</h3><div class="ap" style="--d:1"><p>Des nappes, de la lumière, des tables assez espacées pour parler sans hausser la voix. ' +
       (a('terrasse') ? 'Aux beaux jours, la terrasse prend le relais. ' : '') + (a('privatisation') ? 'La salle se privatise pour vos événements. ' : '') + '</p><p class="note">Ici : le nombre de couverts, la cheminée, la véranda, ce qui rend votre salle unique.</p></div></div></div>';
@@ -419,7 +419,7 @@
 
   /* réserver : le carton-réponse */
   function reserver() {
-    var h = '<section class="page" id="reserver" data-n="3">' + tete('reserver', 3, 'Réserver une table', 'Composez votre demande : elle part de votre téléphone, par message ou par appel.');
+    var h = '<section class="page" id="reserver" data-n="3">' + tete('reserver', 3, 'Demander une table', 'Composez votre demande : elle part de votre téléphone, par message ou par appel.');
     h += '<div class="resa grille">' + fig(PH.resa, 'Une table dressée', 'Votre table, dressée.', 'resa-ph', '30vw') +
       '<div class="carton rc ap"><p class="petites rc-tete">' + e(NOM) + LOSANGE + 'Carton de réservation</p>' +
       '<p class="phrase" aria-live="polite">Nous souhaitons réserver une table de <b class="trou" id="t-couv">2 couverts</b>, <b class="trou" id="t-jour">…</b>, pour le <b class="trou" id="t-serv">…</b>, au nom de <b class="trou vide" id="t-nom">votre nom</b>.<span id="t-mot"></span></p>' +
@@ -436,7 +436,7 @@
 
   /* venir : l'adresse, les horaires de la semaine, le plan */
   function venir() {
-    var h = '<section class="page" id="venir" data-n="4">' + tete('venir', 4, 'Venir', 'L’adresse, les horaires, et comment nous joindre.');
+    var h = '<section class="page" id="venir" data-n="4">' + tete('venir', 4, 'Adresse et horaires', 'Et comment nous joindre.');
     var adr = F.adresse || '';
     var adrH = adr ? e(adr).replace(/,\s*(\d{5})/, '<br>$1') : '<span class="vide">Ici, votre adresse</span>';
     var com = (F.communes || []).filter(function (c) { return c !== VILLE; });
@@ -475,6 +475,7 @@
       '<p class="pied-fin">Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>';
   }
 
+  var TEL_O = window.matchMedia && window.matchMedia('(max-width: 700px)').matches; // 10/12 fond : téléphone
   var PAGES = [['accueil', 'Accueil'], ['carte', 'La carte'], ['maison', 'La maison'], ['reserver', 'Réserver'], ['venir', 'Venir']];
 
   /* ---------------- écrire la page ---------------- */
@@ -606,14 +607,15 @@
     $('.f-t', TOURNE).textContent = '';
     TOURNE.style.perspective = Math.max(2400, VW * 2.6) + 'px';
     TOURNE.classList.remove('b'); TOURNE.classList.add('on', 'a');
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.6 : 1; // 10/12 fond : la feuille tourne plus vite au téléphone (voir maison.css)
     if (lenis) lenis.stop();
     setTimeout(function () {
       aller(id);
       if (lenis) lenis.start();
       dessiner(true);
       TOURNE.classList.remove('a'); void FEUILLE.offsetWidth; TOURNE.classList.add('b');
-      setTimeout(function () { TOURNE.classList.remove('on', 'b'); occupe = false; }, 760);
-    }, 640);
+      setTimeout(function () { TOURNE.classList.remove('on', 'b'); occupe = false; }, 760 * kp);
+    }, 640 * kp);
   }
   D.addEventListener('click', function (ev) {
     var l = ev.target.closest && ev.target.closest('a[data-page]');
@@ -866,7 +868,7 @@
       if (!parti) demarrer();
       if (lenis) lenis.start();
     }
-    ouvrir({ attendre: [D.fonts && D.fonts.ready, im && im.decode ? im.decode() : null], duree: 1000, tr: 1400, rendu: rendu, fin: fin });
+    ouvrir({ attendre: [D.fonts && D.fonts.ready, im && im.decode ? im.decode() : null], duree: TEL_O ? 650 : 1000, tr: TEL_O ? 850 : 1400, rendu: rendu, fin: fin }); // 10/12 fond : plus court au téléphone
   })();
   else {
     [OC, OF].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); });

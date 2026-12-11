@@ -574,3 +574,14 @@ h2 em,.titre-p em,.h1 em{color:var(--accent)}
 .js .ap.d1{transition-delay:.06s}.js .ap.d2{transition-delay:.12s}.js .ap.d3{transition-delay:.18s}
 .js .lettres .le{transition-duration:.45s,.55s;transition-delay:calc(var(--i) * 14ms)}
 }
+/* 10/12 nuit, passe de fond : au téléphone, le voile du changement de page au rythme du JS (0,55 fois la durée) */
+@media (max-width:700px){
+.voile.ferme .pan{transition-duration:.43s}
+.voile.ferme .pan.d{transition-delay:.04s}
+.voile.ouvre .pan.g{transition-duration:.5s}
+.voile.ouvre .pan.d{transition:transform .5s .03s cubic-bezier(.7,0,.2,1)}
+.voile.ferme .v-nom{transition:opacity .28s .22s,transform .4s .22s cubic-bezier(.2,.7,.2,1)}
+.voile.ouvre .v-nom{transition:opacity .2s,transform .3s}
+}
+/* 10/12 nuit, passe de fond : au téléphone, « Phalaenopsis » élargissait la grille des fleurs blanches (page Deuil) et la page débordait de 7 px */
+@media (max-width:899px){.blancs{grid-template-columns:repeat(2,minmax(0,1fr))}.blancs .t{overflow-wrap:anywhere;hyphens:auto;font-size:24px}}

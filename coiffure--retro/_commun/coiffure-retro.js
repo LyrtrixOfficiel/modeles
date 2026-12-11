@@ -55,19 +55,19 @@
     homme: { t: 'Coupe homme', ti: 'La coupe *homme*', face: 'A', p: 'Aux ciseaux, à la tondeuse ou les deux : une nuque nette, un dégradé propre, une coupe qui repousse bien et se coiffe en deux minutes.',
       l: ['Coupe aux ciseaux', 'Coupe tondeuse et dégradé', 'Coupe et shampoing', 'Contours et nuque'],
       c: 'Un dégradé court se rafraîchit toutes les trois à quatre semaines.' },
-    enfant: { t: 'Coupe enfant', ti: 'Les *petits*', face: 'A', p: 'Une coupe rapide et dans la bonne humeur, pour les petits comme pour les ados. On rassure les plus petits avant de sortir les ciseaux.',
+    enfant: { t: 'Coupe enfant', ti: 'Les *petits*', face: 'A', p: 'Une coupe rapide, pour les petits comme pour les ados. On rassure les plus petits avant de sortir les ciseaux.',
       l: ['Coupe enfant', 'Coupe junior'],
       c: 'Le matin, après une bonne nuit, les petits tiennent souvent mieux en place.' },
     couleur: { t: 'Couleur', ti: 'La *couleur*', face: 'B', p: 'Couvrir les cheveux blancs, raviver une teinte, changer franchement : la nuance se choisit à la lumière du jour, sur vos cheveux, après un vrai diagnostic.',
       l: ['Diagnostic couleur', 'Couleur racines', 'Couleur complète', 'Patine (gloss)'],
       c: 'Un test de tolérance est conseillé 48 h avant une première coloration.' },
-    balayage: { t: 'Balayage', ti: 'Le *balayage*', face: 'B', p: 'Des reflets peints à main levée, qui éclairent sans démarcation et repoussent en douceur : la lumière là où le soleil la poserait.',
+    balayage: { t: 'Balayage', ti: 'Le *balayage*', face: 'B', p: 'Des reflets peints à main levée, sans démarcation : la repousse se voit à peine.',
       l: ['Balayage', 'Ombré', 'Patine après éclaircissement'],
       c: 'Un balayage se reprend tous les trois à quatre mois ; une patine entre deux ravive le reflet.' },
     meches: { t: 'Mèches', ti: 'Les *mèches*', face: 'B', p: 'Fines ou plus marquées, posées au papier, pour éclaircir exactement où vous le voulez : autour du visage, sur le dessus, dans toute la chevelure.',
       l: ['Mèches, cheveux courts', 'Mèches, cheveux longs', 'Quelques mèches autour du visage'],
       c: 'Rincez à l’eau tiède : l’eau très chaude fait partir le reflet plus vite.' },
-    lissage: { t: 'Soins et lissage', ti: 'Les *soins*', face: 'B', p: 'Un soin profond qui nourrit la fibre, un lissage qui discipline pour plusieurs semaines, un massage du cuir chevelu au bac : le moment où l’on ne fait rien d’autre.',
+    lissage: { t: 'Soins et lissage', ti: 'Les *soins*', face: 'B', p: 'Un soin profond qui nourrit la fibre, un lissage qui discipline pour plusieurs semaines, et un massage du cuir chevelu au bac.',
       l: ['Soin profond au bac', 'Lissage', 'Brushing lissé'],
       c: 'Après une couleur, un soin dans la semaine aide le reflet à tenir.' },
     chignon: { t: 'Chignons et mariées', ti: 'Le *chignon*', face: 'B', p: 'Le chignon de la mariée, celui des invitées, une attache pour un soir : pensé avec la robe, essayé avant le jour, fait pour tenir jusqu’au bout de la nuit.',
@@ -195,9 +195,9 @@
     ['salon', domicile ? 'À domicile' : 'Le salon', domicile ? 'Chez vous' : 'L’ambiance'], ['rdv', domicile ? 'Rendez-vous' : 'Rendez-vous', 'Composer sa demande']];
   var ids = PAGES.map(function (p) { return p[0]; });
   var metierM = min1(metier);
-  var accroche = F.accroche || (barbier ? 'Coupe, dégradé, barbe taillée net : le bon son, la serviette chaude, et l’on repart comme neuf.' :
-    domicile ? 'Coupe, couleur, brushing : le salon vient chez vous, avec le matériel, la bonne humeur et le temps qu’il faut.' :
-    'Coupe, couleur, brushing : un salon où l’on vient pour ses cheveux et où l’on repart avec le sourire.');
+  var accroche = F.accroche || (barbier ? 'Coupe, dégradé, barbe taillée net, serviette chaude.' :
+    domicile ? 'Coupe, couleur, brushing : le salon vient chez vous, avec tout le matériel.' :
+    'Coupe, couleur, brushing : on regarde vos cheveux avant de couper, et on vous dit ce qui vous ira.');
 
   function apercu() {
     return '<div class="apercu"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura">' + SCEAU + '</a><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>';
@@ -246,8 +246,8 @@
     var titre = desc ? 'En *quelques* mots' : (domicile ? 'Le salon *vient* à vous' : barbier ? 'Le bon *son,* la bonne coupe' : 'Bonne humeur *et* brushing');
     var corps = desc ? '<blockquote class="cit rv">« ' + e(desc) + ' »' + (prenom ? '<cite>' + e(prenom) + '</cite>' : '') + '</blockquote>' :
       '<p class="rv">' + (domicile ? 'Pas besoin de bouger : ' + (je ? 'j’arrive' : 'on arrive') + ' avec les ciseaux, le séchoir, les couleurs et la serviette. Une coupe dans votre cuisine, un brushing avant de sortir, toute la famille à la suite.' :
-        barbier ? 'Un fauteuil, une serviette chaude, des gestes précis et le temps de discuter. Une coupe nette qui repousse bien, une barbe taillée à votre visage.' :
-        'On vient pour une coupe, une couleur, un brushing, et l’on repart avec la tête légère. Avant de couper, on regarde vos cheveux et on vous dit ce qui vous ira vraiment.') + '</p>' +
+        barbier ? 'Ciseaux, tondeuse, rasoir et serviette chaude. Une coupe nette qui repousse bien, une barbe taillée à votre visage.' :
+        'Coupe, couleur, brushing. Avant de couper, on regarde vos cheveux et on vous dit ce qui vous ira vraiment.') + '</p>' +
       '<p class="rv mots-ici">' + ici('Ici, quelques mots sur vous, votre ' + (domicile ? 'tournée' : 'salon') + ' et votre façon de travailler.') + '</p>';
     return '<section class="intro" data-ton="fond">' + ruban('r-haut', 1) + '<div class="intro-in"><div class="intro-txt">' + lab(domicile ? 'À domicile' : 'Le salon') + t(titre, 2, 'xl') + corps +
       '<div class="bts rv">' + bouton('salon', domicile ? 'Comment ça se passe' : 'Entrer dans le salon') + '</div></div>' +
@@ -368,13 +368,13 @@
 
   /* ---------- le salon (ou à domicile) ---------- */
   var MOMENTS = domicile ? [['t1', 'On s’installe', 'Une chaise, une serviette, un coin de lumière près de la fenêtre : la cuisine devient un salon pour une heure.'],
-    ['t2', 'On regarde', 'Vos cheveux secs d’abord, la matière, les épis, ce qui vous gêne le matin. On décide ensemble, sans rien brusquer.'],
+    ['t2', 'On regarde', 'Vos cheveux secs d’abord, la matière, les épis, ce qui vous gêne le matin. On décide ensemble.'],
     ['t3', 'Les ciseaux', 'La coupe, la couleur si vous la voulez, avec le matériel du salon et des produits choisis.'],
-    ['t4', 'Le brushing', 'Le séchoir, la brosse ronde, et un coup de balai avant de partir : il ne reste que la bonne coupe.']] :
+    ['t4', 'Le brushing', 'Le séchoir, la brosse ronde, et un coup de balai avant de partir.']] :
     [['t1', 'L’accueil', 'Un café, une place au chaud, la musique du salon. On commence par regarder vos cheveux secs et par parler de ce que vous voulez.'],
-    ['t2', 'Le bac', 'Le shampoing, un massage du cuir chevelu, un soin si vos cheveux le demandent : le moment où l’on décroche.'],
+    ['t2', 'Le bac', 'Le shampoing, un massage du cuir chevelu, un soin si vos cheveux le demandent.'],
     ['t3', 'Les ciseaux', 'La coupe, la couleur, le geste précis. On vous dit ce qu’on fait, et pourquoi, pour que vous puissiez la refaire chez vous.'],
-    ['t4', 'Le brushing', 'Le séchoir, la brosse ronde, le dernier coup d’œil au miroir de dos. Vous repartez avec la tête légère.']];
+    ['t4', 'Le brushing', 'Le séchoir, la brosse ronde, le dernier coup d’œil au miroir, de dos.']];
   function galerie() {
     if (VOS.length) {
       return '<div class="gal n' + Math.min(VOS.length, 9) + '">' + VOS.map(function (v, i) {
@@ -395,7 +395,7 @@
       return '<article class="mo" data-m="' + i + '"><div class="mo-ph ph">' + img(m[0], '80vw', '') + '</div><p class="mo-n">B' + (i + 1) + '</p><h3>' + m[1] + '</h3><p>' + m[2] + '</p></article>';
     }).join('') + '</div></div></section>';
     var dom = domicile ? '<section class="dom" data-ton="c3"><div class="dom-in">' + t('Ce qu’il *faut* chez vous', 2, 'l') + '<div class="dom-g">' +
-      [['Une chaise', 'sans accoudoirs, près d’une prise et d’une fenêtre.'], ['Un point d’eau', 'pour le shampoing, l’évier de la cuisine fait très bien l’affaire.'], ['Rien d’autre', (je ? 'j’apporte' : 'on apporte') + ' le reste, et l’on repart sans laisser un cheveu.']].map(function (x) {
+      [['Une chaise', 'sans accoudoirs, près d’une prise et d’une fenêtre.'], ['Un point d’eau', 'pour le shampoing, l’évier de la cuisine fait très bien l’affaire.'], ['Rien d’autre', (je ? 'j’apporte' : 'on apporte') + ' le reste, et le coup de balai.']].map(function (x) {
         return '<p class="rv"><b>' + x[0] + '</b>' + x[1] + '</p>';
       }).join('') + '</div><div class="tournee rv"><h3>La tournée</h3><div class="pills">' + (communes.length ? [ville].concat(communes).map(function (c) { return '<span>' + e(c) + '</span>'; }).join('') : '<span>' + e(ville) + '</span><span class="ici">vos communes ici</span>') + '</div></div></div></section>' : '';
     var murs = '<section class="galp" data-ton="fonce">' + ruban('r-haut', 2) + '<div class="gp-in">' + lab(VOS.length ? 'En photos' : 'Vos photos') + t(VOS.length ? 'Le salon *en* images' : 'Vos *plus* belles coupes', 2, 'xl') + galerie() + '</div></section>';
@@ -639,6 +639,8 @@
     document.title = (id === 'accueil' ? '' : PAGES[ids.indexOf(id)][1] + ', ') + nom + ', ' + metierM + (ville ? ' à ' + ville : '');
     if (lenis) lenis.resize();
   }
+  /* 10/12 nuit, passe de fond : au téléphone, le rideau du changement de page passe en 0,8 s au lieu de 1,3 s (CSS assorti en fin de coiffure-retro.css) */
+  var KT = innerWidth <= 700 ? 0.6 : 1;
   function naviguer(id, cible) {
     if (enCours) return;
     fermerMenu();
@@ -650,8 +652,8 @@
     setTimeout(function () {
       montrer(id); hautDePage();
       TR.classList.add('sort');
-      setTimeout(function () { TR.classList.remove('monte', 'sort'); enCours = false; if (cible && $(cible)) defilerVers($(cible)); }, 700);
-    }, 620);
+      setTimeout(function () { TR.classList.remove('monte', 'sort'); enCours = false; if (cible && $(cible)) defilerVers($(cible)); }, 700 * KT);
+    }, 620 * KT);
     if (history.replaceState) history.replaceState(null, '', '#' + id);
   }
   document.addEventListener('click', function (ev) {
@@ -714,7 +716,7 @@
     couleur: function (l) { return ['Couleur', 'couleur', 'Un diagnostic d’abord, à la lumière du jour : couvrir les blancs, raviver ou changer. Un test de tolérance 48 h avant une première coloration.', l === 'courts' ? [75, 90] : l === 'milongs' ? [90, 120] : [120, 150]]; },
     reflets: function (l) { return l === 'courts' ? ['Mèches', 'meches', 'Quelques mèches posées au papier, autour du visage ou sur le dessus, pour éclairer une coupe courte.', [75, 105]] : ['Balayage', 'balayage', 'Des reflets peints à main levée, qui éclairent sans démarcation et repoussent en douceur.', l === 'milongs' ? [120, 150] : [150, 180]]; },
     boucler: function (l) { return l === 'courts' ? ['Brushing volume', 'boucles', 'Sur cheveux courts, un brushing à la brosse ronde donne du volume et du mouvement pour quelques jours.', [30, 45]] : ['Boucles et mise en plis', 'boucles', 'Brushing bouclé, mise en plis ou boucles au fer : on choisit selon la tenue voulue, pour un soir ou pour la semaine.', l === 'tlongs' ? [60, 90] : [45, 75]]; },
-    soin: function (l) { return ['Soin profond et brushing', 'lissage', 'Un soin au bac qui nourrit la fibre, un massage du cuir chevelu, puis un brushing lissé. Le moment où l’on ne fait rien d’autre.', l === 'courts' ? [40, 50] : [50, 75]]; },
+    soin: function (l) { return ['Soin profond et brushing', 'lissage', 'Un soin au bac qui nourrit la fibre, un massage du cuir chevelu, puis un brushing lissé.', l === 'courts' ? [40, 50] : [50, 75]]; },
     chignon: function () { return ['Chignon et coiffure de fête', 'chignon', 'Pensé avec la tenue, essayé avant le jour pour une mariée, fait pour tenir toute la soirée. Venez avec une photo de la robe.', [45, 90]]; },
     barbe: function () { return ['Coupe et barbe', 'barbe', 'Taille aux ciseaux et à la tondeuse, contours au rasoir, serviette chaude : le rituel complet.', [40, 50]]; }
   };
@@ -814,6 +816,7 @@
   function lancerOuverture(o) {
     var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    if (innerWidth <= 700 && fige == null) lent = lent * 0.65; /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var MIN = 900 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (im) {
       return new Promise(function (ok) {

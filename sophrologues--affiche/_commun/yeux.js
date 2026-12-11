@@ -233,7 +233,7 @@
   function choix(q, l, multi) {
     return '<div class="choix" data-q="' + q + '"' + (multi ? ' data-multi="1"' : '') + '>' + l.map(function (x) { return '<button type="button" data-v="' + e(x[0]) + '" aria-pressed="' + (x[2] ? 'true' : 'false') + '">' + ef(x[1]) + '</button>'; }).join('') + '</div>';
   }
-  var V = tetePage('Prendre rendez-vous', 'Quelques touches, <em>et c’est écrit</em>', 'Le message se compose tout seul. Il part de votre téléphone, par SMS ou par mail : rien n’est envoyé sans vous.', null);
+  var V = tetePage('Prendre rendez-vous', 'Quelques touches, <em>et c’est écrit</em>', 'Le message se remplit, puis part de votre téléphone, par SMS ou par mail.', null);
   V += '<section class="rv"><div class="env rv-in"><form class="rv-f" id="form" onsubmit="return false">' +
     '<fieldset><legend>Ce qui m’amène</legend>' + choix('motif', MOTIFS.map(function (m) { return [m.k, m.le]; }).concat([['autre', 'Autre chose']]), true) + '</fieldset>' +
     '<fieldset><legend>C’est</legend>' + choix('premier', [['oui', 'Un premier rendez-vous', 1], ['non', 'Un suivi']]) + '</fieldset>' +
@@ -397,11 +397,12 @@
     cligne.className = 'cligne on';
     void cligne.offsetWidth;
     cligne.className = 'cligne on ferme';
+    var CK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.55 : 1;   /* 10/12 nuit, passe de fond : la CSS est déjà divisée par deux au téléphone (bloc en tête), les minuteries suivent */
     setTimeout(function () {
       montrer(id); if (puis) puis();
       cligne.className = 'cligne on';
-      setTimeout(function () { cligne.className = 'cligne'; enCours = false; }, 900);
-    }, 620);
+      setTimeout(function () { cligne.className = 'cligne'; enCours = false; }, 900 * CK);
+    }, 620 * CK);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href^="#"]');
@@ -503,9 +504,10 @@
       if (img0 && img0.decode) attente.push(img0.decode().catch(function () {}));
       var t0 = performance.now();
       Promise.race([Promise.all(attente), new Promise(function (ok) { setTimeout(ok, 1500); })]).then(function () {
-        var reste = Math.max(0, 700 - (performance.now() - t0));
+        var TEL = window.matchMedia && matchMedia('(max-width: 700px)').matches;   /* 10/12 nuit : ouverture plus courte au téléphone */
+        var reste = Math.max(0, (TEL ? 450 : 700) - (performance.now() - t0));
         setTimeout(function () {
-          var d0 = performance.now(), D = 2300;
+          var d0 = performance.now(), D = TEL ? 1400 : 2300;
           H.classList.add('ouv-go');
           (function pas(now) {
             var u = borne((now - d0) / D, 0, 1);

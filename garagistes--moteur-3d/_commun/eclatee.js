@@ -204,7 +204,9 @@
 
   /* ================= les heures d'ouverture ================= */
   var JOURS = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'], JOURS_L = { lun: 'Lundi', mar: 'Mardi', mer: 'Mercredi', jeu: 'Jeudi', ven: 'Vendredi', sam: 'Samedi', dim: 'Dimanche' };
-  function plages(s) { return String(s || '').split(/\s+/).filter(Boolean).map(function (p) { var m = p.split('-'); var a = m[0].split(':'), b = (m[1] || '').split(':'); return [+a[0] * 60 + (+a[1] || 0), +b[0] * 60 + (+b[1] || 0), m[0], m[1]]; }); }
+  function plages(s) { return String(s || '').split(/\s+/).filter(Boolean).map(function (p) { var m = p.split('-'); var a = m[0].split(':'), b = (m[1] || '').split(':'); return [+a[0] * 60 + (+a[1] || 0), +b[0] * 60 + (+b[1] || 0), hfr(m[0]), hfr(m[1])]; }); }
+  // 10/12 fond : « 8:00 » s’écrit « 8 h », « 14:30 » « 14 h 30 »
+  function hfr(s) { var t = String(s || '').split(':'); return t.length < 2 ? String(s || '') : (+t[0]) + ' h' + (+t[1] ? ' ' + t[1] : ''); }
   function statut() {
     var h = F.horaires; if (!h) return null;
     var d = new Date(), j = JOURS[d.getDay()], m = d.getHours() * 60 + d.getMinutes(), p = plages(h[j]);
@@ -498,8 +500,9 @@
     $('.pl-titre', PL).textContent = PAGES[NUM[id]][1];
     $('.pl-n', PL).textContent = (NUM[id] + 1) + ' / ' + PAGES.length;
     PL.classList.remove('sort'); PL.classList.add('entre');
-    setTimeout(function () { montrer(id); apres(); PL.classList.add('sort'); }, 560);
-    setTimeout(function () { PL.classList.remove('entre', 'sort'); enCours = false; }, 1250);
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.5 : 1; // 10/12 fond : suit la planche CSS, deux fois plus rapide au téléphone
+    setTimeout(function () { montrer(id); apres(); PL.classList.add('sort'); }, 560 * kp);
+    setTimeout(function () { PL.classList.remove('entre', 'sort'); enCours = false; }, 1250 * kp);
   }
   D.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-aller]');
@@ -614,6 +617,7 @@
 
   function ouvrir() {
     var T_MIN = 1000, T_MAX = 2500, T_TR = 1450;
+    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) { T_MIN = 650; T_MAX = 1700; T_TR = 900; } // 10/12 fond : plus court au téléphone
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     var SC = $('#scene');

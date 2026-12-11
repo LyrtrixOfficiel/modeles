@@ -718,5 +718,35 @@
 "l": 1600,
 "h": 1067,
 "pexels_id": 7966082
+},
+"patisserie-14": {
+"photographe": "Erwin Bosman",
+"page": "https://www.pexels.com/photo/delicious-golden-brown-lemon-meringue-tarts-38943605/",
+"alt": "A close-up of golden brown lemon meringue tarts showcasing toasted meringue peaks.",
+"requete": "lemon meringue tart",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 38943605
+},
+"patisserie-15": {
+"photographe": "Alp Yıldızlar",
+"page": "https://www.pexels.com/photo/cake-on-a-white-plate-14994930/",
+"alt": "A delectable lemon meringue pie on a vintage plate, basking in warm sunlight.",
+"requete": "lemon meringue pie bakery",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14994930
+},
+"patisserie-16": {
+"photographe": "Şahin Doğdu",
+"page": "https://www.pexels.com/photo/a-display-of-pastries-with-different-flavors-27820704/",
+"alt": "Close-up of strawberry pastries dusted with powdered sugar, showcasing their rich and indulgent appeal.",
+"requete": "french pastry shop tart",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 27820704
 }
 }

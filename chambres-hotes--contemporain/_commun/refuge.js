@@ -165,7 +165,7 @@
     '<figcaption class="seq-leg"><span class="mono">Plan d’ensemble</span><span class="mono">' + e(F.ville) + (gps ? ', ' + e(gps) : '') + '</span></figcaption></figure>' +
     '<div class="seq-duo">' +
       '<figure class="seq-moyen rv-c"><div class="cadre"><div class="c-in par">' + img(P.plans[1], '', 'Une pièce dans sa lumière', false) + '</div>' + marque(P.plans[1]) + '</div><figcaption class="mono">Plan moyen, une pièce dans sa lumière</figcaption></figure>' +
-      '<div class="seq-txt"><p class="seq-grand rv">' + (ch ? 'La maison dans son paysage, une chambre dans sa lumière, la matière des choses.' : 'Le gîte dans son paysage, une pièce dans sa lumière, la matière des choses.') + '</p>' +
+      '<div class="seq-txt"><p class="seq-grand rv">' + (ch ? 'La maison et son paysage, une chambre, les détails.' : 'Le gîte et son paysage, une pièce, les détails.') + '</p>' +
       '<figure class="seq-gros rv-c"><div class="cadre"><div class="c-in par">' + img(P.plans[2], '', 'Le détail', false) + '</div>' + marque(P.plans[2]) + '</div><figcaption class="mono">Gros plan, la matière</figcaption></figure></div>' +
     '</div></section>';
 
@@ -206,7 +206,7 @@
   /* venir : la vue en fente qui s'ouvre sur toute la largeur, les mots posés dessus */
   var invit = '<section class="venir sombre">' +
     '<figure class="ve-pano fente-vue"><div class="c-in">' + img(P.invit, '', 'La vue', true) + '</div>' + marque(P.invit) + '</figure>' +
-    '<div class="ve-txt"><p class="mono rv">Venir</p><h2 class="rv">Venez quand vous voulez.</h2><p class="rv">' + (hote ? 'Écrivez à ' + e(hote) + ' : vos dates, vos questions. Vous échangez directement, sans intermédiaire.' : 'Écrivez à la maison : vos dates, vos questions. On vous répond directement, sans intermédiaire.') + '</p>' +
+    '<div class="ve-txt"><p class="mono rv">Venir</p><h2 class="rv">Des dates, une question ?</h2><p class="rv">' + (hote ? 'Écrivez à ' + e(hote) + ' : vos dates, vos questions. Vous échangez directement, sans intermédiaire.' : 'Écrivez à la maison : vos dates, vos questions. On vous répond directement, sans intermédiaire.') + '</p>' +
     '<a class="bt plein clair rv" href="#reserver">Demander mes dates' + FLECHE + '</a></div></section>';
 
   var pAccueil = heros + lieu + plans + brefH + contact + invit;
@@ -440,10 +440,11 @@
     $('.fe-num', fente).textContent = 'Planche ' + numPage(id) + ' sur ' + PAGES.length;
     $('.fe-nom', fente).textContent = PAGES[numPage(id) - 1][1];
     fente.className = 'on';
-    setTimeout(function () { fente.className = 'on fente'; }, 320);
-    setTimeout(function () { montrer(id); fente.className = 'on fente ouvre'; }, 1050);
-    setTimeout(function () { fente.className = 'on fente ouvre part'; }, 1650);
-    setTimeout(function () { fente.className = ''; enCours = false; }, 2150);
+    var k = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : changement de page deux fois plus court au téléphone */
+    setTimeout(function () { fente.className = 'on fente'; }, 320 * k);
+    setTimeout(function () { montrer(id); fente.className = 'on fente ouvre'; }, 1050 * k);
+    setTimeout(function () { fente.className = 'on fente ouvre part'; }, 1650 * k);
+    setTimeout(function () { fente.className = ''; enCours = false; }, 2150 * k);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href^="#"]');
@@ -566,7 +567,7 @@
       var base = ib ? r0.top + (lh - asc - desc) / 2 + asc : r0.top + asc;
       var capHaut = base - cap;
       var tel = rc.width < 700;
-      var bas = capHaut + cap * (tel ? 0.2 : 0.2) - rc.top;
+      var bas = capHaut + cap * (tel ? 0.1 : 0.2) - rc.top; /* 10/12 passe de fond : au téléphone le pan mord moins le nom, qui semblait rogné */
       var g = Math.max(r0.left, rc.left) - rc.left;
       var gauche = tel ? rc.width * 0.06 : Math.max(rc.width * 0.12, Math.min(g + (r1.right - Math.max(r0.left, rc.left)) * 0.45, rc.width * 0.5));
       var droite = tel ? rc.width * 0.06 : rc.width * 0.07;
@@ -683,7 +684,7 @@
   var OV = $('.ov');
   var depart = (location.hash || '').slice(1);
   montrer($('#p-' + depart) ? depart : 'accueil');
-  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1;
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || (innerWidth <= 700 ? 0.55 : 1); /* 10/12 passe de fond : ouverture deux fois plus courte au téléphone (les durées CSS y sont déjà divisées par deux) */
   var hImg = $('#p-accueil .h-img'), hPar = hImg && $('.h-par', hImg), hPhoto = hImg && $('img', hImg);
   if (H.classList.contains('ouverture') && !calme && courante === 'accueil' && hImg) {
     if (lenis) lenis.stop();

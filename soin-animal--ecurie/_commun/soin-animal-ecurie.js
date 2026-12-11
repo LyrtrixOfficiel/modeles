@@ -82,11 +82,11 @@
      ===================================================================================== */
   var TXT = {
     osteo: {
-      sous: 'Je me déplace à l’écurie, au pré ou chez vous, ' + e(ou) + '. Des mains qui écoutent, en complément du suivi vétérinaire.',
-      regarde: ['Avant de poser les mains, <em>je regarde.</em>', 'Une oreille qui se couche, un dos qui se creuse, un pas plus court d’un côté. Mon travail commence par le regarder vivre, longtemps, à l’arrêt puis en mouvement. Les mains viennent ensuite, et elles suivent la même ligne : de la nuque à la queue.'],
+      sous: 'Je me déplace à l’écurie, au pré ou chez vous, ' + e(ou) + '. Ostéopathie, en complément du suivi vétérinaire.',
+      regarde: ['Avant de poser les mains, <em>je regarde.</em>', 'Une oreille qui se couche, un dos qui se creuse, un pas plus court d’un côté. Je l’observe d’abord, à l’arrêt puis en mouvement. Ensuite les mains suivent la même ligne : de la nuque à la queue.'],
       geste: ['De la nuque à la queue, <em>une seule ligne.</em>', 'Faites défiler : la ligne suit son dos comme la main pendant la séance. À chaque zone, ce que j’y regarde, et ce que vous voyez peut-être déjà.', 'Ce que je regarde', 'Ce que vous voyez peut-être'],
       veto: ['Avec votre vétérinaire, <em>jamais à sa place.</em>', 'L’ostéopathie animale ne pose pas de diagnostic et ne remplace aucun traitement. Fièvre, plaie, boiterie soudaine, animal abattu : c’est lui qu’on appelle d’abord. Je viens après, et volontiers avec son accord.'],
-      seance: ['Une heure, <em>sans se presser.</em>', 'Comptez le plus souvent autour d’une heure. Il n’y a pas de chronomètre : c’est lui qui donne le rythme.'],
+      seance: ['Une heure, <em>en quatre temps.</em>', 'Comptez le plus souvent autour d’une heure. S’il a besoin d’une pause, on la fait.'],
       cadre: ['Un métier <em>encadré.</em>', 'En France, l’ostéopathie animale est réservée aux vétérinaires et aux personnes inscrites au registre national d’aptitude, tenu par l’Ordre des vétérinaires. Chaque praticien y a un numéro, que tout le monde peut vérifier.', 'Votre numéro d’inscription au registre'],
       esp: { cheval: 'De sport, de loisir ou à la retraite. À l’écurie comme au pré.', chien: 'Chiot, sportif ou senior. Chez vous, là où il est tranquille.', chat: 'Chez lui, sans transport ni salle d’attente.' },
       verdict: 'Une séance peut l’aider.',
@@ -94,21 +94,21 @@
     },
     massage: {
       sous: 'Massage de bien-être et de récupération, là où il vit, ' + e(ou) + '. À son rythme, en complément du suivi vétérinaire.',
-      regarde: ['Avant de masser, <em>je regarde.</em>', 'Un dos qui se raidit, une foulée qui raccourcit, un animal qui ne s’étire plus. Le massage commence par l’observer, puis par aller à son rythme, dans le sens du poil, le long de la même ligne : de la nuque à la queue.'],
-      geste: ['Le long du dos, <em>sans se presser.</em>', 'Faites défiler : la ligne suit son dos comme la main pendant le massage. À chaque zone, ce que le massage y cherche, et ce que vous remarquez peut-être déjà.', 'Ce que le massage y cherche', 'Ce que vous remarquez peut-être'],
+      regarde: ['Avant de masser, <em>je regarde.</em>', 'Un dos qui se raidit, une foulée qui raccourcit, un animal qui ne s’étire plus. Je l’observe d’abord, puis je masse dans le sens du poil, le long de la même ligne : de la nuque à la queue.'],
+      geste: ['Le long du dos, <em>zone par zone.</em>', 'Faites défiler : la ligne suit son dos comme la main pendant le massage. À chaque zone, ce que le massage y cherche, et ce que vous remarquez peut-être déjà.', 'Ce que le massage y cherche', 'Ce que vous remarquez peut-être'],
       veto: ['Du bien-être, <em>pas un traitement.</em>', 'Le massage détend et aide à récupérer. Il ne soigne pas, ne pose pas de diagnostic et ne remplace jamais le vétérinaire : il vient en complément. Au moindre doute, c’est lui qu’on appelle d’abord.'],
-      seance: ['Une heure, <em>à son rythme.</em>', 'Comptez le plus souvent autour d’une heure. Il n’y a pas de chronomètre : s’il s’éloigne, on fait une pause.'],
+      seance: ['Une heure, <em>en quatre temps.</em>', 'Comptez le plus souvent autour d’une heure. Il n’y a pas de chronomètre : s’il s’éloigne, on fait une pause.'],
       cadre: ['Ce que le massage <em>n’est pas.</em>', 'Ni un acte vétérinaire, ni de l’ostéopathie : pas de diagnostic, pas de manipulation, pas de traitement. Un moment de détente et de récupération, sans but médical, toujours en complément du suivi vétérinaire.', 'Votre formation, votre assurance'],
       esp: { cheval: 'Avant l’effort, après, ou juste pour son confort.', chien: 'Sportif, âgé ou inquiet : chacun son rythme.', chat: 'S’il est d’accord. C’est lui qui décide.' },
       verdict: 'Un massage peut lui faire du bien.',
       pied: 'Le massage animal est un soin de bien-être : il ne soigne pas, ne pose pas de diagnostic et vient en complément du suivi vétérinaire.'
     },
     communication: {
-      sous: 'Un temps d’écoute pour lui et pour vous, auprès de lui ou à distance, ' + e(ou) + '. Sans promesse, avec honnêteté.',
+      sous: 'Une séance d’écoute, auprès de lui ou à distance, ' + e(ou) + '. Sans promesse, avec honnêteté.',
       regarde: ['Avant les mots, <em>je regarde.</em>', 'Une oreille qui pivote, un regard qui se détourne, une façon de se tenir à l’écart. Avant toute chose, je regarde ce qu’il montre, et je vous écoute. Tout son corps parle, de l’oreille jusqu’aux pieds.'],
       geste: ['Ce qu’il vous montre, <em>de la tête aux pieds.</em>', 'Faites défiler : la ligne suit son corps, des yeux jusqu’aux appuis. À chaque endroit, ce qu’il montre déjà, et que tout le monde peut apprendre à lire.', 'Ce qu’il montre', ''],
       veto: ['Une écoute, <em>pas un soin.</em>', 'La communication animale ne soigne pas, ne pose pas de diagnostic et ne promet rien. Pour sa santé, c’est le vétérinaire. Pour l’éducation, un éducateur ou un comportementaliste. Je viens en plus, jamais à leur place.'],
-      seance: ['Une heure, <em>sans rien forcer.</em>', 'Comptez le plus souvent autour d’une heure, auprès de lui ou à distance, sur photo. Il n’y a pas de chronomètre.'],
+      seance: ['Une heure, <em>en quatre temps.</em>', 'Comptez le plus souvent autour d’une heure, auprès de lui ou à distance, sur photo. Il n’y a pas de chronomètre.'],
       cadre: ['Ce que je <em>ne promets pas.</em>', 'La communication animale n’est ni une science ni un soin, et aucune étude ne prouve qu’elle « marche ». C’est une pratique d’écoute. Je vous dis ce que je perçois, avec mes doutes, et vous restez libre d’en faire ce que vous voulez.', 'Votre parcours, vos formations'],
       esp: { cheval: 'Au pré, à l’écurie, ou à distance sur photo.', chien: 'Chez vous, ou à distance sur photo.', chat: 'Chez lui, sans le déranger, ou à distance.' },
       verdict: 'Un temps d’écoute peut vous aider, lui et vous.',
@@ -158,7 +158,7 @@
     if (k === 'urgence') return 'Fièvre, plaie, gonflement, animal abattu ou qui ne mange plus : c’est une urgence, et c’est votre vétérinaire qu’il faut appeler, tout de suite. Je ne viens qu’ensuite, avec son accord.';
     if (COM) return {
       comportement: 'Un changement brutal se montre d’abord à un vétérinaire : la cause est souvent physique. Si tout va bien de ce côté, on prend un temps d’écoute pour lui.',
-      arrivee: 'On ne refait pas son histoire. Mais on peut prendre un moment pour faire connaissance autrement, sans rien forcer.',
+      arrivee: 'On ne refait pas son histoire. Mais on peut apprendre à se connaître autrement.',
       separation: 'Un déménagement, un nouveau venu, un départ : un temps d’écoute aide souvent à traverser ce moment, pour lui comme pour vous.',
       age: 'Il vieillit : raideurs, fatigue, moins d’appétit. On regarde ce qui le gêne et ce qui le soulage.',
       decision: 'Je ne décide pas à votre place, et lui non plus. Mais ce temps d’écoute aide souvent à y voir plus clair.',
@@ -188,7 +188,7 @@
   var MOMENTS = PR === 'osteo' ? [
     ['En arrivant', 'D’abord, on parle.', 'Son âge, son histoire, son travail, ses habitudes, ce que le vétérinaire a déjà vu. Vous le connaissez mieux que personne.'],
     ['Ensuite', 'Je le regarde.', 'À l’arrêt, au pas, parfois au trot ou en cercle. Sa façon de se tenir en dit déjà beaucoup.'],
-    ['Puis', 'Les mains.', 'Je teste chaque zone, de la nuque à la queue, puis je travaille en douceur là où ça manque de mobilité. Il a le droit de dire non.'],
+    ['Puis', 'Les mains.', 'Je teste chaque zone, de la nuque à la queue, puis je travaille là où ça manque de mobilité. Il a le droit de dire non.'],
     ['Après', 'Du repos.', 'Deux ou trois jours tranquilles, de l’eau, pas de gros effort. Je vous laisse un compte rendu et je reste joignable.']
   ] : MAS ? [
     ['En arrivant', 'D’abord, on parle.', 'Son âge, son activité, ses raideurs, son suivi vétérinaire. S’il y a un doute, on attend l’avis du vétérinaire.'],
@@ -462,11 +462,12 @@
     // 10/12 : la bande de lumière ne répète plus le nom de la page (on vient de le lire dans le menu, la page le redit)
     $('.pa-t', passage).textContent = '';
     passage.classList.remove('sort'); passage.classList.add('entre');
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.55 : 1; // 10/12 fond : passage plus court au téléphone (voir le CSS)
     setTimeout(function () {
       montrer(p);
       passage.classList.add('sort');
-      setTimeout(function () { passage.classList.add('sans'); passage.classList.remove('entre', 'sort'); void passage.offsetWidth; passage.classList.remove('sans'); enCours = false; }, 950);
-    }, 820);
+      setTimeout(function () { passage.classList.add('sans'); passage.classList.remove('entre', 'sort'); void passage.offsetWidth; passage.classList.remove('sans'); enCours = false; }, 950 * kp);
+    }, 820 * kp);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-aller]');
@@ -687,7 +688,7 @@
     if (lieu) t += ' ' + (s === 'cheval' ? 'Il est à ' : 'Nous sommes à ') + lieu + '.';
     if (etat.veto === 'oui') t += ' Son vétérinaire l’a vu récemment.';
     else if (etat.veto === 'non') t += ' Son vétérinaire ne l’a pas encore vu.';
-    t += COM ? ' Pourrions-nous prendre un temps pour lui ?' : MAS ? ' Pourriez-vous venir le masser ?' : ' Une séance pourrait-elle l’aider ?';
+    t += COM ? ' Une séance serait-elle possible ?' : MAS ? ' Pourriez-vous venir le masser ?' : ' Une séance pourrait-elle l’aider ?';
     if (moi) t += ' ' + moi;
     t = fin(t);
     var m = $('#msg'); if (m) m.textContent = t;
@@ -766,7 +767,8 @@
   function lancerOuverture(o) {
     var Qo = location.search, m = Qo.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
-    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var tel0 = window.matchMedia && window.matchMedia('(max-width: 700px)').matches; // 10/12 fond : ouverture plus courte au téléphone
+    var MIN = 800 * lent, MAX = (tel0 ? 1700 : 2500) * lent, DB = (tel0 ? Math.round(o.duree * 0.65) : o.duree) * lent, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (im) {
       return new Promise(function (ok) {
         function dec() { if (im.decode) im.decode().then(ok, ok); else ok(); }

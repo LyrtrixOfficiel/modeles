@@ -242,7 +242,7 @@
     (chat ? ' pour chiens et chats' : ' pour chiens') + (ville ? ' à ' + ville : '');
   var titreHero = DISP === 'c' ? ['Le bain, le soin,', '*le* *poil* *qui* *brille*.'] : ['Un bain, un brossage,', '*un* *poil* *qui* *brille*.'];
   var sousHero = F.description ? '« ' + F.description + ' »' :
-    'Un animal à la fois, de l’eau tiède, des gestes lents. ' + (chat ? 'Chiens et chats' : 'Votre chien') + ' repart propre, léger, et le pelage brillant.';
+    'Un animal à la fois, de l’eau tiède, des gestes lents. ' + (chat ? 'Chien ou chat, il repart' : 'Votre chien repart') + ' propre, léger, et le pelage brillant.';
   var puces = ['<li>' + t({ salon: 'Au salon', domicile: 'Chez vous', camion: 'Devant chez vous', '': 'Sur rendez-vous' }[lieu]) + '</li>',
     '<li>' + t(chat ? 'Chiens et chats' : 'Chiens et chiots') + '</li>', ville ? '<li>' + t(ville + (communes.length ? ' et alentours' : '')) + '</li>' : ''].join('');
   var heroTexte = '<p class="sur monte">' + t(accroche) + '</p>' +
@@ -299,7 +299,7 @@
 
   /* ================= LE RITUEL ================= */
   var ritTete = '<section class="ptete"><div class="cont pt-g"><div><p class="sur monte">Le rituel</p><h1 class="h1 monte">' + titre('Cinq soins, *dans* *l’ordre*.') + '</h1></div>' +
-    '<p class="pt-p monte">' + t('Un toilettage n’est pas une course. Chaque soin a son temps et sa raison d’être, comme à la carte d’un spa. Touchez un soin pour l’ouvrir.') + '</p></div></section>';
+    '<p class="pt-p monte">' + t('Chaque soin a sa durée et sa raison. Touchez un soin pour l’ouvrir.') + '</p></div></section>';
   var arches = '<section class="arches-z"><div class="cont"><div class="arches" role="tablist" aria-label="Les cinq soins du rituel">' + RITUEL.map(function (r, i) {
     return '<div class="soin' + (i ? '' : ' ouverte') + '" data-i="' + i + '">' +
       '<button type="button" class="ar-b" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" aria-controls="ar-' + r.k + '" id="arb-' + r.k + '"><span class="ar-r">' + r.r + '</span><span class="ar-n">' + t(r.n) + '</span></button>' +
@@ -581,11 +581,12 @@
     // 10/12 : le rideau ne porte plus le nom de la page (la page le dit deja, Mathéo ne veut pas lire deux fois le même mot)
     $('.rd-nom', rideau).innerHTML = '';
     rideau.classList.remove('sort'); void rideau.offsetWidth; rideau.classList.add('entre');
+    var RK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.5 : 1;   /* 10/12 nuit, passe de fond : au téléphone le rideau CSS joue deux fois plus vite (bloc en fin de fichier), les minuteries suivent */
     setTimeout(function () {
       montrer(id); enHaut();
       rideau.classList.remove('entre'); rideau.classList.add('sort');
-      setTimeout(function () { rideau.classList.remove('sort'); occupe = false; }, 950);
-    }, 720);
+      setTimeout(function () { rideau.classList.remove('sort'); occupe = false; }, 950 * RK);
+    }, 720 * RK);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-page]');

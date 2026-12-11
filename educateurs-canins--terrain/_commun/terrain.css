@@ -680,4 +680,8 @@ html.chargement { overflow: hidden; }
   .heros .h-nom-in { transition-duration: .35s, .4s; }
   .trace .t-trace { transition-duration: .55s; }
   .co-coureur { transition-duration: .45s; }
+  /* 10/12 fond : le passage d’une page à l’autre, 0,9 s au lieu de 1,4 s (le JS suit) */
+  .passage.entre .pa-b { transition-duration: .28s; }
+  .passage.sort .pa-b { transition-duration: .32s; }
+  .passage.entre .pa-mot small, .passage.entre .pa-mot b { transition-delay: .14s; }
 }

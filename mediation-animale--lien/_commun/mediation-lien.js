@@ -45,7 +45,7 @@
     chien: { un: 'un chien', le: 'le chien', les: 'les chiens', du: 'du chien', au: 'au chien', lieu: 'chez vous ou en salle', poil: 'le poil chaud d’un chien',
       geste: 'brosser, donner une friandise, caresser une tête posée sur les genoux', faire: 'un petit parcours, une balle à lancer, une promenade côte à côte',
       vient: 'Le chien vient à vous : à domicile, en établissement, à l’école.' },
-    ferme: { un: 'un animal de la ferme', le: 'l’animal', les: 'les animaux', du: 'des animaux', au: 'aux animaux', lieu: 'à la ferme', poil: 'un lapin tiède dans les bras',
+    ferme: { un: 'un animal de la ferme', le: 'l’animal', les: 'les animaux', du: 'des animaux', au: 'aux animaux', lieu: 'à la ferme', poil: 'un lapin tiède',
       geste: 'nourrir les poules, brosser l’âne, tenir un lapin contre soi', faire: 'remplir les gamelles, mener l’âne, ramasser les œufs, s’occuper des petits',
       vient: 'Les rencontres se font à la ferme, et parfois les petits animaux viennent jusqu’à vous.' }
   }[AN] || {};
@@ -120,7 +120,7 @@
     '<section class="bref pan">' + '<div class="bref-ph">' + photo(P.bref && P.bref[0], 'b1', true, '(max-width: 760px) 70vw, 28vw') + photo(P.bref && P.bref[1], 'b2', false, '(max-width: 760px) 50vw, 18vw') + '</div>' +
     '<div class="bref-txt"><p class="kicker monte">Pendant une séance</p><h2 class="ajuste">' + mots('On ne demande *rien à personne.*') + '</h2>' +
     '<p class="grand-p monte">On arrive, on regarde, on s’approche. On touche quand on est prêt. On prend soin : ' + e(A.geste) + '. ' + (AN === 'cheval' ? 'Et ' + 'le cheval, lui, répond à sa façon.' : 'Et l’animal, lui, répond à sa façon.') + '</p>' +
-    '<p class="monte">' + (prenom ? e(prenom) + ' guide' : 'Le praticien guide') + ', observe, met des mots sur ce qui se passe. L’animal fait le lien.</p>' +
+    '<p class="monte">' + (prenom ? e(prenom) + ' guide' : 'Le praticien guide') + ', observe et explique ce qui se passe. L’animal fait le lien.</p>' +
     '<a class="lien-fleche monte" href="#seance">Ce qui se passe, moment par moment</a></div></section>' +
     /* les publics, en lignes */
     '<section class="publics"><p class="kicker monte">Pour qui ?</p><h2 class="ajuste">' + mots('Chacun *son chemin* vers l’animal.') + '</h2><ul class="lignes">' +
@@ -149,11 +149,11 @@
   var MOM = [
     ['En arrivant', 'On découvre les lieux.', 'On pose ses affaires, on regarde ' + (AN === 'chien' ? 'le chien de loin' : 'les animaux de loin') + '. On se dit bonjour, on parle de la semaine. Rien à réussir, rien à prouver.'],
     ['Pour faire connaissance', 'On s’approche, doucement.', (AN === 'chien' ? 'Le chien' : 'L’animal') + ' reste libre de venir ou non. On apprend à lire ses oreilles, son regard, sa façon de se tenir. Et à demander, plutôt qu’à prendre.'],
-    ['Au contact', 'On prend soin.', 'Des gestes simples : ' + A.geste + '. Des gestes qui demandent d’être là, vraiment, et qui rendent fier.'],
+    ['Au contact', 'On prend soin.', 'Des gestes simples : ' + A.geste + '. De petits gestes, qui rendent fier.'],
     ['Ensemble', 'On fait ensemble.', A.faire.charAt(0).toUpperCase() + A.faire.slice(1) + '. Chacun trouve son rôle, à sa mesure.'],
     ['Avant de partir', 'On se dit au revoir.', 'On remercie l’animal, on raconte ce qu’on a vécu. ' + (prenom ? e(prenom) : 'Le praticien') + ' note ce qui s’est passé, pour la fois suivante, et en parle avec la famille ou l’équipe.']
   ];
-  var seance = entete('Comment ça *se passe.*', 'Du premier bonjour à l’au revoir' + (prenom ? ', expliqué par ' + e(prenom) : '') + '. Chaque séance est différente, mais elle suit souvent ce chemin.', P.bref && P.bref[2]) +
+  var seance = entete('Comment ça *se passe.*', 'Du premier bonjour à l’au revoir' + (prenom ? ', expliqué par ' + e(prenom) : '') + '. Chaque séance est différente, mais elle suit souvent ces étapes.', P.bref && P.bref[2]) +
     '<section class="moments">' +
     MOM.map(function (m, i) {
       return '<article class="moment m' + i + '">' + photo(P.seance && P.seance[i], 'mom-ph ombre o' + (i % 3 + 1), true, '(max-width: 760px) 100vw, 46vw') +
@@ -161,7 +161,7 @@
     }).join('') + '</section>' +
     '<section class="quatre"><p class="kicker monte">Ce qu’on vient chercher</p><ul>' +
     [['Le lien', 'Être choisi par un animal, ça compte.'], ['La confiance', AN === 'cheval' ? 'Se faire suivre par cinq cents kilos de douceur.' : 'Être accueilli tel qu’on est, sans jugement.'],
-     ['L’apaisement', 'Son rythme ralentit le nôtre.'], ['L’élan', 'S’occuper d’un autre, et repartir un peu plus grand.']].map(function (q, i) {
+     ['L’apaisement', 'Près de l’animal, on ralentit, on respire.'], ['L’élan', 'S’occuper d’un animal, et repartir fier de soi.']].map(function (q, i) {
       return '<li class="monte" style="--d:' + (i * 0.1).toFixed(1) + 's"><b>' + mots(q[0]) + '</b><span>' + e(q[1]) + '</span></li>';
     }).join('') + '</ul></section>' +
     '<section class="cadre"><div><p class="kicker monte">Pour être clair</p><h2 class="ajuste">' + mots('Un accompagnement, *en plus des soins.*') + '</h2>' +
@@ -198,7 +198,7 @@
     '<ul class="apports">' + [['Des gestes', 'Caresser, brosser, nourrir : des gestes connus, faits à son rythme.'], ['Des souvenirs', 'Le chien de l’enfance, la ferme des grands-parents : ça se raconte.'],
       ['Des mots', 'On parle à l’animal, puis aux autres. La conversation démarre toute seule.'], ['Un rendez-vous', 'Un moment qu’on attend, qui rythme la semaine.']].map(function (a, i) {
       return '<li class="monte" style="--d:' + (i * 0.08).toFixed(2) + 's"><b>' + e(a[0]) + '</b><span>' + e(a[1]) + '</span></li>';
-    }).join('') + '</ul><p class="petit monte">Rien n’est attendu, tout est accueilli. La médiation accompagne, en complément des soins.</p></section>' +
+    }).join('') + '</ul><p class="petit monte">Rien à réussir : on vient comme on est. La médiation accompagne, en complément des soins.</p></section>' +
     '<section class="proches pan">' + photo(P.aines && P.aines[2], 'pr-ph', true, '(max-width: 760px) 70vw, 24vw') + '<div><p class="kicker monte">Pour les proches</p><h2 class="ajuste">' + mots('Vous pensez à *votre père, votre mère ?*') + '</h2>' +
     '<p class="grand-p monte">On en parle d’abord avec vous : ses goûts, ses habitudes, ce qui le fatigue, ce qui l’égaie. Puis on organise la rencontre, chez lui ou dans sa résidence, avec l’accord de l’équipe.</p>' +
     '<a class="bt plein monte" href="#pourqui" data-choix="aines">Demander pour un parent âgé</a></div></section>' + suite('aines', pubs.indexOf('etablissements') >= 0 ? 'Vous travaillez dans un établissement ?' : 'Pour qui cherchez-vous ?');
@@ -475,8 +475,9 @@
     $$('path', svR).forEach(function (pa) { pa.setAttribute('d', dR); });
     $('.rb-large', svR).style.strokeWidth = Math.round(Math.max(W, Hh) * 1.15) + 'px';
     ruban.classList.remove('sort'); ruban.classList.add('entre');
-    setTimeout(function () { bascule(); ruban.classList.add('sort'); }, 760);
-    setTimeout(function () { ruban.classList.remove('entre', 'sort'); enCours = false; }, 1640);
+    var k = innerWidth <= 700 ? 0.52 : 1; /* 10/12 passe de fond : ruban deux fois plus court au téléphone (CSS en fin de fichier) */
+    setTimeout(function () { bascule(); ruban.classList.add('sort'); }, 760 * k);
+    setTimeout(function () { ruban.classList.remove('entre', 'sort'); enCours = false; }, 1640 * k);
   }
   function route() {
     var id = (location.hash || '#accueil').slice(1);
@@ -590,11 +591,13 @@
     var gel = /[?&]gel=([\d.]+)/.exec(location.search), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
     var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
     tout.then(function () { pret = true; });
-    setTimeout(function () { pret = true; }, 2300);
+    var tel = innerWidth <= 700; /* 10/12 passe de fond : ouverture plus courte au téléphone */
+    if (tel) { o.duree = Math.round(o.duree * 0.6); o.tr = Math.round(o.tr * 0.6); }
+    setTimeout(function () { pret = true; }, tel ? 1700 : 2300);
     if (gel) { var g = Math.min(2, +gel[1]); tout.then(function () { requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); }); return; }
     (function image(t) {
       var dt = Math.min(64, t - avant); avant = t;
-      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= 850) t1 = t; }
+      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= (tel ? 500 : 850)) t1 = t; }
       else q = Math.min(1, (t - t1) / o.tr);
       o.rendu(p, q);
       if (q < 1) requestAnimationFrame(image); else o.fin();

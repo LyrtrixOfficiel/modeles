@@ -686,3 +686,13 @@ html.calme .tb-mi .miroir:not(.on) { opacity: 0; }
   .pancarte { transition-duration: .3s, .7s; }
   .heros .nom .nl { transition-duration: .4s, .5s; }
 }
+
+/* 10/12 passe de fond : au téléphone, le miroir du changement de page tourne deux fois plus vite (le JS attend 410 + 350 ms) */
+@media (max-width: 700px) {
+  .pv-mur { transition: opacity .16s ease; }
+  .pivot.sort .pv-mur { transition: opacity .2s ease .14s; }
+  .pivot.sort .pv-pied { transition: opacity .15s ease .15s; }
+  .pv-miroir { transition: transform .34s cubic-bezier(.2, .8, .3, 1) .04s; }
+  .pivot.sort .pv-miroir { transition: transform .22s cubic-bezier(.6, 0, .8, .4); }
+  .pivot.entre .pv-eclat { transition: transform .5s ease .1s; }
+}

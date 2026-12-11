@@ -27,14 +27,14 @@
 
   /* ---------------- les mots du métier, selon l'animal ---------------- */
   var AN = {
-    chien: { un: 'un chien', les: 'les chiens', lieu: 'dans votre établissement, à domicile', vient: 'Le chien vient à vous.', animal: 'le chien' },
+    chien: { un: 'un chien', les: 'les chiens', lieu: 'dans votre établissement ou à domicile', vient: 'Le chien vient à vous.', animal: 'le chien' },
     cheval: { un: 'un cheval', les: 'les chevaux', lieu: 'au pré, ou dans votre établissement avec les plus petits', vient: 'On vient au pré, ou le poney vient à vous.', animal: 'le cheval' },
     ferme: { un: 'un animal de la ferme', les: 'les animaux de la ferme', lieu: 'à la ferme, ou chez vous avec les plus petits', vient: 'On vient à la ferme, ou les plus petits viennent à vous.', animal: 'l’animal' }
   }[an] || {};
 
   var PUB = {
     aines: { nom: 'Les aînés', ou: 'EHPAD, résidences, accueils de jour, à domicile', court: 'les aînés',
-      personne: 'Une main qui se pose sur un pelage, c’est parfois le geste le plus simple de la semaine. On se souvient d’un chien d’autrefois, on parle, ou on se tait ensemble. L’animal ne demande rien, il ne presse personne, et chacun participe à sa manière : caresser, nourrir, regarder.',
+      personne: 'Une main qui se pose sur un pelage, c’est parfois le geste le plus simple de la semaine. On se souvient d’un chien d’autrefois, on parle, ou on se tait ensemble. L’animal ne demande rien, et chacun participe à sa manière : caresser, nourrir, regarder.',
       equipe: 'Pour l’équipe, c’est un temps où l’on voit autrement les résidents : qui s’ouvre, qui sourit, qui tend la main. On peut viser le lien, l’attention, le mouvement doux, le plaisir d’un rendez-vous attendu. Les séances se construisent avec vous, selon les personnes et les jours.' },
     enfants: { nom: 'Les enfants', ou: 'IME, IEM, SESSAD, écoles, centres de loisirs, en famille', court: 'les enfants',
       personne: 'Un animal ne juge pas, ne se moque pas, ne s’impatiente pas. Pour un enfant avec autisme, avec un handicap ou simplement timide, c’est un partenaire qui répond aux gestes plutôt qu’aux mots. On l’approche, on le brosse, on lui lit une histoire, on le guide en laisse.',
@@ -141,7 +141,7 @@
     h += '<section class="bloc" data-teinte="' + teinte(R.moment) + '"><div class="mesure moment"><div>' +
       '<p class="etiq apparait">Ce qui se passe</p><p class="cite mots-un">' + motsUn('Une main qui se pose. Un regard qui s’attarde.') + '<br><em>' + motsUn('Le reste, c’est l’animal') + '<br>' + motsUn('qui le fait.') + '</em></p>' +
       '<div class="corps apparait"><p>La médiation animale, c’est une rencontre accompagnée entre une personne et un animal choisi et préparé pour ce travail. ' + AN.vient + ' En petit groupe ou seul à seul, on observe, on approche, on caresse, on nourrit, on prend soin.</p>' +
-      '<p class="doux">Ce n’est pas un soin : c’est un temps à part, construit avec les équipes, qui prend place à côté de leur travail.</p></div></div>' +
+      '<p class="doux">Ce n’est pas un soin : c’est un moment préparé avec les équipes, en plus de leur travail.</p></div></div>' +
       photo(R.moment, 'apparait') + '</div></section>';
 
     // trois plans
@@ -162,7 +162,7 @@
     var ph = R.mots;
     h += '<section class="bloc" data-teinte="' + teinte(ph) + '"><div class="mesure ses-mots">' +
       (P[ph] && P[ph][5] ? photo(ph, 'apparait') : '<div class="portrait-vide apparait">Ici, votre portrait,<br>avec l’un de vos animaux.</div>') +
-      '<div><p class="etiq apparait">' + (prenom ? 'Les mots de ' + e(prenom) : 'En quelques mots') + '</p>' +
+      '<div><p class="etiq apparait">' + (prenom ? 'Les mots ' + e(deNom(prenom)) : 'En quelques mots') + '</p>' +
       (F.description ? '<blockquote class="cite apparait" style="margin:0">« ' + e(F.description) + ' »</blockquote><p class="signe apparait">' + e(prenom || nom) + (F.creation ? ', en activité depuis ' + e(F.creation) : '') + '</p>'
         : '<p class="cite apparait">' + aRemplir('Ici, vos mots : pourquoi vous faites ce métier, qui sont vos animaux, votre façon de travailler avec les équipes.') + '</p><p class="signe apparait doux">À écrire avec vous</p>') +
       '</div></div></section>';
@@ -246,7 +246,7 @@
         var esp = ESP[v[0]], lab = v[0] === 'chez' ? 'Chez vous' : v[0] === 'autres' ? 'Vos autres animaux' : esp.nom;
         return '<button type="button" class="vue apparait" data-i="' + i + '">' + photo(v[1]) + '<span>' + lab + '<i>' + (v[0] === 'chez' || v[0] === 'autres' ? 'à présenter' : 'voir') + '</i></span></button>';
       }).join('') + '</div></div></section>';
-    h += '<section class="bloc" data-teinte="' + teinte(R.soin) + '"><div class="mesure soin">' + photo(R.soin, 'apparait') + '<div><p class="etiq apparait">Leur santé, votre tranquillité</p><h2 class="t2 apparait">Ce que vous pouvez <em>demander à voir</em>.</h2><dl>' +
+    h += '<section class="bloc" data-teinte="' + teinte(R.soin) + '"><div class="mesure soin">' + photo(R.soin, 'apparait') + '<div><p class="etiq apparait">Santé, hygiène, assurance</p><h2 class="t2 apparait">Ce que vous pouvez <em>demander à voir</em>.</h2><dl>' +
       '<dt class="apparait">Le suivi vétérinaire</dt><dd class="apparait">' + (F.veterinaire ? e(F.veterinaire) : 'Le carnet de santé de chaque animal : vaccins, vermifuges, traitements contre les parasites, visites chez le vétérinaire.') + '</dd>' +
       '<dt class="apparait">L’hygiène</dt><dd class="apparait">Des animaux propres et brossés, les mains lavées avant et après, un protocole convenu avec votre établissement (et avec les soignants à l’hôpital).</dd>' +
       '<dt class="apparait">Leur bien-être</dt><dd class="apparait">Des séances courtes, des pauses, pas plus d’interventions qu’ils ne peuvent en donner. Un animal fatigué ou inquiet ne travaille pas ce jour-là.</dd>' +
@@ -615,6 +615,7 @@
     if (id === pageActive) { if (ancre) allerA(document.getElementById(ancre)); else if (lenis) lenis.scrollTo(0, { duration: 1.2 }); else window.scrollTo(0, 0); return; }
     if (calme) { afficher(id); enHaut(); if (ancre) setTimeout(function () { allerA(document.getElementById(ancre)); }, 60); return; }
     enCours = true;
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.6 : 1; // 10/12 fond : changement de page plus court au téléphone
     var pid = premiere(id), p = PAGES.filter(function (x) { return x.id === id; })[0];
     rideau.innerHTML = photo(pid).replace(/<span class="illu">.*?<\/span>/, '') + '';
     var f = rideau.querySelector('.photo'); charger(f, true);
@@ -626,13 +627,13 @@
       // la première photo de la page arrive déjà nette : c'est la même image que celle du rideau
       var premiereFig = $('#page-' + id + ' .photo[data-ph="' + pid + '"]');
       if (premiereFig) { charger(premiereFig, true); premiereFig.__vue = 1; }
-    }, 420);
-    setTimeout(function () { mettreAuPoint(f); }, 680);
+    }, 420 * kp);
+    setTimeout(function () { mettreAuPoint(f); }, 680 * kp);
     setTimeout(function () {
       var premiereFig = $('#page-' + id + ' .photo[data-ph="' + pid + '"]'); if (premiereFig) mettreAuPoint(premiereFig);
       rideau.classList.remove('visible', 'titre'); enCours = false;
       if (ancre) setTimeout(function () { allerA(document.getElementById(ancre)); }, 250);
-    }, 1300);
+    }, 1300 * kp);
     try { history.replaceState(null, '', '#' + id); } catch (x) {}
   }
   document.addEventListener('click', function (ev) {
@@ -686,6 +687,7 @@
   function seg(x, a, b) { return borneO((x - a) / (b - a)); }
   function sortie(x) { return 1 - Math.pow(1 - x, 3); }
   function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  var TEL_O = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
   function ouvrir(o) {
     var gel = /[?&]gel=([\d.]+)/.exec(location.search), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
     var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
@@ -712,7 +714,7 @@
     figs.forEach(function (f) { charger(f, true); f.__vue = 1; });
     nets.concat(textes, carte ? [carte] : []).forEach(function (x) { if (x) x.style.transition = 'none'; });
     ouvrir({
-      duree: 1150, tr: 1300,
+      duree: TEL_O ? 750 : 1150, tr: TEL_O ? 800 : 1300, // 10/12 fond : ouverture plus courte au téléphone
       attendre: [document.fonts ? document.fonts.ready : 0].concat(nets.map(function (i) {
         return new Promise(function (ok) { if (!i) return ok(); function fait() { (i.decode ? i.decode() : Promise.resolve()).then(ok, ok); } if (i.complete && i.naturalWidth) fait(); else { i.addEventListener('load', fait); i.addEventListener('error', ok); } });
       })),

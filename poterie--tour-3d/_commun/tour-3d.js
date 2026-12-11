@@ -168,7 +168,7 @@
     '</div></div></div>' +
     '<div class="temps" data-plan="defourner"><div class="feuille"><div class="f-in">' +
     '<p class="sur">Le moment qu’on attend</p><h2 class="grand">Ouvrir <em>le four.</em></h2>' +
-    '<p>' + nb('La couleur est là, et elle n’est jamais tout à fait celle qu’on imaginait. C’est ce qui rend la céramique si attachante.') + '</p>' +
+    '<p>' + nb('La couleur est là, jamais tout à fait celle qu’on imaginait : chaque cuisson change un peu le résultat.') + '</p>' +
     '<p class="ma-piece-txt"></p><div class="bts"><a class="bt plein" href="#atelier">La poser sur l’étagère</a></div>' +
     '</div></div></div>' +
     bandeEmaux() +
@@ -185,7 +185,7 @@
     '<div class="temps" data-plan="offrir"><div class="feuille"><div class="f-in">' +
     (avantNoel ? '<p class="compte"><span>' + noelTxt + '</span></p>' : '') +
     '<p class="sur">Bon cadeau</p><h2 class="grand">De la terre, <em>en cadeau.</em></h2>' +
-    '<p>' + nb('Une séance au tour, un cours, un stage : le bon s’écrit au prénom de la personne, et c’est elle qui choisit sa date. Rien à emballer, tout à raconter.') + '</p>' +
+    '<p>' + nb('Une séance au tour, un cours, un stage : le bon s’écrit au prénom de la personne, et c’est elle qui choisit sa date.') + '</p>' +
     '<div class="bts"><a class="bt plein" href="#bon" data-va="bon">Écrire le bon</a></div>' +
     '</div></div></div>' +
     bandeBon() + bandeGroupes() +
@@ -287,7 +287,7 @@
   function bandeOu() {
     var com = (F.communes || []).slice(0, 8);
     return '<section class="bande b-ou"><div class="b-in"><p class="sur">Où</p><h2 class="grand">' + e(nom) + ' <em>à ' + e(ville) + '.</em></h2>' +
-      (com.length ? '<p>' + nb('On vient aussi de ' + com.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.') + '</p>' : '') +
+      (com.length ? '<p>' + nb('On vient aussi ' + (/^[aeiouyhâéèêîô]/i.test(com[0]) ? 'd’' : 'de ') + com.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.') + '</p>' : '') +
       '<div class="ou-g"><div class="a-remplir"><p class="etiq">Ici, l’adresse et l’accès</p></div><div class="a-remplir"><p class="etiq">Ici, les horaires d’ouverture</p></div></div></div></section>';
   }
   function bandeBon() {
@@ -448,11 +448,12 @@
     enCours = true;
     $('.plaque-t', plaque).textContent = nomPage(p);
     plaque.classList.remove('part'); plaque.classList.add('monte');
+    var PK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.65 : 1;   /* 10/12 nuit, passe de fond : la plaque CSS est déjà plus courte au téléphone, les minuteries suivent */
     setTimeout(function () {
       montrer(p, ancre);
       requestAnimationFrame(function () { plaque.classList.add('part'); });
-      setTimeout(function () { plaque.classList.remove('monte', 'part'); enCours = false; }, 760);
-    }, 620);
+      setTimeout(function () { plaque.classList.remove('monte', 'part'); enCours = false; }, 760 * PK);
+    }, 620 * PK);
   }
   var IDS = { terre: 1, tourner: 1, feu: 1, atelier: 1, offrir: 1, venir: 1 };
   B.addEventListener('click', function (ev) {
@@ -726,6 +727,7 @@
     if (!el) return;
     if (!a3d || calme || !pageCourante || pageCourante.id !== 'p-terre') { el.parentNode.removeChild(el); H.classList.remove('ouverture'); return; }
     var T_MIN = 1000, T_MAX = 2500, T_TR = 1000;
+    if (window.matchMedia && matchMedia('(max-width: 700px)').matches) { T_MIN = 650; T_TR = 650; }   /* 10/12 nuit : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     H.classList.add('ouv-tient');
     if (lenis) lenis.stop();

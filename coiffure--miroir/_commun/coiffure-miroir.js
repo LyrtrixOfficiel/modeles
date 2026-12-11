@@ -43,7 +43,7 @@
   var numero = maj(MOIS[auj.getMonth()]) + ' ' + auj.getFullYear();
 
   var P = {
-    femme: { t: 'Coupe femme', ti: 'La *coupe*', p: 'Courte, mi-longue ou longue : elle se décide face au miroir, avec vous. Votre visage, la matière de vos cheveux, le temps que vous voulez y passer le matin. Puis le shampoing, la coupe, le brushing.',
+    femme: { t: 'Coupe femme', ti: 'La *coupe*', p: 'Courte, mi-longue ou longue : elle se décide avec vous, face au miroir, selon votre visage, vos cheveux et le temps que vous y passez le matin. Puis shampoing, coupe, brushing.',
       l: ['Coupe, shampoing et brushing, cheveux courts', 'Coupe, shampoing et brushing, cheveux mi-longs', 'Coupe, shampoing et brushing, cheveux longs', 'Brushing seul', 'Reprise de frange'],
       c: 'Une coupe se reprend toutes les six à dix semaines pour garder sa ligne.' },
     homme: { t: 'Coupe homme', ti: 'La coupe *homme*', p: 'Aux ciseaux, à la tondeuse ou les deux : une nuque nette, un dégradé propre, une coupe qui repousse bien et se coiffe en deux minutes.',
@@ -55,19 +55,19 @@
     couleur: { t: 'Couleur', ti: 'La *couleur*', p: 'Couvrir les cheveux blancs, raviver une teinte, changer franchement : la nuance se choisit à la lumière du jour, sur vos cheveux, après un vrai diagnostic.',
       l: ['Diagnostic couleur', 'Couleur racines', 'Couleur complète', 'Patine (gloss)'],
       c: 'Un test de tolérance est conseillé 48 h avant une première coloration.' },
-    balayage: { t: 'Balayage', ti: 'Le *balayage*', p: 'Des reflets peints à main levée, qui éclairent sans démarcation et repoussent en douceur : la lumière là où le soleil la poserait.',
+    balayage: { t: 'Balayage', ti: 'Le *balayage*', p: 'Des reflets peints à main levée, sans démarcation : la repousse se voit à peine.',
       l: ['Balayage', 'Ombré', 'Patine après éclaircissement'],
       c: 'Un balayage se reprend tous les trois à quatre mois ; une patine entre deux ravive le reflet.' },
     meches: { t: 'Mèches', ti: 'Les *mèches*', p: 'Fines ou plus marquées, posées au papier, pour éclaircir exactement où vous le voulez : autour du visage, sur le dessus, dans toute la chevelure.',
       l: ['Mèches, cheveux courts', 'Mèches, cheveux longs', 'Quelques mèches autour du visage'],
       c: 'Rincez à l’eau tiède : l’eau très chaude fait partir le reflet plus vite.' },
-    lissage: { t: 'Soins et lissage', ti: 'Les *soins*', p: 'Un soin profond qui nourrit la fibre, un lissage qui discipline pour plusieurs semaines, un massage du cuir chevelu au bac : le moment où l’on ne fait rien d’autre.',
+    lissage: { t: 'Soins et lissage', ti: 'Les *soins*', p: 'Un soin profond qui nourrit la fibre, un lissage qui discipline pour plusieurs semaines, et un massage du cuir chevelu au bac.',
       l: ['Soin profond au bac', 'Lissage', 'Brushing lissé'],
       c: 'Après une couleur, un soin dans la semaine aide le reflet à tenir.' },
     chignon: { t: 'Chignons et mariées', ti: 'Le *chignon*', p: 'Le chignon de la mariée, celui des invitées, une attache pour un soir : pensé avec la robe et le voile, essayé avant le jour, fait pour tenir jusqu’au bout de la nuit.',
       l: ['Chignon ou attache', 'Coiffure de mariée, avec essai', 'Coiffure d’invitée'],
       c: 'L’essai se fait de préférence un à deux mois avant le mariage, avec une photo de la robe.' },
-    barbe: { t: 'Barbier', ti: 'La *barbe*', p: 'Taillée à la tondeuse et aux ciseaux, contours nets au rasoir, serviette chaude : le rituel du barbier, sans se presser.',
+    barbe: { t: 'Barbier', ti: 'La *barbe*', p: 'Taillée à la tondeuse et aux ciseaux, contours nets au rasoir, serviette chaude : le rituel du barbier.',
       l: ['Taille de barbe', 'Contours au rasoir', 'Coupe et barbe'],
       c: 'Une barbe se reprend toutes les deux à trois semaines pour garder ses lignes.' }
   };
@@ -150,9 +150,9 @@
   function aller(page, cls, txt, cible, extra) { return '<a class="bt ' + (cls || '') + '" href="#' + page + '" data-aller="' + page + '"' + (cible ? ' data-cible="' + cible + '"' : '') + (extra || '') + '>' + txt + '</a>'; }
   var telLien = tel ? '<a class="bt ligne" href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a>' : '';
 
-  var accroche = F.accroche || (domicile ? 'Coupe, couleur, coiffage : le salon vient chez vous, avec tout le matériel et le temps qu’il faut.'
-    : barbier ? 'Coupe femme et homme, barbe taillée net : un salon où chacun se retrouve dans le miroir, en mieux.'
-    : aCouleur ? 'La coupe qui vous ressemble, la couleur qui vous éclaire, sur rendez-vous.'
+  var accroche = F.accroche || (domicile ? 'Coupe, couleur, coiffage : le salon vient chez vous, avec tout le matériel.'
+    : barbier ? 'Coupe femme et homme, barbe taillée net : un salon mixte, avec un vrai coin barbier.'
+    : aCouleur ? 'Coupe, couleur et chignons, sur rendez-vous.'
     : 'La coupe qui vous ressemble, avec un vrai conseil avant les ciseaux.');
   var kicker = e(metier) + (ville ? ' <em>à&nbsp;' + e(ville) + '</em>' : '');
 
@@ -198,7 +198,7 @@
         : 'Ici, tout commence par un regard dans le miroir : vos cheveux, leur matière, la façon dont vous les portez. On en parle, puis on prend les ciseaux ou le pinceau.') + '</p>';
     return '<section class="edito s-c"><div class="edito-g">' + miroir('edito', 'arche', 'px', '(max-width: 900px) 80vw, 30vw', 'Le miroir du salon') + '</div>' +
       '<div class="edito-d">' + lab('L’édito' + (prenom ? ' de ' + e(prenom) : '')) + t('Une coupe qui part *de votre visage*', 2, 'gt') + mot + depuis +
-      '<p class="rv">' + (je ? 'Un rendez-vous, c’est une personne à la fois : pas de chaise qui attend, pas de séchoir qui tourne pour rien. Juste le temps qu’il faut.' : 'Un rendez-vous, c’est le temps qu’il faut : ni chrono, ni chaise qui attend. Vous repartez avec une coupe et une couleur qui vous ressemblent, et les gestes pour les garder.') + '</p></div></section>';
+      '<p class="rv">' + (je ? 'Un rendez-vous, c’est une personne à la fois : pas de chaise qui attend, pas de séchoir qui tourne pour rien.' : 'Une personne à la fois, sans chaise qui attend. Vous repartez avec une coupe, une couleur, et les gestes pour les garder chez vous.') + '</p></div></section>';
   }
   function mur() {
     var lst = presta.slice(0, 7);
@@ -278,7 +278,7 @@
       '<fieldset><legend>Regardez-la</legend><div class="puces">' + LUMIERES.map(function (d, i) { return '<button type="button" class="puce" data-lumiere="' + d[0] + '" aria-pressed="' + (i === 0) + '">' + d[1] + '</button>'; }).join('') + '</div><p class="petit">Le même reflet change d’éclat selon la lumière : c’est pour ça qu’une couleur se choisit près d’une fenêtre.</p></fieldset>' +
       '<div class="bts">' + (mobile ? '<a class="bt plein n-sms" href="#">Envoyer cette nuance par SMS</a>' : '') + aller('rendez-vous', mobile ? 'ligne' : 'plein', 'L’ajouter à ma demande', '', ' data-garde-nuance="1"') + '</div></div></div></section>' +
       '<section class="nphotos s-c"><div class="np-txt">' + lab('Au bac à couleur') + t('Un vrai *diagnostic*', 2, 'gt') +
-      '<p class="rv">Avant toute couleur, on regarde vos racines et vos longueurs à la lumière du jour, on vous demande ce qu’elles ont déjà reçu (henné, couleur maison, décoloration), on vérifie l’état de la fibre. Le reflet se décide là, pas sur un écran.</p>' +
+      '<p class="rv">Avant toute couleur, on regarde vos cheveux à la lumière du jour et on vous demande ce qu’ils ont déjà reçu (henné, couleur maison, décoloration). Le reflet se décide là, pas sur un écran.</p>' +
       '<p class="rv">Une nuance très éloignée de la vôtre se construit parfois en deux rendez-vous : c’est ce qui garde les cheveux beaux.</p></div>' +
       miroir('n1', 'arche', 'px', '(max-width: 900px) 46vw, 24vw', 'Le bol de couleur') + miroir('n2', 'rect', '', '(max-width: 900px) 46vw, 20vw', 'Une couleur cuivrée') + '</section>' + appel('rdv', 'Votre nuance, *pour de vrai*');
   }
@@ -295,10 +295,10 @@
     } else {
       h += '<section class="moments s-a">' + miroir('sal1', 'arche', 'px', '(max-width: 900px) 90vw, 36vw', 'Le salon') +
         '<div class="moments-l"><div class="moment rv"><h3>Le regard</h3><p>Avant le peigne, une conversation face au miroir : ce que vous aimez, ce qui vous agace le matin, la photo que vous avez gardée.</p></div>' +
-        '<div class="moment rv"><h3>Le bac</h3><p>Le shampoing, le soin, le massage du cuir chevelu : le moment où l’on ne fait rien d’autre.</p></div>' +
+        '<div class="moment rv"><h3>Le bac</h3><p>Le shampoing, le soin, puis un massage du cuir chevelu.</p></div>' +
         '<div class="moment rv"><h3>Le geste</h3><p>La coupe, la couleur, le coiffage, et les explications pour refaire la même chose chez vous.</p></div>' +
         '<div class="moment rv"><h3>Le miroir de dos</h3><p>À la fin, on vous tend le miroir pour voir la nuque et les longueurs. Rien n’est fini tant que ce reflet-là ne vous plaît pas.</p></div></div></section>' +
-        '<section class="duo-ph s-b">' + miroir('sal2', 'rect', 'px', '(max-width: 900px) 92vw, 40vw', 'Le coiffage') + '<blockquote class="rv">« On ne coiffe pas une photo : on coiffe <em>vous</em>, avec vos épis, votre matière, vos matins. »</blockquote>' + miroir('sal3', 'ovale', '', '(max-width: 900px) 60vw, 20vw', 'Le bac') + '</section>';
+        '<section class="duo-ph s-b">' + miroir('sal2', 'rect', 'px', '(max-width: 900px) 92vw, 40vw', 'Le coiffage') + '<blockquote class="rv">« On ne coiffe pas une photo, on <em>vous</em> coiffe : vos épis, votre matière, vos matins. »</blockquote>' + miroir('sal3', 'ovale', '', '(max-width: 900px) 60vw, 20vw', 'Le bac') + '</section>';
     }
     h += '<section class="galerie s-c"><div class="gal-tete">' + lab(VOS.length ? 'En images' : 'Vos photos') + t(VOS.length ? (domicile ? 'Mon travail, *en images*' : 'Le salon, *en images*') : 'Ici, *vos photos*', 2, 'gt') + '</div>' +
       (VOS.length ? '<div class="gal">' + VOS.map(function (v, i) { return '<figure class="mir f-rect rv' + (v.h > v.l ? ' haut' : '') + '" style="--d:' + (i % 4) * 0.06 + 's"><div class="mir-in"><img src="' + v.f + '" alt="Photo de ' + e(nom) + '" loading="lazy" decoding="async"></div><i class="reflet" aria-hidden="true"></i></figure>'; }).join('') + '</div>'
@@ -328,7 +328,7 @@
       '<label class="champ"><span>Un mot en plus</span><textarea data-champ="note" rows="2" placeholder="Une photo à vous montrer, une date de mariage, une allergie..."></textarea></label></form>' +
       '<div class="rdv-msg"><div class="msg-miroir"><p class="lab">Votre message</p><p class="msg" aria-live="polite"></p><i class="reflet" aria-hidden="true"></i></div><div class="bts">' +
       (mobile ? '<a class="bt plein r-sms" href="#">Envoyer par SMS</a>' : '') + (mail ? '<a class="bt ' + (mobile ? 'ligne' : 'plein') + ' r-mail" href="#">Par e-mail</a>' : '') + (tel ? '<a class="bt ligne" href="tel:' + telUrl(tel) + '">Appeler</a>' : '') +
-      (!mobile && !mail && !tel ? ici('Ici, votre numéro') : '') + '</div><p class="petit">Le message s’ouvre dans votre application, prêt à partir : vous le relisez et vous l’envoyez vous-même.</p></div></section>' +
+      (!mobile && !mail && !tel ? ici('Ici, votre numéro') : '') + '</div><p class="petit">Le message s’ouvre prêt à partir : vous le relisez et l’envoyez vous-même.</p></div></section>' +
       '<section class="faq s-d">' + lab('Les questions') + t('Avant de *venir*', 2, 'gt') + '<div class="faq-l">' + [
         ['Combien de temps dure une couleur ?', 'Une couleur sur racines prend environ une heure et demie ; un balayage ou un grand changement, deux heures et demie à quatre heures, parfois en deux rendez-vous. Le diagnostic donne le vrai temps.'],
         ['Faut-il un rendez-vous pour un diagnostic ?', 'C’est le mieux : quelques minutes face au miroir, à la lumière du jour, pour regarder vos cheveux et parler de ce que vous voulez.'],
@@ -474,20 +474,21 @@
     if (calme || enCours || !PS.animate) { montrer(id, cible); return; }
     enCours = true;
     var p = PAGES[ids.indexOf(id)];
+    var PK = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 0.6 : 1;   /* 10/12 nuit, passe de fond : miroir plus court au téléphone */
     PS.className = 'passe s-' + TEINTE[id];
     /* 10/12 : le miroir porte le nom du salon (plus le mot de l'onglet qu'on vient de cliquer), à sa taille */ PST.textContent = nom; PSE.textContent = nom; PSK.textContent = ''; $('.passe-t', PS).style.fontSize = Math.round(Math.max(30, Math.min(200, innerWidth * 0.84 / (nom.length * 0.56)))) + 'px';
     PS.style.visibility = 'visible';
     var ease = 'cubic-bezier(.7,0,.2,1)';
-    PS.animate([{ transform: 'translate3d(101%,0,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 520, easing: ease, fill: 'forwards' });
-    PSE.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: 0.35 }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1000, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
-    PST.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 0)', offset: 0.35 }, { clipPath: 'inset(0 100% 0 0)' }], { duration: 1000, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
-    $('.reflet', PS).animate([{ transform: 'translate3d(-60%,0,0) skewX(-16deg)' }, { transform: 'translate3d(-60%,0,0) skewX(-16deg)', offset: 0.3 }, { transform: 'translate3d(160%,0,0) skewX(-16deg)' }], { duration: 1050, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
-    PSK.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 0, offset: 0.45 }, { opacity: 1, transform: 'none' }], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
-    setTimeout(function () { montrer(id, cible); }, 760);
+    PS.animate([{ transform: 'translate3d(101%,0,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 520 * PK, easing: ease, fill: 'forwards' });
+    PSE.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: 0.35 }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1000 * PK, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    PST.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 0)', offset: 0.35 }, { clipPath: 'inset(0 100% 0 0)' }], { duration: 1000 * PK, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    $('.reflet', PS).animate([{ transform: 'translate3d(-60%,0,0) skewX(-16deg)' }, { transform: 'translate3d(-60%,0,0) skewX(-16deg)', offset: 0.3 }, { transform: 'translate3d(160%,0,0) skewX(-16deg)' }], { duration: 1050 * PK, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    PSK.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 0, offset: 0.45 }, { opacity: 1, transform: 'none' }], { duration: 1000 * PK, easing: 'ease-out', fill: 'forwards' });
+    setTimeout(function () { montrer(id, cible); }, 760 * PK);
     setTimeout(function () {
-      var a = PS.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(-101%,0,0)' }], { duration: 560, easing: ease, fill: 'forwards' });
+      var a = PS.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(-101%,0,0)' }], { duration: 560 * PK, easing: ease, fill: 'forwards' });
       a.onfinish = function () { PS.style.visibility = 'hidden'; PS.getAnimations().forEach(function (x) { x.cancel(); }); $$('.passe *').forEach(function (x) { x.getAnimations().forEach(function (y) { y.cancel(); }); }); enCours = false; };
-    }, 1160);
+    }, 1160 * PK);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-aller]');
@@ -738,6 +739,7 @@
   function lancerOuverture(o) {
     var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
     var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    if (lent === 1 && fige == null && window.matchMedia && matchMedia('(max-width: 700px)').matches) lent = 0.6;   /* 10/12 nuit : ouverture plus courte au téléphone */
     var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
     var attentes = (o.images || []).filter(Boolean).map(function (img) {
       return new Promise(function (ok) {

@@ -288,8 +288,8 @@
       '<p class="rv">' + lien('reserver', (CH ? 'Réserver cette chambre ' : 'Réserver la maison ') + FL, 'bt plein', ' data-chambre="' + e(CH ? c.nom : '') + '"') + '</p></div></article>';
   }
   function pageChambres() {
-    var t = enTete(CH ? 'À ' + e(M.ville) + (PRENOM ? ', chez ' + e(PRENOM) : '') : 'À ' + e(M.ville) + (CAPA ? ', pour ' + CAPA + ' personnes' : ''), lignes(CH ? 'À chacun <em>son nid</em>' : 'Pièce par <em>pièce</em>'),
-      CH ? 'Le petit-déjeuner et le linge sont toujours compris.' : 'Elle est à vous seuls, de la cuisine au jardin.');
+    var t = enTete(CH ? 'À ' + e(M.ville) + (PRENOM ? ', chez ' + e(PRENOM) : '') : 'À ' + e(M.ville) + (CAPA ? ', pour ' + CAPA + ' personnes' : ''), lignes(CH ? 'Les lits, <em>les salles d’eau</em>' : 'Pièce par <em>pièce</em>'),
+      CH ? 'Le petit-déjeuner et le linge sont toujours compris.' : 'Toute la maison est à vous, de la cuisine au jardin.');
     var ch = '<section class="s chambres">' + CHAMBRES.map(chambre).join('') + '</section>';
     var conf = '<section class="s confort"><div class="cf-tete"><p class="lab rv">Dans la maison</p><h2 class="t rvl">' + lignes('Le <em>confort</em>') + '</h2></div>' +
       (EQ.length ? '<ul class="cf-liste rv">' + EQ.map(function (q) { return '<li>' + e(q) + '</li>'; }).join('') + '</ul>' : '<p class="rv">' + vide('Wifi, jardin, terrasse, cheminée : la liste de votre maison ici.') + '</p>') + '</section>';
@@ -316,7 +316,7 @@
     }).join('');
     var lieux = '<section class="s lieux-s"><div class="cf-tete"><p class="lab rv">Du plus proche au plus loin</p><h2 class="t rvl">' + lignes('À quelques <em>kilomètres</em>') + '</h2></div>' +
       (liste ? '<ol class="lieux">' + liste + '</ol>' : '<p class="rv">' + vide('Les lieux à voir autour de la maison, avec leurs distances.') + '</p>') + '</section>';
-    var adr = '<section class="s adresses-s"><div class="cf-tete"><p class="lab rv">Les adresses ' + e(DE_HOTE) + '</p><h2 class="t rvl">' + lignes('Celles qu’on ne trouve <em>pas dans les guides</em>') + '</h2></div>' +
+    var adr = '<section class="s adresses-s"><div class="cf-tete"><p class="lab rv">Les adresses ' + e(DE_HOTE) + '</p><h2 class="t rvl">' + lignes('Le pain, la table, <em>le marché</em>') + '</h2></div>' +
       '<div class="adresses">' + [['Le marché', 'Le jour, l’endroit, ce qu’on y achète.'], ['Une table pour le soir', 'Le restaurant que vous conseillez.'], ['La balade du matin', 'Le chemin à prendre en sortant de la maison.']].map(function (a, i) {
         return '<div class="rv"><b>' + a[0] + '</b><span>' + vide(a[1]) + '</span></div>';
       }).join('') + '</div></section>';
@@ -478,8 +478,9 @@
     }
     if (sansPassage || CALME || id === pageActive) { bascule(); return; }
     /* le passage : les deux battants de la couleur de la maison se ferment, la page change derrière, ils se rouvrent */
+    var KP = W.matchMedia && W.matchMedia('(max-width: 700px)').matches ? 0.6 : 1; // 10/12 fond : battants plus vifs au téléphone (CSS suit)
     passage.classList.remove('ouvre'); void passage.offsetWidth; passage.classList.add('ferme');
-    setTimeout(function () { bascule(); passage.classList.remove('ferme'); passage.classList.add('ouvre'); setTimeout(function () { passage.classList.remove('ouvre'); }, 760); }, 560);
+    setTimeout(function () { bascule(); passage.classList.remove('ferme'); passage.classList.add('ouvre'); setTimeout(function () { passage.classList.remove('ouvre'); }, 760 * KP); }, 560 * KP);
   }
   D.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-page], button[data-page]');
@@ -930,6 +931,8 @@
     }
     /* le temps : au moins 0,75 s fermé (et 0,5 s de volet visible), jamais plus de 1,5 s ; puis 0,3 s de loquet et 1,2 s d'ouverture */
     var MIN = .75, MAX = 1.5, VU = .5, LEVE = .3, DUR = 1.2;
+    // 10/12 fond : au téléphone, environ 1,6 s au lieu de 2,3 s
+    if (W.matchMedia && W.matchMedia('(max-width: 700px)').matches) { MIN = .5; MAX = 1.1; VU = .35; LEVE = .22; DUR = .85; }
     var t0 = performance.now(), pret = false, tOuv = null, fini = false, parti = false;
     var imgA = $('.page.active .heros .h-ph img');
     Promise.all([prets, imgA && imgA.decode ? imgA.decode().catch(function () {}) : null]).then(function () { pret = true; });

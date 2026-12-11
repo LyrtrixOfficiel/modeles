@@ -423,6 +423,9 @@ html.ouverture .reperes, html.ouverture .cotes { visibility: hidden; }
   .ouv, html.disp-b .ouv, html.disp-c .ouv { align-items: flex-start; justify-content: center; padding: 8svh 6vw 0; }
   .ouv .elevation, html.disp-b .ouv .elevation, html.disp-c .ouv .elevation { width: 100%; }
   html.sans3d .repli .elevation { width: 100%; }
+  /* 10/12 fond : en dispositions b et c, la règle de l’ordinateur l’emportait : la silhouette tombait sur le titre au téléphone */
+  html.sans3d.disp-b .repli, html.sans3d.disp-c .repli { align-items: flex-start; justify-content: center; padding: 8svh 6vw 0; }
+  html.sans3d.disp-b .repli .elevation, html.sans3d.disp-c .repli .elevation { width: 100%; }
 }
 @media (max-width: 1250px) and (min-width: 901px) {
   .nomenc, .panne, .kmsec, .venir { grid-template-columns: minmax(280px, 31vw) 1fr minmax(290px, 31vw); }

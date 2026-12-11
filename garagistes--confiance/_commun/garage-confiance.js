@@ -437,7 +437,7 @@
       '<p class="ap">Un passage à l’atelier avant le rendez-vous permet de régler l’éclairage, les freins ou les essuie-glaces, et d’éviter bien des contre-visites.</p>' +
       lien('rendez-vous', 'Préparer le contrôle', 'plein', ' data-ajoute="Préparation au contrôle technique"') + '</div></div></section>';
     return enTete('Entretien', 'Pour rouler tranquille', 'Les repères courants, ce qui compte selon la saison, et votre prochaine révision.') + odo + monkm + sais + ct +
-      bande('Une révision à prévoir ?', 'Donnez-nous le kilométrage et le modèle : on vous dit ce qui est à faire, avant de faire.');
+      bande('Une révision à prévoir ?', 'Donnez-nous le kilométrage et le modèle : on vous dit ce qu’il faut faire, avant d’y toucher.');
   }
 
   /* ---------- RENDEZ-VOUS ---------- */
@@ -483,7 +483,7 @@
     var jd = (new Date().getDay() + 6) % 7;
     var jours = JOURS.map(function (j, i) {
       var pl = HOR ? HOR[j[0]] : [];
-      var v = HOR ? (pl.length ? pl.map(function (p) { return '<span>' + hm(p[0]) + ' à ' + hm(p[1]) + '</span>'; }).join('') : '<span class="ferme">Fermé</span>') : (i < 6 ? ici('Ici, vos horaires') : ici('Ici'));
+      var v = HOR ? (pl.length ? pl.map(function (p) { return '<span>' + hm(p[0]) + ' à ' + hm(p[1]) + '</span>'; }).join('') : '<span class="ferme">Fermé</span>') : ici('Ici, vos horaires');
       return '<li class="' + (i === jd ? 'auj' : '') + '"><b>' + j[1] + (i === jd ? '<small>aujourd’hui</small>' : '') + '</b><span class="hj">' + v + '</span></li>';
     }).join('');
     var dest = encodeURIComponent([ADR, F.cp, VILLE].filter(Boolean).join(' ') || NOM + ' ' + VILLE);
@@ -583,9 +583,10 @@
     vp.className = 'vpage';
     void vp.offsetWidth;
     vp.className = 'vpage monte';
-    setTimeout(function () { montrer(id); vp.className = 'vpage pose'; }, 560);
-    setTimeout(function () { vp.className = 'vpage part'; }, 980);
-    setTimeout(function () { vp.className = 'vpage'; enVolet = false; }, 1620);
+    var k = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : deux fois plus court au téléphone (le CSS l'est déjà) */
+    setTimeout(function () { montrer(id); vp.className = 'vpage pose'; }, 560 * k);
+    setTimeout(function () { vp.className = 'vpage part'; }, 980 * k);
+    setTimeout(function () { vp.className = 'vpage'; enVolet = false; }, 1620 * k);
   }
   function lireAncre() { var h = decodeURIComponent(location.hash.replace('#', '')); return NOMS[h] ? h : (h === 'demande' ? 'rendez-vous' : null); }
 
@@ -871,6 +872,7 @@
 
   function ouvrir() {
     var T_MIN = 950, T_MAX = 2500, T_TR = 950;
+    if (innerWidth <= 700) { T_MIN = 600; T_MAX = 1800; T_TR = 600; } /* 10/12 passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     var fond = ouvEl.querySelector('.ouv-fond'), carte = cible.classList.contains('smini');

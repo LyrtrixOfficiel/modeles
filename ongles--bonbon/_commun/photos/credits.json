@@ -391,13 +391,14 @@
 },
 "pieds-01": {
 "photographe": "Andrea Mosti",
-"page": "https://www.pexels.com/photo/close-up-of-womans-feet-with-pink-toenails-on-glittery-background-17056223/",
-"alt": "Close-up of a woman's feet with pink painted toenails against a sparkling glitter backdrop.",
-"requete": "pedicure colorful",
+"page": "https://www.pexels.com/photo/woman-getting-pedicure-done-17056220/",
+"alt": "Detailed view of a pedicure session with pink nail polish applied by a beautician wearing gloves.",
+"requete": "pedicure salon",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 17056223
+"pexels_id": 17056220,
+"remplace_le": "2026-12-10"
 },
 "pieds-02": {
 "photographe": "Marcus Aurelius",
@@ -430,14 +431,15 @@
 "pexels_id": 6660617
 },
 "pieds-05": {
-"photographe": "Olga Shiryaeva",
-"page": "https://www.pexels.com/photo/red-pedicure-on-acupressure-wooden-boards-34441483/",
-"alt": "Feet with red pedicure standing on wooden acupressure boards for health benefits.",
-"requete": "painted toenails",
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/woman-in-white-coat-holding-blue-can-7755558/",
+"alt": "Woman giving pedicure treatment in a stylish modern salon. Beauty care focused.",
+"requete": "pedicure salon",
 "portrait": false,
 "l": 1600,
 "h": 1067,
-"pexels_id": 34441483
+"pexels_id": 7755558,
+"remplace_le": "2026-12-10"
 },
 "flacons-01": {
 "photographe": "Los Muertos Crew",

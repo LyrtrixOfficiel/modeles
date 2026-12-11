@@ -150,20 +150,20 @@
   /* ---------------- les mots, selon la maison ---------------- */
   var TXT = {
     traditionnel: {
-      mot: 'Une maison où l’on reçoit comme chez soi : des recettes qui ont fait leurs preuves, des produits choisis, et le temps qu’il faut pour bien faire.',
+      mot: 'Des plats mijotés, des recettes de famille, des produits du marché, et une salle où l’on reçoit comme chez soi.',
       cuisine: 'Les fonds frémissent depuis le matin, les viandes reposent, les légumes du jour attendent sur le billot. Une cuisine de tradition demande des heures : on les lui donne.',
       soir: 'Le soir, la salle se fait plus douce : on s’attarde sur un verre, un dessert, un dernier café.',
       salle: 'Des nappes repassées, de la vaisselle qui a de l’âge, une salle à taille humaine où l’on vous reçoit par votre nom.'
     },
     bistrot: {
       mot: 'Une cuisine de marché, des assiettes franches, et une salle où l’on se sent vite chez soi. La nappe est mise, la carafe est fraîche : il ne manque que vous.',
-      cuisine: 'Le matin, les cagettes arrivent et les casseroles se mettent à chanter. On épluche, on taille, on goûte. À midi, tout est prêt pour le premier couvert.',
+      cuisine: 'Le matin, les cagettes arrivent et les casseroles passent sur le feu. On épluche, on taille, on goûte. À midi, tout est prêt pour le premier couvert.',
       soir: 'Le soir, le bistrot baisse la lumière : on partage une bouteille, et la cuisine envoie les derniers plats du jour.',
       salle: 'Des tables serrées comme il faut, le bruit joyeux des couverts, le plat du jour annoncé de vive voix.'
     },
     brasserie: {
       mot: 'Les grands classiques, servis comme il faut, du premier café au dernier couvert : la viande saisie, la sauce faite, les frites croustillantes.',
-      cuisine: 'Une brigade qui tourne comme une horloge : la mise en place commence tôt, pour que chaque assiette sorte pareille, au premier comme au dernier service.',
+      cuisine: 'Toute une brigade en cuisine : la mise en place commence tôt, pour que chaque assiette sorte pareille, au premier comme au dernier service.',
       soir: 'Le soir, la grande salle s’allume. On vient dîner après le spectacle, en famille ou entre amis : il y a toujours une table.',
       salle: 'Une grande salle, des banquettes, des miroirs, et ce va-et-vient qui fait la vie d’une brasserie.'
     },
@@ -357,7 +357,7 @@
     var h = plan('', 'fenetre', { heure: 0, cls: 'entree-page' }, moment('Le matin, avant le premier couvert.') + '<h1 class="t1 titre-mots">' + mots('Les fourneaux.') + '</h1><p class="chapo ap">' + e(TXT.cuisine) + '</p>');
     var c1 = prendre('cuisineA', 'haut'), c2 = prendre('cuisineB'), c3 = prendre('cuisineC', 'haut');
     h += '<section class="plein cuisine"><div class="enveloppe cu-g">' + photo(c1, 'En cuisine', 'cu-p1 ap', '(max-width: 760px) 92vw, 34vw') +
-      '<div class="cu-t"><p class="kick ap">Le geste</p><h2 class="t2 titre-mots">' + mots('Tout part d’ici.') + '</h2><p class="texte ap">' + (a('fait-maison') ? 'Tout est fait maison, à partir de produits bruts : ' : '') + 'les sauces, les fonds, les desserts. Une cuisine qui se prépare le matin pour être servie à midi, et qui recommence le soir.</p></div>' +
+      '<div class="cu-t"><p class="kick ap">Le geste</p><h2 class="t2 titre-mots">' + mots('Tout part d’ici.') + '</h2><p class="texte ap">' + (a('fait-maison') ? 'Tout est fait maison, à partir de produits bruts : les sauces, les fonds, les desserts.' : 'Les sauces, les fonds, les desserts se font ici.') + ' Une cuisine qui se prépare le matin pour être servie à midi, et qui recommence le soir.</p></div>' +
       photo(c2, 'La mise en place', 'cu-p2 ap', '(max-width: 760px) 92vw, 30vw') + photo(c3, 'Le dressage', 'cu-p3 ap', '(max-width: 760px) 60vw, 20vw') + '</div></section>';
     var m1 = PH.marche1, m2 = PH.marche2;
     h += '<section class="plein marche"><div class="enveloppe ma-g"><div class="ma-t"><p class="kick ap">Le marché de ' + MOIS[NOW.mois] + '</p><h2 class="t2 titre-mots">' + mots('Ce que la saison apporte') + '</h2>' +
@@ -397,7 +397,7 @@
   function pageReserver() {
     var h = '<section class="plan resa cote-' + COTE + '" data-pose="reserver" data-heure="0" data-n="2"><div class="voile" aria-hidden="true"></div><div class="resa-g"><div class="resa-f">' +
       moment('Votre table.') + '<h1 class="t1 titre-mots">' + mots('Quand venez-vous ?') + '</h1>' +
-      '<p class="chapo ap">Le nombre de couverts, le jour, l’heure : envoyez la demande' + (MAIL ? ' par SMS ou par courriel' : ' par SMS') + ', ' + e(NOM) + ' vous confirme la table.</p>' +
+      '<p class="chapo ap">Le nombre de couverts, le jour, l’heure : envoyez la demande' + (MAIL ? ' par SMS ou par courriel' : ' par SMS') + ' : on vous répond pour confirmer la table.</p>' +
       '<div class="champ ap"><p class="lab" id="l-cv">Combien serez-vous ?</p><div class="couverts" role="group" aria-labelledby="l-cv" id="r-cv"></div><p class="aide" id="r-cv-a"></p></div>' +
       '<div class="champ ap"><p class="lab" id="l-j">Quel jour ?</p><div class="jours" role="group" aria-labelledby="l-j" id="r-j"></div></div>' +
       '<div class="champ ap"><p class="lab" id="l-s">Le déjeuner ou le dîner ?</p><div class="servs" role="group" aria-labelledby="l-s" id="r-s"></div><div class="heures" role="group" aria-label="Vers quelle heure" id="r-h"></div></div>' +
@@ -435,7 +435,7 @@
   /* ===================== le pied de page, l'en-tête ===================== */
   function pied() {
     var credits = (F.credits || []).join(', ');
-    return '<footer class="pied"><div class="enveloppe"><div class="pied-g"><div class="pied-nom"><span class="mono" aria-hidden="true">' + e(INITIALES) + '</span><p class="pn-n">' + e(NOM) + '</p><p class="pn-l">' + e(LIGNE) + '</p></div>' +
+    return '<footer class="pied"><div class="enveloppe"><div class="pied-g"><div class="pied-nom"><p class="pn-n">' + e(NOM) + '</p><p class="pn-l">' + e(LIGNE) + '</p></div>' +
       '<nav class="pied-nav" aria-label="Pages">' + PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page="' + p[0] + '">' + p[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="pied-plus"><p class="kick">Et autant de pages qu’il vous faut</p><p>Le menu des fêtes, la carte des vins complète, les bons cadeaux, la vente à emporter, les soirées à thème, les groupes et séminaires, l’actualité de la maison.</p></div></div>' +
       '<div class="pied-b"><p class="credits">Photos d’illustration : ' + e(credits) + ' (Pexels). La table en 3D est calculée en direct dans la page.</p>' +
@@ -458,7 +458,7 @@
     '<div class="page" id="p-reserver" data-page-id="reserver">' + pageReserver() + '</div>' +
     '<div class="page" id="p-venir" data-page-id="venir">' + pageVenir() + '</div>' +
     '</main>' + pied() +
-    '<div class="serviette" id="serviette" aria-hidden="true"><div class="sv-lin"><p class="sv-m"></p><p class="sv-t"></p><span class="sv-mono">' + e(INITIALES) + '</span></div></div>' +
+    '<div class="serviette" id="serviette" aria-hidden="true"><div class="sv-lin"><p class="sv-m"></p><p class="sv-t"></p></div></div>' +
     (CHARGE ? '<div class="ouv-lin" id="ouv-lin" aria-hidden="true"></div>' : '');
   D.body.insertAdjacentHTML('afterbegin', corps);
   // 10/12 : jamais de « ? » ou « : » seul en début de ligne (espace insécable devant)
@@ -591,11 +591,12 @@
     $('.sv-m', SV).textContent = p[2];
     $('.sv-t', SV).textContent = NOM;
     SV.classList.remove('sort'); SV.classList.add('on');
+    var KS = innerWidth <= 700 ? 0.6 : 1; /* 10/12 nuit, passe de fond : la serviette passe plus vite au téléphone (CSS en fin de feuille) */
     setTimeout(function () {
       montrer(id);
       SV.classList.add('sort');
-      setTimeout(function () { SV.classList.remove('on', 'sort'); occupe = false; }, 760);
-    }, 620);
+      setTimeout(function () { SV.classList.remove('on', 'sort'); occupe = false; }, 760 * KS);
+    }, 620 * KS);
   }
   D.addEventListener('click', function (ev) {
     var l = ev.target.closest ? ev.target.closest('[data-page]') : null;
@@ -798,7 +799,7 @@
       if (lenis) lenis.start();
       mesurer(); suivre();
     };
-    ouvrir({ attendre: [D.fonts && D.fonts.ready, scenePrete], duree: 1000, tr: 1500, rendu: rendu, fin: fin });
+    ouvrir({ attendre: [D.fonts && D.fonts.ready, scenePrete], duree: 1000, tr: innerWidth <= 700 ? 1000 : 1500, rendu: rendu, fin: fin }); /* 10/12 nuit, passe de fond : transition plus courte au téléphone */
   })();
 
   // le chargement : p (0 à 1) avance avec ce qu'on attend (au moins 0,9 s, au plus 2 s), puis q (0 à 1) joue la transition

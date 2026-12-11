@@ -8,7 +8,7 @@ window.LUMIERE_TEXTES = {
       lent: 'Vous restez habillé. Vous vous allongez. Les mains se posent sur vous, ou restent juste au-dessus, une zone après l’autre. Vous n’avez rien à faire.',
       titre: ['Une heure,', 'habillé.'],
       temps: [['On se parle.', 'De ce qui vous amène, de vos questions. Tout est expliqué avant.'], ['On s’allonge.', 'Habillé, sans les chaussures, une couverture si vous voulez.'],
-        ['Les mains.', 'Posées, ou juste au-dessus, de la tête aux pieds. Longtemps.'], ['On revient.', 'Doucement, un verre d’eau, quelques mots. Rien d’obligatoire ensuite.']],
+        ['Les mains.', 'Posées, ou juste au-dessus, de la tête aux pieds. Longtemps.'], ['On revient.', 'Un verre d’eau, quelques mots sur ce que vous avez ressenti. Rien d’obligatoire ensuite.']],
       plus: ['Les soins à distance', 'Les initiations au reiki', 'Les animaux', 'Les bons cadeaux', 'Le cabinet en images', 'Les ateliers']
     },
     magnetisme: {
@@ -26,7 +26,7 @@ window.LUMIERE_TEXTES = {
       lent: 'Vous restez habillé. Vous vous allongez. Les mains se posent ou restent au-dessus, parfois un son, parfois rien. Tout vous est dit avant.',
       titre: ['Une heure,', 'habillé.'],
       temps: [['On se parle.', 'De ce qui vous amène. La méthode vous est expliquée avant.'], ['On s’allonge.', 'Habillé, sans les chaussures, une couverture si vous voulez.'],
-        ['Le soin.', 'Les mains, le souffle, parfois un son. Rien sans votre accord.'], ['On revient.', 'Doucement, un verre d’eau, quelques mots.']],
+        ['Le soin.', 'Les mains, le souffle, parfois un son. Rien sans votre accord.'], ['On revient.', 'Un verre d’eau, quelques mots sur ce que vous avez ressenti.']],
       plus: ['Les soins à distance', 'Les ateliers', 'Les bons cadeaux', 'Le cabinet en images', 'Les animaux', 'Les lectures conseillées']
     },
     eft: {
@@ -41,7 +41,7 @@ window.LUMIERE_TEXTES = {
     kinesiologie: {
       court: 'Kinésiologie', un: 'une séance de kinésiologie', groupe: 'parole',
       phrase: 'Des tests musculaires très doux et beaucoup de parole, pour faire le point.',
-      lent: 'Vous restez habillé. On parle beaucoup. Un bras résiste ou cède sous une pression très douce, et l’on fait le point ensemble, à votre rythme.',
+      lent: 'Vous restez habillé. On parle beaucoup. Un bras résiste ou cède sous une pression très douce, et l’on fait le point ensemble.',
       titre: ['Faire le point,', 'ensemble.'],
       temps: [['On se parle.', 'Ce qui vous préoccupe, ce que vous aimeriez voir bouger.'], ['On teste.', 'Un bras qui résiste ou qui cède, une pression très douce.'],
         ['On ajuste.', 'Quelques gestes simples, toujours expliqués.'], ['On repart.', 'Avec une idée plus claire, et rien d’obligatoire ensuite.']],
@@ -59,19 +59,19 @@ window.LUMIERE_TEXTES = {
     reflexologie: {
       court: 'Réflexologie', un: 'une séance de réflexologie', groupe: 'corps',
       phrase: 'Des pressions lentes sur les pieds, allongé, une couverture sur les jambes.',
-      lent: 'Vous vous allongez, pieds nus, une couverture sur les jambes. Les pressions sont lentes et précises. Le reste du temps est à vous.',
-      titre: ['Les pieds,', 'confiés.'],
+      lent: 'Vous vous allongez, pieds nus, une couverture sur les jambes. Les pressions sont lentes et précises, d’un point à l’autre.',
+      titre: ['Les pieds,', 'point par point.'],
       temps: [['On se parle.', 'Ce qui vous amène, vos questions.'], ['On s’installe.', 'Allongé, pieds nus, une couverture sur les jambes.'],
         ['Les pressions.', 'Lentes et précises, sur les pieds.'], ['On revient.', 'Un verre d’eau, quelques mots.']],
       plus: ['La réflexologie plantaire', 'Les futures mamans', 'Les bons cadeaux', 'Le cabinet en images', 'Les enfants', 'Les questions']
     },
     generique: {
       court: 'Bien-être', un: 'une séance', groupe: 'corps',
-      phrase: 'Un temps pour vous, au calme, habillé, à votre rythme.',
-      lent: 'Vous restez habillé. On parle d’abord. Puis vous vous installez, et vous n’avez plus rien à faire : seulement vous laisser aller au calme.',
+      phrase: 'Une heure, habillé, dans une pièce calme.',
+      lent: 'Vous restez habillé. On parle d’abord, puis vous vous installez : vous n’avez rien à faire.',
       titre: ['Une heure,', 'pour vous.'],
       temps: [['On se parle.', 'De ce qui vous amène. La méthode vous est expliquée.'], ['On s’installe.', 'Habillé, confortablement, une couverture si vous voulez.'],
-        ['La séance.', 'Au calme, à votre rythme.'], ['On revient.', 'Doucement, un verre d’eau, quelques mots.']],
+        ['La séance.', 'Allongé, habillé, une heure environ.'], ['On revient.', 'Un verre d’eau, quelques mots sur ce que vous avez ressenti.']],
       plus: ['Les soins à distance', 'Les bons cadeaux', 'Le cabinet en images', 'Les ateliers', 'Les enfants', 'Les questions']
     }
   },

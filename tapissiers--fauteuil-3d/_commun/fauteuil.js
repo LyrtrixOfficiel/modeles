@@ -244,7 +244,7 @@
       ['chaises', 'Chaises', 'Une chaise ou toute la série : garniture à plat, galettes, assises à recouvrir.', true, ''],
       ['style', 'Sièges de style', 'Louis XV, Louis XVI, Directoire, Napoléon III : la garniture d’époque, dans les règles.', a('style'), 'style'],
       ['cuir', 'Le cuir', 'Fauteuils club, Chesterfield, sièges de bureau : recouvrir ou restaurer.', a('cuir'), 'cuir'],
-      ['maison', 'Têtes de lit, rideaux, coussins', 'Le même tissu ailleurs dans la maison.', a('tetes-de-lit') || a('rideaux'), ''],
+      ['maison', 'Têtes de lit, rideaux, coussins', 'La tête de lit, les rideaux et les coussins, assortis au fauteuil.', a('tetes-de-lit') || a('rideaux'), ''],
     ];
     h += '<section class="plein-cadre" data-plein><p class="surt app">À refaire</p><h2 class="titre app" style="--d:1">' + mots(SPE.length ? 'Ce que je refais.' : 'Ce qu’un tapissier refait.') + '</h2><ul class="liste-sieges">';
     var vide = false;
@@ -253,7 +253,7 @@
       var chez = SPE.length && (l[4] && a(l[4]) || (l[0] === 'maison' && (a('tetes-de-lit') || a('rideaux')))) ? '<span class="chez">Une spécialité de l’atelier</span>' : '';
       h += '<li class="app"><div><h3>' + mots(l[1]) + '</h3>' + chez + '</div><p>' + e(l[2]) + '</p>' + (SG[l[0]] ? photo(SG[l[0]], { alt: l[1] }) : '') + '</li>';
     });
-    if (vide) h += '<li class="vide app"><div><h3>' + mots('Et vos autres travaux') + '</h3></div><p>Sièges de style, cuir, têtes de lit, rideaux : ici, ce que vous proposez aussi.</p><figure>Ici, une de vos réalisations</figure></li>';
+    if (vide) h += '<li class="vide app"><div><h3>' + mots('Et vos autres travaux') + '</h3></div><p>Cuir, chaises de jardin, sièges de bateau ou de voiture : ici, ce que vous proposez aussi.</p><figure>Ici, une de vos réalisations</figure></li>';
     h += '</ul></section>';
     // la maison : la caméra se tourne vers la tête de lit et le rideau, qui portent le tissu choisi
     var mais = a('tetes-de-lit') || a('rideaux');
@@ -452,8 +452,9 @@
     PASSE.classList.remove('on'); void PASSE.offsetWidth; PASSE.classList.add('on');
     var M = $('main'); M.classList.add('sort');
     S.vitesse = 1.6;
-    setTimeout(function () { montrer(id); M.classList.remove('sort'); }, 420);
-    setTimeout(function () { PASSE.classList.remove('on'); enCours = false; S.vitesse = 2.4; }, 1200);
+    var k = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : le JS suit les CSS déjà deux fois plus rapides au téléphone */
+    setTimeout(function () { montrer(id); M.classList.remove('sort'); }, 420 * k);
+    setTimeout(function () { PASSE.classList.remove('on'); enCours = false; S.vitesse = 2.4; }, 1200 * k);
   }
   D.addEventListener('click', function (ev) {
     var l = ev.target.closest('[data-page]'); if (!l) return;
@@ -578,6 +579,7 @@
     if (!el) return;
     if (CALME || PAGE !== 'atelier' || H.classList.contains('sans3d')) { el.remove(); H.classList.remove('ouverture', 'ouv-tient'); OUVRE = false; recit(); return; }
     var T_MIN = 1200, T_MAX = 2500, T_TR = 1300;
+    if (innerWidth <= 700) { T_MIN = 700; T_MAX = 1800; T_TR = 800; } /* 10/12 passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     function bloque(ev) { ev.preventDefault(); }

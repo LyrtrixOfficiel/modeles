@@ -60,14 +60,15 @@
 "pexels_id": 11274988
 },
 "ardoise-01": {
-"photographe": "Ann Hannes",
-"page": "https://www.pexels.com/photo/close-up-of-black-textured-roof-shingles-38629153/",
-"alt": "A detailed view of black textured roof shingles against a light background, perfect for architectural design ideas.",
-"requete": "slate roof texture",
+"photographe": "Arlind D",
+"page": "https://www.pexels.com/photo/a-black-house-with-a-blue-sky-in-the-background-27582547/",
+"alt": "Elegant dark slate house exterior under a bright blue sky showcasing classic architecture.",
+"requete": "slate roof",
 "portrait": true,
 "l": 1067,
 "h": 1600,
-"pexels_id": 38629153
+"pexels_id": 27582547,
+"remplace_le": "2026-12-10"
 },
 "ardoise-02": {
 "photographe": "Hugo Sykes",
@@ -170,14 +171,15 @@
 "pexels_id": 15559038
 },
 "isolation-01": {
-"photographe": "Khusen Rustamov",
-"page": "https://www.pexels.com/photo/rustic-wooden-roof-with-colorful-insulation-39735168/",
-"alt": "Detail view of a rustic wooden roof structure with colorful insulation panels in Samarkand, Uzbekistan.",
-"requete": "mineral wool insulation roof",
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/a-brown-couch-inside-the-room-8146154/",
+"alt": "Spacious attic room featuring large skylights, a brown sofa, and wooden flooring.",
+"requete": "attic insulation mineral wool",
 "portrait": false,
 "l": 1600,
-"h": 1067,
-"pexels_id": 39735168
+"h": 1068,
+"pexels_id": 8146154,
+"remplace_le": "2026-12-10"
 },
 "isolation-02": {
 "photographe": "Mike van Schoonderwalt",
@@ -858,15 +860,15 @@
 "origine": "famille chantier chantier-02"
 },
 "plomberie-01": {
-"photographe": "Anastasia  Shuraeva",
-"page": "https://www.pexels.com/photo/person-getting-water-from-a-faucet-5495066/",
-"alt": "Close-up of a person washing hands at a sink with running water, wearing a wristwatch.",
-"requete": "plumber working",
+"photographe": "Sergei Starostin",
+"page": "https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/",
+"alt": "Close-up of a plumber installing a radiator pipe using specialized tools.",
+"requete": "plumber fixing pipe under sink",
 "portrait": false,
-"l": 1200,
-"h": 800,
-"pexels_id": 5495066,
-"origine": "famille chantier plomberie-01"
+"l": 1600,
+"h": 1067,
+"pexels_id": 29226620,
+"remplace_le": "2026-12-10"
 },
 "plomberie-02": {
 "photographe": "Marcus Lenk",
@@ -1274,5 +1276,15 @@
 "h": 801,
 "pexels_id": 7174402,
 "origine": "famille chantier interieur-09"
+},
+"plancher-01": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/couple-wearing-gray-socks-5493940/",
+"alt": "A couple wearing socks, relaxing on a wooden floor with a gray blanket, enjoying warmth.",
+"requete": "floor insulation",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5493940
 }
 }

@@ -332,7 +332,7 @@
       return '<div class="sv sv-' + sv + '" data-rv>' + riso(k, titre, 'sv-ph') + '<div class="sv-txt">' + imp(titre, 'h3', 'moyen') + '<p>' + e(txt) + '</p>' +
         '<p class="sv-h">' + (h ? nbsp(maj(j)) + '<br><b>' + nbsp(h) + '</b>' : '<span class="vide">Ici, vos horaires du ' + sv + '</span>') + '</p></div></div>';
     }
-    var midi = bloc('midi', 'Le midi', TYPE === 'creperie' ? 'Une galette, une crêpe, une bolée : la pause qui fait du bien.' : 'Le plat du jour, rapide et fait ici, pour ceux qui n’ont qu’une heure.', ph('midi'));
+    var midi = bloc('midi', 'Le midi', TYPE === 'creperie' ? 'Une galette, une crêpe, une bolée : de quoi déjeuner en une heure.' : 'Le plat du jour, rapide et fait ici, pour ceux qui n’ont qu’une heure.', ph('midi'));
     var soir = bloc('soir', 'Le soir', 'On allume les lampes, on reste pour le dessert et le café.', ph('soir'));
     return '<section class="s-services"><div class="sv-tete"><p class="etiq">Les heures</p>' + imp('Midi, soir, on vous attend.', 'h2', 'gros') + tampon('grand') + '</div><div class="sv-duo">' + midi + soir + '</div></section>';
   }
@@ -414,7 +414,7 @@
       '<div class="ticket-z"><div class="fente" aria-hidden="true"></div><div class="ticket" id="ticket" aria-live="polite"><p class="tk-tete">' + e(NOM) + '<br>' + e(VILLE) + '</p><p class="tk-l">Demande de table</p><p class="tk-gros" id="tk-gros">Table pour 2</p><p class="tk-quand" id="tk-quand">Choisissez un jour</p><p class="tk-nom" id="tk-nom"></p><p class="tk-mot" id="tk-mot"></p><p class="tk-pied">Merci, à tout à l’heure</p></div>' +
       '<div class="envoi">' + (MOBILE ? '<a class="bt vif" id="r-sms" href="#">Envoyer par SMS</a>' : '') + (TEL ? '<a class="bt trait" id="r-tel" href="tel:' + telLien(TEL) + '">Appeler le ' + nbsp(TEL) + '</a>' : '') +
       (!MOBILE && F.mail ? '<a class="bt vif" id="r-mail" href="#">Envoyer par mail</a>' : '') + (!TEL && !F.mail ? '<span class="vide">Ici, votre numéro : la demande partira par SMS ou par un appel.</span>' : '') + '</div>' +
-      '<p class="note">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous l’envoyez vous-même.</p></div></section>';
+      '<p class="note">Le message s’ouvre sur votre téléphone, vous l’envoyez vous-même.</p></div></section>';
   }
 
   /* ---- VENIR ---- */
@@ -430,7 +430,7 @@
       '<div class="v-ph" data-rv>' + riso(ph('venir'), 'La devanture', 'arche') + forme('disque', 'j', 'v-forme') + '</div>' +
       '<div class="v-contact" data-rv>' + imp('Une question ?', 'h2', 'gros') + '<ul>' + (F.mobile ? '<li><span>Portable</span><a href="tel:' + telLien(F.mobile) + '">' + nbsp(F.mobile) + '</a></li>' : '') + (F.fixe ? '<li><span>Téléphone</span><a href="tel:' + telLien(F.fixe) + '">' + nbsp(F.fixe) + '</a></li>' : '') +
       (F.mail ? '<li><span>Mail</span><a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a></li>' : '') + (F.instagram ? '<li><span>Instagram</span><b>@' + e(F.instagram) + '</b></li>' : '') + (F.facebook ? '<li><span>Facebook</span><b>' + e(F.facebook) + '</b></li>' : '') +
-      (!TEL && !F.mail ? '<li><span class="vide">Ici, votre téléphone et votre mail</span></li>' : '') + '</ul>' + (F.communes && F.communes.length > 1 ? '<p>On vient aussi de ' + e(F.communes.filter(function (c) { return c !== VILLE; }).join(', ')) + '.</p>' : '') + '</div></section>';
+      (!TEL && !F.mail ? '<li><span class="vide">Ici, votre téléphone et votre mail</span></li>' : '') + '</ul>' + (F.communes && F.communes.length > 1 ? '<p>On vient aussi ' + (function (l) { return (/^[aeiouyhâéèêîô]/i.test(l[0] || '') ? 'd’' : 'de ') + e(l.join(', ')).replace(/, ([^,]*)$/, ' et $1'); })(F.communes.filter(function (c) { return c !== VILLE; })) + '.</p>' : '') + '</div></section>';
   }
 
   /* ---- PIED ---- */
@@ -443,7 +443,7 @@
       '<div class="pd-pages"><p>Le site peut avoir autant de pages qu’on veut. Par exemple :</p><ul>' + sugg + '</ul></div></div>' +
       '<p class="colophon">Ce site est imprimé en trois encres : ' + (ENCRES_NOMS[pal] || 'trois couleurs') + ', sur papier crème.</p>' +
       '<div class="hors-site"><p class="apercu">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
-      '<p class="credits">' + (PRO.length ? 'Photos de ' + e(NOM) + ', et photos d’illustration ' : 'Photos d’illustration, à remplacer par les vôtres, ') + 'de Pexels : ' + e((F.credits || []).join(', ')) + '. Menus donnés en exemple.</p>' +
+      '<p class="credits">' + (PRO.length ? 'Photos ' + (/^Le /.test(NOM) ? 'du ' + e(NOM.slice(3)) : /^Les /.test(NOM) ? 'des ' + e(NOM.slice(4)) : (/^[aeiouyhâéèêîô]/i.test(NOM) ? 'd’' : 'de ') + e(NOM)) + ', et photos d’illustration ' : 'Photos d’illustration, à remplacer par les vôtres, ') + 'de Pexels : ' + e((F.credits || []).join(', ')) + '. Menus donnés en exemple.</p>' +
       '<a class="kz-bas" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a>' +
       '<p class="plait">Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>';
   }
@@ -544,10 +544,11 @@
     /* 10/12 : la feuille imprime le nom de la maison, pas le mot de l'onglet qu'on vient de toucher (il ne se répète plus) */
     $('.mb-titre', mach).innerHTML = imp(NOM, 'span', 'mb-imp');
     mach.classList.remove('sort'); void mach.offsetWidth; mach.classList.add('entre');
+    var MK = window.matchMedia && matchMedia('(max-width: 699px)').matches ? 0.6 : 1;   /* 10/12 nuit, passe de fond : machine à imprimer plus courte au téléphone (CSS assortie en fin de riso.css) */
     setTimeout(function () {
       montrer(cible); enHaut();
-      setTimeout(function () { mach.classList.remove('entre'); mach.classList.add('sort'); enCours = false; setTimeout(function () { mach.classList.remove('sort'); }, 800); }, 260);
-    }, 640);
+      setTimeout(function () { mach.classList.remove('entre'); mach.classList.add('sort'); enCours = false; setTimeout(function () { mach.classList.remove('sort'); }, 800 * MK); }, 260 * MK);
+    }, 640 * MK);
   }
   D.addEventListener('click', function (ev) {
     var l = ev.target.closest('a[href^="#"]');
@@ -696,7 +697,7 @@
         requestAnimationFrame(function () { (D.getAnimations ? D.getAnimations() : []).forEach(function (an) { an.pause(); an.currentTime = GEL * 1000; }); });
         return;
       }
-      setTimeout(function () { H.classList.remove('chargement', 'imprime'); }, 2300);
+      setTimeout(function () { H.classList.remove('chargement', 'imprime'); }, window.matchMedia && matchMedia('(max-width: 699px)').matches ? 1300 : 2300);   /* 10/12 : les animations d'impression sont deux fois plus courtes au téléphone */
     };
     if (GEL != null) pret.then(go);
     else {

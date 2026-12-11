@@ -448,3 +448,9 @@ html.ouvre .heros .panneau .mo > span { transition-delay: calc(var(--i) * 60ms +
   html.ouvre .apercu, html.ouvre .tete { transition-duration: .35s, .45s; transition-delay: .28s, .28s; }
   html.ouvre .heros .indice { transition-duration: .4s; transition-delay: .5s; }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, la pelle entre deux pages passe en 0,8 s au lieu de 1,4 s (minuteurs du JS à 0,6) */
+@media (max-width: 700px) {
+  .lame { transition-duration: .38s; }
+  .pelle-tr.entre.sort .lame { transition-duration: .45s; }
+}

@@ -410,8 +410,12 @@
     return siennes.concat(vives.slice(0, 18 - siennes.length), blanches);
   }
   function rayonHtml(occ) {
-    return rayonPour(occ).map(function (f) {
-      return '<button type="button" class="r-f" data-k="' + f.k + '" aria-label="Poser : ' + e(f.e) + '"><span class="r-im"><img src="../_commun/fleurs/' + f.k + '-500.webp" alt="" loading="lazy" decoding="async"></span><span class="r-n">' + e(f.e) + '</span></button>';
+    /* 10/12 passe de fond : deux fleurs du même nom (« Dahlia », « Dahlia ») se distinguent par leur couleur */
+    var liste = rayonPour(occ), nb = {};
+    liste.forEach(function (f) { nb[f.e] = (nb[f.e] || 0) + 1; });
+    var nomR = function (f) { if (nb[f.e] < 2 || !f.c || /blanc|rose|rouge|jaune|poudr/i.test(f.e.split(' ').slice(1).join(' '))) return f.e; return f.e + ' ' + (f.e.toLowerCase() === f.c ? 'pâle' : f.c === 'blanc' && /e$/.test(f.e) ? 'blanche' : f.c); };
+    return liste.map(function (f) {
+      return '<button type="button" class="r-f" data-k="' + f.k + '" aria-label="Poser : ' + e(nomR(f)) + '"><span class="r-im"><img src="../_commun/fleurs/' + f.k + '-500.webp" alt="" loading="lazy" decoding="async"></span><span class="r-n">' + e(nomR(f)) + '</span></button>';
     }).join('');
   }
   var OCC_MOT = { deuil: 'Pour un deuil : des fleurs blanches et du feuillage, sans couleur vive.', mariage: 'Pour un mariage : du blanc, de l’ivoire et du poudré.',
@@ -666,8 +670,8 @@
     setTimeout(function () {
       montrer(id);
       voileEl.className = 'voile monte part' + (id === 'deuil' ? ' sobre' : '');
-      setTimeout(function () { voileEl.className = 'voile'; enCours = false; }, 900);
-    }, 1050);
+      setTimeout(function () { voileEl.className = 'voile'; enCours = false; }, innerWidth <= 700 ? 450 : 900);
+    }, innerWidth <= 700 ? 520 : 1050); /* 10/12 passe de fond : deux fois plus court au téléphone */
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href^="#"]');
@@ -889,6 +893,7 @@
   }
   function ouvrir() {
     var T_MIN = 1050, T_MAX = 2500, T_TR = 850, PAS = 55, VOL = 520;
+    if (innerWidth <= 700) { T_MIN = 650; T_MAX = 1800; T_TR = 550; PAS = 35; VOL = 340; } /* 10/12 passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     var heros = $('#heros'), clip = $('.ouv-clip', ouvEl), fond = $('.ouv-fond', ouvEl), droite = $('.ouv-droite', ouvEl), disque = $('.ouv-disque', ouvEl);

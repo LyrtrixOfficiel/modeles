@@ -358,7 +358,7 @@
   function trio() {
     var noms = ['L’entrée', 'Le plat', 'Le dessert'];
     return '<section class="trio rv">' + marge('le croquis d’abord, toujours', 'm-tr') + '<div class="tr-tete"><p class="kicker main">Avant d’arriver chez vous</p><h2>Chaque assiette commence ' + souligne('au crayon') + '.</h2>' +
-      '<p class="chapo">Un croquis, quelques notes dans la marge, puis l’assiette, la vraie, chez vous. Descendez : elles se dessinent.</p></div>' +
+      '<p class="chapo">Un croquis, quelques notes dans la marge, puis l’assiette, la vraie, chez vous. Faites défiler : elles se dessinent.</p></div>' +
       '<div class="tr-ligne">' + P.trio.map(function (k, i) { return croquis(k, 'tr-' + i, noms[i], '', 'bande'); }).join('') + '</div>' +
       '<p class="mention main">Photos d’illustration, à remplacer par vos assiettes.</p></section>';
   }
@@ -399,7 +399,7 @@
   function pageMarche() {
     var i = MOIS_JOUR;
     return '<section class="m-tete rv">' + marge('ce qui est beau ce jour-là', 'm-mt') + '<div class="mt-g"><p class="kicker main">Ce mois-ci</p><h1 class="h-page">Le meilleur ' + deMois(i) + '</h1>' +
-      '<p class="mt-mot main grand">' + MARCHE[i].mot + '</p><p class="chapo">Un chef à domicile cuisine ce que la saison donne. Le menu se décide avec ce qu’il y a au marché, chez les producteurs et au retour des bateaux : c’est meilleur, et c’est plus juste.</p></div>' +
+      '<p class="mt-mot main grand">' + MARCHE[i].mot + '</p><p class="chapo">Un chef à domicile cuisine ce que la saison donne. Le menu se décide avec ce qu’il y a au marché, chez les producteurs et au retour des bateaux : c’est plus frais, et meilleur.</p></div>' +
       '<div class="mt-photos" id="m-photos">' + photosMois(i) + '</div></section>' +
       '<section class="almanach rv"><div class="am-tete"><h2>La liste ' + souligne('du marché') + '</h2><p class="chapo">Feuilletez l’année : chaque mois, ce qu’on trouve en France à ce moment-là.</p></div>' +
       '<div class="am-onglets" role="tablist" aria-label="Les mois de l’année">' + MOIS.map(function (x, j) { return '<button type="button" role="tab" class="am-o' + (j === i ? ' on' : '') + '" aria-selected="' + (j === i) + '" data-mois="' + j + '">' + MOIS_C[j] + '</button>'; }).join('') + '</div>' +
@@ -416,7 +416,7 @@
   function pageCuisine() {
     var n = P.notes;
     var textes = {
-      'geste-01': ['Les herbes, au dernier moment', 'Ciselées juste avant de servir, elles gardent leur parfum. C’est le genre de détail qui se fait mieux chez vous qu’au restaurant : l’assiette part de la cuisine et arrive à table en dix secondes.'],
+      'geste-01': ['Les herbes, au dernier moment', 'Ciselées juste avant de servir, elles gardent leur parfum : chez vous, la cuisine est à dix secondes de la table.'],
       'geste-04': ['Le dressage, assiette par assiette', 'Chaque assiette est dressée au moment où elle part : une sauce, le légume, la touche finale. Personne ne mange une assiette qui a attendu.'],
       'geste-09': ['La sauce, à la minute', 'Montée, réduite, versée au dernier moment : c’est ce qui fait la différence entre un plat livré et un plat cuisiné sur place.'],
       'geste-10': ['Le velouté, bien chaud', 'Il part de la casserole à l’assiette, une pincée d’herbes dessus. Dans votre cuisine, on sert chaud ce qui doit l’être.'],
@@ -430,9 +430,9 @@
         return '<section class="geste rv g-' + (i % 2 ? 'd' : 'g') + '"><div class="gs-photo">' + annotee(k) + '</div><div class="gs-texte"><p class="folio-g main">p. ' + (i + 1) + '</p><h2>' + t[0] + '</h2><p>' + t[1] + '</p></div></section>';
       }).join('') +
       '<section class="apporte rv"><div class="ap-col"><h2 class="main">Ce que j’apporte</h2><ul class="coche">' +
-      ['les produits, choisis le matin', 'mes couteaux, mes casseroles, mes ustensiles', 'les sauces et les fonds préparés à l’avance', 'le tablier, et l’envie'].map(function (x, i) { return '<li style="--i:' + i + '"><svg viewBox="0 0 30 30" aria-hidden="true"><path pathLength="1" d="M4 16l7 7L27 5"/></svg>' + x + '</li>'; }).join('') +
+      ['les produits, choisis le matin', 'mes couteaux, mes casseroles, mes ustensiles', 'les sauces et les fonds préparés à l’avance', 'mon tablier'].map(function (x, i) { return '<li style="--i:' + i + '"><svg viewBox="0 0 30 30" aria-hidden="true"><path pathLength="1" d="M4 16l7 7L27 5"/></svg>' + x + '</li>'; }).join('') +
       '</ul></div><div class="ap-col"><h2 class="main">Ce que vous prêtez</h2><ul class="coche">' +
-      ['votre cuisine : des feux, un four, un évier', 'votre table et votre vaisselle (ou on en loue)', 'un coin de frigo', 'vos invités, de bonne humeur'].map(function (x, i) { return '<li style="--i:' + (i + 4) + '"><svg viewBox="0 0 30 30" aria-hidden="true"><path pathLength="1" d="M4 16l7 7L27 5"/></svg>' + x + '</li>'; }).join('') +
+      ['votre cuisine : des feux, un four, un évier', 'votre table et votre vaisselle (ou on en loue)', 'un coin de frigo', 'vos invités'].map(function (x, i) { return '<li style="--i:' + (i + 4) + '"><svg viewBox="0 0 30 30" aria-hidden="true"><path pathLength="1" d="M4 16l7 7L27 5"/></svg>' + x + '</li>'; }).join('') +
       '</ul></div>' + collee(P.gestes[0], 'ap-photo', 'la mise en place', '', '(max-width: 760px) 70vw, 22vw') + '</section>' +
       '<section class="questions rv"><div class="qs-tete"><p class="kicker main">Dans la marge</p><h2>Les questions ' + souligne('qu’on me pose') + '</h2>' +
       collee(P.gestes[1], 'qs-photo', '', '', '(max-width: 760px) 70vw, 22vw') + '</div><div class="qs-liste">' +
@@ -499,10 +499,10 @@
       '<datalist id="cp-communes">' + [ville].concat(communes).map(function (c) { return '<option value="' + e(c) + '">'; }).join('') + '</datalist></div>' +
       '</div><div class="cp-d"><div class="carte" id="carte"><p class="ca-k">' + e(nom) + '</p><p class="ca-t main" id="ca-t">Menu</p><p class="ca-s" id="ca-s"></p>' +
       '<div class="ca-l"><p class="ca-c">Entrée</p><p class="ca-x main" id="ca-entree"></p></div><div class="ca-l"><p class="ca-c">Plat</p><p class="ca-x main" id="ca-plat"></p></div><div class="ca-l"><p class="ca-c">Dessert</p><p class="ca-x main" id="ca-dessert"></p></div>' +
-      '<p class="ca-pied main" id="ca-pied"></p><p class="ca-prix">Prix par convive : ' + ici('ici, vos tarifs') + '. Le devis arrive en réponse, sans engagement.</p></div></div>' +
+      '<p class="ca-pied main" id="ca-pied"></p><p class="ca-prix">Prix par convive : ' + ici('ici, vos tarifs') + '.</p></div></div>' +
       '<div class="envoi"><p class="cp-l main">Votre message</p><textarea id="cp-msg" rows="9" aria-label="Le message qui partira"></textarea><div class="boutons">' +
       (mobile ? '<a class="bt plein" id="cp-sms" href="#">Envoyer par SMS</a>' : '') + (mail ? '<a class="bt' + (mobile ? '' : ' plein') + '" id="cp-mail" href="#">Envoyer par mail</a>' : '') +
-      '<button type="button" class="bt" id="cp-copier">Copier le message</button></div><p class="cp-ps">Le message part depuis votre téléphone ou votre messagerie, rien n’est envoyé par ce site.' +
+      '<button type="button" class="bt" id="cp-copier">Copier le message</button></div><p class="cp-ps">Je vous réponds avec un devis, sans engagement.' +
       (!mobile && !mail ? ' ' + (fixe ? 'Appelez le ' + e(telFr(fixe)) + ' ou copiez le message.' : ici('Ici, votre téléphone ou votre adresse mail')) : '') + '</p></div></div></section>' +
       '<section class="contact rv"><div class="co-g"><p class="kicker main">Sinon, tout simplement</p><h2>' + (tel ? souligne('Appelez') + ' ou écrivez' : 'Écrivez-moi') + '</h2>' +
       (tel ? '<a class="co-tel" ' + telLien + '>' + e(telFr(tel)) + '</a>' : '') + (mail ? '<a class="co-mail" href="mailto:' + e(mail) + '">' + e(mail) + '</a>' : '') +
@@ -607,7 +607,7 @@
       if (avant) { montrer(id); enHaut(); }
       f.parentNode.removeChild(f); enCours = false;
       if (cible) defiler(cible);
-    }, 1200);
+    }, innerWidth <= 700 ? 660 : 1200); /* 10/12 nuit, passe de fond : au téléphone la feuille tourne en 0,6 s (fin de chefs-carnet.css) */
   }
   function defiler(sel) { var el = $(sel); if (!el) return; if (lenis) lenis.scrollTo(el, { offset: -90 }); else el.scrollIntoView(); }
   document.addEventListener('click', function (ev) {
@@ -813,6 +813,8 @@
 
   function ouvrir() {
     var T_MIN = 1000, T_MAX = 2500, T_TR = 1500;
+    /* 10/12 nuit, passe de fond : au téléphone, la couverture s'ouvre en 1,5 s au lieu de 2,5 s */
+    if (innerWidth <= 700) { T_MIN = 600; T_MAX = 1800; T_TR = 900; }
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     window.scrollTo(0, 0);

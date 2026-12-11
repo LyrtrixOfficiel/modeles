@@ -502,3 +502,9 @@ html.chargement .tete, html.chargement .apercu, html.chargement #p-table .nom { 
   .ph-c img, .mur-p img { transition-duration: .9s; }
   .ph-c { transition-duration: .65s; }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, la serviette entre deux pages passe en 0,8 s au lieu de 1,4 s (minuteurs du JS à 0,6) */
+@media (max-width: 700px) {
+  .serviette.on .sv-lin { animation-duration: .38s; }
+  .serviette.on.sort .sv-lin { animation-duration: .45s; }
+}

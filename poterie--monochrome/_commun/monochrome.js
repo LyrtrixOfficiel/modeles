@@ -190,7 +190,7 @@
     decouverte: { t: 'La première fois', d: 'Une séance pour essayer le tour ou le modelage, sans rien savoir.', p: 'apprendre', q: 'initiation' },
     cours: { t: 'Les cours', d: 'À l’année ou au trimestre, la même place chaque semaine, pour progresser.', p: 'apprendre', q: 'cours' },
     stages: { t: 'Les stages', d: 'Une journée ou un week-end pour aller plus loin, du tournage à l’émail.', p: 'apprendre', q: 'stage' },
-    enfants: { t: 'Les enfants', d: 'Modeler, tourner, peindre, à leur hauteur et à leur rythme.', p: 'apprendre', q: 'enfant' },
+    enfants: { t: 'Les enfants', d: 'Modeler, tourner, peindre : des pièces à eux, à rapporter à la maison.', p: 'apprendre', q: 'enfant' },
     evenements: { t: 'Les groupes', d: 'Anniversaires, équipes, amis : l’atelier pour vous seuls le temps d’une séance.', p: 'offrir', q: 'groupe' },
     boutique: { t: 'Les pièces', d: 'Bols, tasses, vases : à voir à l’atelier, à réserver par message.', p: 'pieces', q: 'piece' },
     'bons-cadeaux': { t: 'Offrir', d: 'Un carton pour une séance, un stage ou des cours, au prénom de la personne.', p: 'offrir', q: 'bon' }
@@ -198,7 +198,7 @@
   var PROG = ['decouverte'].concat(SPE.length ? SPE : ['cours', 'bons-cadeaux']);
   var FORMULES = {
     decouverte: { t: 'Une initiation', quoi: 'On touche la terre, on centre, on monte un premier bol. La pièce est ensuite cuite, puis émaillée si on le souhaite.', qui: 'Débutants complets', q: 'initiation' },
-    cours: { t: 'Les cours réguliers', quoi: 'Chaque semaine en petit groupe : tournage, modelage, tournassage, émaillage. On avance à son rythme, de pièce en pièce.', qui: 'Celles et ceux qui veulent progresser', q: 'cours' },
+    cours: { t: 'Les cours réguliers', quoi: 'Chaque semaine en petit groupe : tournage, modelage, tournassage, émaillage. Chacun avance de pièce en pièce.', qui: 'Celles et ceux qui veulent progresser', q: 'cours' },
     stages: { t: 'Les stages', quoi: 'Une journée ou un week-end autour d’un thème : une série de bols, les grandes pièces, l’émail.', qui: 'Débutants ou déjà initiés', q: 'stage' },
     enfants: { t: 'Les ateliers enfants', quoi: 'Modelage, petites pièces au tour, couleurs : des pièces à eux, qu’ils viennent chercher une fois cuites.', qui: 'Les enfants, selon l’âge fixé par l’atelier', q: 'enfant' },
     evenements: { t: 'Les groupes', quoi: 'Un anniversaire, une équipe, une bande d’amis : une séance rien que pour vous, chacun repart avec sa pièce.', qui: 'Groupes, sur demande', q: 'groupe' }
@@ -370,7 +370,7 @@
   var QUESTIONS = [
     ['Faut-il savoir dessiner, ou être doué de ses mains ?', 'Non. La terre s’apprend en la touchant. Les premières pièces sont rarement parfaites, et c’est très bien ainsi.'],
     ['Que faut-il apporter ?', 'Des vêtements qui ne craignent rien et des ongles courts. Le tablier, la terre et les outils sont en général fournis : l’atelier vous le confirme.'],
-    ['Quand récupère-t-on sa pièce ?', 'Après le séchage et les cuissons, souvent quelques semaines plus tard. Une pièce de terre ne se presse pas.'],
+    ['Quand récupère-t-on sa pièce ?', 'Après le séchage et les cuissons, souvent quelques semaines plus tard. L’atelier vous prévient quand elle est prête.'],
     ['Peut-on venir seul, à deux, en famille ?', 'Oui. Une séance à deux ou un atelier en famille se demande comme le reste, en indiquant le nombre de personnes.'],
     ['À partir de quel âge ?', 'Cela dépend de l’atelier et de la formule. Posez la question dans votre demande : la réponse vient vite.'],
     ['Mes pièces iront-elles au lave-vaisselle ?', 'Une pièce bien cuite, avec un émail alimentaire, sert tous les jours. Demandez à l’atelier ce qu’il en est pour la vôtre.']
@@ -384,7 +384,7 @@
   var tempsEmail = EMAIL_DE[H.getAttribute('data-email')] || EMAUX[0];
   html += '<section class="salle" id="p-atelier" data-page="atelier">' + titreSalle(PAGE_DE.atelier, e(VILLE)) +
     '<div class="pleine">' + img(pleineP, 'L’atelier', { grand: true, sizes: '100vw', cls: 'lent' }) + '<p class="leg"><span>Fig. 2. ' + (pleineP.illu ? 'Un atelier de poterie' : 'L’atelier ' + e(NOM)) + '</span><span>' + (pleineP.illu ? 'Photo d’illustration, à remplacer par les vôtres' : e(VILLE)) + '</span></p></div>';
-  html += '<div class="bloc"><div class="lui"><div class="vide" data-r><span class="attente">Ici, votre portrait</span></div><div class="texte" data-r><p class="etiq"><span class="n">A</span>Qui tourne ici</p><h2 class="sous">' + (QUI ? e(QUI) + '.' : 'Une personne, un geste.') + '</h2>' +
+  html += '<div class="bloc"><div class="lui"><div class="vide" data-r><span class="attente">Ici, votre portrait</span></div><div class="texte" data-r><p class="etiq"><span class="n">A</span>Qui tourne ici</p><h2 class="sous">' + (QUI ? e(QUI) + '.' : 'Celle ou celui qui vous apprend.') + '</h2>' +
     (F.description ? '<p class="chapeau">' + e(F.description) + '</p>' : '<p class="chapeau">Un atelier de poterie, c’est un tour, une grande table, des étagères de pièces qui sèchent et un four. C’est surtout quelqu’un qui transmet un geste.</p><p style="margin-top:18px"><span class="attente">Ici, quelques lignes sur vous : comment vous êtes venu à la terre, ce que vous aimez tourner.</span></p>') +
     (F.creation ? '<p class="gris" style="margin-top:14px">L’atelier depuis ' + e(F.creation) + '.</p>' : '') + '</div></div></div>';
   html += '<div class="bloc bloc-nuancier"><div class="entete-bloc"><p class="etiq"><span class="n">B</span>La seule couleur</p><h2 class="sous" data-r>L’émail est la seule couleur de ce site.</h2><p class="chapeau" data-r>Ici tout est noir et blanc, comme la terre crue. La couleur arrive avec l’émail, ce verre en poudre qui fond au four. Choisissez-en un : le site entier le prend.</p></div>' +
@@ -439,7 +439,7 @@
   var communes = (F.communes || []);
   html += '<div class="bloc"><div class="lieu"><p class="etiq" style="grid-column:1/-1"><span class="n">E</span>Où</p>' + geant('h2', VILLE, '2,.3', 'g-ville', '2,.2') +
     '<div class="texte" data-r><p class="chapeau">' + e(NOM) + ' vous accueille à ' + e(VILLE) + (F.dans ? ', ' + e(F.dans) : '') + '.</p><p style="margin-top:14px"><span class="attente">Ici, votre adresse et vos horaires d’ouverture</span></p></div>' +
-    '<p class="communes" data-r>' + (communes.length ? 'On y vient aussi de ' + communes.map(e).join(', ') + '.' : 'On y vient de ' + e(VILLE) + ' et des communes autour.') + '</p></div></div>';
+    '<p class="communes" data-r>' + (communes.length ? 'On y vient aussi ' + (/^[AEIOUYÉÈÊaeiouyéèê]/.test(communes[0]) ? 'd’' : 'de ') + communes.map(e).join(', ') + '.' : 'On y vient de ' + e(VILLE) + ' et des communes autour.') + '</p></div></div>';
   html += '</section>';
 
   /* ----- V. Offrir ----- */
@@ -555,14 +555,15 @@
     rideau.classList.remove('part');
     void rideau.offsetWidth;
     rideau.classList.add('monte');
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.5 : 1; // 10/12 fond : suit le rideau CSS déjà raccourci au téléphone
     setTimeout(function () {
       afficher(id);
       if (apres) apres();
       setTimeout(function () {
         rideau.classList.remove('monte'); rideau.classList.add('part');
-        setTimeout(function () { rideau.classList.remove('part'); enCours = false; }, 680);
-      }, 260);
-    }, 820);
+        setTimeout(function () { rideau.classList.remove('part'); enCours = false; }, 680 * kp);
+      }, 260 * kp);
+    }, 820 * kp);
   }
   function routeDuHash() { var h = (location.hash || '').replace('#', ''); return PAGE_DE[h] ? h : 'exposition'; }
 
@@ -786,6 +787,7 @@
     if (CALME || courante !== 'exposition' || !im) { el.parentNode.removeChild(el); H.classList.remove('ouverture', 'ouv-tient'); return; }
     // LACHE : le nom et le texte de l'accueil ne se lèvent qu'une fois la photo presque posée (jamais sous elle)
     var T_MIN = 1000, T_MAX = 2500, T_TR = 1200, LACHE = 0.8;
+    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) { T_MIN = 650; T_MAX = 1700; T_TR = 750; } // 10/12 fond : ouverture plus courte au téléphone
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     // pas de overflow:hidden (la barre de défilement ferait sauter la page à la fin) : on retient seulement la molette

@@ -88,7 +88,7 @@
   if (forcee) auj = new Date(+forcee[1], +forcee[2] - 1, +forcee[3], 12);
   var S = P.saison || {};
   var SAISONS = {
-    noel: { ph: S.chiot, titre: 'Un chiot est arrivé à Noël ?', texte: 'Les premières semaines comptent double : propreté, mordillements, premières nuits, premières sorties. On s’y met tout de suite, en douceur, avant que les mauvaises habitudes s’installent.', coche: 'chiot' },
+    noel: { ph: S.chiot, titre: 'Un chiot est arrivé à Noël ?', texte: 'Les premières semaines comptent double : propreté, mordillements, premières nuits, premières sorties. On s’y met tout de suite, avant que les mauvaises habitudes s’installent.', coche: 'chiot' },
     avant: { ph: S.chiot, titre: 'Un chiot pour Noël ? Parlons-en avant.', texte: 'Quel chien pour votre famille, comment préparer la maison, que faire les premiers jours : une heure de conseils avant son arrivée évite bien des soucis après.', coche: 'chiot' },
     ado: { ph: S.ado, titre: 'Le chiot de Noël a bien grandi ?', texte: 'Vers cinq ou six mois, il n’écoute plus, il tire, il teste : c’est l’adolescence, et c’est normal. Le bon moment pour reprendre les bases.', coche: 'laisse' },
     printemps: { ph: S.rappel, titre: 'Les beaux jours, les grandes balades.', texte: 'Rappel, rencontres avec d’autres chiens, vélos, joggeurs : on prépare les sorties du printemps pour qu’elles restent un plaisir.', coche: 'rappel' },
@@ -135,7 +135,7 @@
     comportement: ['Le bilan comportemental', 'Peur, aboiements, destructions, réactions en laisse : on cherche d’abord à comprendre pourquoi, puis on change les choses pas à pas.'],
     collectif: ['Cours collectifs', 'Travailler au milieu des autres chiens et des autres maîtres : la meilleure école de la concentration.'],
     balade: ['Balades éducatives', 'En petit groupe, dans la nature : on croise, on rappelle, on se détend. L’éducation en vrai, hors du salon.'],
-    agility: ['Agility', 'Sauts, tunnel, slalom : une activité qui dépense la tête autant que les pattes, et qui renforce votre complicité.'],
+    agility: ['Agility', 'Sauts, tunnel, slalom : une activité qui dépense la tête autant que les pattes, et que vous faites à deux.'],
     categorise: ['Chiens de catégorie', 'La formation que la loi demande aux maîtres de chiens de 1re et 2e catégorie, puis un suivi sérieux.'],
     'visite-pre-adoption': ['Avant l’adoption', 'Quel chien pour votre vie, comment préparer la maison, que faire les premiers jours : des conseils avant de vous engager.']
   };
@@ -275,7 +275,7 @@
     ['Où se passent les séances ?', F.terrain ? F.terrain + ', et chez vous ou en promenade quand c’est là que ça coince.' : 'Chez vous, dans votre quartier, sur vos trajets de promenade : là où les choses se passent vraiment.'],
     ['Toute la famille peut venir ?', 'C’est même mieux. Un chien progresse vite quand tout le monde lui demande la même chose, avec les mêmes mots.'],
     ['Que faut-il préparer ?', 'Sa laisse, son collier ou son harnais, et ce qu’il aime le plus manger ou mordiller. Le reste, on le voit ensemble.'],
-    ['Il vient d’un refuge, est-ce trop tard ?', 'Non. On part de son histoire et on avance à son rythme. Les progrès sont parfois plus lents, ils n’en sont que plus beaux.']
+    ['Il vient d’un refuge, est-ce trop tard ?', 'Non. On part de son histoire et on avance à son rythme. Les progrès sont parfois plus lents, mais ils viennent.']
   ];
   var faq = '<section class="bloc faq"><div class="large fq-g"><div>' + rep('Au bord du terrain') + consigne('Les questions qu’on me pose.') + '</div><div class="fq-liste">' +
     FAQ.map(function (q, i) {
@@ -468,9 +468,10 @@
     // passe 10/12 (2) : le passage ne répète plus le nom de l'onglet en grand ; il lance une consigne de terrain, le nom de la page reste en petit
     $('.pa-mot b', ePass).textContent = ORDRES[id] || PAGES[i].mot; $('.pa-mot small', ePass).textContent = idx(i) + ' / 0' + PAGES.length + ' · ' + PAGES[i].court;
     ePass.className = 'passage entre';
-    setTimeout(function () { montrer(id); }, 520);
-    setTimeout(function () { ePass.className = 'passage sort'; }, 820);
-    setTimeout(function () { ePass.className = 'passage'; enCours = false; }, 1400);
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.65 : 1; // 10/12 fond : passage plus vif au téléphone (CSS suit)
+    setTimeout(function () { montrer(id); }, 520 * kp);
+    setTimeout(function () { ePass.className = 'passage sort'; }, 820 * kp);
+    setTimeout(function () { ePass.className = 'passage'; enCours = false; }, 1400 * kp);
   }
   document.addEventListener('click', function (ev) {
     var l = ev.target.closest && ev.target.closest('a[href^="#"]');
@@ -652,6 +653,7 @@
       if (q < 1) requestAnimationFrame(image); else o.fin();
     })(t0);
   }
+  var TEL_O = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
   function ouverture() {
     var hh = $('#p-accueil .heros'), ph = hh && $('.h-photo', hh), tx = hh && $('.h-texte', hh);
     if (!H.classList.contains('chargement') || !ph || pageActive !== 'accueil') { H.classList.remove('chargement'); return; }
@@ -674,7 +676,7 @@
       return { l0: l0, w: rp.width, h: rp.height };
     }
     ouvrir({
-      duree: 1150, tr: 1050,
+      duree: TEL_O ? 750 : 1150, tr: TEL_O ? 700 : 1050,   // 10/12 fond : plus court au téléphone
       attendre: [document.fonts ? document.fonts.ready : 0].concat($$('.cut.on img', hh).map(function (i) { return i.decode ? i.decode() : 0; })),
       rendu: function (p, q) {
         var c = cadre(), bw = parseFloat(getComputedStyle(barre).width) || 24;

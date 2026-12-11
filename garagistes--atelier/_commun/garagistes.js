@@ -276,7 +276,7 @@
   var murPex = (PH.mur || []).slice(0, Math.max(0, 5 - MUR.length));
   var LEG = { pont: 'Le pont', mains: 'Les mains', cle: 'L’établi', atelier: 'L’atelier', diagnostic: 'La valise', moteur: 'Le moteur', pneus: 'Les pneus', roue: 'La roue', huile: 'La vidange' };
   var tuiles = MUR.map(function (p) { return { pro: p }; }).concat(murPex.map(function (k) { return { k: k, leg: LEG[k.split('-')[0]] || 'L’atelier' }; }));
-  var mur = '<section class="bloc s-clair mur-b"><div class="l"><div class="mur-tete">' + kick(MUR.length ? 'Chez ' + e(NOM) : 'L’atelier') + titre('h2', MUR.length ? 'L’atelier, en vrai.' : 'Ici, on se salit les mains.', 'h2') +
+  var mur = '<section class="bloc s-clair mur-b"><div class="l"><div class="mur-tete">' + kick(MUR.length ? 'Chez ' + e(NOM) : 'L’atelier') + titre('h2', MUR.length ? 'L’atelier, en vrai.' : 'Le pont, l’établi, l’équipe.', 'h2') +
     '<p class="chapo ap">' + (MUR.length ? 'Les photos du garage, telles quelles.' : 'Vos photos prendront ces places : l’atelier, l’équipe, les voitures qui repartent.') + '</p></div>' +
     '<div class="mur n' + Math.min(tuiles.length, 9) + '">' + tuiles.map(function (t, i) {
       return '<figure class="tuile ap" style="--d:' + (i % 5) + '">' + (t.pro ? img(t.pro, '', 'Photo de ' + NOM, '(max-width: 800px) 100vw, 40vw') : img(t.k, '', t.leg, '(max-width: 800px) 100vw, 40vw') + '<figcaption>' + e(t.leg) + '</figcaption>') + '</figure>';
@@ -294,7 +294,7 @@
     KEYS.indexOf('geometrie') >= 0 ? [['Réglage du parallélisme', 'forfait']] : [],
     KEYS.indexOf('carrosserie') >= 0 ? [['Carrosserie', 'sur devis']] : []).slice(0, 6);
   var tarifs = '<section class="bloc s-fond tm-b"><div class="l tm">' +
-    '<div class="tm-mot">' + kick(F.creation ? 'Depuis ' + e(F.creation) : 'Le mot du garage') + titre('h2', F.creation ? 'Depuis ' + F.creation + '.' : 'Un garage, des gens.', 'h2') + mot + '</div>' +
+    '<div class="tm-mot">' + kick(F.creation ? 'Depuis ' + e(F.creation) : 'Le mot du garage') + titre('h2', F.creation ? 'Depuis ' + F.creation + '.' : 'Qui est à l’atelier.', 'h2') + mot + '</div>' +
     '<div class="tableau ap"><div class="tb-tete"><span>Tarifs affichés</span><b>à l’accueil</b></div><ul>' +
     TARIFS.map(function (t) { return '<li><span class="tb-n">' + t[0] + '<small>' + t[1] + '</small></span><span class="tb-p">' + ici('Ici, votre prix') + '</span></li>'; }).join('') +
     '</ul><p class="tb-pied">' + (AT.devis ? '<b>Devis gratuit</b> avant toute intervention.' : 'Un devis avant les travaux, sur simple demande.') + '</p></div></div></section>';
@@ -590,9 +590,11 @@
     rd.className = 'rideau page-v';
     void rd.offsetWidth;
     rd.className = 'rideau page-v descend';
-    setTimeout(function () { montrer(id); rd.className = 'rideau page-v pose'; }, 520);
-    setTimeout(function () { rd.className = 'rideau page-v remonte'; }, 900);
-    setTimeout(function () { rd.className = 'rideau'; enRideau = false; }, 1600);
+    /* 10/12 nuit, passe de fond : au téléphone, le rideau descend et remonte en 0,9 s au lieu de 1,6 s (CSS assorti en fin de garagistes.css) */
+    var KR = innerWidth <= 700 ? 0.55 : 1;
+    setTimeout(function () { montrer(id); rd.className = 'rideau page-v pose'; }, 520 * KR);
+    setTimeout(function () { rd.className = 'rideau page-v remonte'; }, 900 * KR);
+    setTimeout(function () { rd.className = 'rideau'; enRideau = false; }, 1600 * KR);
   }
   function lireAncre() { var h = location.hash.replace('#', ''); return NOMS[h] ? h : (h === 'demande' ? 'carnet' : null); }
   D.addEventListener('click', function (ev) {
@@ -844,6 +846,7 @@
 
   function ouvrirRideau() {
     var T_MIN = 950, T_MAX = 2500, T_TR = 900;
+    if (innerWidth <= 700) { T_MIN = 600; T_MAX = 1700; T_TR = 600; } /* 10/12 nuit, passe de fond : ouverture plus courte au téléphone */
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     var r = ouvEl.querySelector('.ouv-r'), peint = ouvEl.querySelector('.ouv-nom'), reflet = ouvEl.querySelector('.ouv-reflet');

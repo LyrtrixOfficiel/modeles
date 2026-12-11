@@ -657,3 +657,21 @@ html.chargement { overflow: hidden; }
   .lc .ck path { transition-delay: .4s; }
   html:not(.calme) .crochet.balance .pend { animation-duration: .8s; }
 }
+
+/* 10/12 passe de fond : au téléphone, le bandeau d'aperçu passe sur deux lignes au lieu de couper sa phrase */
+@media (max-width: 700px) {
+  :root { --ah: 44px; }
+  .apercu p { white-space: normal; text-overflow: clip; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
+@media (max-width: 700px) {
+  .battant { transition-duration: .3s; }
+  .portes.lent .battant { transition-duration: .6s; }
+}
+/* 10/12 passe de fond : disposition b au téléphone, la photo du haut s'arrête sous la carte de texte au lieu de passer dessous (le sujet était caché) */
+@media (max-width: 700px) {
+  .disp-b .heros-photo { bottom: auto; height: calc(52vh + 48px); }
+}
+/* 10/12 passe de fond : le métier sous le nom passe sur deux lignes au téléphone plutôt que d'être coupé */
+@media (max-width: 700px) {
+  .marque small { white-space: normal; text-overflow: clip; line-height: 1.2; font-size: 11.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}

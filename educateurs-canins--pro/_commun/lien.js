@@ -115,7 +115,7 @@
       fait: ['On récompense la laisse détendue, pas après pas, au bon endroit : contre votre jambe.',
         'Quand elle se tend, on s’arrête. Avancer redevient sa récompense, pas le fait de tirer.',
         'Un harnais confortable, une laisse assez longue, et des balades où il a aussi le droit de renifler.'],
-      ap: 'Une laisse qui fait un sourire.', demande: 'il tire en laisse' },
+      ap: 'Il marche à côté de vous, laisse détendue.', demande: 'il tire en laisse' },
     aboie: { mot: 'Les aboiements', titre: 'Il aboie. Beaucoup.', dit: 'À la fenêtre, à la sonnette, quand vous partez : la maison n’est jamais calme.',
       fait: ['On cherche d’abord pourquoi : alerte, ennui, peur, frustration. Chaque raison a sa réponse.',
         'On lui apprend quoi faire à la place : aller sur son tapis, venir vous chercher.',
@@ -251,7 +251,7 @@
   /* « Ce qu'on vient régler » : six grands mots, la photo de chaque souci en fond */
   var regler = '<section class="regler" data-regler><div class="rg-fonds" aria-hidden="true">' +
     ORDRE.map(function (k, i) { return '<figure class="rg-fond' + (i ? '' : ' on') + '" data-k="' + k + '">' + img(pex((PS[k] || [])[1]), '', '100vw') + '</figure>'; }).join('') +
-    '</div><div class="rg-voile"></div><div class="large rg-in">' + surtitre('Ce qu’on vient régler') + net('Six soucis. Un seul objectif : vivre bien ensemble.', 'h2', 'rg-titre') +
+    '</div><div class="rg-voile"></div><div class="large rg-in">' + surtitre('Ce qu’on vient régler') + net('Les six soucis qu’on règle le plus souvent.', 'h2', 'rg-titre') +
     '<ol class="rg-liste">' + ORDRE.map(function (k, i) {
       return '<li><a href="#soucis" data-va="s-' + k + '" data-k="' + k + '" class="rg-l' + (i ? '' : ' on') + '"><span class="rg-mot">' + e(SOUCIS[k].mot) + '</span><span class="rg-dit">' + e(SOUCIS[k].titre) + '</span><span class="rg-fl" aria-hidden="true">→</span></a></li>';
     }).join('') + '</ol></div></section>';
@@ -335,7 +335,7 @@
     '<div class="cx-bloc"><p class="sur">1. Son âge</p><div class="age"><output id="age-v" class="age-v">8 mois</output><input id="age" type="range" min="0" max="100" step="1" value="24" aria-label="L’âge de votre chien"><div class="age-rep" aria-hidden="true"><span>2 mois</span><span>1 an</span><span>15 ans</span></div></div></div>' +
     '<div class="cx-bloc"><p class="sur">2. Ce qui coince le plus</p><div class="cx-s" role="group" aria-label="Ce qui coince le plus">' + choixSouci + '</div></div></div>' +
     '<div class="cx-r" id="reponse" aria-live="polite"></div></div></section>' +
-    '<section class="formules-l"><div class="large fl-tete">' + surtitre('Les formules') + net('Quatre façons de travailler ensemble.') + '</div>' + formulesListe + '</section>' +
+    '<section class="formules-l"><div class="large fl-tete">' + surtitre('Les formules') + net((dispo.collectif ? 'Quatre' : 'Trois') + ' façons de travailler ensemble.') + '</div>' + formulesListe + '</section>' +
     '<section class="faq large"><div class="fq-tete">' + surtitre('Les questions qu’on nous pose') + net('Avant de commencer.') + '</div><div class="fq-l">' +
     FAQ.map(function (q) { return '<details class="fq rv"><summary>' + e(q[0]) + '<span aria-hidden="true"></span></summary><p>' + e(q[1]) + '</p></details>'; }).join('') + '</div></section>';
 
@@ -429,8 +429,8 @@
     '<div class="pi-haut"><p class="pi-grand">' + e(nom) + '</p><p class="pi-sous">' + e(metier) + ' ' + e(aVille) + (tel ? ', <a ' + telLien + '>' + e(tel) + '</a>' : '') + '</p></div>' +
     '<div class="pi-mil"><nav class="pi-nav" aria-label="Pages du site">' + nav + '</nav>' +
     '<div class="pi-pages"><p>Votre site peut avoir <em>autant de pages</em> que vous voulez. Par exemple :</p><ul><li>Le planning des cours</li><li>Bien accueillir son chiot</li><li>Les balades en groupe</li><li>Vos élèves, en photos</li><li>Les chiens de catégorie</li><li>Les tarifs en détail</li></ul></div></div>' +
-    '<p class="pi-petit">Photos d’illustration, à remplacer par les vôtres : Pexels (' + credits + ').' + (F.photos_credit ? ' Photos du professionnel : ' + e(F.photos_credit) + '.' : '') +
-    ' Un changement soudain de comportement ? Un passage chez le vétérinaire d’abord, pour écarter une douleur.</p>' +
+    '<p class="pi-petit">Photos d’illustration, à remplacer par les vôtres : Pexels (' + credits + ').' + (F.photos_credit ? ' Photos du professionnel : ' + e(F.photos_credit) + '.' : '') + '</p>' + /* 10/12 passe de fond : la note vétérinaire ne se colle plus aux crédits photo */
+    '<p class="pi-petit">Un changement soudain de comportement ? Un passage chez le vétérinaire d’abord, pour écarter une douleur.</p>' +
     '<div class="pi-bas">' + KZ + '<span>Site imaginé par Kazura, créateur de sites pour les indépendants</span></div></div></footer>' +
     '<p class="apercu bas">Cette maquette vous plaît ? Répondez simplement au message.</p>';
 
@@ -594,9 +594,10 @@
     if (o) { im.src = o.m; im.srcset = o.m + ' 800w, ' + o.s + ' 1600w'; im.sizes = '100vw'; }
     $('.pa-mot', ePass).textContent = PAGES[i].mot;
     ePass.className = 'passage entre';
-    setTimeout(function () { montrer(id, ancre); ePass.className = 'passage plein'; }, 640);
-    setTimeout(function () { ePass.className = 'passage sort'; }, 900);
-    setTimeout(function () { ePass.className = 'passage'; enCours = false; }, 1500);
+    var k = innerWidth <= 700 ? 0.5 : 1; /* 10/12 passe de fond : deux fois plus court au téléphone (CSS déjà divisé par deux) */
+    setTimeout(function () { montrer(id, ancre); ePass.className = 'passage plein'; }, 640 * k);
+    setTimeout(function () { ePass.className = 'passage sort'; }, 900 * k);
+    setTimeout(function () { ePass.className = 'passage'; enCours = false; }, 1500 * k);
   }
   document.addEventListener('click', function (ev) {
     var l = ev.target.closest && ev.target.closest('a[href^="#"]');
@@ -722,7 +723,7 @@
     if (gel) { var g = Math.min(2, +gel[1]); tout.then(function () { o.prepare(); requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); }); return; }
     (function image(t) {
       var dt = Math.min(64, t - avant); avant = t;
-      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= 850) t1 = t; }
+      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= (innerWidth <= 700 ? 500 : 850)) t1 = t; }
       else q = Math.min(1, (t - t1) / o.tr);
       o.rendu(p, q);
       if (q < 1) requestAnimationFrame(image); else o.fin();
@@ -786,7 +787,7 @@
     mots.forEach(function (m) { m.style.transition = 'none'; });
     autres.forEach(function (x) { x.style.transition = 'none'; });
     ouvrir({
-      duree: 1050, tr: 1150,
+      duree: innerWidth <= 700 ? 650 : 1050, tr: innerWidth <= 700 ? 700 : 1150, /* 10/12 passe de fond : plus court au téléphone */
       attendre: [document.fonts ? document.fonts.ready : 0].concat($$('.h-plan.on img', hh).map(function (i) { return i.decode ? i.decode() : 0; })),
       prepare: poser,
       rendu: function (p, q) {

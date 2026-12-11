@@ -220,7 +220,7 @@
     return html;
   }
   function appel() {
-    return '<section class="appel"><div class="env appel-in"><p class="appel-t">' + mots('Quatre questions, <em>et c’est prêt.</em>') + '</p><p class="appel-s">Vous répondez, le message de rendez-vous s’écrit tout seul. Il part de votre téléphone.</p>' +
+    return '<section class="appel"><div class="env appel-in"><p class="appel-t">' + mots('Quatre questions, <em>et c’est prêt.</em>') + '</p><p class="appel-s">Vous répondez, le message de rendez-vous se remplit. Il part de votre téléphone.</p>' +
       '<a class="btn" href="#rendez-vous">Écrire ma demande</a></div></section>';
   }
 
@@ -298,7 +298,7 @@
   var MOTIFS = [['bilan', cap(PR.bilanCourt)], ['cure', 'Une cure de saison'], ['suivi', 'Un suivi'], ['question', 'Juste une question']];
   function rendezvous() {
     var html = '<section class="tete-page court"><div class="env">' + sur('Quatre questions, si vous voulez') + titre('Votre demande, <em>prête en une minute</em>', 'h1') +
-      '<p class="chapo monte">Répondez à ce que vous voulez : le message s’écrit à côté. Il part de votre téléphone, rien n’est envoyé sans vous.</p></div></section>';
+      '<p class="chapo monte">Répondez à ce que vous voulez : le message se remplit à côté, puis part de votre téléphone.</p></div></section>';
     html += '<section class="rdv"><div class="env rdv-in"><div class="qs">' +
       '<div class="qq"><p class="qq-n">Pour</p><div class="choix" data-q="motif">' + MOTIFS.map(function (m) { return '<button type="button" data-v="' + m[0] + '" aria-pressed="' + (m[0] === 'bilan') + '">' + ef(m[1]) + '</button>'; }).join('') + '</div></div>' +
       TX.questionnaire.map(function (q) {
@@ -392,13 +392,14 @@
     rideau.className = 'rideau';
     void rideau.offsetWidth;
     rideau.className = 'rideau descend';
+    var RK = window.matchMedia && matchMedia('(max-width: 699px)').matches ? 0.55 : 1;   /* 10/12 nuit, passe de fond : rideau plus court au téléphone (CSS assortie) */
     setTimeout(function () {
       montrer(id);
       setTimeout(function () {
         rideau.className = 'rideau remonte';
-        setTimeout(function () { rideau.className = 'rideau'; enCours = false; }, 900);
-      }, 260);
-    }, 860);
+        setTimeout(function () { rideau.className = 'rideau'; enCours = false; }, 900 * RK);
+      }, 260 * RK);
+    }, 860 * RK);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href^="#"]');
@@ -635,7 +636,7 @@
   var depart = location.hash.slice(1);
   montrer(IDS.indexOf(depart) >= 0 ? depart : 'accueil');
   var ouvre = H.classList.contains('ouverture') && !calme && courante === 'accueil';
-  function finir() { H.classList.add('pret'); setTimeout(function () { H.classList.remove('ouverture'); }, 2600); }
+  function finir() { H.classList.add('pret'); setTimeout(function () { H.classList.remove('ouverture'); }, window.matchMedia && matchMedia('(max-width: 699px)').matches ? 1700 : 2600); }   /* 10/12 : ouverture plus courte au téléphone */
   if (!ouvre) { H.classList.remove('ouverture'); H.classList.add('pret'); }
   else {
     var attente = Promise.race([document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), new Promise(function (r) { setTimeout(r, 1400); })]);

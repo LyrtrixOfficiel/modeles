@@ -586,3 +586,10 @@ html.ouv-tient .estampille.rv-s { opacity: 0 !important; transform: rotate(-1.2d
   .js .ph.rv-p img { transition-duration: .9s; }
   .vu .dessine .trait, .vu.dessine .trait { animation-duration: .8s; }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, l'étoffe entre deux pages passe en 1,1 s (minuteurs du JS à 0,55) */
+@media (max-width: 700px) {
+  #passage .moitie { transition-duration: .47s; }
+  #passage.ferme .moitie { transition-duration: .3s; }
+  #passage.trace .cordeau path { transition-duration: .22s; }
+}

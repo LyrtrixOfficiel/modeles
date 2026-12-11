@@ -108,13 +108,14 @@
   /* les repères techniques courants (cotes honnêtes, valables pour tout le métier) */
   function reperes(lib) {
     var l = lib.toLowerCase();
+    if (/am[ée]nagement de combles/.test(l)) return [['Une pièce de plus', 'sous le toit'], ['Plancher, ouvertures', 'et charpente renforcée si besoin'], ['Isolé', 'avant d’être habité']];
     if (/combles/.test(l)) return [['R ≥ 7', 'résistance thermique visée, seuil courant des aides'], ['Soufflé ou déroulé', 'selon l’accès et le plancher'], ['Combles perdus', 'au-dessus du plafond']];
     if (/murs par l.ext/.test(l)) return [['R ≥ 3,7', 'seuil courant des aides pour les murs'], ['Enduit ou bardage', 'la façade change de visage'], ['Par l’extérieur', 'sans perdre un mètre carré dedans']];
-    if (/int[ée]rieur/.test(l)) return [['R ≥ 3,7', 'seuil courant des aides pour les murs'], ['Doublage', 'isolant et plaque de plâtre'], ['Rampants, plafonds', 'aussi les pièces sous le toit']];
+    if (/isol.*int[ée]rieur/.test(l)) return [['R ≥ 3,7', 'seuil courant des aides pour les murs'], ['Doublage', 'isolant et plaque de plâtre'], ['Rampants, plafonds', 'aussi les pièces sous le toit']];
     if (/planchers/.test(l)) return [['R ≥ 3', 'seuil courant des aides pour les planchers bas'], ['Par-dessous', 'depuis le sous-sol ou le vide sanitaire'], ['Le froid aux pieds', 'c’est fini']];
     if (/toiture par/.test(l)) return [['R ≥ 6', 'seuil courant des aides en rampant'], ['Par-dessus', 'sous la couverture ou l’étanchéité'], ['Combles habitables', 'la charpente reste au chaud']];
     if (/fen[êe]tres de toit/.test(l)) return [['Uw ≤ 1,5', 'performance courante exigée pour les aides'], ['Étanchéité', 'raccord au toit soigné'], ['Pose ou remplacement', 'sans tout découvrir']];
-    if (/fen[êe]tres|portes/.test(l)) return [['Uw ≤ 1,3', 'performance courante exigée pour les aides'], ['Sur mesure', 'chaque tableau est mesuré'], ['Fenêtres, portes, volets', 'fournis et posés']];
+    if (/fen[êe]tres|portes(?! int)/.test(l)) return [['Uw ≤ 1,3', 'performance courante exigée pour les aides'], ['Sur mesure', 'chaque tableau est mesuré'], ['Fenêtres, portes, volets', 'fournis et posés']];
     if (/pompe/.test(l)) return [['Air ou sol', 'selon la maison et le terrain'], ['Dimensionnée', 'sur les besoins réels de la maison'], ['Chauffage et eau chaude', 'souvent les deux']];
     if (/thermodynamique/.test(l)) return [['Ballon + PAC', 'une petite pompe à chaleur sur le ballon'], ['Eau chaude', 'avec bien moins d’électricité'], ['Installé au garage', 'ou dans un local adapté']];
     if (/vmc|ventilation/.test(l)) return [['Simple ou double flux', 'selon la maison'], ['Air sain', 'sans courant d’air'], ['Humidité', 'évacuée']];
@@ -123,6 +124,22 @@
     if (/chaudi[èe]re/.test(l)) return [['Condensation', 'la chaleur des fumées récupérée'], ['Remplacement', 'sur le réseau existant'], ['Entretien', 'chaque année']];
     if (/radiateur|r[ée]gulation/.test(l)) return [['Pièce par pièce', 'la bonne température'], ['Programmation', 'au bon moment'], ['Moins de gaspillage', '']];
     if (/audit/.test(l)) return [['Par où commencer', 'les travaux dans le bon ordre'], ['Étiquette', 'avant et après'], ['Aides', 'celles qui s’appliquent']];
+    if (/salle de bains|fa[ïi]ence/.test(l)) return [['Douche ou baignoire', 'selon la place et vos habitudes'], ['Réseau compris', 'arrivées et évacuations refaites'], ['Clé en main', 'du démontage à la finition']];
+    if (/chauffe-eau solaire/.test(l)) return [['Capteurs au toit', 'l’eau chauffée par le soleil'], ['Ballon', 'dimensionné pour le foyer'], ['Appoint', 'pour les jours gris']];
+    if (/chauffe-eau/.test(l)) return [['Électrique ou thermo', 'selon la maison'], ['Remplacement', 'ancien ballon déposé et évacué'], ['Entretien', 'détartrage, groupe de sécurité']];
+    if (/fuite|d[ée]pannage/.test(l)) return [['Recherche de fuite', 'avant de casser quoi que ce soit'], ['Réparation', 'robinetterie, joints, évacuations'], ['Devis', 'avant toute intervention lourde']];
+    if (/climatisation/.test(l)) return [['Réversible', 'froid l’été, chaud l’hiver'], ['Pièce par pièce', 'ou toute la maison'], ['Entretien', 'filtres et contrôle']];
+    if (/tableau/.test(l)) return [['Mise aux normes', 'NF C 15-100'], ['Disjoncteurs', 'un circuit, une protection'], ['Différentiel', 'pour protéger les personnes']];
+    if (/[ée]lectri/.test(l)) return [['Mise aux normes', 'NF C 15-100'], ['Prises, éclairage', 'là où vous en avez besoin'], ['Sans tout casser', 'saignées rebouchées']];
+    if (/chauffage/.test(l)) return [['Chaudière, radiateurs', 'pose et remplacement'], ['Réseau', 'purgé et équilibré'], ['Entretien', 'chaque année']];
+    if (/cloison|doublage|bandes|finition/.test(l)) return [['Murs droits', 'prêts à peindre'], ['Plaques de plâtre', 'standard, hydro ou phonique'], ['Bandes', 'jusqu’à la dernière couche']];
+    if (/fa[çc]ade|ravalement|enduit/.test(l)) return [['Nettoyage', 'avant tout enduit'], ['Fissures', 'traitées une par une'], ['Teinte', 'choisie sur échantillon']];
+    if (/peinture/.test(l)) return [['Murs préparés', 'rebouchés et poncés'], ['Deux couches', 'au minimum'], ['Chantier protégé', 'sols et meubles couverts']];
+    if (/toiture|zinguerie|charpente|toits terrasses/.test(l)) return [['Diagnostic', 'au toit, photos à l’appui'], ['Étanchéité', 'faîtage, noues, solins'], ['Gouttières', 'et descentes vérifiées']];
+    if (/carrelage|rev[êe]tement/.test(l)) return [['Support', 'vérifié et mis à niveau'], ['Calepinage', 'le plan de pose avant de couper'], ['Joints', 'droits et réguliers']];
+    if (/ossature|extension/.test(l)) return [['Une pièce en plus', 'sur le terrain ou à l’étage'], ['Permis ou déclaration', 'on vous dit lequel'], ['Hors d’eau', 'vite, puis la finition']];
+    if (/agencement|portes int/.test(l)) return [['Sur mesure', 'mesuré chez vous'], ['Bois choisi', 'avec vous, sur échantillon'], ['Posé', 'réglé et ajusté']];
+    if (/murs|ouvertures|terrasse|balcon/.test(l)) return [['Étude', 'avant toute ouverture de mur'], ['Gros œuvre', 'maçonnerie et reprises'], ['Propre', 'gravats évacués']];
     return [['Sur mesure', 'mesuré chez vous'], ['Devis détaillé', 'poste par poste'], ['Votre délai', 'fixé ensemble au devis']];
   }
 
@@ -178,7 +195,7 @@
     '<div class="h-bas l" aria-hidden="true"><span class="mono">Éch. 1:1</span><span class="mono">' + e(nom) + '</span><span class="mono">Planche A1</span></div></section>';
 
   // la nomenclature : ce qu'il fait, comme la légende d'un plan
-  var nomen = '<section class="bloc"><div class="l"><div class="tit-bloc rv">' + kicker('Nomenclature', 'ce que fait ' + e(nom)) +
+  var nomen = '<section class="bloc"><div class="l"><div class="tit-bloc rv">' + kicker('Travaux', 'ce que fait ' + e(nom)) +
     '<h2 class="t2"><span class="ln">Les travaux,</span> <span class="ln acc">un par un.</span></h2></div>' +
     '<ol class="nomen">' + LISTE.map(function (t, i) {
       var r = reperes(t.lib)[0];
@@ -196,8 +213,8 @@
 
   // le projet
   var bandeProjet = '<section class="bloc projet-b"><div class="l"><div class="pb-in rv"><p class="mono pb-k">Devis gratuit, sans engagement</p>' +
-    '<h2 class="t2"><span class="ln">Votre projet,</span> <span class="ln acc">coté en 3 questions.</span></h2>' +
-    '<p class="p">Quel travail, quelle surface, pour quand. Trois réponses, et votre devis gratuit est demandé.</p>' +
+    '<h2 class="t2"><span class="ln">Un projet ?</span> <span class="ln acc">Trois questions.</span></h2>' +
+    '<p class="p">Le travail, la surface, la date : votre demande de devis gratuit est prête.</p>' +
     '<div class="h-bt">' + btnProjet + btnTel + '</div></div>' + plan(P.plan, { cls: 'pb-ph', cotes: { haut: 'Votre maison', droite: 'Vos mesures' }, alt: 'Un plan de maison sur la table' }) + '</div></section>';
 
   // la description de l'artisan (ses mots), sinon sa place
@@ -233,7 +250,7 @@
   ].filter(Boolean);
   var DUREE = PHASES[PHASES.length - 1].d[1];
   var gantt = '<div class="gantt rv" id="gantt" style="--n:' + PHASES.length + '"><div class="g-ech mono" aria-hidden="true">' +
-    Array.apply(null, Array(Math.ceil(DUREE) + 1)).map(function (_, i) { return '<span style="left:' + (i / DUREE * 100) + '%">S' + i + '</span>'; }).join('') + '</div>' +
+    Array.apply(null, Array(Math.floor(DUREE) + 1)).map(function (_, i) { return '<span style="left:' + (i / DUREE * 100) + '%">S' + i + '</span>'; }).join('') + '</div>' +
     '<ol class="g-lignes">' + PHASES.map(function (p, i) {
       var a = p.d[0] / DUREE * 100, w = (p.d[1] - p.d[0]) / DUREE * 100;
       return '<li data-i="' + i + '"><span class="g-n">' + e(p.n) + '</span><span class="g-piste"><span class="g-barre' + (a + w > 72 ? ' g-gauche' : '') + '" style="left:' + a + '%;width:' + w + '%"><i class="g-cote mono">' + (p.d[1] - p.d[0] < 1 ? 'quelques jours' : '≈ ' + num(p.d[1] - p.d[0], 0) + ' sem.') + '</i></span></span></li>';
@@ -274,7 +291,7 @@
     '<p class="chapo">Pour la plupart des aides à la rénovation énergétique, les travaux doivent être faits par une entreprise RGE. ' + (rge ? e(nom) + ' l’est' + (depuis ? ' depuis le ' + e(date(depuis)) : '') + '. Voici sa qualification, telle qu’elle figure dans l’annuaire officiel.' : 'La qualification de l’entreprise se pose ici.') + '</p></div></section>' +
     '<section class="bloc"><div class="l rge-def">' + [['R', 'Reconnu'], ['G', 'Garant de'], ['E', 'l’Environnement']].map(function (x, i) { return '<p class="rv d' + i + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></p>'; }).join('') + '</div></section>' +
     '<section class="bloc"><div class="l">' + certHtml + '<p class="note">' + (rge ? 'Source : annuaire des professionnels RGE (France Rénov’, ADEME). ' : '') + 'Assurance décennale : ' + ici('à recopier ici') + '</p></div></section>' +
-    '<section class="bloc"><div class="l"><div class="tit-bloc rv">' + kicker('Aides', 'sans montant inventé') + '<h2 class="t2"><span class="ln">Ce qui peut</span> <span class="ln acc">alléger la facture.</span></h2></div>' +
+    '<section class="bloc"><div class="l"><div class="tit-bloc rv">' + kicker('Aides', 'selon vos revenus') + '<h2 class="t2"><span class="ln">Ce qui peut</span> <span class="ln acc">alléger la facture.</span></h2></div>' +
     '<ol class="aides">' + AIDES.map(function (a, i) { return '<li class="rv"><span class="mono">A' + (i + 1) + '</span><b>' + e(a[0]) + '</b><span>' + e(a[1]) + '</span><em>' + e(a[2]) + '</em></li>'; }).join('') + '</ol>' +
     '<p class="note">Montants et conditions changent chaque année et dépendent des revenus du foyer : France Rénov’ (france-renov.gouv.fr) fait foi. ' + (rge ? e(nom) + ' vous dit quelles aides s’appliquent à vos travaux.' : '') + '</p>' +
     '<div class="h-bt" style="margin-top:28px">' + btnProjet + '</div></div></section>';
@@ -421,11 +438,13 @@
     f.querySelector('.f-nom').textContent = p.nom;
     f.querySelector('.f-ech').textContent = nom + (ville ? ', ' + ville : '');
     f.classList.remove('sort'); f.classList.add('entre');
+    // 10/12 passe de fond : au téléphone la feuille passe deux fois plus vite (CSS 0,28 s), on attend d'autant moins
+    var tel = window.matchMedia && matchMedia('(max-width: 700px)').matches;
     setTimeout(function () {
       montrer(id); enHaut();
       f.classList.add('sort');
-      setTimeout(function () { f.classList.remove('entre', 'sort'); enCours = false; }, 620);
-    }, 560);
+      setTimeout(function () { f.classList.remove('entre', 'sort'); enCours = false; }, tel ? 340 : 620);
+    }, tel ? 300 : 560);
   }
   function routeur() { var h = (location.hash || '#accueil').slice(1); aller(IDS.indexOf(h) >= 0 ? h : 'accueil'); }
   window.addEventListener('hashchange', routeur);
@@ -626,12 +645,13 @@
     if (lenis) lenis.stop();
     // le compteur de la cote du haut mesure le chargement, en millimètres
     var cote = $('.heros .cote.ch b'), vrai = cote ? cote.innerHTML : '';
-    var debut = performance.now(), mini = 700, finCompte = false;
+    var tel = window.matchMedia && matchMedia('(max-width: 700px)').matches;
+    var debut = performance.now(), mini = tel ? 350 : 700, finCompte = false;
     if (cote) cote.innerHTML = '<span class="compte">0 mm</span>';
     var cible = 1200 + (GRAINE % 9) * 40;
     (function compter(t) {
       if (finCompte || !cote) return;
-      var k = Math.min(1, (t - debut) / 1300), x = 1 - Math.pow(1 - k, 2);
+      var k = Math.min(1, (t - debut) / (tel ? 700 : 1300)), x = 1 - Math.pow(1 - k, 2);
       cote.firstChild.textContent = Math.round(cible * x).toLocaleString('fr-FR') + ' mm';
       if (k < 1) requestAnimationFrame(compter);
     })(debut);
@@ -643,8 +663,8 @@
         setTimeout(function () {
           H.classList.add('ouvert'); H.classList.remove('ouverture');
           if (lenis) lenis.start();
-        }, 520);
-      }, Math.max(0, mini - dt) + 100);
+        }, tel ? 300 : 520);
+      }, Math.max(0, mini - dt) + (tel ? 40 : 100));
     });
   }
   var tRz;

@@ -246,7 +246,7 @@ html[data-polices="sixcaps"] .edito.sans .ed-t { max-width: none; }
 .fin-une a:hover .fin-p svg { transform: translateX(10px); }
 
 /* ================= LES OUVERTURES DE RUBRIQUE ================= */
-.ouv { padding: 6px var(--marge) clamp(50px, 6vw, 100px); }
+.ouv-p { padding: 6px var(--marge) clamp(50px, 6vw, 100px); } /* 10/12 fond : « ouv » était aussi le nom du rideau d'ouverture */
 .ouv-t { margin: 0; line-height: .8; font-family: var(--f-titre); text-transform: var(--tt); letter-spacing: var(--ls); padding: 14px 0 .09em; border-bottom: 3px solid var(--encre); }
 .ouv-b { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; padding-top: 26px; align-items: start; }
 .ouv-b .chapo { margin: 0; max-width: 40ch; }

@@ -430,3 +430,9 @@ html.chargement { overflow: hidden; }
   .nd circle { transition-duration: .35s; }
   .ruban.entre path { transition-duration: .4s; }
 }
+
+/* 10/12 passe de fond : au téléphone, le ruban repart aussi vite qu'il arrive (le JS attend 395 + 455 ms) */
+@media (max-width: 700px) {
+  .ruban.entre.sort path { transition-duration: .44s; }
+  .ruban.entre .rb-t { transition-delay: .22s; }
+}

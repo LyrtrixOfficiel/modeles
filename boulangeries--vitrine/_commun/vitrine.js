@@ -130,7 +130,7 @@
 
   /* ---------------- le catalogue : nom, texte, rayon, taille sur l'étagère ---------------- */
   var CAT = {
-    tradition: ['Baguette de tradition', 'Farine, eau, sel, levain ou levure : rien d’autre. Une croûte qui chante, une mie crème.', 'pains', .5],
+    tradition: ['Baguette de tradition', 'Farine, eau, sel, levain ou levure : rien d’autre. Une croûte qui craque, une mie souple.', 'pains', .5],
     baguette: ['Baguette', 'La blanche de tous les jours, croustillante, pour le midi comme pour le soir.', 'pains', .42],
     campagne: ['Pain de campagne', 'Un peu de seigle, une croûte épaisse et farinée : il tient plusieurs jours.', 'pains', .95],
     levain: ['Pain au levain', 'Fermentation lente, mie dense et parfumée, une pointe d’acidité.', 'pains', .82],
@@ -343,12 +343,12 @@
     var cr = L_VIENN[0];
     var plat = L_PATIS.concat(L_VIENN.slice(1));
     return '<section class="dc-tete s"><div class="enveloppe dt-g"><div class="dt-t"><p class="kicker monte">' + (PATISSERIE ? 'La pâtisserie' : 'Les douceurs') + '</p>' + titre('Feuilleté, <em>doré</em>, croustillant.', 'h1') +
-      '<p class="monte">Du beurre, de la farine, et des heures de tourage : la pâte se plie et se replie avant de lever. Le croissant du matin, le pain au chocolat du goûter.</p></div>' +
+      '<p class="monte">Du beurre, de la farine, et une pâte pliée plusieurs fois avant de lever. Le croissant du matin, le pain au chocolat du goûter.</p></div>' +
       '<div class="dt-p" id="dt-p"><span class="dt-rond" aria-hidden="true"></span><span class="dt-tour" id="dt-tour">' + produit(cr, 'dt-i') + '</span>' + etiquette(cr) + '</div></div></section>' +
       '<section class="plateau s"><div class="enveloppe"><p class="kicker monte">La vitrine réfrigérée</p>' + titre((PATISSERIE ? 'Les pâtisseries' : 'Quelques douceurs') + ' <em>du jour</em>.', 'h2') +
       '<div class="pl-vitrine"><span class="reglette" aria-hidden="true"></span><div class="pl-et">' + plat.slice(0, Math.ceil(plat.length / 2)).map(function (x) { return pose(x); }).join('') + '</div>' +
       '<div class="pl-et">' + plat.slice(Math.ceil(plat.length / 2)).map(function (x) { return pose(x); }).join('') + '</div><span class="vitre" aria-hidden="true"></span></div></div></section>' +
-      (PATISSERIE ? gateauCommande() : '<section class="fete s" style="--rc:var(--r5)"><div class="enveloppe"><p class="kicker monte">Pour une fête</p>' + titre('Un gâteau, <em>une pièce</em>, une grande tarte ?', 'h2') +
+      (PATISSERIE ? gateauCommande() : '<section class="fete s" style="--rc:var(--r5)"><div class="enveloppe"><p class="kicker monte">Pour une fête</p>' + titre('Un gâteau, <em>une pièce montée</em>, une grande tarte ?', 'h2') +
         '<p class="monte">Demandez-nous : on vous dit ce qui est possible, et pour quand.</p><div class="h-bts monte">' + bouton('reserver', 'Faire ma demande', true) + '</div></div></section>') +
       blocSaison();
   }
@@ -406,7 +406,7 @@
       '<section class="semaine s"><div class="enveloppe"><ol class="sm-l" aria-label="Horaires de la semaine">' + semaine + '</ol>' +
       '<p class="sm-n monte">' + (HOR ? fermetures() + '. Les jours fériés, les horaires peuvent changer.' : 'Ici, vos horaires : le site dira tout seul, à la minute près, si la boutique est ouverte.') + '</p></div></section>' +
       '<section class="venir s"><div class="enveloppe vn-g"><div class="vn-a"><p class="kicker monte">Venir</p><p class="vn-ad monte"><b>' + (F.adresse ? e(F.adresse) : 'Ici, votre adresse') + '</b><span>' + (F.cp ? e(F.cp) + ' ' : '') + e(VILLE) + '</span></p>' +
-      (F.communes && F.communes.length ? '<p class="monte">On vient aussi de ' + F.communes.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.</p>' : '') +
+      (F.communes && F.communes.length ? '<p class="monte">On vient aussi ' + (/^[aeiouyhâàéèêîôûAEIOUYHÂÉÈÊÎÔÛ]/.test(F.communes[0]) ? 'd’' : 'de ') + F.communes.map(e).join(', ').replace(/, ([^,]*)$/, ' et $1') + '.</p>' : '') +
       '<div class="vn-plan monte"><span>Ici, le plan d’accès, où se garer, l’arrêt de bus le plus proche.</span></div></div>' +
       '<div class="vn-c monte">' + (MOBILE ? '<p><span>Portable</span><a href="tel:' + intl(MOBILE) + '">' + e(MOBILE) + '</a></p>' : '') +
       (FIXE_T ? '<p><span>Boutique</span><a href="tel:' + intl(FIXE_T) + '">' + e(FIXE_T) + '</a></p>' : '') +
@@ -438,7 +438,7 @@
     '<div class="pd-g"><div class="pd-n"><p>' + e(METIER_V) + '</p>' + (F.adresse ? '<p>' + e(F.adresse) + '</p>' : '') + (TEL ? '<p><a href="tel:' + intl(TEL) + '">' + e(TEL) + '</a></p>' : '') + '</div>' +
     '<nav class="pd-nav" aria-label="Pages">' + nav + '</nav>' +
     '<div class="pd-plus"><p><b>Ce site peut avoir autant de rayons que vous voulez.</b> Par exemple :</p><ul>' + pagesPlus.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
-    '<p class="pd-cr">Photos d’illustration' + (credits ? ' : ' + e(credits) + ', sur Pexels' : '') + '. À remplacer par les vôtres.' + (PRO.length ? ' Les photos de la boutique sont celles de ' + e(NOM) + '.' : '') + '</p>' +
+    '<p class="pd-cr">Photos d’illustration' + (credits ? ' : ' + e(credits) + ', sur Pexels' : '') + '. À remplacer par les vôtres.' + (PRO.length ? ' Les photos de la boutique sont les vôtres.' : '') + '</p>' +
     '<div class="pd-bas"><p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<br><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a></div></div></footer>';
   var passage = '<div class="passage" id="passage" aria-hidden="true"><span class="ps-mur"></span><span class="ps-et" id="ps-t"></span></div>'; // 10/12 : plus d'étiquette qui répète l'onglet, trois produits de la page suivante sur l'étagère
@@ -587,8 +587,9 @@
     passT.innerHTML = trioPassage(id);
     passEl.style.setProperty('--rc', 'var(--r' + RAYONC[id] + ')');
     passEl.classList.remove('sort'); passEl.classList.remove('entre'); void passEl.offsetWidth; passEl.classList.add('entre');
-    setTimeout(function () { montrer(id, ancre); passEl.classList.add('sort'); }, 620);
-    setTimeout(function () { passEl.classList.remove('entre'); passEl.classList.remove('sort'); enCours = false; }, 1400);
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.6 : 1; // 10/12 : plus vite au téléphone
+    setTimeout(function () { montrer(id, ancre); passEl.classList.add('sort'); }, 620 * kp);
+    setTimeout(function () { passEl.classList.remove('entre'); passEl.classList.remove('sort'); enCours = false; }, 1400 * kp);
   }
   function lireAncre() { var h = location.hash.replace('#', ''); return NOMS[h] ? h : null; }
   D.addEventListener('click', function (ev) {
@@ -878,7 +879,9 @@
     var lot = disp === 'b' ? vrais.filter(function (i) { return !i.closest('.bas'); }) : vrais.slice(0, 3);
     // ce qui est épinglé au téléphone : la rangée du haut de la vitrine, le produit de l'arche, les produits du comptoir
     var epi = disp === 'b' ? epingle($('.hb-et:not(.bas)', hero), mur) : disp === 'c' ? epingle($('.hc-prod', hero), mur) : epingle($('.ha-prods', hero), $('.h-photo', hero) || mur);
-    var TL = 1300, TT = 1000, MAX = 2500;
+    // 10/12 : plus court au téléphone (1,6 s au lieu de 2,3 s)
+    var TEL_O = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+    var TL = TEL_O ? 900 : 1300, TT = TEL_O ? 700 : 1000, MAX = TEL_O ? 1900 : 2500;
     var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
     var fond = D.createElement('div'); fond.className = 'ouv-mur';
     var nuit = D.createElement('div'); nuit.className = 'ouv-nuit';

@@ -98,7 +98,7 @@
     mariage: [
       { id: 'vin', h: 18, m: 0, vers: true, t: 'Le vin d’honneur', l: 1, a: 2,
         p: 'On sort de la cérémonie, on se retrouve, on trinque. La musique est là pour accompagner, jamais pour couvrir les conversations.',
-        r: [['Le son', 'Une enceinte discrète, dehors ou sous la tente, au volume d’une conversation.'], ['Le micro', 'Prêt pour les premiers mots d’accueil ou une annonce.'], ['L’ambiance', 'Des morceaux lumineux, connus sans être criés.'], ['Avec le traiteur', 'On s’accorde sur l’heure du passage à table.']] },
+        r: [['Le son', 'Une enceinte discrète, dehors ou sous la tente, au volume d’une conversation.'], ['Le micro', 'Prêt pour les premiers mots d’accueil ou une annonce.'], ['L’ambiance', 'Des morceaux connus et légers, jamais trop forts.'], ['Avec le traiteur', 'On s’accorde sur l’heure du passage à table.']] },
       { id: 'entree', h: 20, m: 0, vers: true, t: 'L’entrée des mariés', l: .8, a: 4,
         p: 'La porte s’ouvre, toute la salle se lève. Votre morceau part à la seconde près, et vos prénoms sont prononcés comme il faut.',
         r: [['Le son', 'L’entrée lancée au signal, répétée avant avec le lieu.'], ['Le micro', 'L’annonce des mariés, sans fausse note sur les prénoms.'], ['La lumière', 'La salle baisse, les mariés entrent dans la lumière.'], ['Avec le traiteur', 'Le service démarre juste après l’entrée.']] },
@@ -112,13 +112,13 @@
         p: 'Toutes les générations, dans l’ordre qui marche. Je regarde la salle, et la piste ne se vide pas.',
         r: [['Le son', 'Plein et propre, sans saturer pour les tables restées assises.'], ['La lumière', 'La piste en couleur, des projecteurs qui suivent la musique.'], ['L’ambiance', 'Vos styles, vos demandes, et ceux qui ne dansent jamais au milieu.'], ['Avec le traiteur', 'Le gâteau et le bar de nuit calés sans casser la piste.']] },
       { id: 'fin', h: 3, m: 0, vers: true, t: 'Le dernier morceau', l: .08, a: 3,
-        p: 'Celui qu’on chante tous ensemble, choisi avec vous. Puis la lumière remonte doucement, et la soirée se termine comme elle a commencé : en beauté.',
-        r: [['Le son', 'Le dernier morceau, puis le volume qui redescend en douceur.'], ['La lumière', 'La salle se rallume sans brutalité.'], ['Avec le lieu', 'L’heure de fin respectée, le démontage discret.']] }
+        p: 'Celui qu’on chante tous ensemble, choisi avec vous. Puis la lumière remonte, et la salle se vide sans hâte.',
+        r: [['Le son', 'Le dernier morceau, puis le volume qui baisse petit à petit.'], ['La lumière', 'La salle se rallume sans brutalité.'], ['Avec le lieu', 'L’heure de fin respectée, le démontage discret.']] }
     ],
     soiree: [
       { id: 'accueil', h: 19, m: 0, vers: true, t: 'L’accueil des invités', l: 1, a: 2,
         p: 'Les premiers arrivent, on se salue, on prend un verre. La musique installe l’ambiance sans prendre la place des retrouvailles.',
-        r: [['Le son', 'Une ambiance soignée, au volume d’une conversation.'], ['L’ambiance', 'Des morceaux lumineux, qui donnent le ton de la soirée.'], ['Avec le lieu', 'Installation terminée avant l’arrivée du premier invité.']] },
+        r: [['Le son', 'Une ambiance soignée, au volume d’une conversation.'], ['L’ambiance', 'Des morceaux légers, qui donnent le ton de la soirée.'], ['Avec le lieu', 'Installation terminée avant l’arrivée du premier invité.']] },
       { id: 'discours', h: 20, m: 0, vers: true, t: 'Les mots d’accueil', l: .82, a: 1,
         p: 'Un toast, un discours, une vidéo peut-être. Le micro est prêt, le son est juste, personne ne tapote pour savoir s’il marche.',
         r: [['Le micro', 'Un micro sans fil réglé pour la salle, et un second si besoin.'], ['Le son', 'La musique s’efface pendant les mots, puis revient.'], ['La lumière', 'Celui qui parle est dans la lumière.']] },
@@ -133,7 +133,7 @@
         r: [['Le son', 'Plein et propre, sans saturer pour ceux qui discutent.'], ['La lumière', 'La piste en couleur, des projecteurs qui suivent la musique.'], ['L’ambiance', 'Vos styles, vos demandes, et ceux qui ne dansent jamais au milieu.']] },
       { id: 'fin', h: 2, m: 0, vers: true, t: 'Le dernier morceau', l: .08, a: 3,
         p: 'Celui qu’on chante tous ensemble. Puis la lumière remonte doucement, et chacun repart avec la soirée en tête.',
-        r: [['Le son', 'Le dernier morceau, puis le volume qui redescend en douceur.'], ['La lumière', 'La salle se rallume sans brutalité.'], ['Avec le lieu', 'L’heure de fin respectée, le démontage discret.']] }
+        r: [['Le son', 'Le dernier morceau, puis le volume qui baisse petit à petit.'], ['La lumière', 'La salle se rallume sans brutalité.'], ['Avec le lieu', 'L’heure de fin respectée, le démontage discret.']] }
     ]
   };
   function heureMoment(o, majus) {
@@ -147,13 +147,13 @@
   /* ---------- les soirées (types d'événements) ---------- */
   var SPE = {
     mariage: ['Les mariages', 'Du vin d’honneur au dernier morceau, une soirée réglée avec vous, moment par moment.', ['Le vin d’honneur en musique', 'L’entrée des mariés et l’ouverture du bal', 'Les discours et les surprises au micro', 'La piste jusqu’au bout de la nuit']],
-    'vin-dhonneur': ['Les vins d’honneur', 'Une musique qui accompagne sans couvrir les conversations, dehors comme dedans.', ['Une sono discrète, sur batterie si besoin', 'Le micro pour les mots d’accueil', 'Des morceaux lumineux, jamais criés']],
+    'vin-dhonneur': ['Les vins d’honneur', 'Une musique qui accompagne sans couvrir les conversations, dehors comme dedans.', ['Une sono discrète, sur batterie si besoin', 'Le micro pour les mots d’accueil', 'Des morceaux légers, jamais criés']],
     ceremonie: ['Les cérémonies', 'La musique des entrées, les lectures au micro, la sortie sous les applaudissements.', ['Les entrées et la sortie, au bon moment', 'Un micro pour l’officiant et les lectures', 'Une sono qui ne se voit pas']],
     anniversaire: ['Les anniversaires', 'Dix-huit, trente, cinquante ans : la musique de chaque époque, et les amis au micro.', ['Les morceaux de l’année de naissance', 'L’entrée du gâteau en lumière', 'Les discours et les surprises des amis']],
     entreprise: ['Les soirées d’entreprise', 'Le cocktail, les mots de la direction au micro, puis une vraie piste.', ['Une ambiance soignée pour l’accueil', 'Les discours et les remises de prix', 'Une piste qui réunit tous les services']],
     gala: ['Les galas et dîners', 'Une musique de fond pendant le dîner, les annonces, les remises de prix, puis le bal.', ['Le dîner en musique', 'Les annonces au micro', 'Le bal pour finir']],
     prive: ['Les soirées privées', 'Chez vous ou dans une salle louée, une piste digne d’une grande soirée.', ['Une sono à la taille du lieu', 'La lumière qui habille la salle', 'Vos styles, vos demandes']],
-    club: ['Les soirées en club et en bar', 'Des sets pensés pour la salle, l’heure et le public.', ['La musique du lieu', 'Une piste qui ne se vide pas', 'Une fin de soirée en douceur']],
+    club: ['Les soirées en club et en bar', 'Des sets pensés pour la salle, l’heure et le public.', ['La musique du lieu', 'Une piste qui ne se vide pas', 'Une fin de soirée sans coupure brutale']],
     festival: ['Les fêtes en plein air', 'Les grandes tablées, la nuit qui tombe, puis la piste sous les guirlandes.', ['Une sono pour l’extérieur', 'La lumière quand la nuit tombe', 'Le respect des voisins et des horaires']],
     karaoke: ['Le karaoké', 'Les paroles à l’écran, deux micros, et les refrains que tout le monde connaît.', ['Deux micros sans fil', 'Les paroles sur un écran', 'Les grands refrains de chaque époque']],
     'blind-test': ['Le blind test', 'Des équipes, des extraits choisis pour vos invités, une salle qui crie les réponses.', ['Des extraits pour tous les âges', 'Les scores au micro', 'Un moment qui réveille la salle']],
@@ -277,7 +277,7 @@
         '<p class="ambi monte"><span class="caps">Ambiance</span><span class="ambi-barre"><i style="--a:' + (o.a / 5) + '"></i></span><span class="ambi-mot">' + AMB[o.a - 1] + '</span></p></div>' +
         '<figure class="mom-fig coins voile"><div class="para" data-v="0.07">' + img(cleMoment(o), '', o.t, '(max-width: 900px) 100vw, 55vw') + '</div>' + illus(cleMoment(o)) + '</figure></section>';
     }).join('');
-    html += '<section class="s-suite"><p class="caps monte">Et la vôtre ?</p><h2 class="t2 monte">Votre soirée ne ressemble<br><em>à aucune autre.</em></h2>' +
+    html += '<section class="s-suite"><p class="caps monte">Et la vôtre ?</p><h2 class="t2 monte">Composez<br><em>votre soirée.</em></h2>' +
       '<p class="texte monte">Gardez les moments que vous voulez, réglez l’ambiance de chacun : votre programme s’écrit tout seul.</p><a class="bt or monte" href="#votre-soiree">Composer ma soirée</a></section>';
     return html;
   }
@@ -522,12 +522,13 @@
     var pg = PAGES[IDS.indexOf(id)];
     $('.rideau-t', rideau).textContent = pg[1];
     $('.rideau-sous', rideau).textContent = maj(pg[2]);
+    var kp = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 0.6 : 1; // 10/12 fond : rideau plus vif au téléphone (CSS suit)
     rideau.classList.remove('leve'); rideau.classList.add('tombe');
     if (lenis) lenis.stop();
     setTimeout(function () {
       montrer(id, cible);
-      setTimeout(function () { rideau.classList.remove('tombe'); rideau.classList.add('leve'); if (lenis) lenis.start(); enCours = false; }, 420);
-    }, 820);
+      setTimeout(function () { rideau.classList.remove('tombe'); rideau.classList.add('leve'); if (lenis) lenis.start(); enCours = false; }, 420 * kp);
+    }, 820 * kp);
   }
   D.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[href^="#"]');
@@ -558,6 +559,7 @@
 
   function ouvrir() {
     var T_MIN = 900, T_MAX = 2500, T_TR = 1250;
+    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) { T_MIN = 600; T_MAX = 1700; T_TR = 850; } // 10/12 fond : plus court au téléphone
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     H.classList.add('leve', 'ouv-faite');
     if (lenis) lenis.stop();

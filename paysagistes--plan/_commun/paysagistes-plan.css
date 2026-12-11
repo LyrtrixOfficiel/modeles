@@ -796,3 +796,9 @@ html.ouverture body { overflow: hidden; }
   .m > span { transition-duration: .5s; }
   .monte { transition-duration: .4s, .5s; }
 }
+
+/* 10/12 nuit, passe de fond : au téléphone, le calque entre deux pages passe en 0,8 s (minuteurs du JS à 0,55) */
+@media (max-width: 700px) {
+  .passage.va .pa-f { animation-duration: .82s; }
+  .passage.va .pa-plan path { animation-duration: .55s; animation-delay: .14s; }
+}
